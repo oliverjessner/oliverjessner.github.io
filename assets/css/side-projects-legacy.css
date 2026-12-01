@@ -84,6 +84,7 @@ html[data-mode='dark'] {
 {% include_relative legacy-products-source/_native/framework/selfmade/details.css %}
 {% include_relative _native/framework/selfmade/side_project/no-bullshit-rss.css %}
 {% include_relative _native/framework/selfmade/side_project/pinefetch.css %}
+{% include_relative _native/framework/selfmade/side_project/cloutdock.css %}
 {% include_relative _native/framework/selfmade/side_project/bulkpixel.css %}
 {% include_relative _native/framework/selfmade/side_project/sqlite_hub.css %}
 {% include_relative _native/framework/selfmade/side_project/openemperor.css %}

@@ -1,0 +1,140 @@
+---
+layout: side_projects/legacy-default
+body_classes: cloutdock
+lang: en
+---
+
+{% assign app = page.software_application %}
+{% assign github_url = app.code_repository %}
+{% assign download_url = app.download_url | default: app.release_url | default: github_url %}
+{% include framework/global/seo/software-application-schema.html %}
+
+<div class="cd-site" id="top">
+    <a class="cd-skip-link" href="#cloutdock-content">Skip to content</a>
+
+    <header class="cd-header cd-container">
+        <a class="cd-brand" href="#top" aria-label="CloutDock home">
+            <img src="{{ page.favicon | relative_url }}" alt="" width="40" height="40" decoding="async" />
+            <span>CloutDock</span>
+        </a>
+        <nav class="cd-nav" aria-label="CloutDock page">
+            <a href="#overview">Overview</a>
+            <a href="#faq">FAQ</a>
+            <a class="cd-button cd-button--small" href="#get-cloutdock">Get CloutDock <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <section class="cd-hero cd-container" id="cloutdock-content" aria-labelledby="cloutdock-title" tabindex="-1">
+        <div class="cd-hero__copy">
+            <p class="cd-eyebrow">{{ page.hero.eyebrow }}</p>
+            <h1 id="cloutdock-title">{{ page.hero.heading }} <span>{{ page.hero.accent }}</span></h1>
+            <p class="cd-lead">{{ page.hero.lead }}</p>
+            <div class="cd-actions">
+                <a class="cd-button" href="#get-cloutdock">Get CloutDock <span aria-hidden="true">↗</span></a>
+                <a class="cd-text-link" href="#overview">Take a closer look <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="cd-meta" aria-label="CloutDock at a glance" role="list">
+                <li>Free &amp; open source</li>
+                <li>macOS 14+</li>
+            </ul>
+        </div>
+
+        <div class="cd-stage">
+            <figure class="cd-menubar">
+                <figcaption>Right up here. Always in sight.</figcaption>
+                <img
+                    src="{{ '/assets/images/side_projects/cloutdock/menubar.webp' | relative_url }}"
+                    alt="Mac menu bar with the CloutDock audience total alongside system controls"
+                    width="434" height="31" decoding="async"
+                />
+            </figure>
+            <a class="cd-screenshot" href="{{ '/assets/images/side_projects/cloutdock/main.webp' | relative_url }}" aria-label="Open the full CloutDock overview screenshot">
+                <img
+                    src="{{ '/assets/images/side_projects/cloutdock/main.webp' | relative_url }}"
+                    alt="CloutDock showing a combined audience total and individual Instagram, TikTok, GitHub and YouTube counts"
+                    width="712" height="762" fetchpriority="high" decoding="async"
+                />
+            </a>
+            <p class="cd-stage__caption">The real app, shown in German. English and Spanish are included.</p>
+        </div>
+    </section>
+
+    <section class="cd-platforms cd-container" aria-labelledby="platforms-title">
+        <h2 id="platforms-title">Different platforms. One overview.</h2>
+        <ul class="cd-platforms__list" role="list">
+            {% for platform in page.platforms %}
+            <li>
+                <img src="{{ '/assets/images/side_projects/cloutdock/platforms/' | append: platform.icon | append: '.svg' | relative_url }}" alt="" width="24" height="24" loading="lazy" decoding="async" />
+                <span>{{ platform.name }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="cd-overview cd-container" id="overview" aria-labelledby="overview-title">
+        <figure class="cd-overview__image">
+            <a class="cd-screenshot" href="{{ '/assets/images/side_projects/cloutdock/settings.webp' | relative_url }}" aria-label="Open the full CloutDock settings screenshot">
+                <img
+                    src="{{ '/assets/images/side_projects/cloutdock/settings.webp' | relative_url }}"
+                    alt="CloutDock settings with multiple social accounts, profile links and individual pause controls"
+                    width="712" height="762" loading="lazy" decoding="async"
+                />
+            </a>
+            <figcaption>Your profiles, with a little room to breathe.</figcaption>
+        </figure>
+        <div class="cd-overview__copy">
+            <p class="cd-eyebrow">{{ page.overview.eyebrow }}</p>
+            <h2 id="overview-title">{{ page.overview.heading }}</h2>
+            <dl class="cd-feature-list">
+                {% for feature in page.overview.features %}
+                <div>
+                    <dt>{{ feature.heading }}</dt>
+                    <dd>{{ feature.text }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </div>
+    </section>
+
+    <section class="cd-principles cd-container" aria-label="A quieter way to keep track">
+        <article>
+            <span class="cd-principles__symbol" aria-hidden="true">≈</span>
+            <h2>A clearer picture of your numbers.</h2>
+            <p>Rounded counts are marked. If a refresh fails, the last successful count stays visible with its timestamp.</p>
+        </article>
+        <article>
+            <span class="cd-principles__symbol" aria-hidden="true">⌘</span>
+            <h2>A small part of your Mac.</h2>
+            <p>A native app that follows your light or dark appearance. Your accounts, settings and measurement history stay on your Mac.</p>
+        </article>
+    </section>
+
+    <section class="cd-get cd-container" id="get-cloutdock" aria-labelledby="get-title">
+        <div class="cd-get__copy">
+            <p class="cd-eyebrow">Free. Open source. Yours.</p>
+            <h2 id="get-title">Make room in your menu bar.</h2>
+            <p>Keep an eye on your audience. Get back to what you make.</p>
+        </div>
+        <div>
+            <p class="cd-install-label">Install with Homebrew:</p>
+            <pre class="cd-install-command"><code>{{ app.homebrew_command | escape }}</code></pre>
+            <div class="cd-actions">
+                <a class="cd-button" href="{{ download_url }}">{{ app.download_label }} <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="cd-availability">{{ app.compatibility_note }} {{ app.availability_note }}</p>
+        </div>
+    </section>
+
+    {% include framework/blocks/sections/faq.html items=page.faq id='faq' heading_id='cloutdock-faq-title' eyebrow='A few useful details' heading='Before you make room.' section_class='cd-faq cd-container' %}
+
+    {% include side_projects/related-products.html product='cloutdock' lang='en' %}
+
+    <footer class="cd-footer cd-container">
+        <p>Made by <a href="{{ '/' | relative_url }}">Oliver Jessner</a>.</p>
+        <nav aria-label="CloutDock resources">
+            <a href="{{ github_url }}">Source code</a>
+            <a href="{{ github_url }}/blob/main/LICENSE">MIT License</a>
+            <a href="{{ '/product-lab/' | relative_url }}">More projects</a>
+        </nav>
+    </footer>
+</div>

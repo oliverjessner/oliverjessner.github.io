@@ -114,6 +114,10 @@
                 "url": "/bulkpixel/"
             },
             {
+                "name": "CloutDock",
+                "url": "/cloutdock/"
+            },
+            {
                 "name": "All products",
                 "url": "/product-lab/"
             }

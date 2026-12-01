@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>CloutDock</title>
+  <!-- Faithful SVG translation of CloutDock/scripts/make-icon.swift (MIT).
+       Source: https://github.com/oliverjessner/CloutDock/blob/main/scripts/make-icon.swift
+       AppKit coordinates are flipped vertically into the SVG viewBox. -->
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="338.334678484" y1="1046.486901007" x2="685.665321516" y2="-22.486901007" color-interpolation="sRGB">
+      <stop stop-color="rgb(12%, 12%, 22%)"/>
+      <stop offset="1" stop-color="rgb(37%, 31%, 57%)"/>
+    </linearGradient>
+  </defs>
+  <rect x="66" y="66" width="892" height="892" rx="216" fill="url(#tile)"/>
+  <rect x="66" y="66" width="892" height="892" rx="216" stroke="white" stroke-opacity=".25" stroke-width="6"/>
+  <circle cx="512" cy="512" r="258" stroke="rgb(83%, 79%, 100%)" stroke-width="66"/>
+  <circle cx="735" cy="303" r="57" fill="rgb(64%, 93%, 85%)"/>
+  <g fill="white" fill-opacity=".92">
+    <rect x="393" y="524" width="62" height="130" rx="24"/>
+    <rect x="480" y="450" width="62" height="204" rx="24"/>
+    <rect x="567" y="374" width="62" height="280" rx="24"/>
+  </g>
+</svg>

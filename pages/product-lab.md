@@ -37,6 +37,7 @@ project_urls:
     - '/bulkpixel/'
     - '/no-bullshit-rss/'
     - '/pinefetch/'
+    - '/cloutdock/'
     - '/skipthevoice/'
     - '/pitchary/'
 external_projects:
@@ -72,6 +73,17 @@ external_projects:
           - 'Metadaten, strukturierte Daten und öffentliche Social-Media-Kennzahlen auslesen'
           - 'Webseiten per HTTP abrufen und bei Bedarf mit Chromium rendern'
 project_overrides:
+    cloutdock:
+        project_types: ['desktop-app']
+        logo: '/assets/images/side_projects/cloutdock/logo.svg'
+        image: '/assets/images/side_projects/cloutdock/main.webp'
+        image_alt: 'CloutDock-Übersicht mit Follower- und Abonnentenzahlen mehrerer Social-Media-Profile'
+        description: 'CloutDock zeigt Follower- und Abonnentenzahlen mehrerer Social-Media-Profile in der macOS-Menüleiste. Konten, Einstellungen und Messwerte bleiben lokal auf deinem Mac.'
+        operating_system: 'macOS 14+'
+        highlights:
+            - 'Follower- und Abonnentenzahlen mehrerer Profile gemeinsam ansehen'
+            - 'Gesamtzahl in der Menüleiste behalten und automatisch aktualisieren'
+            - 'Konten und bisherige Messwerte lokal speichern'
     sqlite-hub:
         project_types: ['saas', 'cli']
         description: 'SQLite Hub ist ein lokal ausgerichteter SQLite-Arbeitsbereich zum Durchsuchen, Bearbeiten, Abfragen, Analysieren, Visualisieren und Exportieren von Datenbanken.'

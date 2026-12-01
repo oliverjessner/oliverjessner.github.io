@@ -1,0 +1,216 @@
+{
+  "retrievedAt": "2026-11-30T16:17:51.381828+00:00",
+  "sourceType": "Official primary brand sources",
+  "licenseNotice": "Third-party trademarks/artwork; excluded from the application MIT license. See README.md and each official guideline.",
+  "brands": {
+    "instagram": {
+      "guidelines": "https://www.meta.com/brand/resources/instagram/instagram-brand/",
+      "officialPackFilename": "IG_brand_asset_pack_2023.zip",
+      "recommendedColorSource": "instagram/Instagram_Glyph_Gradient.png",
+      "officialGradientSVG": "instagram/Instagram_Glyph_Gradient.svg",
+      "monochrome": [
+        "instagram/Instagram_Glyph_Black.svg",
+        "instagram/Instagram_Glyph_White.svg"
+      ],
+      "colorNotes": "No single flat color is claimed as the official Instagram primary color. The official gradient artwork is the primary color source. Official SVG embeds a 2500px PNG and the official AI/PDF also embeds a 2500px RGB image, so the untouched 2.6MB PNG is a leaner source.",
+      "usage": "Use officially provided assets, preserve identity, no implied sponsorship/endorsement. Official guidelines reserve trademarks to Meta.",
+      "sourceHashes": {
+        "instagram/Instagram_Glyph_Gradient.png": "21f86b55f986848665ce54ab354ff6b43b7705e6c421d90c04369882b5956766",
+        "instagram/Instagram_Glyph_Gradient.svg": "d193889efcbd28c593c010fc66f6ab639ae369064f4f0861daff7f589f1b38b1",
+        "instagram/Instagram_Glyph_Black.svg": "a036f8197b3856b02d1e236e08dd1b50a4ed68cb148686beb274eabf29794d51",
+        "instagram/Instagram_Glyph_White.svg": "3347813e9e8f082cdf48495818bd370ccff94b687efb8aa1c8a7b36cfcfb8291"
+      },
+      "bundledFiles": {
+        "instagram.svg": {
+          "sha256": "39d9eec7e1928934558e378b232e8b54e89cc6fa5bce8f909b38e21909bb0908",
+          "bytes": 254547
+        }
+      },
+      "localTransformation": "Official SVG clipping paths preserved; embedded official gradient image downsampled to 512px, then converted to PDF with librsvg."
+    },
+    "threads": {
+      "guidelines": "https://www.meta.com/brand/resources/instagram/threads/",
+      "officialPackFilename": "Threads-Brand-Resource-Center.zip",
+      "recommendedVectors": [
+        "threads/threads-logo-black.svg",
+        "threads/threads-logo-white.svg"
+      ],
+      "colors": [
+        "#000000",
+        "#FFFFFF"
+      ],
+      "usage": "Official black/white standalone logo from current pack. Clear space at least one-quarter icon width. Preserve shape; no endorsement.",
+      "sourceHashes": {
+        "threads/threads-logo-black.svg": "82b6bfe6c7f21bec096ad95c08fa2348f9105a8f9f910691b46eb0599f8f5f40",
+        "threads/threads-logo-white.svg": "2d569c12fb51499e296ebae0178ea928bce5abf4695f31edceee7b3d22d1a894"
+      },
+      "bundledFiles": {
+        "threads.svg": {
+          "sha256": "82b6bfe6c7f21bec096ad95c08fa2348f9105a8f9f910691b46eb0599f8f5f40",
+          "bytes": 1065
+        }
+      },
+      "localTransformation": "Official black SVG unchanged, then converted to PDF with librsvg. Native/preview appearance uses black or white."
+    },
+    "tiktok": {
+      "guidelines": "https://developers.tiktok.com/docs/en/getting-started-design-guidelines",
+      "download": "https://sf16-va.tiktokcdn.com/obj/eden-va2/uvzhqeh7nuhd/tt4d/logo-pack.zip",
+      "officialSource": "tiktok/TikTok_Icon_Black.ai",
+      "recommendedSVG": "tiktok/tiktok-official-square.svg",
+      "recommendedPDF": "tiktok/tiktok-official-1.pdf",
+      "originalPNG": "tiktok/TikTok_Icon_Black_Square.png",
+      "conversion": "Original official AI is a two-page PDF-compatible vector document. Page1 (square) extracted using pdfseparate and converted with pdftocairo to SVG; paths/colors unchanged. Page2 is circle.",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#25F4EE",
+        "#FE2C55"
+      ],
+      "colorNotes": "Colors sampled from official vector color operands and rounded to 8bit sRGB; native vector conversion preserves original operands rather than replacing fills. White core, cyan/red offsets on solid black background.",
+      "usage": "TikTok official design guidelines state prior written permission for logos/icons; downloadable files do not themselves establish permission. Brand/trademark rights remain TikTok.",
+      "sourceHashes": {
+        "tiktok/TikTok_Icon_Black.ai": "d76ffdb96ef96082c3e65a8cc0f2a386d338849d1670c6d388aa616ad1061e1a",
+        "tiktok/tiktok-official-square.svg": "5f5ff24d64664b3531fef14b58e91b2a1880d918f48b0801b13f741e7d3b7e2b",
+        "tiktok/tiktok-official-1.pdf": "6ae89535369c80e0db2b277169bc4c7c1e9d5fc1b456891d0a21613af08219f6",
+        "tiktok/TikTok_Icon_Black_Square.png": "e8013e14350422f54f4b61735d91e232bf02972f6156d979cd82905559f5ee2e"
+      },
+      "bundledFiles": {
+        "tiktok.svg": {
+          "sha256": "5f5ff24d64664b3531fef14b58e91b2a1880d918f48b0801b13f741e7d3b7e2b",
+          "bytes": 4247
+        }
+      },
+      "localTransformation": "Official AI/PDF page 1 converted to SVG using pdftocairo, then PDF using librsvg. Full-color white-core mark and black square preserved."
+    },
+    "linkedin": {
+      "checkedAt": "2026-11-30T16:12:32.014995+00:00",
+      "brand": "LinkedIn",
+      "officialGuidelines": "https://brand.linkedin.com/in-logo",
+      "officialDownloadsPage": "https://brand.linkedin.com/downloads",
+      "officialZIP": "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
+      "blueVector": {
+        "file": "inbug-blue-28.svg",
+        "origin": "inline symbol inbug-blue-28 extracted unchanged from official in-logo HTML",
+        "viewBox": "0 0 28 28",
+        "color": "#0A66C2"
+      },
+      "officialRasterVariants": {
+        "black": "InBug-Black.png",
+        "white": "InBug-White.png",
+        "blueLegacyWithRegisteredMark": "LI-In-Bug.png"
+      },
+      "notes": [
+        "Prefer current official inline blue SVG over older downloaded PNG with registered mark.",
+        "Official approved icon variants are blue, black and white; do not alter shape or approved colors.",
+        "Use as a social-account/profile identifier; no endorsement claim.",
+        "Trademark artwork belongs to LinkedIn Corporation; not part of the app MIT license."
+      ],
+      "sourceHashes": {},
+      "bundledFiles": {
+        "linkedin.svg": {
+          "sha256": "d1b68825c4319f5a394724753256e114fb5c224f893db86720d3b752e1948403",
+          "bytes": 577
+        }
+      },
+      "localTransformation": "Official blue SVG geometry/color preserved. White backing added beneath transparent letter cutouts to retain the approved blue/white InBug on dark backgrounds; converted to PDF with librsvg."
+    },
+    "youtube": {
+      "brandPage": "https://brand.youtube/youtube-logo/",
+      "iconPage": "https://brand.youtube/youtube-icon/",
+      "colorSource": "https://brand.youtube/youtube-logo/",
+      "archiveURL": "https://www.gstatic.com/marketing-cms/89/d9/cf95c4f345709f4998dc581221b0/youtube-icon.zip",
+      "colors": {
+        "red": "#FF0033",
+        "almostBlack": "#212121",
+        "white": "#FFFFFF"
+      },
+      "notes": "Official page explicitly notes red recently updated to FF0033. Digital AI files are PDF-compatible and copied byte-for-byte to .pdf; selected SVGs converted from those PDFs with pdftocairo, retaining vector geometry. Official PNGs also included.",
+      "archiveSHA256": "ca9b5104387e0f7afcfda3a79c910449561112f1077177dd0d64f8c72f56e476",
+      "bundledFiles": {
+        "youtube.svg": {
+          "sha256": "864b1abf9979b0b82d676d4c723318f1ad6358eac1e48176f7ff203f43bcbd53",
+          "bytes": 1357
+        }
+      },
+      "localTransformation": "Official PDF-compatible digital AI converted with pdftocairo. Export canvas cropped to artwork bounds (102.6875 119.167969 396 277.402343); path geometry/colors unchanged. UI supplies clear space. PDF converted with librsvg."
+    },
+    "x": {
+      "brandPage": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "archiveURL": "https://cdn.sanity.io/files/kjy2lb0k/production/3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c.zip?dl=x-logo.zip",
+      "guidelines": "https://about.x.com/content/dam/about-twitter/x/brand-toolkit/x-brand-guidelines.pdf",
+      "colors": {
+        "black": "#000000",
+        "white": "#FFFFFF"
+      },
+      "notes": "x-white.svg is the official logo.svg. x-black.svg has identical geometry with fill white changed to black, matching the official black PNG supplied in the same archive. Official white and black PNG variants retained.",
+      "archiveSHA256": "ee404b30ad693963f35088e3da1c2e6e59925a34702a2e24d3980ffce5967fff",
+      "bundledFiles": {
+        "x.svg": {
+          "sha256": "8aef57cabe6e3f41076ce1906c403b00ac9309cbb611ce435fd15ea892786781",
+          "bytes": 430
+        }
+      },
+      "localTransformation": "Official white SVG geometry with the official black variant fill, then converted to PDF with librsvg. Native/preview appearance uses black or white."
+    },
+    "twitch": {
+      "brandPage": "https://brand.twitch.com/",
+      "archiveURL": "https://brand.twitch.com/uploads/Twitch-Brand.zip",
+      "colors": {
+        "purple": "#9146FF",
+        "white": "#FFFFFF",
+        "black": "#000000",
+        "ice": "#F0F0FF"
+      },
+      "notes": "Colors verified directly in official Glitch SVG fills. Fullcolor purple preserves official white interior. Official black and white variants included.",
+      "archiveSHA256": "d892d03a52af30f5734c8f39fa4e46f07f48a79b5b7432441f833028e4cd14a8",
+      "bundledFiles": {
+        "twitch.svg": {
+          "sha256": "7d18ac0c4b836855f913d51e88e97cb3cf2e0deabe8b21ef5c744a5dbe40e078",
+          "bytes": 890
+        }
+      },
+      "localTransformation": "Official purple Glitch SVG unchanged, then converted to PDF with librsvg."
+    },
+    "github": {
+      "brandPage": "https://brand.github.com/foundations/logo",
+      "colorSource": "https://brand.github.com/foundations/color",
+      "archiveURL": "https://brand.github.com/GitHub_Logos.zip",
+      "colors": {
+        "black": "#000000",
+        "white": "#FFFFFF",
+        "brandGreen": "#0FBF3E"
+      },
+      "notes": "Current official Invertocat, updated after the deprecated 2015-2025 version. Use black/white variants for high contrast; official current logo guide permits monochrome white/black. Brand green is a palette color, not necessary for the icon.",
+      "archiveSHA256": "e2a67d6cc51d990a52c46c1cf6bcab688db4830982174bca50e0be7a5c2f3194",
+      "bundledFiles": {
+        "github.svg": {
+          "sha256": "693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1",
+          "bytes": 1559
+        }
+      },
+      "localTransformation": "Current official black Invertocat SVG unchanged, then converted to PDF with librsvg. Native/preview appearance uses black or white."
+    },
+    "telegram": {
+      "brandPage": "https://telegram.org/tour/screenshots",
+      "archiveURL": "https://telegram.org/file/464001088/1/bI7AJLo7oX4.287931.zip/374fe3b0a59dc60005",
+      "colors": {
+        "gradientTop": "#2AABEE",
+        "gradientBottom": "#229ED9",
+        "plane": "#FFFFFF"
+      },
+      "notes": "Exact colors from current official Logo.svg; do not use Logo_old files. Official press page permits logos for illustrations and Telegram buttons with no implication of official representation.",
+      "archiveSHA256": "8b1924b30790b3557cd1a76c4028403035dae386f282aaa3d741c5bc5a03d8a7",
+      "bundledFiles": {
+        "telegram.svg": {
+          "sha256": "54842d414c100f0110f90caf09ff58cd0d229629820e4576bd70befca88befd5",
+          "bytes": 2051
+        }
+      },
+      "localTransformation": "Current official gradient Logo.svg unchanged, then converted to PDF with librsvg."
+    }
+  },
+  "copiedFrom": "https://github.com/oliverjessner/CloutDock/tree/main/Sources/CloutDock/BrandAssets",
+  "originalManifest": "https://github.com/oliverjessner/CloutDock/blob/main/Sources/CloutDock/BrandAssets/source-manifest.json",
+  "originalManifestSHA256": "a846f5c85db65902736612f47d081cc879b59d6ef3f968be1974ab7225bbe5a1",
+  "copyNotes": "SVG files copied byte-for-byte from CloutDock. Original source provenance retained; bundledFiles lists only SVGs present in this directory."
+}

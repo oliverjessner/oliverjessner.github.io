@@ -1,0 +1,773 @@
+.cloutdock {
+  --font-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cd-bg: #111113;
+  --cd-surface: #1b1a1e;
+  --cd-text: #f3f1ed;
+  --cd-muted: #b1adb8;
+  --cd-accent: #c9bcf6;
+  --cd-line: #343139;
+  background: var(--cd-bg);
+  color: var(--cd-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cloutdock *,
+.cloutdock *::before,
+.cloutdock *::after {
+  box-sizing: border-box;
+}
+
+.cloutdock #header,
+.cloutdock .bottom {
+  display: none;
+}
+
+.cloutdock .wrapper {
+  padding: 0;
+}
+
+.cloutdock .cd-site {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cloutdock .cd-container {
+  width: min(100% - 5rem, 75rem);
+  margin-inline: auto;
+}
+
+.cloutdock .cd-site :is(h1, h2, h3, p, figure, dl, dd) {
+  margin: 0;
+}
+
+.cloutdock .cd-site :is(h1, h2, h3) {
+  color: var(--cd-text);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.cloutdock .cd-site a {
+  color: inherit;
+}
+
+.cloutdock .cd-site a:focus-visible,
+.cloutdock .cd-site summary:focus-visible {
+  outline: 2px solid var(--cd-accent);
+  outline-offset: 6px;
+}
+
+.cloutdock .cd-site :is(section[id], div[id]) {
+  scroll-margin-block-start: 2rem;
+}
+
+.cloutdock .cd-site .cd-skip-link {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--cd-accent);
+  color: #1c1825;
+  font-weight: 600;
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.cloutdock .cd-skip-link:focus {
+  transform: none;
+}
+
+.cloutdock .cd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.65rem;
+}
+
+.cloutdock .cd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
+.cloutdock .cd-brand img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.cloutdock .cd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.cloutdock .cd-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--cd-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cloutdock .cd-nav a:hover,
+.cloutdock .cd-text-link:hover,
+.cloutdock .cd-footer a:hover {
+  color: var(--cd-accent);
+}
+
+.cloutdock .cd-site a.cd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  max-width: 100%;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid var(--cd-accent);
+  border-radius: 0.55rem;
+  background: var(--cd-accent);
+  color: #211a31;
+  font-size: 0.93rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cloutdock .cd-site a.cd-button:hover {
+  background: #daceff;
+  border-color: #daceff;
+}
+
+.cloutdock .cd-site a.cd-button--small {
+  min-height: 2.6rem;
+  padding: 0.5rem 1rem;
+  border-color: #51495f;
+  background: transparent;
+  color: var(--cd-text);
+  font-size: 0.8rem;
+}
+
+.cloutdock .cd-site a.cd-button--small:hover {
+  border-color: var(--cd-accent);
+  color: var(--cd-accent);
+}
+
+.cloutdock .cd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 5rem) clamp(4rem, 7vw, 7rem);
+}
+
+.cloutdock :is(.cd-hero__copy, .cd-stage, .cd-overview__image, .cd-overview__copy, .cd-get__copy) {
+  min-width: 0;
+}
+
+.cloutdock .cd-site .cd-eyebrow,
+.cloutdock .cd-faq .oj-kicker {
+  margin-block-end: 1.5rem;
+  color: var(--cd-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.cloutdock .cd-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(3rem, 5.85vw, 5.35rem);
+  font-weight: 550;
+  line-height: 1.045;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.cloutdock .cd-hero h1 span {
+  display: block;
+  color: var(--cd-accent);
+}
+
+.cloutdock .cd-site .cd-lead {
+  max-width: 27rem;
+  margin-block-start: 1.75rem;
+  color: var(--cd-muted);
+  font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: -0.018em;
+}
+
+.cloutdock .cd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.65rem;
+  margin-block-start: 2rem;
+}
+
+.cloutdock .cd-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cloutdock .cd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  color: var(--cd-muted);
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.cloutdock .cd-meta li {
+  margin: 0;
+}
+
+.cloutdock .cd-meta li + li {
+  position: relative;
+}
+
+.cloutdock .cd-meta li + li::before {
+  position: absolute;
+  inset-inline-start: -0.7rem;
+  content: "·";
+}
+
+.cloutdock .cd-stage {
+  width: 100%;
+  max-width: 35.5rem;
+  justify-self: end;
+}
+
+.cloutdock .cd-site .cd-menubar {
+  width: min(100% - 2.8rem, 27.125rem);
+  margin: 0 auto 0.7rem;
+}
+
+.cloutdock .cd-menubar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+
+.cloutdock .cd-menubar figcaption {
+  margin-block-end: 0.6rem;
+  color: var(--cd-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.cloutdock .cd-screenshot {
+  display: block;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.cloutdock .cd-screenshot img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.cloutdock .cd-site .cd-stage__caption,
+.cloutdock .cd-overview__image figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--cd-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.cloutdock .cd-platforms {
+  padding-block: 2.5rem 3.5rem;
+  border-block: 1px solid var(--cd-line);
+  text-align: center;
+}
+
+.cloutdock .cd-platforms h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cloutdock .cd-platforms > p {
+  margin-block-start: 0.5rem;
+  color: var(--cd-muted);
+  font-size: 0.82rem;
+}
+
+.cloutdock .cd-platforms__list {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloutdock .cd-platforms__list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--cd-muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.cloutdock .cd-platforms__list img {
+  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+}
+
+.cloutdock .cd-platforms__list img[src$="/x.svg"],
+.cloutdock .cd-platforms__list img[src$="/threads.svg"],
+.cloutdock .cd-platforms__list img[src$="/github.svg"] {
+  filter: invert(1);
+}
+
+.cloutdock .cd-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.cloutdock .cd-overview__image {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.cloutdock .cd-overview__copy h2,
+.cloutdock .cd-get h2,
+.cloutdock .cd-faq .oj-section-title {
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.cloutdock .cd-site .cd-feature-list {
+  display: grid;
+  gap: 1.75rem;
+  margin-block-start: 2.5rem;
+}
+
+.cloutdock .cd-feature-list dt {
+  color: var(--cd-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cloutdock .cd-feature-list dd {
+  max-width: 27rem;
+  margin-block-start: 0.35rem;
+  color: var(--cd-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.cloutdock .cd-principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  padding-block: 2.75rem 4rem;
+  border-block-start: 1px solid var(--cd-line);
+}
+
+.cloutdock .cd-principles article {
+  min-width: 0;
+}
+
+.cloutdock .cd-principles__symbol {
+  display: block;
+  margin-block-end: 1.25rem;
+  color: var(--cd-accent);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cloutdock .cd-principles h2 {
+  font-size: 1.2rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.cloutdock .cd-principles p {
+  max-width: 30rem;
+  margin-block-start: 0.75rem;
+  color: var(--cd-muted);
+  font-size: 0.88rem;
+}
+
+.cloutdock .cd-get {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border: 1px solid #494252;
+  border-radius: 1rem;
+  background: #24202c;
+}
+
+.cloutdock .cd-get > div {
+  min-width: 0;
+}
+
+.cloutdock .cd-get .cd-eyebrow {
+  color: var(--cd-accent);
+}
+
+.cloutdock .cd-get h2 {
+  max-width: 13ch;
+}
+
+.cloutdock .cd-get__copy > p:not(.cd-eyebrow) {
+  max-width: 30rem;
+  margin-block-start: 1rem;
+  color: var(--cd-muted);
+  font-size: 0.9rem;
+}
+
+.cloutdock .cd-get .cd-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.cloutdock .cd-install-label {
+  color: var(--cd-muted);
+  font-size: 0.8rem;
+}
+
+.cloutdock .cd-install-command {
+  margin: 0.65rem 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--cd-line);
+  border-radius: 0.5rem;
+  background: var(--cd-bg);
+  color: var(--cd-text);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cloutdock .cd-site .cd-availability {
+  max-width: 25rem;
+  margin-block-start: 0.85rem;
+  color: var(--cd-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.cloutdock .cd-faq {
+  padding-block: clamp(4rem, 7vw, 7rem);
+  background: transparent;
+}
+
+.cloutdock .cd-faq > .oj-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 2.5rem 5rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cloutdock .cd-faq .oj-section-intro {
+  max-width: 22rem;
+  margin: 0;
+  text-align: start;
+}
+
+.cloutdock .cd-faq .oj-stack {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.cloutdock .cd-faq .oj-accordion {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--cd-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.cloutdock .cd-faq .oj-accordion:last-child {
+  border-block-end: 1px solid var(--cd-line);
+}
+
+.cloutdock .cd-faq summary {
+  padding: 1.25rem 0.5rem 1.25rem 0;
+  color: var(--cd-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.cloutdock .cd-faq .oj-accordion-body {
+  padding: 0 1.25rem 1.25rem 0;
+  color: var(--cd-muted);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.cloutdock .product-related {
+  padding: 2.5rem 0 4rem;
+  color: var(--cd-muted);
+}
+
+.cloutdock .product-related__inner {
+  width: min(100% - 5rem, 75rem);
+}
+
+.cloutdock .product-related h2 {
+  color: var(--cd-text);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cloutdock .product-related__list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cloutdock .product-related__link {
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.cloutdock .product-related__link img {
+  flex-basis: 2rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.cloutdock .product-related__link strong {
+  margin-block-end: 0.3rem;
+  color: var(--cd-text);
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+
+.cloutdock .product-related__description {
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.cloutdock .cd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.75rem 2.5rem;
+  border-block-start: 1px solid var(--cd-line);
+  color: var(--cd-muted);
+  font-size: 0.75rem;
+}
+
+.cloutdock .cd-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.cloutdock .cd-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  text-decoration: none;
+}
+
+@media (max-width: 64rem) {
+  .cloutdock .cd-container,
+  .cloutdock .product-related__inner {
+    width: calc(100% - 3rem);
+  }
+
+  .cloutdock .cd-hero h1 {
+    font-size: clamp(3rem, 6.1vw, 4.4rem);
+  }
+
+  .cloutdock .cd-platforms__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .cloutdock .product-related__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 50rem) {
+  .cloutdock .cd-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-block-start: 3.5rem;
+  }
+
+  .cloutdock .cd-hero h1 {
+    max-width: 13ch;
+    font-size: clamp(3.2rem, 8.5vw, 4.6rem);
+  }
+
+  .cloutdock .cd-stage {
+    justify-self: center;
+    max-width: 34rem;
+  }
+
+  .cloutdock .cd-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .cloutdock .cd-overview__copy {
+    grid-row: 1;
+  }
+
+  .cloutdock .cd-overview__image {
+    justify-self: center;
+    max-width: 31rem;
+  }
+
+  .cloutdock .cd-site .cd-feature-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-block-start: 2rem;
+  }
+
+  .cloutdock .cd-get {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .cloutdock .cd-get .cd-actions {
+    align-items: flex-start;
+  }
+
+  .cloutdock .cd-faq > .oj-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .cloutdock .cd-container,
+  .cloutdock .product-related__inner {
+    width: calc(100% - 2.5rem);
+  }
+
+  .cloutdock .cd-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+  }
+
+  .cloutdock .cd-nav {
+    gap: 0.75rem 1.35rem;
+  }
+
+  .cloutdock .cd-hero {
+    padding-block-start: 2.75rem;
+    gap: 2.5rem;
+  }
+
+  .cloutdock .cd-hero h1 {
+    font-size: clamp(2.8rem, 10.1vw, 3.6rem);
+  }
+
+  .cloutdock .cd-actions {
+    gap: 0.6rem 1.25rem;
+  }
+
+  .cloutdock .cd-platforms__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 1rem;
+  }
+
+  .cloutdock .cd-platforms__list li {
+    flex: 1 1 calc((100% - 2rem) / 3);
+    min-width: min(100%, 9ch);
+  }
+
+  .cloutdock .cd-site .cd-feature-list,
+  .cloutdock .cd-principles,
+  .cloutdock .product-related__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloutdock .cd-principles {
+    gap: 2rem;
+    padding-block-end: 3rem;
+  }
+
+  .cloutdock .cd-get {
+    padding: 1.75rem;
+  }
+
+  .cloutdock .cd-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloutdock .cd-site *,
+  .cloutdock .cd-site *::before,
+  .cloutdock .cd-site *::after {
+    scroll-behavior: auto;
+  }
+}

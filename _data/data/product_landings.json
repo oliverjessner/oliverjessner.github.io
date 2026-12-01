@@ -30,5 +30,13 @@
         "image": "/assets/images/side_projects/pitchary/logo_small.webp",
         "en": "Track customers, proposals and invoice payments locally. Available in English and German.",
         "de": "Kunden, Angebote und Rechnungszahlungen lokal auf dem Mac verwalten."
+    },
+    {
+        "id": "cloutdock",
+        "name": "CloutDock",
+        "url": "/cloutdock/",
+        "image": "/assets/images/side_projects/cloutdock/logo.svg",
+        "en": "Keep follower and subscriber counts from your social profiles in the Mac menu bar.",
+        "de": "Follower- und Abonnentenzahlen deiner Social-Media-Profile in der Mac-Menüleiste sehen."
     }
 ]
