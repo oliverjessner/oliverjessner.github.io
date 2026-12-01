@@ -2,6 +2,7 @@
   "sections": [
     { "label": "KI", "href": "/category/ki/", "categories": ["KI", "openai", "anthropic", "llm"] },
     { "label": "Technologie", "href": "/category/computer-stuff/", "categories": ["computer-stuff", "software-development", "software-engineering", "cloud", "javascript", "terminal", "web-development", "linux", "macos", "browser"] },
+    { "label": "E-Mobility", "href": "/category/e-mobility/", "categories": ["e-mobility"] },
     { "label": "Wirtschaft", "href": "/category/wirtschaft/", "categories": ["Wirtschaft", "startups", "aktien", "vc", "Arbeitswelt"] },
     { "label": "Gaming", "href": "/category/gaming/", "categories": ["gaming", "gta6", "emulation", "nintendo", "pokemon"] },
     { "label": "Recherchen", "href": "/category/recherche/", "categories": ["recherche"] }

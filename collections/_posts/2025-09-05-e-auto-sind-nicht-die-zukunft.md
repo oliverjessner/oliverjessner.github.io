@@ -5,6 +5,7 @@ date: 2025-09-05 11:00:10 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - Kolumne
     - Gesellschaft
     - Wirtschaft

@@ -5,6 +5,7 @@ date: 2026-10-16 09:03:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - spacex
     - KI
     - aktien

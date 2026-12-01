@@ -5,6 +5,7 @@ date: 2026-09-10 18:44:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - startups
     - Politik
     - Gesellschaft

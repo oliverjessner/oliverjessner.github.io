@@ -5,6 +5,7 @@ date: 2026-09-06 17:20:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - KI
     - Gesellschaft
     - computer-stuff

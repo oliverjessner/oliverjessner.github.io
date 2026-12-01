@@ -5,6 +5,7 @@ date: 2026-10-04 21:27:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - KI
     - roboter
     - Gesellschaft

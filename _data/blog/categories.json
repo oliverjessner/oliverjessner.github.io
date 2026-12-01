@@ -20,6 +20,17 @@
             "meta_title": "Alles rund um Computer: Tipps & Guides | Oliver Jessner",
             "meta_description": "Alles rund um Computer: Hardware, Tools und digitale Alltagshelfer: praxisnahe Tipps zu Geräten, Setups, Troubleshooting und Produktivität für Entwickler."
         },
+        "e-mobility": {
+            "stylised_name": "E-Mobility",
+            "description": "News, Analysen und verständliche Einordnungen zur Elektromobilität: Elektroautos, elektrische Nutzfahrzeuge, Flugtaxis, Akkus, Ladeinfrastruktur und autonomes Fahren. Im Fokus stehen technische Entwicklungen, Batterieforschung, Alltagstauglichkeit und der Wandel der Autoindustrie.",
+            "meta_title": "E-Mobility: Elektroautos, Akkus & Technik | Oliver Jessner",
+            "meta_description": "E-Mobility: News und Analysen zu Elektroautos, Akkus, Batterieforschung, Ladeinfrastruktur, Robotaxis und dem Wandel der Autoindustrie.",
+            "related_categories": ["computer-stuff", "Wirtschaft", "roboter", "Gesellschaft"],
+            "newsroom": {
+                "eyebrow": "Ressort · Elektromobilität",
+                "featured_urls": ["/blog/2026-11-28-lithium-ionen-akkus-bei-minus-50-grad-neuer-elektrolyt-im-test/"]
+            }
+        },
         "buying-guide": {
             "stylised_name": "Buying Guides",
             "description": "Kaufberatungen, Produktvergleiche und Geschenkideen für Technik, Gaming und Alltag. Die Guides ordnen Produkte nach Interessen und Einsatzmöglichkeiten ein und helfen dabei, Varianten, Zubehör und mögliche Folgekosten im Blick zu behalten.",

@@ -6,6 +6,7 @@ authors:
   - oliver_jessner
 meta_og_type: article
 categories:
+  - e-mobility
   - computer-stuff
   - roboter
   - Gesellschaft
@@ -53,6 +54,8 @@ GAC zeigte laut CarNewsChina außerdem weitere Prüfungen, darunter Belastungen 
 Der Versuch liefert einen anschaulichen Hinweis darauf, wie sich das gezeigte Batteriepaket unter einer bestimmten Belastung verhält. Daraus lässt sich allerdings nicht ableiten, dass die Batterie bei jedem Unfall unbeschädigt bleibt oder kein Brand entstehen kann.
 
 Für eine umfassendere Bewertung wären unter anderem die genauen Prüfbedingungen, Messdaten und Ergebnisse unabhängiger Untersuchungen hilfreich. Auch die Frage, wie sich das System nach längerer Nutzung und bei unterschiedlichen Beschädigungen verhält, lässt sich aus dem gezeigten Versuch allein nicht beantworten.
+
+Eine weitere Frage für den Batteriealltag ist der Betrieb bei Kälte. Die Forschung zu [Lithium-Ionen-Akkus bei minus 50 Grad](/blog/2026-11-28-lithium-ionen-akkus-bei-minus-50-grad-neuer-elektrolyt-im-test/) untersucht dafür einen neuen Elektrolyten und zeigt, welche Grenzen bei der Übertragung von Testergebnissen auf Serienprodukte bleiben.
 
 **Wichtig:** Nach einem starken Aufsetzen oder einem Unfall sollte ein Elektroauto nach den Vorgaben des Herstellers überprüft werden, auch wenn äußerlich zunächst kein größerer Schaden sichtbar ist.
 

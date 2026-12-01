@@ -6,6 +6,7 @@ last_modified_at: 2026-02-16 13:00:10 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - Gesellschaft
     - startups
     - Politik

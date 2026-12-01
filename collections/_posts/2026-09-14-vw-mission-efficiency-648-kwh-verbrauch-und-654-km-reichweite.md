@@ -5,6 +5,7 @@ date: 2026-09-14 13:06:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - computer-stuff
     - software-engineering
     - Gesellschaft
@@ -139,6 +140,8 @@ Volkswagen verwendet eine flache Lithium-Ionen-Batterie mit NMC-Zellen und einer
 Die maximale DC-Ladeleistung liegt bei 105 kW. Das ist im Vergleich mit besonders schnell ladenden Elektroautos kein außergewöhnlicher Wert. Bei einem Verbrauch von nur 8,4 kWh/100 km wird die Ladeleistung aber anders relevant.
 
 Rechnerisch entsprechen 10 kWh Energie beim WLTP-Verbrauch des Mission Efficiency fast 120 Kilometern Reichweite. Effizienz kann deshalb auch Ladezeiten indirekt verbessern, ohne dass die maximale Ladeleistung steigen muss.
+
+Neben Effizienz und Kapazität ist der Betrieb bei Kälte eine eigene Forschungsfrage. Welche Ergebnisse ein neuer Elektrolyt unter solchen Bedingungen liefert, zeigt die Untersuchung zu [Lithium-Ionen-Akkus bei minus 50 Grad](/blog/2026-11-28-lithium-ionen-akkus-bei-minus-50-grad-neuer-elektrolyt-im-test/).
 
 ## Solarzellen liefern bis zu 370 Watt
 

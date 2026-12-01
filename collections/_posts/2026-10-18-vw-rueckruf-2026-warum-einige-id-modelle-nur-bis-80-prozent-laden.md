@@ -5,6 +5,7 @@ date: 2026-10-18 13:29:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - computer-stuff
     - software-development
     - Gesellschaft

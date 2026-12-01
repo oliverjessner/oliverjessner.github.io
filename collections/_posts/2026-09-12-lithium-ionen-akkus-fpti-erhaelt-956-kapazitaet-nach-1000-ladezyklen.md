@@ -5,6 +5,7 @@ date: 2026-09-12 23:39:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - computer-stuff
     - Gesellschaft
     - startups
@@ -118,6 +119,8 @@ Die Ergebnisse sind vielversprechend, aber noch weit von einem serienreifen Akku
 Die 95,6 Prozent Kapazität nach 1.000 Ladezyklen wurden in Graphit-Lithium-Halbzellen unter kontrollierten Laborbedingungen gemessen. Für eine industrielle Nutzung müssen deutlich mehr Faktoren berücksichtigt werden.
 
 Dazu gehören unter anderem größere Zellformate, unterschiedliche Temperaturen, Schnellladen, hohe Ladezustände, mechanische Belastungen und jahrelange kalendarische Alterung.
+
+Einen anderen Schwerpunkt setzt die Forschung zu [Lithium-Ionen-Akkus bei minus 50 Grad](/blog/2026-11-28-lithium-ionen-akkus-bei-minus-50-grad-neuer-elektrolyt-im-test/): Dort soll ein neuer Elektrolyt den Betrieb bei Kälte verbessern.
 
 Auch Herstellungskosten, Langzeitstabilität und die Integration der zusätzlichen Konditionierung in bestehende Produktionslinien sind noch offen.
 

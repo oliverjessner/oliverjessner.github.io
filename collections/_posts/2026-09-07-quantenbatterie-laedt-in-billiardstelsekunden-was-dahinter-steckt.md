@@ -5,6 +5,7 @@ date: 2026-09-07 10:04:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - computer-stuff
     - Bildung
     - Gesellschaft

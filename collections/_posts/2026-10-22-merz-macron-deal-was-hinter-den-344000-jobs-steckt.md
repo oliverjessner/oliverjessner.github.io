@@ -5,6 +5,7 @@ date: 2026-10-22 10:48:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - Politik
     - Arbeitswelt
     - Gesellschaft

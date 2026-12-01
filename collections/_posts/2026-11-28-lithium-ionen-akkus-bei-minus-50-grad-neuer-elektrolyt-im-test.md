@@ -6,6 +6,7 @@ authors:
   - oliver_jessner
 meta_og_type: article
 categories:
+  - e-mobility
   - computer-stuff
   - roboter
   - Bildung

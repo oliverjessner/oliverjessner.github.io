@@ -5,6 +5,7 @@ date: 2026-07-28 09:54:43 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - Arbeitswelt
     - New Work
     - aktien

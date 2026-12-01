@@ -5,6 +5,7 @@ date: 2026-10-11 21:44:56 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
+    - e-mobility
     - KI
     - UX
     - Politik

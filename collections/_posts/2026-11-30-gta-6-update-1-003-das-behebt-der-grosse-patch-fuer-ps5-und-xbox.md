@@ -3,26 +3,27 @@ layout: post
 title: 'GTA 6 Update 1.003: Das behebt der große Patch für PS5 und Xbox'
 date: 2026-11-30 17:33:00 +0100
 authors:
-  - oliver_jessner
+    - oliver_jessner
 meta_og_type: article
 categories:
-  - gaming
-  - computer-stuff
-  - software-development
+    - gaming
+    - computer-stuff
+    - software-development
+    - gta6
 description: 'Das GTA-6-Update 1.003 ist da: Welche Fehler Rockstar behebt und wie groß der Download auf PS5 und Xbox ist'
 thumbnail: /assets/images/gen/blog/gta-6-update-1-003-das-behebt-der-grosse-patch-fuer-ps5-und-xbox/header_thumbnail.webp
 image: /assets/images/gen/blog/gta-6-update-1-003-das-behebt-der-grosse-patch-fuer-ps5-und-xbox/header.webp
 faq:
-  - question: Wie groß ist das GTA-6-Update 1.003?
-    answer: Der Download ist auf der PlayStation 5 rund 1,2 GB und auf Xbox Series X und S rund 2,34 GB groß.
-  - question: Welche Fehler behebt das GTA-6-Update?
-    answer: Der Patch behebt unter anderem Fehler, die den Missionsfortschritt blockieren konnten, sowie Abstürze, Wetterprobleme und einen Bildratenfehler auf Xbox.
-  - question: Für welche Konsolen ist das Update verfügbar?
-    answer: Das Update erscheint für PlayStation 5 sowie Xbox Series X und Series S.
+    - question: Wie groß ist das GTA-6-Update 1.003?
+      answer: Der Download ist auf der PlayStation 5 rund 1,2 GB und auf Xbox Series X und S rund 2,34 GB groß.
+    - question: Welche Fehler behebt das GTA-6-Update?
+      answer: Der Patch behebt unter anderem Fehler, die den Missionsfortschritt blockieren konnten, sowie Abstürze, Wetterprobleme und einen Bildratenfehler auf Xbox.
+    - question: Für welche Konsolen ist das Update verfügbar?
+      answer: Das Update erscheint für PlayStation 5 sowie Xbox Series X und Series S.
 socialmedia:
-  - 'GTA 6 erhält ein großes Update: Der Patch behebt unter anderem Missionsblockaden, Abstürze und Wetterprobleme. Auf PS5 und Xbox fällt der Download unterschiedlich groß aus.'
-  - Version 1.003 für GTA 6 ist da. Was Rockstar auf PS5 und Xbox Series X und S repariert und wie viel Speicherplatz der Download benötigt.
-  - Ein Problem beim Missionsfortschritt oder eine falsche Bildrate nach dem Fortsetzen? Das neue GTA-6-Update setzt an mehreren solchen Fehlern an.
+    - 'GTA 6 erhält ein großes Update: Der Patch behebt unter anderem Missionsblockaden, Abstürze und Wetterprobleme. Auf PS5 und Xbox fällt der Download unterschiedlich groß aus.'
+    - Version 1.003 für GTA 6 ist da. Was Rockstar auf PS5 und Xbox Series X und S repariert und wie viel Speicherplatz der Download benötigt.
+    - Ein Problem beim Missionsfortschritt oder eine falsche Bildrate nach dem Fortsetzen? Das neue GTA-6-Update setzt an mehreren solchen Fehlern an.
 news: true
 pinned: false
 ads: true
