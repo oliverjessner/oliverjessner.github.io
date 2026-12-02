@@ -31,7 +31,7 @@ lang: en
             <p class="cd-lead">{{ page.hero.lead }}</p>
             <div class="cd-actions">
                 <a class="cd-button" href="#get-cloutdock">Get CloutDock <span aria-hidden="true">↗</span></a>
-                <a class="cd-text-link" href="#overview">Take a closer look <span aria-hidden="true">↓</span></a>
+                <a class="cd-text-link" href="#watch-cloutdock">Watch the 24-second film <span aria-hidden="true">↓</span></a>
             </div>
             <ul class="cd-meta" aria-label="CloutDock at a glance" role="list">
                 <li>Free &amp; open source</li>
@@ -69,6 +69,35 @@ lang: en
             </li>
             {% endfor %}
         </ul>
+    </section>
+
+    <section class="cd-film cd-container" id="watch-cloutdock" aria-labelledby="cloutdock-film-title">
+        <div class="cd-film__copy">
+            <p class="cd-eyebrow">{{ page.product_video.eyebrow }}</p>
+            <h2 id="cloutdock-film-title">{{ page.product_video.heading }}</h2>
+            <p>{{ page.product_video.text }}</p>
+        </div>
+        <figure class="cd-film__media">
+            <video
+                controls
+                playsinline
+                preload="none"
+                poster="{{ page.product_video.poster | relative_url }}"
+                width="1080"
+                height="1920"
+                lang="de"
+                aria-labelledby="cloutdock-film-title"
+                aria-describedby="cloutdock-film-caption"
+            >
+                <source src="{{ page.product_video.src | relative_url }}" type="video/mp4" />
+                <track kind="subtitles" src="{{ page.product_video.subtitles | relative_url }}" srclang="en" label="English" default />
+                <p><a href="{{ page.product_video.src | relative_url }}">Watch the CloutDock film.</a></p>
+            </video>
+            <figcaption id="cloutdock-film-caption">
+                {{ page.product_video.caption }}<br />
+                <a href="{{ page.product_video.src | relative_url }}">Open video <span aria-hidden="true">↗</span></a>
+            </figcaption>
+        </figure>
     </section>
 
     <section class="cd-overview cd-container" id="overview" aria-labelledby="overview-title">

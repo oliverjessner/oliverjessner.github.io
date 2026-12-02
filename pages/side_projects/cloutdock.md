@@ -44,6 +44,14 @@ hero:
     heading: 'Your audience.'
     accent: 'A glance away.'
     lead: 'Followers and subscribers from all your accounts, together in your Mac’s menu bar.'
+product_video:
+    src: '/assets/videos/side_projects/cloutdock/cloutdock-de-vertical-hq.mp4'
+    poster: '/assets/images/side_projects/cloutdock/video-poster.webp'
+    subtitles: '/assets/videos/side_projects/cloutdock/cloutdock-en.vtt'
+    eyebrow: 'A quick look'
+    heading: 'See CloutDock in 24 seconds.'
+    text: 'Your audience in the Mac menu bar, with all your accounts in one overview.'
+    caption: 'German video · English subtitles · Music'
 platforms:
     - name: 'Instagram'
       icon: instagram

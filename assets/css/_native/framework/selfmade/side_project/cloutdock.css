@@ -55,7 +55,8 @@
 }
 
 .cloutdock .cd-site a:focus-visible,
-.cloutdock .cd-site summary:focus-visible {
+.cloutdock .cd-site summary:focus-visible,
+.cloutdock .cd-film video:focus-visible {
   outline: 2px solid var(--cd-accent);
   outline-offset: 6px;
 }
@@ -357,6 +358,61 @@
   filter: invert(1);
 }
 
+.cloutdock .cd-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem 5rem;
+  padding-block: clamp(4rem, 7vw, 7rem);
+  border-block-end: 1px solid var(--cd-line);
+}
+
+.cloutdock .cd-film__copy {
+  min-width: 0;
+  max-width: 28rem;
+}
+
+.cloutdock .cd-film__copy > p:not(.cd-eyebrow) {
+  max-width: 26rem;
+  margin-block-start: 1.25rem;
+  color: var(--cd-muted);
+  font-size: 0.95rem;
+}
+
+.cloutdock .cd-film__media {
+  width: 100%;
+  max-width: 22.5rem;
+  min-width: 0;
+  justify-self: center;
+}
+
+.cloutdock .cd-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--cd-line);
+  border-radius: 1rem;
+  background: #101014;
+  object-fit: contain;
+}
+
+.cloutdock .cd-film figcaption {
+  margin-block-start: 0.8rem;
+  color: var(--cd-muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.cloutdock .cd-film figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  text-underline-offset: 0.2em;
+}
+
 .cloutdock .cd-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -371,6 +427,7 @@
 }
 
 .cloutdock .cd-overview__copy h2,
+.cloutdock .cd-film h2,
 .cloutdock .cd-get h2,
 .cloutdock .cd-faq .oj-section-title {
   font-size: clamp(2rem, 3.7vw, 3.6rem);
@@ -650,6 +707,11 @@
 }
 
 @media (max-width: 50rem) {
+  .cloutdock .cd-film {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
   .cloutdock .cd-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
