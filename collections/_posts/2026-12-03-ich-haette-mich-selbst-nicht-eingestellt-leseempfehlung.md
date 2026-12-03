@@ -38,7 +38,7 @@ ads: false
 
 ## Ein Führungsbuch mit einem selbstkritischen Titel
 
-Der vollständige Titel lautet „Ich hätte mich selbst nicht eingestellt: Wie Führung wirklich gelernt wird“. Erschienen ist das Buch bei BusinessVillage. Grasshoff beschäftigt sich darin mit Verantwortung, Vertrauen, Kontrolle, Entscheidungen und der eigenen Wirkung auf andere. Auch Loyalität und Karriere gehören zu den Themen, die der [Verlag in seiner Buchbeschreibung](https://www.businessvillage.de/ich-haette-mich-selbst-nicht-eingestellt-ueber-fuehrung-macht-und-die-grenzen-der-kontrolle.html) nennt.
+Der vollständige Titel lautet „Ich hätte mich selbst nicht eingestellt: Wie Führung wirklich gelernt wird“. Erschienen ist das Buch bei BusinessVillage. Grasshoff beschäftigt sich darin mit Verantwortung, Vertrauen, Kontrolle, Entscheidungen und der eigenen Wirkung auf andere.
 
 Schon der Titel stellt eine interessante Frage: Wie würden wir die eigene berufliche Vergangenheit mit dem Wissen von heute beurteilen? Welche Entscheidungen würden wir wieder treffen, und wo sehen wir inzwischen die eigenen blinden Flecken?
 
