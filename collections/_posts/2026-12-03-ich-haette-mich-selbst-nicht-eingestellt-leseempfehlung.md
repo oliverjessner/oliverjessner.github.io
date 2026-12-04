@@ -10,6 +10,7 @@ categories:
     - self-improvement
     - Arbeitswelt
     - personal
+    - buying-guide
 description: 'Christian Grasshoff betrachtet Führung und Loyalität nüchtern. Meine Leseempfehlung für Menschen, die schon länger im Business sind.'
 thumbnail: /assets/images/gen/blog/ich-haette-mich-selbst-nicht-eingestellt-leseempfehlung/header_thumbnail.webp
 image: /assets/images/gen/blog/ich-haette-mich-selbst-nicht-eingestellt-leseempfehlung/header.webp
