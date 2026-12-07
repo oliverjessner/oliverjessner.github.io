@@ -9,6 +9,7 @@ categories:
   - computer-stuff
   - cloud
   - Gesellschaft
+  - security
 description: Nach dem Binance-Hack ziehen Kunden Milliarden ab. Warum Abhebungen, Nettoabflüsse und gestohlene Kryptowerte getrennt betrachtet werden müssen
 thumbnail: /assets/images/gen/blog/binance-hack-was-hinter-den-4-7-milliarden-dollar-abhebungen-steckt/header_thumbnail.webp
 image: /assets/images/gen/blog/binance-hack-was-hinter-den-4-7-milliarden-dollar-abhebungen-steckt/header.webp

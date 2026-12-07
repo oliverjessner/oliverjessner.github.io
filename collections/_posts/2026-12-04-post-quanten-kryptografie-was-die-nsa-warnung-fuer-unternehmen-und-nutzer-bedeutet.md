@@ -10,6 +10,7 @@ categories:
   - software-engineering
   - KI
   - Privacy
+  - security
 description: Die NSA drängt zur Post-Quanten-Kryptografie. Was ist über die Warnung bekannt und welche Schritte sind jetzt sinnvoll?
 thumbnail: /assets/images/gen/blog/post-quanten-kryptografie-was-die-nsa-warnung-fuer-unternehmen-und-nutzer-bedeutet/header_thumbnail.webp
 image: /assets/images/gen/blog/post-quanten-kryptografie-was-die-nsa-warnung-fuer-unternehmen-und-nutzer-bedeutet/header.webp

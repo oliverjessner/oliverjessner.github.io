@@ -9,6 +9,7 @@ categories:
     - openai
     - software-development
     - cloud
+    - open-source
 description: '10 Millionen Dollar für KI-Token: Was hinter Peter Steinbergers Aussage steckt und wie sich OpenClaw-Kosten nachvollziehen lassen'
 thumbnail: '/assets/images/gen/blog/openclaw-gruender-nennt-10-millionen-dollar-token-kosten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openclaw-gruender-nennt-10-millionen-dollar-token-kosten/header.webp'

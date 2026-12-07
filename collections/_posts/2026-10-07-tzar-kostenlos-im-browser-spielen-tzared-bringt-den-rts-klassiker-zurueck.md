@@ -52,7 +52,7 @@ Viele Titel aus dieser Zeit laufen grundsätzlich noch auf modernen Rechnern, be
 
 ## Was ist Tzared?
 
-Tzared ist keine einfache Kopie des ursprünglichen Tzar, die lediglich in einen [Browser](https://oliverjessner.at/category/) gepackt wurde.
+Tzared ist keine einfache Kopie des ursprünglichen Tzar, die lediglich in einen [Browser](https://oliverjessner.at/category/browser) gepackt wurde.
 
 Das Projekt übernimmt viele der bekannten Grundlagen. Ressourcen sammeln, Gebäude errichten, Technologien entwickeln und Armeen aufbauen funktionieren weiterhin nach dem bekannten RTS-Prinzip.
 
@@ -110,7 +110,7 @@ Mit dem Sandbox-Editor lassen sich auch eigene Karten erstellen. So kann man bei
 
 ## Warum eine Browser-Version trotzdem interessant ist
 
-Gerade für [Gaming](https://oliverjessner.at/category/) mit älteren PC-Spielen hat dieser Ansatz einen praktischen Vorteil: Die technische Einstiegshürde ist sehr niedrig.
+Gerade für [Gaming](https://oliverjessner.at/category/gaming) mit älteren PC-Spielen hat dieser Ansatz einen praktischen Vorteil: Die technische Einstiegshürde ist sehr niedrig.
 
 Bei einem Spiel aus dieser Generation können moderne Betriebssysteme sonst schnell zum eigentlichen Gegner werden. Alte DirectX-Versionen, Auflösungen, Vollbildprobleme oder inkompatible Installer gehören bei Retro-PC-Spielen zum Alltag.
 

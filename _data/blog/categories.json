@@ -43,6 +43,16 @@
             "meta_title": "Software Entwicklung: Tipps & Guides | Oliver Jessner",
             "meta_description": "Software Entwicklung: Artikel, Tutorials und Best Practices rund um moderne Softwareentwicklung, Clean Code, Architektur, Testing, Tooling und produktives."
         },
+        "open-source": {
+            "stylised_name": "Open Source",
+            "description": "Quelloffene Software in der Praxis: freie Tools, Community-Projekte, Emulatoren und native Spieleports. Mit Anleitungen zu Installation und Nutzung sowie Einordnungen zu Entwicklung, Lizenzen und langfristiger Softwarepflege.",
+            "meta_title": "Open Source: Projekte, Tools & Anleitungen | Oliver Jessner",
+            "meta_description": "Open Source: quelloffene Software, freie Tools, Community-Projekte und praktische Anleitungen zu Installation, Nutzung, Entwicklung und Softwarepflege.",
+            "related_categories": ["software-development", "linux", "git", "recomp", "Privacy"],
+            "newsroom": {
+                "eyebrow": "Ressort · Technologie"
+            }
+        },
         "self-improvement": {
             "stylised_name": "Self Improvement",
             "description": "Selbstmanagement für Wissensarbeit: Routinen, Fokus, Lernen, Gewohnheiten und reflektierte Strategien, um langfristig besser zu arbeiten und zu leben. Themen wie Zeitmanagement, Motivation, Mindset, Planung und Reflexion stehen im Mittelpunkt.",
@@ -179,6 +189,16 @@
             "description": "Privacy und Datenschutz in der Praxis: Tracking, sichere Tools, Einstellungen, Bedrohungsmodelle und alltagstaugliche Maßnahmen für mehr Kontrolle. Mit Themen wie Verschluesselung, Browser Hardening, OS Settings und Datensparsamkeit.",
             "meta_title": "Privacy: Tipps & Guides | Oliver Jessner",
             "meta_description": "Privacy: Datenschutz in der Praxis mit Tracking-Schutz, sicheren Tools, Einstellungen und alltagstauglichen Maßnahmen für mehr Kontrolle."
+        },
+        "security": {
+            "stylised_name": "IT-Sicherheit & Cybersecurity",
+            "description": "IT-Sicherheit verständlich erklärt: Sicherheitslücken, Cyberangriffe, Schadsoftware und sichere Softwareentwicklung. Im Fokus stehen technische Hintergründe, konkrete Risiken und praktische Schutzmaßnahmen für Nutzer, Entwickler und Unternehmen.",
+            "meta_title": "IT-Sicherheit & Cybersecurity: News & Praxis | Oliver Jessner",
+            "meta_description": "IT-Sicherheit und Cybersecurity: Sicherheitslücken, Cyberangriffe, Schadsoftware und sichere Entwicklung mit technischen Hintergründen und Schutzmaßnahmen.",
+            "related_categories": ["Privacy", "software-development", "cloud", "browser", "Politik", "KI"],
+            "newsroom": {
+                "eyebrow": "Ressort · Technologie"
+            }
         },
         "New Work": {
             "stylised_name": "New Work & Arbeitsmodelle",

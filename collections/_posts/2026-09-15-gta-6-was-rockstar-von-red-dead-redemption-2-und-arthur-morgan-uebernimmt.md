@@ -58,7 +58,7 @@ Rockstar beschreibt das Duo selbst mit dem bekannten Vergleich zu Bonnie und Cly
 
 Damit verändert sich auch die erzählerische Ausgangslage. Was mit Lucia passiert, ist automatisch für Jason relevant und umgekehrt.
 
-Das klingt zunächst selbstverständlich. Für das [Gaming](https://oliverjessner.at/category/) und insbesondere für ein GTA ist das aber eine interessante Verschiebung.
+Das klingt zunächst selbstverständlich. Für das [Gaming](https://oliverjessner.at/category/gaming) und insbesondere für ein GTA ist das aber eine interessante Verschiebung.
 
 ## GTA 6 setzt bewusst auf ruhige Momente
 
@@ -112,7 +112,7 @@ Gerade der Kontrast könnte GTA 6 helfen.
 
 Eine spektakuläre Mission ist schließlich deutlich wirkungsvoller, wenn mir die beteiligten Figuren nicht egal sind. Eine Verfolgungsjagd kann spannend sein, weil ich sie spielerisch bewältigen muss. Sie kann aber noch stärker wirken, wenn ich zusätzlich wissen möchte, ob die zweite Hauptfigur heil aus der Situation herauskommt.
 
-Das ist weniger eine Frage der Grafik oder der Größe der Open World als eine Frage von Game Design und [UX](https://oliverjessner.at/category/).
+Das ist weniger eine Frage der Grafik oder der Größe der Open World als eine Frage von Game Design und [UX](https://oliverjessner.at/category/ux).
 
 Rockstar scheint bei GTA 6 sehr bewusst daran zu arbeiten.
 
@@ -144,7 +144,7 @@ Vielmehr versucht das Studio offenbar, einzelne Erfahrungen aus der Entwicklung 
 
 Die Mehrfach-Protagonisten aus GTA 5 treffen auf die stärkere Charakterorientierung von Red Dead Redemption 2. Dazu kommt eine Spielwelt, die laut Nelson noch stärker auf Interaktion reagieren soll.
 
-Für die [Software-Entwicklung](https://oliverjessner.at/category/) eines Spiels dieser Größenordnung ist dieser Ansatz nachvollziehbar: Erfolgreiche Systeme werden nicht zwangsläufig unverändert übernommen, sondern in einem neuen Kontext weiterentwickelt.
+Für die [Software-Entwicklung](https://oliverjessner.at/category/software-development/) eines Spiels dieser Größenordnung ist dieser Ansatz nachvollziehbar: Erfolgreiche Systeme werden nicht zwangsläufig unverändert übernommen, sondern in einem neuen Kontext weiterentwickelt.
 
 Ob Jason und Lucia am Ende tatsächlich eine ähnlich starke Wirkung wie Arthur Morgan entfalten können, lässt sich vor der Veröffentlichung kaum beurteilen.
 

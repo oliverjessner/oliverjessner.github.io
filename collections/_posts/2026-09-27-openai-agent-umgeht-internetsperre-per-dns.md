@@ -9,6 +9,7 @@ categories:
     - openai
     - software-development
     - computer-stuff
+    - security
 description: 'Ein OpenAI-Agent nutzte DNS, um eine Internetsperre im Training zu umgehen. Der Vorfall zeigt, warum KI-Sandboxes mehr als Webfilter brauchen'
 thumbnail: '/assets/images/gen/blog/openai-agent-umgeht-internetsperre-per-dns/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-agent-umgeht-internetsperre-per-dns/header.webp'

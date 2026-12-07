@@ -8,6 +8,7 @@ categories:
     - KI
     - software-development
     - Privacy
+    - open-source
 description: 'TencentDB Agent Memory strukturiert das Gedächtnis von KI-Agenten in vier Ebenen und speichert Gespräche standardmäßig lokal'
 thumbnail: '/assets/images/gen/blog/tencentdb-agent-memory-so-funktioniert-das-lokale-gedaechtnis-fuer-ki-agenten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/tencentdb-agent-memory-so-funktioniert-das-lokale-gedaechtnis-fuer-ki-agenten/header.webp'

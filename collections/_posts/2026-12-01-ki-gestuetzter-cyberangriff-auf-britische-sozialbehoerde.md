@@ -10,6 +10,7 @@ categories:
   - Privacy
   - Politik
   - computer-stuff
+  - security
 description: Ein Cyberangriff legt Dienste der britischen Sozialbehörde lahm. Welche Rolle KI dabei spielte und was Betroffene wissen sollten
 thumbnail: /assets/images/gen/blog/ki-gestuetzter-cyberangriff-auf-britische-sozialbehoerde/header_thumbnail.webp
 image: /assets/images/gen/blog/ki-gestuetzter-cyberangriff-auf-britische-sozialbehoerde/header.webp

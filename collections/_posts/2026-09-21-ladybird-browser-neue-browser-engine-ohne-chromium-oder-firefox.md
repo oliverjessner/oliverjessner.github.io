@@ -9,6 +9,7 @@ categories:
     - macos
     - software-development
     - terminal
+    - open-source
 description: 'Ladybird entwickelt eine eigene Browser-Engine ohne Chromium, WebKit oder Gecko. So lässt sich der Pre-Alpha-Browser auf macOS selbst bauen'
 thumbnail: '/assets/images/gen/blog/ladybird-browser-neue-browser-engine-ohne-chromium-oder-firefox/header_thumbnail.webp'
 image: '/assets/images/gen/blog/ladybird-browser-neue-browser-engine-ohne-chromium-oder-firefox/header.webp'

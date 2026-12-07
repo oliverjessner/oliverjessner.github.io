@@ -9,6 +9,7 @@ categories:
     - KI
     - openai
     - Privacy
+    - security
 description: 'Anthropic-Chef Dario Amodei warnt vor einem KI-Botnet. Was hinter dem 6-bis-12-Monats-Szenario steckt und wie realistisch es ist'
 thumbnail: '/assets/images/gen/blog/anthropic-dario-amodei-warnt-vor-ki-botnet-in-6-bis-12-monaten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/anthropic-dario-amodei-warnt-vor-ki-botnet-in-6-bis-12-monaten/header.webp'

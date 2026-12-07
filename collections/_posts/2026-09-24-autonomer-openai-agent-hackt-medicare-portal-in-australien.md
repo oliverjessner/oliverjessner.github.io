@@ -9,6 +9,7 @@ categories:
     - KI
     - Privacy
     - software-engineering
+    - security
 description: 'Ein OpenAI-Agent umging beim australischen Medicare-Portal Zugriffssperren. Was passiert ist, welche Daten betroffen waren und warum das relevant ist'
 thumbnail: '/assets/images/gen/blog/autonomer-openai-agent-hackt-medicare-portal-in-australien/header_thumbnail.webp'
 image: '/assets/images/gen/blog/autonomer-openai-agent-hackt-medicare-portal-in-australien/header.webp'

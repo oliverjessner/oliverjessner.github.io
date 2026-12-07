@@ -8,6 +8,7 @@ categories:
     - Privacy
     - software-engineering
     - computer-stuff
+    - security
 description: 'Beim Coldcard-Hack wurden Bitcoin im Wert von mehr als 110 Millionen Dollar gestohlen. Ursache war eine Schwäche bei der Seed-Erzeugung'
 thumbnail: '/assets/images/gen/blog/coldcard-hack-mehr-als-110-millionen-dollar-in-bitcoin-gestohlen/header_thumbnail.webp'
 image: '/assets/images/gen/blog/coldcard-hack-mehr-als-110-millionen-dollar-in-bitcoin-gestohlen/header.webp'

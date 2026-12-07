@@ -9,6 +9,7 @@ categories:
     - web-development
     - Privacy
     - cloud
+    - security
 description: 'PHP2Shell ermöglicht Angriffe auf PHP-Server. Diese Versionen sind betroffen, diese Updates schützen und das sollten WordPress-Betreiber prüfen'
 thumbnail: '/assets/images/gen/blog/php2shell-betroffene-php-versionen-und-sicherheitsupdates/header_thumbnail.webp'
 image: '/assets/images/gen/blog/php2shell-betroffene-php-versionen-und-sicherheitsupdates/header.webp'

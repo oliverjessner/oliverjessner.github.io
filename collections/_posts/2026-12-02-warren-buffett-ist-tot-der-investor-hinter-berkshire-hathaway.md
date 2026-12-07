@@ -3,26 +3,26 @@ layout: post
 title: 'Warren Buffett ist tot: Der Investor hinter Berkshire Hathaway'
 date: 2026-12-02 11:39:01 +0100
 authors:
-  - oliver_jessner
+    - oliver_jessner
 meta_og_type: article
 categories:
-  - aktien
-  - Gesellschaft
-  - personal
+    - aktien
+    - Gesellschaft
+    - personal
 description: Warren Buffett ist im Alter von 96 Jahren gestorben. Was seinen Anlageansatz, sein Leben in Omaha und sein Vermächtnis prägte
 thumbnail: /assets/images/gen/blog/warren-buffett-ist-tot-der-investor-hinter-berkshire-hathaway/header_thumbnail.webp
 image: /assets/images/gen/blog/warren-buffett-ist-tot-der-investor-hinter-berkshire-hathaway/header.webp
 faq:
-  - question: Wann ist Warren Buffett gestorben?
-    answer: Warren Buffett starb am 1. Dezember 2026 im Alter von 96 Jahren. Berkshire Hathaway gab seinen Tod bekannt.
-  - question: Wer führt Berkshire Hathaway nach Warren Buffett?
-    answer: Greg Abel übernahm Anfang 2026 die Position des CEO. Den Vorsitz im Verwaltungsrat übernahm im September 2026 Buffetts Sohn Howard.
-  - question: Wofür war Warren Buffett als Investor bekannt?
-    answer: Buffett war für seinen langfristigen Anlageansatz und seine Suche nach verständlichen Unternehmen mit dauerhaften Wettbewerbsvorteilen bekannt.
+    - question: Wann ist Warren Buffett gestorben?
+      answer: Warren Buffett starb am 1. Dezember 2026 im Alter von 96 Jahren. Berkshire Hathaway gab seinen Tod bekannt.
+    - question: Wer führt Berkshire Hathaway nach Warren Buffett?
+      answer: Greg Abel übernahm Anfang 2026 die Position des CEO. Den Vorsitz im Verwaltungsrat übernahm im September 2026 Buffetts Sohn Howard.
+    - question: Wofür war Warren Buffett als Investor bekannt?
+      answer: Buffett war für seinen langfristigen Anlageansatz und seine Suche nach verständlichen Unternehmen mit dauerhaften Wettbewerbsvorteilen bekannt.
 socialmedia:
-  - Warren Buffett ist im Alter von 96 Jahren gestorben. Ein Blick auf seinen langfristigen Anlageansatz und das Unternehmen, das er über Jahrzehnte geprägt hat.
-  - 'Vom Textilunternehmen zum Mischkonzern: Wie Warren Buffett Berkshire Hathaway aufbaute und wer das Unternehmen heute führt.'
-  - Warren Buffett lebte trotz seines Vermögens lange in seinem Haus in Omaha. Was über seinen Alltag, seine Spenden und sein Vermächtnis bekannt ist.
+    - Warren Buffett ist im Alter von 96 Jahren gestorben. Ein Blick auf seinen langfristigen Anlageansatz und das Unternehmen, das er über Jahrzehnte geprägt hat.
+    - 'Vom Textilunternehmen zum Mischkonzern: Wie Warren Buffett Berkshire Hathaway aufbaute und wer das Unternehmen heute führt.'
+    - Warren Buffett lebte trotz seines Vermögens lange in seinem Haus in Omaha. Was über seinen Alltag, seine Spenden und sein Vermächtnis bekannt ist.
 news: true
 pinned: false
 ads: true
@@ -36,7 +36,7 @@ Warren Buffett ist im Alter von 96 Jahren gestorben. Der Investor prägte Berksh
 
 Warren Buffett ist am 1. Dezember 2026 gestorben. Er wurde 96 Jahre alt. Sein Unternehmen Berkshire Hathaway bestätigte den Tod des Investors in einer [Mitteilung](https://www.berkshirehathaway.com/news/dec0126.pdf).
 
-Buffett galt als einer der bekanntesten Investoren der Welt. Über Jahrzehnte baute er Berkshire Hathaway von einem angeschlagenen Textilunternehmen zu einem breit aufgestellten Konzern aus. Seine jährlichen Briefe an die Aktionäre und die Hauptversammlungen in Omaha machten seine Gedanken über Unternehmen und [Aktien](https://oliverjessner.at/category/) auch einem Publikum außerhalb der Finanzwelt zugänglich.
+Buffett galt als einer der bekanntesten Investoren der Welt. Über Jahrzehnte baute er Berkshire Hathaway von einem angeschlagenen Textilunternehmen zu einem breit aufgestellten Konzern aus. Seine jährlichen Briefe an die Aktionäre und die Hauptversammlungen in Omaha machten seine Gedanken über Unternehmen und [Aktien](https://oliverjessner.at/category/aktien) auch einem Publikum außerhalb der Finanzwelt zugänglich.
 
 ## Berkshire Hathaway und der langfristige Blick
 

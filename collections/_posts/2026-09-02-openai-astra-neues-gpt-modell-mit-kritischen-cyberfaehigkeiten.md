@@ -8,6 +8,7 @@ categories:
     - KI
     - openai
     - software-development
+    - security
 description: 'OpenAI bereitet Astra vor: Das neue KI-Modell findet Zero-Day-Lücken und erreicht erstmals die kritische Cyber-Schwelle'
 thumbnail: '/assets/images/gen/blog/openai-astra-neues-gpt-modell-mit-kritischen-cyberfaehigkeiten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-astra-neues-gpt-modell-mit-kritischen-cyberfaehigkeiten/header.webp'

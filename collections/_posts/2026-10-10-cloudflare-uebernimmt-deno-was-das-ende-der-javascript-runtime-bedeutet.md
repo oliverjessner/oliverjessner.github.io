@@ -10,6 +10,7 @@ categories:
     - web-development
     - cloud
     - startups
+    - open-source
 description: 'Cloudflare übernimmt Deno. Die JavaScript-Runtime wird eingestellt, Deno Deploy abgeschaltet. Was Entwickler jetzt wissen müssen'
 thumbnail: '/assets/images/gen/blog/cloudflare-uebernimmt-deno-was-das-ende-der-javascript-runtime-bedeutet/header_thumbnail.webp'
 image: '/assets/images/gen/blog/cloudflare-uebernimmt-deno-was-das-ende-der-javascript-runtime-bedeutet/header.webp'
@@ -57,7 +58,7 @@ Um die Entscheidung einzuordnen, lohnt sich ein Blick auf die Geschichte von Den
 
 Ryan Dahl hatte 2009 mit Node.js eine Laufzeitumgebung geschaffen, mit der sich JavaScript außerhalb des Browsers ausführen lässt. Damit wurde die Sprache auch für Serveranwendungen, APIs und Backend-Systeme interessant.
 
-Node.js entwickelte sich zu einem zentralen Bestandteil der modernen [Webentwicklung](https://oliverjessner.at/web-development/).
+Node.js entwickelte sich zu einem zentralen Bestandteil der modernen [Webentwicklung](https://oliverjessner.at/category/web-development/).
 
 Mit der Zeit sah Dahl allerdings einige grundlegende Designentscheidungen kritisch. Dazu gehörten insbesondere der Umgang mit Sicherheit, das Modulsystem und die zunehmende Komplexität des Entwicklungsökosystems.
 
@@ -240,7 +241,7 @@ Die technische Richtung ist dennoch nachvollziehbar: Cloudflare möchte nicht nu
 
 ## Meine Einschätzung: Deno endet, aber seine Ideen bleiben
 
-Ich finde die Übernahme vor allem deshalb interessant, weil sie zeigt, wie sich die Prioritäten in der [Softwareentwicklung](https://oliverjessner.at/software-development/) verschieben.
+Ich finde die Übernahme vor allem deshalb interessant, weil sie zeigt, wie sich die Prioritäten in der [Softwareentwicklung](https://oliverjessner.at/category/software-development/) verschieben.
 
 Deno begann als Versuch, grundlegende Entscheidungen von Node.js zu überdenken.
 

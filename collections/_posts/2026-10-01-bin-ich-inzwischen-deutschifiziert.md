@@ -49,7 +49,7 @@ Das bedeutet natürlich nicht zwangsläufig, dass weniger Menschen aus Österrei
 
 Trotzdem zeigt die Entwicklung ziemlich deutlich, wohin sich mein Publikum verschiebt.
 
-Deutschland ist allein aufgrund seiner Größe der wesentlich größere deutschsprachige Markt. Für jemanden, der über Technologie, Wirtschaft, [Gesellschaft](https://oliverjessner.at/category/) und digitale Themen spricht, ist es daher nicht besonders überraschend, irgendwann mehr Menschen in Deutschland zu erreichen.
+Deutschland ist allein aufgrund seiner Größe der wesentlich größere deutschsprachige Markt. Für jemanden, der über Technologie, Wirtschaft, [Gesellschaft](https://oliverjessner.at/category/gesellschaft) und digitale Themen spricht, ist es daher nicht besonders überraschend, irgendwann mehr Menschen in Deutschland zu erreichen.
 
 Interessanter wird es für mich dort, wo diese Verschiebung langsam den eigenen Alltag verändert.
 

@@ -8,6 +8,7 @@ categories:
     - openai
     - KI
     - software-development
+    - security
 description: 'GPT-5.6 Sol kann bei Coding-Aufgaben über das Ziel hinausschießen. So begrenzt du Zugriffe und schützt Projekte vor Datenverlust'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-sol-und-datenverlust-so-schuetzt-du-projekte-und-datenbanken/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-sol-und-datenverlust-so-schuetzt-du-projekte-und-datenbanken/header.webp'

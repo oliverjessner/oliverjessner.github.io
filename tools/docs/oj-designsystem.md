@@ -45,9 +45,9 @@ Each shared website HTML document loads `/assets/vendor/oj-designsystem/styles.c
 
 The latest explicit scope permits **seven independent original product designs**: SQLite Hub (`/sqlite-hub/`), BulkPixel (`/bulkpixel/`), PineFetch (`/pinefetch/`), OpenEmperor (`/openemperor/`), NO-BULLSHIT-RSS (`/no-bullshit-rss/`), SkipTheVoice (`/skipthevoice/`) and ItWorksBut (`/itworksbut/`). Only those documents load `legacy-product-fonts.css` and `side-projects-legacy.css` instead of the OJ UI and shared website CSS. **Product Lab and Pitchary are entirely OJ**, including its portfolio content, cards and filters. KnotenWerk, RedactionResearch, LinkHub and every other website page also use OJ.
 
-There are **two assembled Liquid CSS entrypoints**: `main.css` and `side-projects-legacy.css`. The former `product-hub-legacy.css` loading path and legacy Product Lab content wrapper are removed from the current architecture. The local font-definition stylesheet is served directly, not assembled as another Liquid entrypoint. Only shared `main.css` is purged. Original product fonts are self-hosted with licenses and provenance, isolated to the seven permitted original designs. See [the current design corrections](../../docs/oj-design-corrections.md).
+There are **two assembled Liquid CSS entrypoints**: `main.css` and `side-projects-legacy.css`. The former `product-hub-legacy.css` loading path and legacy Product Lab content wrapper are removed from the current architecture. The local font-definition stylesheet is served directly, not assembled as another Liquid entrypoint. Only shared `main.css` is purged. Original product fonts are self-hosted with licenses and provenance, isolated to the seven permitted original designs.
 
-The product stylesheet no longer includes obsolete styles for the homepage, editorial pages, Product Lab, KnotenWerk, RedactionResearch or Duck Deep. Those pages use the shared OJ entrypoint. Unused selectors from earlier SQLite Hub sections and the retired typewriter hero are removed as well. Keep dynamically generated classes and the shared shell used by the original product layouts when pruning styles. Historical stylesheet hashes below describe the migration baseline before this cleanup, not the current file bytes.
+The product stylesheet no longer includes obsolete styles for the homepage, editorial pages, Product Lab, KnotenWerk, RedactionResearch or Duck Deep. Those pages use the shared OJ entrypoint. Unused selectors from earlier SQLite Hub sections and the retired typewriter hero are removed as well. Keep dynamically generated classes and the shared shell used by the original product layouts when pruning styles.
 
 The website root uses `oj-site` and the documented dark theme. The shared website accent is `--oj-accent: #ff4a4a`, declared after the library stylesheet. Hover, active, border, readable accent text and button foreground colors derive from that token. Shared controls and editorial components use the documented `oj-*` classes and `--oj-*` tokens. Site CSS owns page composition and product-specific illustrations rather than a second generic UI library.
 
@@ -61,7 +61,7 @@ The shared website now uses the actual `0.2.0` Hero/Display, Section Intro/Lead,
 
 Ordinary Markdown and directly authored HTML text lists receive `oj-bullet-list` centrally. Checklists, navigation lists and literal code examples retain their own semantics and controller contracts. Editorial text, existing links, IDs, metadata and schema are preserved.
 
-The vendor distribution remains unchanged. The current list has seven original product-design exceptions. Pitchary uses the shared OJ website layout with native Hero, Split Section, cards, buttons and accordions. Current implementation and executed checks are recorded in [Native OJ website components](../../docs/oj-native-website-components.md). The marketing browser report covers 18 views, 18 interaction groups and four visually inspected example screenshots; earlier migration results below remain historical records.
+The vendor distribution remains unchanged. The current list has seven original product-design exceptions. Pitchary uses the shared OJ website layout with native Hero, Split Section, cards, buttons and accordions; see its [layout](../../_layouts/side_projects/pitchary.html). Shared count-up and video-preview initialization lives in [oj-website-components.js](../../assets/js/oj-website-components.js).
 
 Asset synchronization runs before Eleventy:
 
@@ -71,8 +71,6 @@ Asset synchronization runs before Eleventy:
 - The existing development post-processing assembles local CSS and refreshes Pagefind after a watch build.
 
 Asset input exclusion uses `eleventyConfig.ignores.add("assets/**")`, rather than `assets/` in `.eleventyignore`: the latter also blocked the registered CSS/JavaScript watch targets in the reference checkout. The generated vendor directory is explicitly excluded from watch events. Passthrough copying excludes the two Liquid CSS entrypoint sources, so a rebuild cannot temporarily replace the assembled stylesheets with unresolved includes.
-
-The historical development check, before the latest eight-page scope clarification, started `npm run dev -- --port=8788` and verified CSS and JavaScript edits followed by their exact restoration. All four watch builds completed, rebuilt local CSS and refreshed the same 665-page Pagefind index. The served stylesheet, script, local font and search module returned HTTP 200; changed markers appeared and disappeared as expected. No generated-vendor rebuild loop occurred. Both probe files were restored byte for byte, and the task-owned server was stopped afterward.
 
 PurgeCSS handles only `_site/assets/css/main.css`. The unchanged design-system distribution is kept separate from purging, preserving dynamic component states and Font Awesome selectors.
 
@@ -114,66 +112,8 @@ npm run qa:migration -- /absolute/path/to/reference _site
 
 This additive check compares all HTML paths, metadata including Open Graph/Twitter/robots/ad conditions, complete JSON-LD, dates, language, favicons, Pagefind indexing hooks, analytics/advertising script conditions, existing editorial text/anchors/links, and original media/download asset availability. Shared website documents require one library stylesheet, the `oj-site` root and correct CSS loading order. The owner's closed list of seven original product documents requires their isolated original styles instead. Product Lab, KnotenWerk and RedactionResearch follow the normal OJ requirements and have no legacy-content exception. Every page still requires local fonts/icons and preserved content/SEO; the complete licensed OJ distribution must remain unchanged. Root text files, redirects, verification data, RSS and both sitemaps are compared; the RSS build timestamp is the only volatile value normalized. Existing QA is retained unchanged.
 
-## Historical executed checks — 0.2.0 and the former eight-page scope
+## Code-block parity
 
-The latest comparison reference includes the owner's current Product Lab data and was created outside the repository input/output before the scope correction. Its session-specific location is recorded in [product-scope-reference.json](../../docs/oj-migration/evidence/product-scope-reference.json); the earlier original migration reference remains separate. The agent has not committed or pushed these changes. The owner had already committed the preceding migration as `c77868a850f9a02035aecc281734c886c7889e36`.
+[article-code-parity.js](../qa/article-code-parity.js) compares ordinary code-block text exactly, including whitespace. Its only source-restoration case targets the PR article's `pr_cleanup_request_template` capture when an archived reference contains malformed `data-copy-source` paragraph children. It reconstructs the explicit paragraph separators and requires exact equality with the unchanged source capture; the candidate must contain one literal text node with exactly that source. There is no general whitespace exemption.
 
-| Executed command/check | Observed result |
-| --- | --- |
-| Registry lookup, installed ESM import, type/CSS/asset comparison with `0.1.0` | Published `0.2.0` provenance verified; no existing public exports or OJ CSS classes removed; 21 font/icon binaries and original licenses unchanged; all CSS URLs resolve. |
-| Locked vendor synchronization | Complete 33-file vendor directory; seven changed/generated files on upgrade, then zero files updated during the production build. |
-| `ELEVENTY_ENV=production npm run build` | Passed including renderer/copy/code fixtures and site QA: 693 HTML files, 65,932 local references, 1,034 JSON-LD blocks, zero broken references; Pagefind indexed 665 pages and 38,499 words. |
-| `npm run qa:parity -- /absolute/path/to/current-data-reference _site` | 693 HTML paths and 607 sitemap URLs matched; zero missing/extra paths or metadata differences. |
-| `npm run qa:migration -- /absolute/path/to/current-data-reference _site` | Passed: 685 OJ documents, exactly eight original product documents, 518 editorial wrappers and 10,511 original media/download references; complete metadata/JSON-LD/content/root-file invariants preserved. |
-| Original product-style isolation | Compiled `side-projects-legacy.css` is byte-identical to the current-data reference, SHA-256 `1078515393a5d03f52d833d3e238b7a228c5cf96bf6b96da64fc7533cce4db15`; original local font faces are unchanged. |
-| Owner's running development server | `http://127.0.0.1:8080/product-lab/` returns HTTP 200 with OJ styles followed only by `main.css`, no legacy wrapper, and vendor manifest `0.2.0`. |
-| Product Lab, KnotenWerk and RedactionResearch at 390/768/1440px | 9/9 views and 9/9 interaction groups passed, including filters/URL state, gallery/focus, desktop drag, clipboard and native FAQ; no external overflow or local asset/JavaScript errors. |
-| Eight original product documents | 8/8 isolated stylesheet checks passed; original CSS, font CSS and all 24 referenced font files are byte-identical to the reference. |
-| Shared website sections on `0.2.0` | 9/9 home/blog/publication views and 3/3 supplementary platform checks passed, including footer hover/focus, full-width blog headings, profile filters/keyboard, dynamiq. branding and 44–83.52px research values. |
-
-Actual logs: [production build](../../docs/oj-migration/evidence/product-scope-production-build.log), [parity](../../docs/oj-migration/evidence/product-scope-parity.log), [invariants](../../docs/oj-migration/evidence/product-scope-invariants.log), [original-style isolation](../../docs/oj-migration/evidence/product-scope-isolation.json), [product views](../../docs/oj-migration/evidence/product-scope-qa.json), [product interactions](../../docs/oj-migration/evidence/product-scope-interactions.json), [shared website sections](../../docs/oj-migration/evidence/product-scope-shared-qa.json). [Product documentation](../../docs/oj-product-migration.md) links the actual current screenshots. The earlier watch test remains historical evidence of the same watch mechanism; no new watch test is claimed here.
-
-## Historical executed migration checks — 0.1.0
-
-These results document completed earlier migration/correction stages on `0.1.0`. They are retained as historical evidence rather than current release results. That initial published artifact used integrity `sha512-DtIBRz/ug0GnT3jC39/FMgrSWUFTWsWdTBB2GmxiEpawD/yK/IeXvfv3fX/ElR53SU74x8BZQxGrK+4Z6P7qPQ==`; source documentation and implementation were inspected at `719661a56cbbc1d533d05900b2364468f7e8f25b`. The registry then supplied no `gitHead`. The release was published on 7 October 2026 despite its older `QUALITY.md` publication note.
-
-The reference build was created with `ELEVENTY_ENV=production` and archived outside Eleventy's input/output at `/tmp/oj-migration-reference.3qCmUZ`. That temporary path is session-specific. The result was built with the same production environment on Node 26.10.0/npm 11.19.1. An additional complete production build passed on Node 24.21.0, the declared Netlify/development version.
-
-| Executed command/check | Observed result |
-| --- | --- |
-| Registry lookup and `npm pack oj-designsystem@0.1.0` outside the website | Published artifact, actual exports, every local CSS font/icon URL and complete original licensing files verified. |
-| `npm run build:vendor` plus repeat-sync/stale-file fixture | Complete 33-file distribution; repeated sync wrote zero files and preserved all timestamps; stale fixture file removed. |
-| `npm test` | Existing news-sitemap suite and focused editorial-renderer suite passed. |
-| Final `npm run qa` | News-sitemap, editorial-renderer, copy-snippet and migration-code-parity suites plus the existing site validator passed. |
-| `npx --yes --package node@24 node scripts/tests/editorial-markdown-test.mjs` | Editorial suite also passed on Node 24.21.0. |
-| `npx --yes --package=node@24 -c 'ELEVENTY_ENV=production npm run build'` | Complete production pipeline passed on Node 24.21.0. |
-| `ELEVENTY_ENV=production npm run build` | Team production build passed existing QA: 693 HTML files, zero broken references. |
-| `npm run qa:parity -- /tmp/oj-migration-reference.3qCmUZ _site` | 693 HTML paths and 607 sitemap URLs matched; zero missing/extra paths or title/description/canonical differences. |
-| `npm run qa:migration -- /tmp/oj-migration-reference.3qCmUZ _site` | All 693 documents load the designsystem once in the correct order; 518 editorial wrappers and 10,519 original media/download references checked. Exact metadata/JSON-LD/dates/indexing/ad conditions and root/feed data preserved. |
-| Additive QA fixtures | Preserved reference fixture passed; changed JSON-LD dates/wordCount, social metadata, duplicate designsystem styles, removed editorial links and external CSS font imports were rejected. |
-| Generated article TOC target audit | 4,582 table-of-contents links across 479 articles resolved to existing IDs; zero broken targets. |
-| Public API source audit | No invented `oj-*` component classes or unknown referenced `--oj-*` tokens found. Font Awesome classes were checked against the shipped official CSS. |
-| `git diff --check` | Passed. |
-
-The editorial comparison accounts for HTML block boundaries rather than naively concatenating minified sibling list items. It additionally compares code-block text including whitespace, existing editorial anchors/links, and image/video/iframe source references. This handles the restored task-checkbox markup without weakening content or SEO checks.
-
-Browser and watch-server checks are recorded separately by the migration owner; this section claims only the checks above.
-
-Fresh installation also passed: the migration owner ran `npm ci` successfully (161 installed packages). npm reported 15 affected packages: 4 moderate and 11 high, with no critical findings.
-
-A read-only audit compared the final lockfile with the original `HEAD:package-lock.json`, using the same current registry advisory data. Both audits reported **the same 15 affected packages**, with identical locked versions, ranges, dependency nodes and advisory IDs. The migration introduced no additional audit findings. The seven underlying advisories affect brace-expansion, braces, sharp, source-map-js and sprintf-js, with npm also reporting their affected dependency chains.
-
-Commands executed for that comparison (the original package and lockfile were written only to an external temporary directory):
-
-```sh
-npm audit --json --package-lock-only
-npm audit --json --package-lock-only --prefix /external/temporary/original-lockfile
-```
-
-Both audit commands returned status 1 because of those existing findings. No `npm audit fix`, dependency upgrade or automatic security remediation was performed; remediation of the existing build-tool graph remains separate from this UI migration.
-
-A further pre-existing renderer defect affected the PR cleanup copy template: the protected reference rendered its escaped multi-paragraph `<pre><code>` as malformed paragraph children, losing ten blank lines from copied text (1,594 characters instead of the unchanged source capture's 1,604). The central include now emits one literal text source and preserves those original blank lines. Both article JSON-LD blocks remain exactly equal to the reference.
-
-Code parity remains exact for all ordinary blocks. `tools/qa/article-code-parity.js` handles only the identified PR article's `pr_cleanup_request_template` capture when the reference has that malformed `data-copy-source` paragraph structure. It reconstructs the explicit paragraph separators and requires exact equality with the unchanged source capture; the candidate must contain one literal text node with exactly that source. There is no general whitespace exemption.
-
-`node scripts/tests/migration-code-parity-test.mjs` passed positive and negative fixtures: the source-exact repair is accepted; removed blank lines, altered text/indentation, malformed repaired markup, a corrupted reference, unrelated articles, ordinary code whitespace changes and missing code blocks are rejected. The complete `qa:migration` check passed again for all 693 documents after this precise source comparison.
+[migration-code-parity-test.mjs](../../scripts/tests/migration-code-parity-test.mjs) covers the source-exact repair, removed blank lines, altered text or indentation, malformed markup, corrupted references, unrelated articles, ordinary code whitespace changes and missing code blocks.

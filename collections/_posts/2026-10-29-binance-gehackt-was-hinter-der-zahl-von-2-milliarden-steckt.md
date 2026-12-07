@@ -3,26 +3,27 @@ layout: post
 title: Binance gehackt? Was hinter der Zahl von 2 Milliarden steckt
 date: 2026-10-29 22:34:44 +0100
 authors:
-  - oliver_jessner
+    - oliver_jessner
 meta_og_type: article
 categories:
-  - computer-stuff
-  - software-engineering
-  - Social Media
+    - computer-stuff
+    - software-engineering
+    - Social Media
+    - security
 description: 'Binance-Hack und 2 Milliarden Dollar: Welche Zahlen belegt sind und warum Börse, Blockchain und gestohlene Token getrennt betrachtet werden müssen'
 thumbnail: /assets/images/gen/blog/binance-gehackt-was-hinter-der-zahl-von-2-milliarden-steckt/header_thumbnail.webp
 image: /assets/images/gen/blog/binance-gehackt-was-hinter-der-zahl-von-2-milliarden-steckt/header.webp
 faq:
-  - question: Ist ein aktueller Binance-Hack über 2 Milliarden Dollar bestätigt?
-    answer: Die hier geprüften Quellen belegen keinen aktuellen Binance-Hack in dieser Höhe. Der verlinkte Yahoo-Finance-Artikel war bei der Recherche nicht abrufbar.
-  - question: Was passierte beim BNB-Chain-Hack im Oktober 2022?
-    answer: Ein Angreifer nutzte eine Schwachstelle im BSC Token Hub und erhielt 2 Millionen BNB. Deren damaliger Gesamtwert lag bei ungefähr 570 Millionen US-Dollar.
-  - question: Waren die 2 Millionen BNB vollständig verloren?
-    answer: Ein großer Teil konnte nach dem Anhalten der Blockchain nicht abfließen. Der Gesamtwert der Token und der tatsächlich abgezogene Betrag sind deshalb unterschiedliche Größen.
+    - question: Ist ein aktueller Binance-Hack über 2 Milliarden Dollar bestätigt?
+      answer: Die hier geprüften Quellen belegen keinen aktuellen Binance-Hack in dieser Höhe. Der verlinkte Yahoo-Finance-Artikel war bei der Recherche nicht abrufbar.
+    - question: Was passierte beim BNB-Chain-Hack im Oktober 2022?
+      answer: Ein Angreifer nutzte eine Schwachstelle im BSC Token Hub und erhielt 2 Millionen BNB. Deren damaliger Gesamtwert lag bei ungefähr 570 Millionen US-Dollar.
+    - question: Waren die 2 Millionen BNB vollständig verloren?
+      answer: Ein großer Teil konnte nach dem Anhalten der Blockchain nicht abfließen. Der Gesamtwert der Token und der tatsächlich abgezogene Betrag sind deshalb unterschiedliche Größen.
 socialmedia:
-  - Binance gehackt und 2 Milliarden Dollar verloren? Die geprüften Belege tragen diese Aussage nicht. Ein Blick auf den BNB-Chain-Angriff von 2022 zeigt, wie schnell Tokenmenge, Dollarwert und Gesamtschäden vermischt werden.
-  - 2 Millionen BNB sind keine 2 Milliarden Dollar. Beim BNB-Chain-Hack von 2022 müssen außerdem der Wert der erzeugten Token und die tatsächlich abgeflossenen Mittel getrennt betrachtet werden.
-  - 'Börse, Blockchain oder einzelnes Konto: Bei Meldungen über einen Binance-Hack entscheidet das betroffene System darüber, was passiert ist und welche Folgen Nutzer erwarten müssen.'
+    - Binance gehackt und 2 Milliarden Dollar verloren? Die geprüften Belege tragen diese Aussage nicht. Ein Blick auf den BNB-Chain-Angriff von 2022 zeigt, wie schnell Tokenmenge, Dollarwert und Gesamtschäden vermischt werden.
+    - 2 Millionen BNB sind keine 2 Milliarden Dollar. Beim BNB-Chain-Hack von 2022 müssen außerdem der Wert der erzeugten Token und die tatsächlich abgeflossenen Mittel getrennt betrachtet werden.
+    - 'Börse, Blockchain oder einzelnes Konto: Bei Meldungen über einen Binance-Hack entscheidet das betroffene System darüber, was passiert ist und welche Folgen Nutzer erwarten müssen.'
 news: true
 pinned: false
 ads: true
@@ -80,4 +81,4 @@ Ein Angriff auf eine Bridge, ein übernommenes Benutzerkonto und ein Einbruch in
 
 **Bei verdächtigen Aktivitäten im eigenen Konto:** Binance empfiehlt in seinem [Leitfaden zu kompromittierten Konten](https://www.binance.com/en/square/post/745318), das Passwort zu ändern, zugelassene Geräte und Kontobewegungen zu prüfen sowie den Support zu kontaktieren. Je nach Situation kommt auch eine vorübergehende Deaktivierung des Kontos infrage.
 
-Eine Meldung in [Social Media](https://oliverjessner.at/category/Social%20Media/) kann Anlass sein, genauer hinzusehen. Ob das eigene Konto betroffen ist, lässt sich aus einer kursierenden Milliardensumme allein nicht erkennen. Dafür braucht es eine datierte, überprüfbare Beschreibung des konkreten Vorfalls.
+Eine Meldung in [Social Media](https://oliverjessner.at/category/social-media/) kann Anlass sein, genauer hinzusehen. Ob das eigene Konto betroffen ist, lässt sich aus einer kursierenden Milliardensumme allein nicht erkennen. Dafür braucht es eine datierte, überprüfbare Beschreibung des konkreten Vorfalls.

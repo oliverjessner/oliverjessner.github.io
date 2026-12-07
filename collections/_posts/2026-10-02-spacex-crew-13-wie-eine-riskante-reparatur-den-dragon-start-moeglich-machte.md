@@ -43,7 +43,7 @@ Das defekte Ventil musste deshalb ersetzt werden, bevor die Mission starten konn
 
 Die naheliegende Variante wäre aufwendig gewesen: Oxidationsmittel entfernen, das Raumfahrzeug teilweise demontieren, das Ventil austauschen und anschließend große Teile der Startvorbereitung erneut durchführen.
 
-[SpaceX](https://oliverjessner.at/spacex/) entschied sich für einen anderen Weg.
+[SpaceX](https://oliverjessner.at/category/spacex/) entschied sich für einen anderen Weg.
 
 Das Unternehmen schnitt das defekte Ventil direkt aus der bestehenden Leitung heraus. Anschließend wurde ein neues Ventil eingesetzt und die Leitung wieder verschweißt.
 

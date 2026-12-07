@@ -10,6 +10,7 @@ categories:
     - git
     - Privacy
     - spacex
+    - security
 description: 'Grok Build von xAI lud vollständige Git-Repositories samt Historie in die Cloud. Was geändert wurde und welche Schritte Entwickler prüfen sollten'
 thumbnail: '/assets/images/gen/blog/grok-build-lud-ganze-git-repositories-in-die-cloud/header_thumbnail.webp'
 image: '/assets/images/gen/blog/grok-build-lud-ganze-git-repositories-in-die-cloud/header.webp'

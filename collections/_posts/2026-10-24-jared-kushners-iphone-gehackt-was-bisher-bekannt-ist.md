@@ -8,6 +8,7 @@ categories:
     - 'computer-stuff'
     - 'Privacy'
     - 'Politik'
+    - security
 description: 'Jared Kushners iPhone soll überwacht worden sein. Was hinter dem Bericht steckt und welche technischen Fragen offenbleiben'
 thumbnail: '/assets/images/gen/blog/jared-kushners-iphone-gehackt-was-bisher-bekannt-ist/header_thumbnail.webp'
 image: '/assets/images/gen/blog/jared-kushners-iphone-gehackt-was-bisher-bekannt-ist/header.webp'

@@ -10,6 +10,7 @@ categories:
   - macos
   - linux
   - Privacy
+  - open-source
 description: Euro-Office bringt Textverarbeitung, Tabellen und Präsentationen auf den Desktop. Was offline funktioniert und worauf Mac-Nutzer achten sollten
 thumbnail: /assets/images/gen/blog/euro-office-kostenlose-office-alternative-fuer-windows-macos-und-linux/header_thumbnail.webp
 image: /assets/images/gen/blog/euro-office-kostenlose-office-alternative-fuer-windows-macos-und-linux/header.webp

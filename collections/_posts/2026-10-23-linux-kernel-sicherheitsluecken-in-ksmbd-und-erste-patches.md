@@ -8,6 +8,7 @@ categories:
     - linux
     - software-engineering
     - terminal
+    - security
 description: 'Zwei kritische KSMBD-Lücken sind öffentlich. Welche Linux-Systeme betroffen sein können und was beim Patch-Stand zu beachten ist'
 thumbnail: '/assets/images/gen/blog/linux-kernel-sicherheitsluecken-in-ksmbd-und-erste-patches/header_thumbnail.webp'
 image: '/assets/images/gen/blog/linux-kernel-sicherheitsluecken-in-ksmbd-und-erste-patches/header.webp'

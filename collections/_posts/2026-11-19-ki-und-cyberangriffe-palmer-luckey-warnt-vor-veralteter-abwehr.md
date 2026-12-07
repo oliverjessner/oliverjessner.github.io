@@ -10,6 +10,7 @@ categories:
   - computer-stuff
   - software-engineering
   - Privacy
+  - security
 description: Palmer Luckey sieht eine wachsende Lücke zwischen KI-gestützten Cyberangriffen und der Abwehr älterer Systeme
 thumbnail: /assets/images/gen/blog/ki-und-cyberangriffe-palmer-luckey-warnt-vor-veralteter-abwehr/header_thumbnail.webp
 image: /assets/images/gen/blog/ki-und-cyberangriffe-palmer-luckey-warnt-vor-veralteter-abwehr/header.webp

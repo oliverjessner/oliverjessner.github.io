@@ -93,7 +93,7 @@ Gerade in größeren IT-Umgebungen hängt ein Versionswechsel nicht allein vom B
 
 Ein weiterer Aspekt sind die Anforderungen von Softwareherstellern. Einzelne Anwendungen können eigene Supportfristen besitzen, die unabhängig vom Lebenszyklus des Betriebssystems gelten.
 
-Wer Server in der [Cloud](https://oliverjessner.at/cloud/) oder bei einem Hosting-Anbieter betreibt, sollte außerdem dessen Upgrade- und Supportbedingungen berücksichtigen.
+Wer Server in der [Cloud](https://oliverjessner.at/category/cloud/) oder bei einem Hosting-Anbieter betreibt, sollte außerdem dessen Upgrade- und Supportbedingungen berücksichtigen.
 
 ## Windows Server 2022 auf 2025 upgraden – Diese Möglichkeiten gibt es
 

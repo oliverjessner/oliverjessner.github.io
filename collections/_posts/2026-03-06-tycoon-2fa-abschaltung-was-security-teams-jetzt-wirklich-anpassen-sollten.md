@@ -10,6 +10,7 @@ categories:
     - cloud
     - news
     - microsoft
+    - security
 description: 'Die Tycoon-2FA-Abschaltung zeigt, welche Security-Prozesse Firmen jetzt robust gegen MFA-Bypass und Session-Diebstahl ausrichten sollten'
 thumbnail: '/assets/images/gen/blog/tycoon-2fa-abschaltung-was-security-teams-jetzt-wirklich-anpassen-sollten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/tycoon-2fa-abschaltung-was-security-teams-jetzt-wirklich-anpassen-sollten/header.webp'

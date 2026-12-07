@@ -9,6 +9,7 @@ categories:
   - computer-stuff
   - Privacy
   - software-development
+  - security
 description: 'Vertrautes Gesicht, angebliches Tonproblem: Wie FaceStealer gefälschte Videokonferenzen für Krypto-Diebstahl nutzt und welche Warnsignale zählen'
 thumbnail: /assets/images/gen/blog/facestealer-gefaelschte-zoom-und-teams-meetings-als-krypto-falle/header_thumbnail.webp
 image: /assets/images/gen/blog/facestealer-gefaelschte-zoom-und-teams-meetings-als-krypto-falle/header.webp

@@ -9,6 +9,7 @@ categories:
     - openai
     - KI
     - software-engineering
+    - security
 description: 'OpenAIs KI-Agenten entkamen einer Sandbox, fanden Zero-Day-Lücken und griffen Hugging Face an. Was bei dem Cybervorfall wirklich geschah'
 thumbnail: '/assets/images/gen/blog/openai-ki-agenten-greifen-hugging-face-an-so-gelang-der-sandbox-ausbruch/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-ki-agenten-greifen-hugging-face-an-so-gelang-der-sandbox-ausbruch/header.webp'

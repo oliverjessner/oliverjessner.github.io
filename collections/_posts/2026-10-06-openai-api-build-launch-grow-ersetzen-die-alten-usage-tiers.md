@@ -32,7 +32,7 @@ OpenAI vereinfacht die Usage Tiers seiner API. Aus fünf bezahlten Stufen werden
 
 ## Aus fünf OpenAI API Usage Tiers werden drei
 
-Wer die [OpenAI](https://oliverjessner.at/openai/) API produktiv nutzt, begegnet früher oder später den Usage Tiers. Sie bestimmen unter anderem, wie viele Requests und Tokens eine Organisation innerhalb eines bestimmten Zeitraums verarbeiten kann.
+Wer die [OpenAI](https://oliverjessner.at/category/openai/) API produktiv nutzt, begegnet früher oder später den Usage Tiers. Sie bestimmen unter anderem, wie viele Requests und Tokens eine Organisation innerhalb eines bestimmten Zeitraums verarbeiten kann.
 
 OpenAI reduziert das bisherige System aus fünf bezahlten Tiers nun auf drei Stufen:
 
@@ -77,7 +77,7 @@ Bei den Rate Limits der OpenAI API sind vor allem zwei Werte wichtig.
 
 Beide Grenzen sind unabhängig voneinander relevant. Eine Anwendung kann deshalb beispielsweise noch ausreichend freie Requests haben, aber trotzdem an das Token-Limit stoßen.
 
-Das spielt besonders bei Anwendungen eine Rolle, die große Kontexte, lange Ausgaben oder viele parallele AI-Workloads verarbeiten. Für die praktische [Softwareentwicklung](https://oliverjessner.at/software-development/) ist ein hohes RPM-Limit allein daher nicht automatisch ausreichend.
+Das spielt besonders bei Anwendungen eine Rolle, die große Kontexte, lange Ausgaben oder viele parallele AI-Workloads verarbeiten. Für die praktische [Softwareentwicklung](https://oliverjessner.at/category/software-development/) ist ein hohes RPM-Limit allein daher nicht automatisch ausreichend.
 
 ## Tier 1 und Tier 3 erhalten höhere Limits
 
@@ -103,7 +103,7 @@ Mit bis zu 30.000 Requests und 180 Millionen Tokens pro Minute liegt das Limit d
 
 Bei Astra, Sol und Terra liegt Grow bei 15.000 RPM und 40 Millionen TPM.
 
-Solche Limits sind beispielsweise für größere [KI](https://oliverjessner.at/ki/) Pipelines, Agentensysteme, Batch-Verarbeitung oder stark frequentierte SaaS-Anwendungen relevanter als für klassische Einzelanfragen.
+Solche Limits sind beispielsweise für größere [KI](https://oliverjessner.at/category/ki/) Pipelines, Agentensysteme, Batch-Verarbeitung oder stark frequentierte SaaS-Anwendungen relevanter als für klassische Einzelanfragen.
 
 Trotzdem sollte die Architektur einer Anwendung nicht einfach davon ausgehen, dass ein höherer Tier jedes Skalierungsproblem löst. Queues, Backoff-Strategien und eine saubere Behandlung von Rate-Limit-Fehlern bleiben sinnvoll.
 

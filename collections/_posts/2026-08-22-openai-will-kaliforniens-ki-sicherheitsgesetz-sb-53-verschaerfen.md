@@ -8,6 +8,7 @@ categories:
     - openai
     - KI
     - Politik
+    - security
 description: 'OpenAI fordert strengere Regeln für Kaliforniens KI-Gesetz SB 53. Neue Cyberrisiken sollen schon bei Training und Tests erfasst werden'
 thumbnail: '/assets/images/gen/blog/openai-will-kaliforniens-ki-sicherheitsgesetz-sb-53-verschaerfen/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-will-kaliforniens-ki-sicherheitsgesetz-sb-53-verschaerfen/header.webp'

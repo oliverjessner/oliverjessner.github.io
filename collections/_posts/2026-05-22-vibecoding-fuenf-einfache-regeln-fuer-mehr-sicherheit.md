@@ -9,6 +9,7 @@ categories:
     - vibecoding
     - software-development
     - Privacy
+    - security
 description: 'Vibe-Coding macht Prototypen schnell, aber nicht automatisch sicher. Fünf praktische Regeln für weniger Risiko beim Bauen mit KI'
 thumbnail: '/assets/images/gen/blog/vibecoding-fuenf-einfache-regeln-fuer-mehr-sicherheit/header_thumbnail.webp'
 image: '/assets/images/gen/blog/vibecoding-fuenf-einfache-regeln-fuer-mehr-sicherheit/header.webp'

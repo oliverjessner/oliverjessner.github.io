@@ -8,6 +8,7 @@ categories:
     - computer-stuff
     - Privacy
     - Gesellschaft
+    - security
 description: 'Fresenius Medical Care bestätigt unbefugten Zugriff auf interne Systeme. Was zum Cyberangriff, zu ShinyHunters und möglichen Datenrisiken bekannt ist'
 thumbnail: '/assets/images/gen/blog/cyberangriff-auf-fresenius-medical-care-was-bisher-bekannt-ist/header_thumbnail.webp'
 image: '/assets/images/gen/blog/cyberangriff-auf-fresenius-medical-care-was-bisher-bekannt-ist/header.webp'
@@ -70,7 +71,7 @@ Ein unbefugter Zugriff bedeutet technisch nicht automatisch einen Datenabfluss. 
 
 Aktuell gibt es daher keine bestätigte Aussage darüber, dass Patientendaten veröffentlicht oder entwendet wurden.
 
-Gerade im Gesundheitsbereich treffen [Privacy](https://oliverjessner.at/category/) und Betriebssicherheit unmittelbar aufeinander. Entsprechend relevant ist die Frage, welche Daten von einem Sicherheitsvorfall betroffen sein könnten.
+Gerade im Gesundheitsbereich treffen [Privacy](https://oliverjessner.at/category/privacy) und Betriebssicherheit unmittelbar aufeinander. Entsprechend relevant ist die Frage, welche Daten von einem Sicherheitsvorfall betroffen sein könnten.
 
 ## Warum der Cyberangriff auf Fresenius Medical Care besonders relevant ist
 

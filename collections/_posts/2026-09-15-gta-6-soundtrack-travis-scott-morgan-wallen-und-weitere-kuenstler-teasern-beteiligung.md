@@ -104,7 +104,7 @@ Bemerkenswert ist außerdem, wie Rockstar die neuen Informationen veröffentlich
 
 Statt einer klassischen Pressemitteilung mit einer langen Liste von Künstlern erschienen die Hinweise verteilt über die Accounts der Musiker. Erst in Kombination ergibt sich daraus das größere Bild.
 
-Das passt zu einer Kampagne, bei der [Social Media](https://oliverjessner.at/category/Social%20Media/) selbst Teil der Inszenierung wird. Jeder Künstler erreicht zunächst sein eigenes Publikum, während Fans anschließend versuchen, die einzelnen Bilder und Informationen zusammenzusetzen.
+Das passt zu einer Kampagne, bei der [Social Media](https://oliverjessner.at/category/social-media/) selbst Teil der Inszenierung wird. Jeder Künstler erreicht zunächst sein eigenes Publikum, während Fans anschließend versuchen, die einzelnen Bilder und Informationen zusammenzusetzen.
 
 Auch die veröffentlichten Artworks funktionieren auf diese Weise. Zu sehen waren unter anderem Ausschnitte mit einem Sportwagen, einem Pool und verschiedenen Details aus der Welt von GTA 6.
 

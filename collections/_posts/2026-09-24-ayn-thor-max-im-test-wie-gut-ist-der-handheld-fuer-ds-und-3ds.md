@@ -32,7 +32,7 @@ Der AYN Thor kombiniert zwei AMOLED-Displays mit einem leistungsfähigen Snapdra
 
 ## AYN Thor Max im Test
 
-Es gibt inzwischen eine ganze Reihe leistungsfähiger Android-Handhelds für [Emulation](https://oliverjessner.at/emulation/). Beim AYN Thor ist die reine Leistung allerdings nur ein Teil der Geschichte.
+Es gibt inzwischen eine ganze Reihe leistungsfähiger Android-Handhelds für [Emulation](https://oliverjessner.at/category/emulation/). Beim AYN Thor ist die reine Leistung allerdings nur ein Teil der Geschichte.
 
 Entscheidend sind die beiden Displays.
 
@@ -99,7 +99,7 @@ Für einen Handheld ist das ungewöhnlich flexibel.
 
 ## Nintendo DS auf dem AYN Thor – fast wie dafür gebaut
 
-Der wahrscheinlich offensichtlichste Einsatzzweck des AYN Thor ist die [Nintendo](https://oliverjessner.at/nintendo/)-DS-Emulation.
+Der wahrscheinlich offensichtlichste Einsatzzweck des AYN Thor ist die [Nintendo](https://oliverjessner.at/category/nintendo/)-DS-Emulation.
 
 Nintendo DS besitzt zwei Displays. Bei klassischen Single-Screen-Handhelds müssen Emulatoren deshalb beide Bildschirme nebeneinander darstellen, zwischen ihnen wechseln oder einen der beiden deutlich verkleinern.
 
@@ -201,7 +201,7 @@ Es gibt nicht den einen Emulator, mit dem man anschließend automatisch jede Pla
 
 Je nachdem, welche Systeme man verwenden möchte, braucht man unterschiedliche Emulatoren. Dazu kommen Einstellungen für Renderer, Auflösung, Controller, Grafiktreiber und gelegentlich einzelne Spiele.
 
-Gerade wenn man zum ersten Mal einen Android-Handheld für [Gaming](https://oliverjessner.at/gaming/) einrichtet, kann das am Anfang überwältigend wirken.
+Gerade wenn man zum ersten Mal einen Android-Handheld für [Gaming](https://oliverjessner.at/category/gaming/) einrichtet, kann das am Anfang überwältigend wirken.
 
 Wer erwartet, den Thor einzuschalten und fünf Minuten später eine vollständig konfigurierte Retro-Bibliothek vor sich zu haben, bekommt deshalb möglicherweise einen falschen Eindruck vom Gerät.
 

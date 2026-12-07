@@ -10,6 +10,7 @@ categories:
     - terminal
     - recherche
     - Gesellschaft
+    - security
 description: 'Warum schwarze Balken in PDFs Daten nicht zwingend entfernen und wie sich versteckte Inhalte vor der Veröffentlichung prüfen lassen'
 thumbnail: '/assets/images/gen/blog/pdfs-richtig-schwaerzen-warum-ein-schwarzer-balken-nicht-reicht/header_thumbnail.webp'
 image: '/assets/images/gen/blog/pdfs-richtig-schwaerzen-warum-ein-schwarzer-balken-nicht-reicht/header.webp'
@@ -74,7 +75,7 @@ schwarze Fläche
 
 Ein Programm zur Textextraktion interessiert sich nicht zwingend dafür, welches Objekt im Viewer darüberliegt. Es kann den Text direkt aus der internen Struktur der PDF lesen.
 
-Aus Sicht von [Privacy](https://oliverjessner.at/category/) ist deshalb nicht entscheidend, ob eine Information auf dem Bildschirm sichtbar ist. Entscheidend ist, ob sie überhaupt noch in der veröffentlichten Datei existiert.
+Aus Sicht von [Privacy](https://oliverjessner.at/category/privacy) ist deshalb nicht entscheidend, ob eine Information auf dem Bildschirm sichtbar ist. Entscheidend ist, ob sie überhaupt noch in der veröffentlichten Datei existiert.
 
 ## Der einfachste Test ist Textextraktion
 
@@ -282,7 +283,7 @@ Ich würde mindestens folgende Schritte einplanen:
 7. Die Datei in einem zweiten PDF-Viewer öffnen.
 8. Bei einer Web-Veröffentlichung die veröffentlichte Version erneut herunterladen und prüfen.
 
-Wer ohnehin viel im [Terminal](https://oliverjessner.at/category/) arbeitet, kann einen Teil davon leicht automatisieren.
+Wer ohnehin viel im [Terminal](https://oliverjessner.at/category/terminal) arbeitet, kann einen Teil davon leicht automatisieren.
 
 Ein sehr einfacher Check könnte beispielsweise so aussehen:
 

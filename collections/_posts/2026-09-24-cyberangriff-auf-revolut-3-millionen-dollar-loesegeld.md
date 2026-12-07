@@ -8,6 +8,7 @@ categories:
     - Privacy
     - Gesellschaft
     - software-engineering
+    - security
 description: 'Nach dem Cyberangriff auf Revolut fordern Hacker 3 Millionen Dollar. Rund 680 Kunden sind betroffen, Revolut will offenbar nicht zahlen'
 thumbnail: '/assets/images/gen/blog/cyberangriff-auf-revolut-3-millionen-dollar-loesegeld/header_thumbnail.webp'
 image: '/assets/images/gen/blog/cyberangriff-auf-revolut-3-millionen-dollar-loesegeld/header.webp'

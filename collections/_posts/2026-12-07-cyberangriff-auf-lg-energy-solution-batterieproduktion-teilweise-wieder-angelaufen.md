@@ -9,6 +9,7 @@ categories:
   - e-mobility
   - cloud
   - computer-stuff
+  - security
 description: Ein Cyberangriff trifft LG Energy Solution weltweit. Warum der Batteriehersteller seine Produktion stoppte und was über den Vorfall bekannt ist
 thumbnail: /assets/images/gen/blog/cyberangriff-auf-lg-energy-solution-batterieproduktion-teilweise-wieder-angelaufen/header_thumbnail.webp
 image: /assets/images/gen/blog/cyberangriff-auf-lg-energy-solution-batterieproduktion-teilweise-wieder-angelaufen/header.webp

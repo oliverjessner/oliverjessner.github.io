@@ -9,6 +9,7 @@ categories:
     - software-development
     - macos
     - linux
+    - security
 description: 'VLC 3.0.24 bringt über 130 Sicherheitsfixes, FFmpeg 8.1.2 und 49 aktualisierte Bibliotheken. Was sich unter Windows, macOS und Linux ändert'
 thumbnail: '/assets/images/gen/blog/vlc-3-0-24-grosses-sicherheitsupdate-mit-ueber-130-fixes/header_thumbnail.webp'
 image: '/assets/images/gen/blog/vlc-3-0-24-grosses-sicherheitsupdate-mit-ueber-130-fixes/header.webp'

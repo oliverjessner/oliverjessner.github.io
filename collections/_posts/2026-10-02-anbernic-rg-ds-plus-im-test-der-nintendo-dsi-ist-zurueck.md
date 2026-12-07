@@ -37,7 +37,7 @@ Zwei Displays, Stylus und ein auf Nintendo DS zugeschnittenes Linux-System: Der 
 
 Der Anbernic RG DS Plus ist ein Retro-Handheld mit zwei übereinander angeordneten Displays. Schon beim ersten Aufklappen wird klar, welches Vorbild hier Pate stand: Nintendo DS und Nintendo DSi.
 
-Das ist mehr als eine optische Anspielung. Für die [Emulation](https://oliverjessner.at/emulation/) von Nintendo-DS-Spielen sind zwei getrennte Bildschirme schließlich ein entscheidender Vorteil. Viele andere Retro-Handhelds müssen beide DS-Displays auf einem einzelnen Bildschirm darstellen oder während des Spiels zwischen ihnen wechseln.
+Das ist mehr als eine optische Anspielung. Für die [Emulation](https://oliverjessner.at/category/emulation/) von Nintendo-DS-Spielen sind zwei getrennte Bildschirme schließlich ein entscheidender Vorteil. Viele andere Retro-Handhelds müssen beide DS-Displays auf einem einzelnen Bildschirm darstellen oder während des Spiels zwischen ihnen wechseln.
 
 Beim RG DS Plus bekommt jedes Spiel wieder zwei physische Displays. Der untere Bildschirm unterstützt Touch-Eingaben und lässt sich mit dem im Gehäuse verstauten Stylus bedienen.
 
@@ -65,7 +65,7 @@ Das gesamte Gerät ist größer als ein klassischer Nintendo DS. Gleichzeitig bl
 
 ## Linux statt Android
 
-Auf dem Anbernic RG DS Plus läuft [Linux](https://oliverjessner.at/linux/) und nicht Android.
+Auf dem Anbernic RG DS Plus läuft [Linux](https://oliverjessner.at/category/linux/) und nicht Android.
 
 Das passt überraschend gut zum Konzept des Geräts. Die Oberfläche konzentriert sich auf Spiele und verzichtet weitgehend auf Dinge, die bei einem Retro-Handheld nicht unbedingt notwendig sind.
 
@@ -166,7 +166,7 @@ Besonders interessant sind natürlich Pokémon-Spiele. Spiele wie Pokémon Heart
 
 Der Touchscreen lässt sich dabei tatsächlich wie beim Nintendo DS verwenden.
 
-Damit bekommt der RG DS Plus einen klaren Vorteil gegenüber vielen anderen Geräten für [Gaming](https://oliverjessner.at/gaming/).
+Damit bekommt der RG DS Plus einen klaren Vorteil gegenüber vielen anderen Geräten für [Gaming](https://oliverjessner.at/category/gaming/).
 
 ## Stylus und Touchscreen funktionieren auch bei speziellen DS-Spielen
 

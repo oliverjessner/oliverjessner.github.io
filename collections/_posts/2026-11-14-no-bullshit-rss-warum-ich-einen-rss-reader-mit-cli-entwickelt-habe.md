@@ -10,6 +10,7 @@ categories:
     - terminal
     - software-development
     - in-eigener-sache
+    - open-source
 description: 'RSS lesen, Most-read-Listen abrufen und Artikel ins eigene System pipen: Warum ich NO-BULLSHIT-RSS mit CLI und Analytics entwickelt habe'
 thumbnail: /assets/images/gen/blog/no-bullshit-rss-warum-ich-einen-rss-reader-mit-cli-entwickelt-habe/header_thumbnail.webp
 image: /assets/images/gen/blog/no-bullshit-rss-warum-ich-einen-rss-reader-mit-cli-entwickelt-habe/header.webp

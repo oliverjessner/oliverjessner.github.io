@@ -31,7 +31,7 @@ Ubuntu baut einen der ältesten Bestandteile eines klassischen Linux-Systems um.
 
 ## Ubuntu 26.10 setzt vollständig auf Rust Coreutils
 
-Wer ein [Linux](https://oliverjessner.at/category/)-System über das Terminal benutzt, arbeitet ständig mit den Coreutils. Befehle wie `ls`, `cat`, `cp`, `mv`, `rm`, `chmod`, `date` oder `sort` gehören zu den grundlegenden Werkzeugen eines Unix-artigen Betriebssystems.
+Wer ein [Linux](https://oliverjessner.at/category/linux)-System über das Terminal benutzt, arbeitet ständig mit den Coreutils. Befehle wie `ls`, `cat`, `cp`, `mv`, `rm`, `chmod`, `date` oder `sort` gehören zu den grundlegenden Werkzeugen eines Unix-artigen Betriebssystems.
 
 Traditionell stammen diese Programme bei Ubuntu aus den GNU Coreutils. Canonical ersetzt sie jedoch schrittweise durch die Rust-basierte Neuimplementierung des Projekts [uutils Coreutils](https://github.com/uutils/coreutils).
 
@@ -47,7 +47,7 @@ Ubuntu 26.10 befindet sich derzeit noch in Entwicklung und soll im Oktober 2026 
 
 ## Was sind die Coreutils überhaupt?
 
-Die Coreutils wirken unspektakulär, sind für ein Linux-System aber fundamental. Viele Befehle, die man täglich im [Terminal](https://oliverjessner.at/category/) verwendet, gehören zu diesem Paket.
+Die Coreutils wirken unspektakulär, sind für ein Linux-System aber fundamental. Viele Befehle, die man täglich im [Terminal](https://oliverjessner.at/category/terminal) verwendet, gehören zu diesem Paket.
 
 Dazu zählen beispielsweise:
 

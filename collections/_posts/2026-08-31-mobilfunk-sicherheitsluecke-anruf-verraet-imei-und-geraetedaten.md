@@ -8,6 +8,7 @@ categories:
     - Privacy
     - Gesellschaft
     - Politik
+    - security
 description: 'Eine Mobilfunk-Sicherheitslücke konnte IMEI, Smartphone-Modell und Softwareversion schon vor Annahme eines Anrufs offenlegen'
 thumbnail: '/assets/images/gen/blog/mobilfunk-sicherheitsluecke-anruf-verraet-imei-und-geraetedaten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/mobilfunk-sicherheitsluecke-anruf-verraet-imei-und-geraetedaten/header.webp'

@@ -8,6 +8,7 @@ categories:
     - computer-stuff
     - Privacy
     - linux
+    - security
 description: 'WPSplinter: Ein 16 Jahre alter Fehler bedroht Broadcom-Router. Wie du betroffene Modelle erkennst und warum WPS ausschalten nicht immer genügt'
 thumbnail: '/assets/images/gen/blog/wpsplinter-welche-broadcom-router-sind-betroffen/header_thumbnail.webp'
 image: '/assets/images/gen/blog/wpsplinter-welche-broadcom-router-sind-betroffen/header.webp'

@@ -173,7 +173,7 @@ Eine Begrenzung des maximalen Ladestands lässt sich bei modernen Elektroautos v
 
 Dadurch kann Volkswagen bei einem Teil der betroffenen Fahrzeuge unmittelbar reagieren, ohne dass zuerst jede einzelne Batterie in einer Werkstatt untersucht werden muss.
 
-Das ist ein praktischer Vorteil der zunehmend softwaregesteuerten Fahrzeugtechnik. Gleichzeitig zeigt der Fall die Grenzen solcher Eingriffe: Die [Software](https://oliverjessner.at/software-development/) kann Betriebsparameter verändern und Risiken reduzieren, aber nicht jeden Hardwarefehler beseitigen.
+Das ist ein praktischer Vorteil der zunehmend softwaregesteuerten Fahrzeugtechnik. Gleichzeitig zeigt der Fall die Grenzen solcher Eingriffe: Die [Software](https://oliverjessner.at/category/software-development/) kann Betriebsparameter verändern und Risiken reduzieren, aber nicht jeden Hardwarefehler beseitigen.
 
 Für betroffene Halter bleibt deshalb die endgültige technische Prüfung beziehungsweise Instandsetzung entscheidend.
 

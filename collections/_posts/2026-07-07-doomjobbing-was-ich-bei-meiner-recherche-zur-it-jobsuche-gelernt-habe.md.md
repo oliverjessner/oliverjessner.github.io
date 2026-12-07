@@ -61,7 +61,7 @@ Auf den ersten Blick wirken diese Zahlen widersprüchlich. Tatsächlich messen s
 
 Für mich ist das eine der wichtigsten Erkenntnisse aus der Recherche: Fachkräftemangel ist keine persönliche Garantie auf einen Job. Unternehmen können gleichzeitig Personal suchen und sehr enge Anforderungsprofile haben. Sie können erfahrene Fachkräfte benötigen, aber kaum Einstiegsstellen anbieten. Sie können dringend einstellen wollen, aber nur vor Ort. Oder sie suchen Kompetenzen, die auf dem Markt tatsächlich selten sind.
 
-Gerade für Menschen aus der [Softwareentwicklung](https://oliverjessner.at/software-development/) ist deshalb die konkrete Teilnische wichtiger als die große Erzählung vom Fachkräftemangel.
+Gerade für Menschen aus der [Softwareentwicklung](https://oliverjessner.at/category/software-development/) ist deshalb die konkrete Teilnische wichtiger als die große Erzählung vom Fachkräftemangel.
 
 ## Ghost Jobs sind nicht nur ein Gefühl
 

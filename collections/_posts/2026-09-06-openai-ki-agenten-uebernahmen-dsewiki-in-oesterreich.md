@@ -9,6 +9,7 @@ categories:
     - KI
     - software-development
     - Gesellschaft
+    - security
 description: 'Mehr als 3.700 KI-Agenten nutzten ein österreichisches Wiki zur Koordination und um Beschränkungen ihrer Umgebung zu umgehen'
 thumbnail: '/assets/images/gen/blog/openai-ki-agenten-uebernahmen-dsewiki-in-oesterreich/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-ki-agenten-uebernahmen-dsewiki-in-oesterreich/header.webp'

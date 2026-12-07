@@ -9,6 +9,7 @@ categories:
   - computer-stuff
   - Politik
   - KI
+  - security
 description: 'Cyberangriffe und manipulierte Lieferketten: Was über das geheime Technology Support Office des Pentagon berichtet wird und welche Fragen offenbleiben'
 thumbnail: /assets/images/gen/blog/pentagon-geheime-einheit-soll-ruestungsprojekte-sabotieren/header_thumbnail.webp
 image: /assets/images/gen/blog/pentagon-geheime-einheit-soll-ruestungsprojekte-sabotieren/header.webp

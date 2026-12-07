@@ -9,6 +9,7 @@ categories:
     - KI
     - software-development
     - Wirtschaft
+    - open-source
 description: 'Nvidia will Hugging Face für 12,9 Milliarden Dollar übernehmen. Warum die Offenheit der Plattform jetzt zur entscheidenden Frage wird'
 thumbnail: '/assets/images/gen/blog/nvidia-will-hugging-face-fuer-129-milliarden-dollar-uebernehmen-was-jetzt-wichtig-ist/header_thumbnail.webp'
 image: '/assets/images/gen/blog/nvidia-will-hugging-face-fuer-129-milliarden-dollar-uebernehmen-was-jetzt-wichtig-ist/header.webp'

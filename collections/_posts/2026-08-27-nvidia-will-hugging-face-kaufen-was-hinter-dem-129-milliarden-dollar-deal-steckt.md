@@ -9,6 +9,7 @@ categories:
     - KI
     - software-development
     - Wirtschaft
+    - open-source
 description: 'Nvidia will Hugging Face für 12,9 Milliarden Dollar kaufen. Warum die Plattform strategisch wichtiger sein könnte als ihr heutiger Umsatz'
 thumbnail: '/assets/images/gen/blog/nvidia-will-hugging-face-kaufen-was-hinter-dem-129-milliarden-dollar-deal-steckt/header_thumbnail.webp'
 image: '/assets/images/gen/blog/nvidia-will-hugging-face-kaufen-was-hinter-dem-129-milliarden-dollar-deal-steckt/header.webp'

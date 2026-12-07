@@ -10,6 +10,7 @@ categories:
   - vscode
   - software-development
   - macos
+  - security
 description: 'Manipulierte Claude-Code-Erweiterungen im Cursor Marketplace: Welche Versionen betroffen sind und warum ein Update allein nicht genügt'
 thumbnail: /assets/images/gen/blog/claude-code-in-cursor-kompromittiert-betroffene-versionen-und-schutz/header_thumbnail.webp
 image: /assets/images/gen/blog/claude-code-in-cursor-kompromittiert-betroffene-versionen-und-schutz/header.webp

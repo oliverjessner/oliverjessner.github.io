@@ -78,7 +78,7 @@ Das spricht für einen vorübergehenden Fehler, beweist dessen Ursache allerding
 
 Eine öffentlich dokumentierte Analyse der einzelnen Netzwerkpakete liegt bislang nicht vor. Deshalb lässt sich weder ein konkreter Softwarefehler noch ein Sicherheitsvorfall bestätigen.
 
-Solche Probleme sind auch aus Sicht der [Softwareentwicklung](https://oliverjessner.at/software-development/) interessant. Ein Fehler in einer scheinbar unbedeutenden Gerätefunktion kann Auswirkungen auf die gesamte Netzwerkinfrastruktur haben.
+Solche Probleme sind auch aus Sicht der [Softwareentwicklung](https://oliverjessner.at/category/software-development/) interessant. Ein Fehler in einer scheinbar unbedeutenden Gerätefunktion kann Auswirkungen auf die gesamte Netzwerkinfrastruktur haben.
 
 ## Warum braucht eine Keurig-Kaffeemaschine überhaupt WLAN?
 
@@ -96,7 +96,7 @@ Solche Funktionen erklären, weshalb die Maschine überhaupt eine Netzwerkverbin
 
 Sie erklären allerdings nicht, warum innerhalb weniger Tage rund ein Terabyte Datenverkehr entstehen sollte.
 
-Auch bei der Kommunikation mit [Cloud](https://oliverjessner.at/cloud/)-Diensten wäre eine derartige Datenmenge für die beschriebenen Funktionen ungewöhnlich.
+Auch bei der Kommunikation mit [Cloud](https://oliverjessner.at/category/cloud/)-Diensten wäre eine derartige Datenmenge für die beschriebenen Funktionen ungewöhnlich.
 
 ## Smart-Home-Geräte – So lässt sich der Datenverkehr überprüfen
 
@@ -124,7 +124,7 @@ Smarte Funktionen können durchaus praktisch sein. Automatische Updates, eine St
 
 Gleichzeitig entsteht mit jedem zusätzlich verbundenen Gerät ein weiterer Bestandteil des eigenen Netzwerks, dessen Verhalten die Nutzer nur eingeschränkt kontrollieren können.
 
-Das betrifft nicht ausschließlich die [Privacy](https://oliverjessner.at/Privacy/), sondern auch die Zuverlässigkeit.
+Das betrifft nicht ausschließlich die [Privacy](https://oliverjessner.at/category/privacy/), sondern auch die Zuverlässigkeit.
 
 Ein Softwarefehler muss schließlich keine vertraulichen Informationen preisgeben, um Probleme zu verursachen. Im Fall der Keurig-Kaffeemaschine reichte offenbar bereits ungewöhnlich hoher lokaler Netzwerkverkehr aus, um einen Access Point erheblich zu belasten.
 

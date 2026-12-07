@@ -11,6 +11,7 @@ categories:
     - software-development
     - terminal
     - in-eigener-sache
+    - open-source
 description: Bilder für das Web vorbereiten kostet Zeit. Warum ich dafür BulkPixel gebaut habe und wie Presets, CLI und überwachte Ordner helfen
 thumbnail: /assets/images/gen/blog/warum-ich-bulkpixel-gebaut-habe-bilder-fuer-das-web-automatisiert-verarbeiten/header_thumbnail.webp
 image: /assets/images/gen/blog/warum-ich-bulkpixel-gebaut-habe-bilder-fuer-das-web-automatisiert-verarbeiten/header.webp

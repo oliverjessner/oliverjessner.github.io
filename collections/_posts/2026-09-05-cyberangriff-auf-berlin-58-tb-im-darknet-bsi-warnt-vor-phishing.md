@@ -8,6 +8,7 @@ categories:
     - Privacy
     - Politik
     - Gesellschaft
+    - security
 description: 'Nach dem Cyberangriff auf Berlin veröffentlicht Rhysida gestohlene Daten. Das BSI warnt vor Phishing und Risiken rund um die Wahl'
 thumbnail: '/assets/images/gen/blog/cyberangriff-auf-berlin-58-tb-im-darknet-bsi-warnt-vor-phishing/header_thumbnail.webp'
 image: '/assets/images/gen/blog/cyberangriff-auf-berlin-58-tb-im-darknet-bsi-warnt-vor-phishing/header.webp'

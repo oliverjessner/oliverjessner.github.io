@@ -9,6 +9,7 @@ categories:
   - Privacy
   - computer-stuff
   - Gesellschaft
+  - security
 description: 'Beim Berliner Datenleck geht es um mehr als gestohlene Dateien: Warum die Auswertung dauert und worauf Betroffene jetzt achten sollten'
 thumbnail: /assets/images/gen/blog/datenleck-in-berlin-was-der-rhysida-hack-fuer-betroffene-bedeutet/header_thumbnail.webp
 image: /assets/images/gen/blog/datenleck-in-berlin-was-der-rhysida-hack-fuer-betroffene-bedeutet/header.webp

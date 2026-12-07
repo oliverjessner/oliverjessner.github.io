@@ -8,6 +8,7 @@ categories:
     - Politik
     - Gesellschaft
     - computer-stuff
+    - security
 description: 'Trump-Beamte wollten eine Wahlmaschine heimlich durch die CISA hacken lassen. Warum die Anfrage ungewöhnlich war und was bisher bekannt ist'
 thumbnail: '/assets/images/gen/blog/trump-cisa-und-die-wahlmaschine-was-hinter-der-hack-anfrage-steckt/header_thumbnail.webp'
 image: '/assets/images/gen/blog/trump-cisa-und-die-wahlmaschine-was-hinter-der-hack-anfrage-steckt/header.webp'

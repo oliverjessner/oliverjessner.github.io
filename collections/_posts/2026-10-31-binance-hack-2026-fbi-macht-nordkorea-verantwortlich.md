@@ -9,6 +9,7 @@ categories:
   - computer-stuff
   - software-engineering
   - Gesellschaft
+  - security
 description: 'Mehr als sechs Milliarden Dollar gestohlen: Was zum Binance-Hack bekannt ist, warum das FBI Nordkorea verantwortlich macht und welche Fragen offenbleiben'
 thumbnail: /assets/images/gen/blog/binance-hack-2026-fbi-macht-nordkorea-verantwortlich/header_thumbnail.webp
 image: /assets/images/gen/blog/binance-hack-2026-fbi-macht-nordkorea-verantwortlich/header.webp

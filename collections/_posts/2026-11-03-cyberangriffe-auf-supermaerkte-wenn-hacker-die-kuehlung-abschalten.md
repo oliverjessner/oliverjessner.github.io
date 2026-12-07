@@ -9,6 +9,7 @@ categories:
   - computer-stuff
   - software-engineering
   - Gesellschaft
+  - security
 description: Manipulierte Kühlanlagen treffen europäische Supermärkte. Was über die Vorfälle bekannt ist und warum die technischen Details entscheidend sind
 thumbnail: /assets/images/gen/blog/cyberangriffe-auf-supermaerkte-wenn-hacker-die-kuehlung-abschalten/header_thumbnail.webp
 image: /assets/images/gen/blog/cyberangriffe-auf-supermaerkte-wenn-hacker-die-kuehlung-abschalten/header.webp

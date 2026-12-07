@@ -3,27 +3,27 @@ layout: post
 title: 'Habit Hugging: Warum Beschäftigte bei alten Tools bleiben'
 date: 2026-12-05 18:03:00 +0100
 authors:
-  - oliver_jessner
+    - oliver_jessner
 meta_og_type: article
 categories:
-  - Arbeitswelt
-  - KI
-  - leadership
-  - New Work
+    - Arbeitswelt
+    - KI
+    - leadership
+    - New Work
 description: 'Neue KI-Tools sind da, alte Routinen bleiben: Was hinter Habit Hugging steckt und wie Unternehmen den Wechsel im Alltag erleichtern'
 thumbnail: /assets/images/gen/blog/habit-hugging-warum-beschaeftigte-bei-alten-tools-bleiben/header_thumbnail.webp
 image: /assets/images/gen/blog/habit-hugging-warum-beschaeftigte-bei-alten-tools-bleiben/header.webp
 faq:
-  - question: Was bedeutet Habit Hugging?
-    answer: Habit Hugging bezeichnet das Festhalten an vertrauten Arbeitsweisen, obwohl neue Tools oder Prozesse eingeführt wurden.
-  - question: Warum bleiben Beschäftigte bei alten Tools?
-    answer: Vertraute Routinen geben Sicherheit. Zeitdruck, fehlende Übung und die Sorge vor Fehlern können den Wechsel zusätzlich erschweren.
-  - question: Was hilft gegen Habit Hugging?
-    answer: Unternehmen können Lernzeit einplanen, konkrete Anwendungsfälle üben und Rückmeldungen zu Problemen ernst nehmen. Auch Führungskräfte sollten neue Prozesse selbst vorleben.
+    - question: Was bedeutet Habit Hugging?
+      answer: Habit Hugging bezeichnet das Festhalten an vertrauten Arbeitsweisen, obwohl neue Tools oder Prozesse eingeführt wurden.
+    - question: Warum bleiben Beschäftigte bei alten Tools?
+      answer: Vertraute Routinen geben Sicherheit. Zeitdruck, fehlende Übung und die Sorge vor Fehlern können den Wechsel zusätzlich erschweren.
+    - question: Was hilft gegen Habit Hugging?
+      answer: Unternehmen können Lernzeit einplanen, konkrete Anwendungsfälle üben und Rückmeldungen zu Problemen ernst nehmen. Auch Führungskräfte sollten neue Prozesse selbst vorleben.
 socialmedia:
-  - Ein neues Tool einzuführen ist das eine. Alte Arbeitsroutinen abzulegen das andere. Was hinter Habit Hugging steckt und warum Lernzeit dabei eine Rolle spielt.
-  - 42 Prozent der befragten US-Beschäftigten nutzen laut TalentLMS weiterhin Tools oder Prozesse, die ihre Führungskräfte für ersetzt halten. Was sagt das über Veränderungen im Arbeitsalltag?
-  - KI-Tools versprechen schnellere Arbeit. Doch wer Neues lernen soll, braucht zunächst Zeit zum Ausprobieren. Ein Blick auf Habit Hugging und den Umgang mit vertrauten Routinen.
+    - Ein neues Tool einzuführen ist das eine. Alte Arbeitsroutinen abzulegen das andere. Was hinter Habit Hugging steckt und warum Lernzeit dabei eine Rolle spielt.
+    - 42 Prozent der befragten US-Beschäftigten nutzen laut TalentLMS weiterhin Tools oder Prozesse, die ihre Führungskräfte für ersetzt halten. Was sagt das über Veränderungen im Arbeitsalltag?
+    - KI-Tools versprechen schnellere Arbeit. Doch wer Neues lernen soll, braucht zunächst Zeit zum Ausprobieren. Ein Blick auf Habit Hugging und den Umgang mit vertrauten Routinen.
 news: true
 pinned: false
 ads: true
@@ -37,7 +37,7 @@ Neue KI-Tools verändern den Arbeitsalltag. Trotzdem bleiben vertraute Routinen 
 
 Ein Unternehmen führt ein neues Tool ein, schult sein Team und erwartet, dass die Arbeit künftig darüber läuft. Im Alltag greifen Beschäftigte trotzdem weiterhin zu vertrauten Werkzeugen oder Abläufen. Dieses Festhalten an bestehenden Gewohnheiten wird als "Habit Hugging" bezeichnet.
 
-Das betrifft nicht nur [KI](https://oliverjessner.at/category/). Auch neue Projektmanagement-Software, Dokumentationssysteme oder interne Prozesse können alte Routinen ablösen sollen. Ob der Wechsel gelingt, zeigt sich erst bei der täglichen Arbeit.
+Das betrifft nicht nur [KI](https://oliverjessner.at/category/ki). Auch neue Projektmanagement-Software, Dokumentationssysteme oder interne Prozesse können alte Routinen ablösen sollen. Ob der Wechsel gelingt, zeigt sich erst bei der täglichen Arbeit.
 
 ## 42 Prozent nutzen weiterhin vermeintlich ersetzte Tools
 
@@ -84,4 +84,4 @@ Neue Arbeitsweisen setzen sich eher dann im Alltag durch, wenn ihre Einführung 
 
 Habit Hugging muss kein Zeichen dafür sein, dass Beschäftigte Veränderungen grundsätzlich ablehnen. Die Umfrage zeigt, dass viele alte und neue Arbeitsweisen kombinieren. Das kann eine Übergangslösung sein, aber auch ein Hinweis darauf, dass der neue Prozess noch nicht alle Anforderungen erfüllt.
 
-Für die [Arbeitswelt](https://oliverjessner.at/category/) ist deshalb eine einfache Frage hilfreich: Was brauchen Menschen, damit ein neues Werkzeug bei ihrer tatsächlichen Arbeit funktioniert? Die Antwort kann eine bessere Schulung sein, mehr Zeit zum Üben oder auch eine Anpassung des Tools selbst.
+Für die [Arbeitswelt](https://oliverjessner.at/category/arbeitswelt) ist deshalb eine einfache Frage hilfreich: Was brauchen Menschen, damit ein neues Werkzeug bei ihrer tatsächlichen Arbeit funktioniert? Die Antwort kann eine bessere Schulung sein, mehr Zeit zum Üben oder auch eine Anpassung des Tools selbst.

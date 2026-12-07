@@ -10,6 +10,7 @@ categories:
     - git
     - Privacy
     - terminal
+    - security
 description: 'Nordkoreanische Hacker nutzen Fake-Jobs und Coding-Tests gegen Entwickler. So funktioniert Contagious Interview und so schützt du deinen Rechner'
 thumbnail: '/assets/images/gen/blog/contagious-interview-nordkoreanische-hacker-koedern-entwickler-mit-fake-jobs/header_thumbnail.webp'
 image: '/assets/images/gen/blog/contagious-interview-nordkoreanische-hacker-koedern-entwickler-mit-fake-jobs/header.webp'

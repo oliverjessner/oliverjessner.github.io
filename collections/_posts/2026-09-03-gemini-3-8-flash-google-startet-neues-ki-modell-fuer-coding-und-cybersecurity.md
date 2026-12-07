@@ -9,6 +9,7 @@ categories:
     - software-development
     - software-engineering
     - google
+    - security
 description: 'Gemini 3.8 Flash soll Coding und KI-Agenten verbessern, während Flash Cyber gezielt Sicherheitslücken findet und Patches erstellt'
 thumbnail: '/assets/images/gen/blog/gemini-3-8-flash-google-startet-neues-ki-modell-fuer-coding-und-cybersecurity/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gemini-3-8-flash-google-startet-neues-ki-modell-fuer-coding-und-cybersecurity/header.webp'

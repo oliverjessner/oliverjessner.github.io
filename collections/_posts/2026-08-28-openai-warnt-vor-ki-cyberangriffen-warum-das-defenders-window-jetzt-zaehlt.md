@@ -9,6 +9,7 @@ categories:
     - software-development
     - cloud
     - openai
+    - security
 description: 'OpenAI warnt vor einem kurzen Zeitfenster für Cyberabwehr. Was KI-Agenten für Sicherheitslücken, Entwickler und Unternehmen bedeuten'
 thumbnail: '/assets/images/gen/blog/openai-warnt-vor-ki-cyberangriffen-warum-das-defenders-window-jetzt-zaehlt/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-warnt-vor-ki-cyberangriffen-warum-das-defenders-window-jetzt-zaehlt/header.webp'

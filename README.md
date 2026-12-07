@@ -74,13 +74,9 @@ Herkunft, öffentliche APIs, Node-Anforderungen und der Update-Ablauf stehen in 
 
 Die interaktive 3D-Tastatur im Startseiten-Header wird zentral in `assets/js/mechanicalKeyboard.js` konfiguriert. Aufbau, Wiederverwendung und Bedienung stehen in [tools/docs/mechanical-keyboard.md](tools/docs/mechanical-keyboard.md).
 
-Der [OJ-Migrationsbericht](docs/oj-migration-report.md) enthält Komponentenmapping, entfernte Alt-Grundlagen, Build-/Paritäts-/Browserergebnisse und passende Vorher-/Nachher-Screenshots.
-
-Der [Bericht zu den nativen OJ-Website-Komponenten](docs/oj-native-website-components.md) dokumentiert die direkte Nutzung von Hero, Intro, Split/CTA, Steps, Listen, Kennzahlen und Video Cards sowie die entfernten CSS-Nachbauten und aktuellen Prüfungen.
+Die Website verwendet die nativen OJ-Komponenten für Hero, Intro, Split/CTA, Steps, Listen, Kennzahlen und Video Cards. Die beiden benötigten JavaScript-Initialisierungen stehen in [assets/js/oj-website-components.js](assets/js/oj-website-components.js).
 
 Die aktuelle Nutzerpräzisierung erlaubt sieben ursprüngliche Produktdesigns: **SQLite Hub, BulkPixel, PineFetch, OpenEmperor, NO-BULLSHIT-RSS, SkipTheVoice und ItWorksBut**. Nur diese Seiten verwenden die isolierte `side-projects-legacy.css` und lokale Originalfonts. **Product Lab und Pitchary verwenden vollständig OJ**, ebenso KnotenWerk, RedactionResearch, LinkHub und alle übrigen Website-Seiten. Der frühere `product-hub-legacy.css`-Ladepfad entfällt.
-
-Die [aktuellen Designkorrekturen](docs/oj-design-corrections.md) dokumentieren diese Aufteilung sowie Footer-, Startseiten-, Kennzahlen- und Publikationssektionen. Die bisherigen Produktionsbuilds und URL-/SEO-/Invariantenprüfungen mit `0.2.0` sind historische Nachweise. Die aktuelle Liste enthält sieben Ausnahmen; Pitchary verwendet das gemeinsame OJ-Layout. Ältere Prüfartefakte bleiben historische Nachweise.
 
 ## Content erstellen
 
@@ -118,7 +114,7 @@ Wichtige Frontmatter-Felder sind `title`, `description`, `date`, `layout`, `cate
 
 `featured: true` wählt einen Artikel als Aufmacher auf der ersten Blog-Archivseite aus. Bei mehreren markierten Artikeln gewinnt der neueste; ohne Markierung ist es der neueste veröffentlichte Artikel. Drei weitere aktuelle Artikel stehen daneben. Jeder Artikel belegt genau einen der 24 Plätze pro Archivseite und erscheint insgesamt einmal im paginierten Archiv. Der übrige Nachrichtenfeed bleibt chronologisch. `pinned` bleibt als bestehendes Metadatum erhalten, beeinflusst die Reihenfolge des Nachrichtenarchivs aber nicht mehr.
 
-Das optionale Feld `editorial_type` unterstützt `news`, `analysis`, `investigation`, `opinion` und `tutorial`. Eigene Recherchen werden über `investigation` oder die bestehende Kategorie `recherche` erkannt. Alte Artikel benötigen keine neuen Felder. Ressorts und Fokus-Themen der Blog-Übersicht stehen in `_data/blog/newsroom.json`; vorhandene Kategorie-URLs und Schlagwörter bleiben erhalten. Architektur, Browserprüfungen und die Checkliste für Screenreader stehen in [docs/blog-newsroom.md](docs/blog-newsroom.md).
+Das optionale Feld `editorial_type` unterstützt `news`, `analysis`, `investigation`, `opinion` und `tutorial`. Eigene Recherchen werden über `investigation` oder die bestehende Kategorie `recherche` erkannt. Alte Artikel benötigen keine neuen Felder. Ressorts und Fokus-Themen der Blog-Übersicht stehen in `_data/blog/newsroom.json`; vorhandene Kategorie-URLs und Schlagwörter bleiben erhalten. Konfiguration und Prüfungen für Blog, Kategorien und Publikationen stehen in [docs/newsroom.md](docs/newsroom.md).
 
 `ads: false` deaktiviert AdSense inklusive Auto- und Vignettenanzeigen sowie den Abschnitt „Werben auf oliverjessner.at“ im Artikel. Ohne `ads` oder mit `ads: true` bleibt Werbung aktiviert. Neue Artikel erhalten standardmäßig `ads: true`.
 
@@ -171,10 +167,8 @@ Beide Dateien liegen als UTF-8-Text im Repository-Root und werden unverändert n
 
 Die Linkauswahl und Hinweise bei Änderungen an Profil, Angeboten, Projektseiten oder Nutzungsbedingungen aktualisieren; `Last Updated` in `ai.txt` bezeichnet die letzte inhaltliche Änderung. Neue Blogartikel werden über Ticker, RSS und Sitemaps erschlossen. `ai.txt` hat mehrere konkurrierende Formatvorschläge und bietet keine technische Durchsetzung. Beide Dateien ergänzen die vorhandene `robots.txt`.
 
-Die Kategoriearchive nutzen dasselbe Newsroom-Layout wie `/blog/`, einschließlich statischer Pagination mit 24 Plätzen, optionaler eigener Aufmacherauswahl und den bestehenden Video-, IGN-, Git- und Recherchebereichen. Konfiguration und Prüfungen stehen in [docs/category-newsroom.md](docs/category-newsroom.md).
+Die Kategoriearchive nutzen dasselbe Newsroom-Layout wie `/blog/`, einschließlich statischer Pagination mit 24 Plätzen, optionaler eigener Aufmacherauswahl und den bestehenden Video-, IGN-, Git- und Recherchebereichen. Konfiguration und Prüfungen stehen in [docs/newsroom.md](docs/newsroom.md).
 
 ## Deployment
 
 Netlify führt laut `netlify.toml` `npm run build` aus und veröffentlicht `_site/`. `ELEVENTY_ENV=production` aktiviert produktionsabhängige Integrationen wie Google Analytics. `_redirects`, `ads.txt` und die Domain-Verifizierungsdatei werden unverändert in das Build-Ergebnis übernommen.
-
-Die OJ-Migration und die zugehörigen Prüfungen stehen im [OJ-Migrationsbericht](docs/oj-migration-report.md).

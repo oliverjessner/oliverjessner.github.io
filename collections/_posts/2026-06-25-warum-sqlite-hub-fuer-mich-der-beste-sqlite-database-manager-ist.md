@@ -10,6 +10,7 @@ categories:
     - terminal
     - sqlite
     - sqlite-hub
+    - open-source
 description: 'SQLite Hub kombiniert SQLite GUI, Editor, Browser, Backups, Exporte, CLI und API in einem lokalen Open-Source-Workflow'
 thumbnail: '/assets/images/gen/blog/warum-sqlite-hub-fuer-mich-der-beste-sqlite-database-manager-ist/header_thumbnail.webp'
 image: '/assets/images/gen/blog/warum-sqlite-hub-fuer-mich-der-beste-sqlite-database-manager-ist/header.webp'

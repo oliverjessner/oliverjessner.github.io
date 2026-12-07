@@ -9,6 +9,7 @@ categories:
     - cloud
     - linux
     - software-engineering
+    - security
 description: 'Angreifer nutzen kritische Lücken in F5 BIG-IP APM, Check Point und Arista VeloCloud aus. Patches sind verfügbar und sollten priorisiert werden'
 thumbnail: '/assets/images/gen/blog/f5-big-ip-check-point-und-velocloud-sicherheitsluecken-aktiv-ausgenutzt/header_thumbnail.webp'
 image: '/assets/images/gen/blog/f5-big-ip-check-point-und-velocloud-sicherheitsluecken-aktiv-ausgenutzt/header.webp'
