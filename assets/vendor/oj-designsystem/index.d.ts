@@ -2,8 +2,78 @@
 export type Cleanup = () => void;
 export type Scope = Document | Element | DocumentFragment | null;
 export function initOJ(root?: Scope): Cleanup;
+export function initAppHeaders(root?: Scope): Cleanup;
+export type Theme = 'light' | 'dark';
+export type ThemeRoot = Document | Element | null;
+export type ThemeChangeSource = 'init' | 'toggle' | 'system' | 'storage';
+export interface ThemeOptions {
+  /** Defaults to 'oj-theme'. Use null to disable persistence and storage sync. */
+  storageKey?: string | null;
+  /** Defaults to the system preference when no valid saved choice exists. */
+  defaultTheme?: 'system' | Theme;
+}
+export interface ThemeChangeDetail {
+  theme: Theme;
+  source: ThemeChangeSource;
+}
+export const DEFAULT_THEME_STORAGE_KEY: 'oj-theme';
+/** Apply a resolved theme synchronously before paint, without registering listeners. */
+export function applyTheme(root?: ThemeRoot, options?: ThemeOptions): Theme;
+/** Enhance toggles in one explicit scope; cleanup retains the current theme. */
+export function initTheme(root?: ThemeRoot, options?: ThemeOptions): Cleanup;
 export function initTabs(root?: Scope): Cleanup;
 export function initDropdowns(root?: Scope): Cleanup;
+export interface AboutPanelLabels {
+  version?: string | null;
+  author?: string | null;
+  license?: string | null;
+  website?: string | null;
+  sourceCode?: string | null;
+}
+export interface AboutPanelConfig {
+  appName: string;
+  logo?: string | null;
+  /** Defaults to an empty alt value beside the application name. */
+  logoAlt?: string | null;
+  version?: string | null;
+  description?: string | null;
+  author?: string | null;
+  license?: string | null;
+  website?: string | null;
+  sourceCode?: string | null;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  labels?: AboutPanelLabels | null;
+  /** Required when website or sourceCode is configured. The host opens the URL. */
+  onOpenExternal?: (url: string) => void | Promise<void>;
+  document?: Document;
+}
+export interface AboutPanelHandle {
+  node: HTMLElement;
+  /** Release action listeners; the consumer retains the node and its content. */
+  dispose(): void;
+}
+export interface AboutPanelOpenErrorDetail {
+  url: string;
+  error: unknown;
+}
+export function createAboutPanel(config: AboutPanelConfig): AboutPanelHandle;
+/** Fixed labels, icons, layout and button order shared by all applications. */
+export interface AboutModalConfig extends Omit<
+  AboutPanelConfig,
+  'headingLevel' | 'labels'
+> {
+  /** Optional CSS color applied only to this dialog through --oj-accent. */
+  accent?: string | null;
+}
+export interface AboutModalHandle {
+  node: HTMLDialogElement;
+  /** Mount node first. Focus returns to trigger, or the active element by default. */
+  open(trigger?: HTMLElement | null): HTMLDialogElement;
+  close(): void;
+  /** Close, restore focus and release owned handlers. Leaves node for host removal. */
+  dispose(): void;
+}
+export function createAboutModal(config: AboutModalConfig): AboutModalHandle;
 export interface MultiselectOption {
   value: string;
   label: string;

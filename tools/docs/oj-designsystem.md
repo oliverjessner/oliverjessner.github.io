@@ -2,42 +2,37 @@
 
 ## Distribution and provenance
 
-The website uses the **published npm package `oj-designsystem` at exactly version `0.2.0`**, rather than a neighboring checkout or an unversioned copy. `package.json` and `package-lock.json` pin that version and the registry artifact's integrity:
+The website uses the **published npm package `oj-designsystem`**, declared as `"*"` in `package.json`. The package actually installed in `node_modules` determines the website assets, displayed version and Storybook source. No neighboring checkout or manually maintained source pin is required.
 
-- Registry artifact: `https://registry.npmjs.org/oj-designsystem/-/oj-designsystem-0.2.0.tgz`
-- Integrity: `sha512-syUvdr1M5w12ZLil7bAoHshI9RCAGN/oPj89/CQiGiU44RVQ7K3jWIHpdrHNq4XsjTmgoiJ8ujbFPJkjRHt4gg==`
-- Published on 12 October 2026 at 08:06 UTC, verified with `npm view oj-designsystem@0.2.0 version dist gitHead time --json`.
-- Registry `gitHead`: `ead7006ef42130305c437584d7257bb92c84510b`. The current contracts were inspected in the installed published package, including its distribution, type declarations and component/theme/JavaScript documentation. No neighboring source checkout is required.
+`tools/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oj-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with the installed version, available registry provenance and SHA-256 file hashes. These files are generated from the installed package; do not edit them manually.
 
-The actual package exports were checked, including the ESM entry, CSS bundles, asset paths, local font URLs and licensing files. Public ESM exports are `initOJ`, `initTabs`, `initDropdowns`, `initTooltips`, `initCountUps`, `initVideoPreviews`, `initDialogs`, `openDialog`, `closeDialog`, `confirmDialog` and `toast`. The CSS subpath exports and existing ESM exports are retained from `0.1.0`. The two new initializers are also included in `initOJ`; the website currently keeps its existing controllers and does not invoke that combined initializer.
-
-Version `0.2.0` adds website composition, bullet-list, big-number and video-card components. Its radius tokens change from 6 to 8px (`--oj-radius-md`) and from 10 to 14px (`--oj-radius-lg`), so existing OJ controls/cards follow the release's rounder shapes. All 21 distributed font/icon binaries and all original licensing files are byte-identical to `0.1.0`, and every CSS asset URL resolves locally. The legacy Comfortaa provenance still records its original acquisition through `0.1.0`; those exact bytes continue to be reused. Upstream `QUALITY.md` remains a historical `0.1.0` record and the additions are still under `Unreleased` in `CHANGELOG.md`; neither replaces the current registry or website checks.
-
-`tools/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oj-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with registry provenance and SHA-256 hashes. These files are generated from the locked installed package; do not edit them manually.
-
-The script verifies that the dependency declaration, lockfile and installed package use the same exact version. A wildcard such as `*` deliberately fails this check; the current release is pinned as `0.2.0` in both npm files. The guard has no hardcoded `0.1.0` requirement. Missing styles, ESM files, licenses or CSS-referenced assets fail the build. It writes only files whose bytes changed, removes stale distribution files and preserves timestamps when the contents are unchanged. This prevents the Eleventy watcher from continuously rebuilding its own generated assets.
+A root `package-lock.json` is optional for the integration. Registry artifact and integrity metadata are taken from a matching installed-package lock entry when available, with installed package metadata as a fallback; unavailable values are omitted. The sync accepts `"*"` without requiring the dependency declaration to equal the resolved version. Missing styles, ESM files, licenses or CSS-referenced assets fail the build. It writes only files whose bytes changed, removes stale distribution files and preserves timestamps when the contents are unchanged. This prevents the Eleventy watcher from continuously rebuilding its own generated assets.
 
 ## Node and installation
 
-The design system requires Node **22.12.0 or newer**. `.nvmrc` and Netlify select **Node 24**, while `package.json` declares the compatible minimum. The website's Storybook is built separately from a pinned source archive; its build dependencies stay in an ignored cache, outside the website's npm dependency graph.
+The website declares Node **22.12.0 or newer**. `.nvmrc` and Netlify select **Node 24**. Check the installed releases' Node requirements when updating. `storybook`, `@storybook/html-vite`, `@storybook/addon-a11y` and `vite` are local website `devDependencies`, each declared as `"*"`. The Storybook integration uses these installed tools for normal website builds as well as standalone Storybook builds.
 
 ```sh
 nvm use
-npm ci
+npm install --include=dev
 npm run build:vendor
 ```
 
-A fresh clone needs only the website repository and its npm lockfile. The first website build also downloads the pinned Storybook source and installs its locked build dependencies. No local sibling repository or locally packed tarball is required.
+A fresh clone needs only the website repository and npm registry access. Install the development dependencies even when preparing a production build, because Storybook is part of that build. The first website build also downloads the matching stories and configuration; it uses the local website toolchain without installing upstream build dependencies in the cache. No local sibling repository or locally packed tarball is required. `npm install` can reuse versions already recorded in a lockfile; use `npm run build:storybook` to refresh the design-system and Storybook packages before integration.
 
 ## Storybook at `/designsystem/`
 
 The page embeds the original static Storybook, with a separate full-window view at `/designsystem/storybook/`. The iframe isolates the examples from the website's CSS. The page uses native OJ controls and is linked in the footer.
 
-`tools/build/storybook-source.json` pins version `0.2.0`, repository revision `5c5abe088f458ed90a39f8629a590e17486785c8` and the archive's SHA-256 checksum. `tools/build/build-storybook.js` verifies that the source and website use the same package version, runs upstream `npm ci` and `npm run build-storybook`, and caches a successful build in `.cache/oj-storybook/`. Eleventy builds it before rendering and copies only `storybook-static/` into the published output. It works with `npm run build`, `npm run dev` and direct Eleventy calls; `npm run build:storybook` prepares the cache separately. A warm build reuses the cache without network access. Generated source, dependencies and app output are not committed.
+`tools/build/build-storybook.js` reads the installed design-system package version, fetches that exact version's npm registry metadata and downloads the GitHub source archive identified by its `gitHead`. It verifies the source package name and version and uses the matching stories and `.storybook` configuration. It copies the actually installed design-system `dist/` into the build staging directory so the examples use the same distribution as the website.
 
-Storybook's two app documents are excluded from Pagefind and search-engine indexing. The wrapper page is included in the sitemap. `source.json` inside the static app records its pinned provenance. Updating the design-system dependency also requires reviewing and updating the source pin; deleting `.cache/oj-storybook/` forces a fresh source build.
+The script invokes the Storybook CLI from the website's `node_modules`, with the website root as its working directory and explicit paths to the staging configuration and output directory. It does not run upstream `npm ci`, `npm run build-storybook` or upstream prebuild hooks. A successful build is cached in `.cache/oj-storybook/current/storybook-static/`. The cache marker records the installed design-system and toolchain versions; changing either requires a new build, which replaces the cache only after success. Missing or invalid source metadata fails the build rather than selecting an unrelated branch. No separate version, revision or checksum configuration is maintained.
 
-The existing lockfile had recorded the website's root version as `1.11.0` while `package.json` declared `1.0.0`. Adding the dependency reconciled the lockfile with the existing `package.json`; it does not change any public URL or website content.
+Eleventy builds Storybook before rendering and copies only `storybook-static/` into the published output. Normal `npm run build`, `npm run dev` and direct Eleventy calls use the installed version and can reuse a warm Storybook cache without network access. They do not update the dependency on normal builds or watch rebuilds.
+
+The explicit `npm run build:storybook` command first runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then synchronizes the vendor assets and builds the matching examples with the resulting local toolchain. Its npm update step includes the development dependencies and may require registry access even when the Storybook cache is warm. Generated source and app output are not committed.
+
+Storybook's two app documents are excluded from Pagefind and search-engine indexing. The wrapper page is included in the sitemap and displays the installed design-system package version. `source.json` inside the static app records its automatically resolved version, repository commit, computed archive SHA-256 and installed toolchain versions. The checksum documents the downloaded archive; it is not a separately maintained expected checksum. Deleting `.cache/oj-storybook/current/` forces a fresh source build. Older caches from the previous pinned-source workflow are left untouched.
 
 ## Static loading and watch builds
 
@@ -55,7 +50,7 @@ CSS components need no JavaScript initialization. Existing website controllers c
 
 ### Native website components
 
-The shared website now uses the actual `0.2.0` Hero/Display, Section Intro/Lead, Split/CTA, Steps, Bullet List, Big Numbers and Video Card contracts wherever the existing content fits. Parallel hero, introduction, list-marker, step and metric implementations have been removed. Remaining consumer CSS handles domain layouts, brand/media composition, prices, publication data and controller states.
+The shared website uses the native Hero/Display, Section Intro/Lead, Split/CTA, Steps, Bullet List, Big Numbers and Video Card contracts wherever the existing content fits. Parallel hero, introduction, list-marker, step and metric implementations have been removed. Remaining consumer CSS handles domain layouts, brand/media composition, prices, publication data and controller states.
 
 `/assets/js/oj-website-components.js` imports only the named `initCountUps` and `initVideoPreviews` APIs from the local unchanged distribution. The former `research-metrics.js` controller is removed. Native playback/links remain available for existing media; linked YouTube posters use the native Video Card media slot without invented video sources or additional media requests.
 
@@ -76,15 +71,16 @@ PurgeCSS handles only `_site/assets/css/main.css`. The unchanged design-system d
 
 ## Updating
 
-1. Read the new release's component contracts, theme and JavaScript migration notes. Check its Node requirement and actual published exports.
-2. Install the chosen **exact** release:
+1. Read the new releases' component contracts, theme, JavaScript and Storybook migration notes. Check their Node requirements and actual published exports.
+2. Install the newest releases allowed by the `"*"` dependencies and integrate the design-system assets and Storybook:
 
    ```sh
-   npm install --save-exact oj-designsystem@VERSION
-   npm run build:vendor
+   npm run build:storybook
    ```
 
-3. Review `package.json`, `package-lock.json`, `assets/vendor/oj-designsystem/` and the provenance manifest together. Update this document's version and artifact information.
+   This runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then `npm run build:vendor` and `node tools/build/build-storybook.js`. `--no-save` preserves the `"*"` declarations and leaves the root lockfile untouched. It refreshes an older installation even when a lockfile exists; a plain `npm install` may reuse the locked versions.
+
+3. Review `assets/vendor/oj-designsystem/` and its provenance manifest. The Storybook source follows the installed design-system version automatically, and the cache follows the installed toolchain versions; no source pin or version-specific documentation edit is needed. `npm run test:designsystem` checks the version resolution and offline cache behavior with isolated fixtures.
 4. Capture a production reference outside the repository input and `_site/`. Use the same environment for reference and result:
 
    ```sh

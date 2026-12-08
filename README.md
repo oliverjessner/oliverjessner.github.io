@@ -14,8 +14,10 @@ Das Daten-Update `npm run update` verwendet für die Projekt-Releases die Fetcha
 ## Installation
 
 ```bash
-npm ci
+npm install --include=dev
 ```
+
+Storybook, HTML/Vite-Framework, Accessibility-Addon und Vite sind lokale `devDependencies` und werden auch für den Website-Build benötigt.
 
 ## Development
 
@@ -33,7 +35,7 @@ npm run build
 
 Der Build leert `_site/` und führt diese Schritte aus:
 
-1. Der vollständige, exakt gepinnte `oj-designsystem`-Paketinhalt wird nach `assets/vendor/oj-designsystem/` abgeglichen; Eleventy rendert anschließend Seiten, Posts, Kategorien, Pagination, Feed und Sitemaps.
+1. Der vollständige installierte `oj-designsystem`-Paketinhalt wird nach `assets/vendor/oj-designsystem/` abgeglichen. Die passende Storybook-Quelle wird automatisch über die installierte Paketversion ermittelt und gebaut; Eleventy rendert anschließend Seiten, Posts, Kategorien, Pagination, Feed und Sitemaps.
 2. `tools/build/build-css.js` assembliert die zwei Liquid-CSS-Entrypoints `main.css` und `side-projects-legacy.css`; lokale Font-Definitionen werden unverändert ausgeliefert.
 3. Sharp erzeugt responsive Bildvarianten; das HTML erhält Lade- und LCP-Attribute.
 4. PurgeCSS entfernt nicht verwendete Produktionsregeln.
@@ -44,6 +46,7 @@ Zusätzliche Kommandos:
 
 ```bash
 npm run build:vendor
+npm run build:storybook
 npm run purge
 npm run qa
 npm test
@@ -68,7 +71,15 @@ Der Befehl aktualisiert nacheinander Golem, IGN, YouTube-Videos, Shorts und Proj
 
 ## Designsystem
 
-Die gemeinsamen UI-Komponenten, Typografie, lokalen Fonts und Icons stammen aus dem veröffentlichten Paket `oj-designsystem`, exakt Version `0.2.0`. Vor jedem Eleventy-Build und Watch-Rebuild wird die vollständige Distribution einschließlich Lizenzen abgeglichen. Unveränderte Assets werden nicht erneut geschrieben. Der Website-Build benötigt dafür keinen neuen Bundler.
+Die gemeinsamen UI-Komponenten, Typografie, lokalen Fonts und Icons stammen aus dem veröffentlichten Paket `oj-designsystem`. Die Dependency steht in `package.json` auf `"*"`; die installierte Paketversion bestimmt die Website-Assets und die passenden Storybook-Beispiele. Storybook, `@storybook/html-vite`, `@storybook/addon-a11y` und Vite stehen ebenfalls auf `"*"` in den lokalen `devDependencies`. Vor jedem Eleventy-Build und Watch-Rebuild wird die vollständige Distribution einschließlich Lizenzen abgeglichen. Unveränderte Assets werden nicht erneut geschrieben.
+
+Die neuesten über `"*"` verfügbaren Designsystem- und Storybook-Pakete installieren und danach integrieren:
+
+```bash
+npm run build:storybook
+```
+
+Der Befehl aktualisiert Designsystem, Storybook, Framework, Addon und Vite auch bei einem vorhandenen Lockfile oder einer älteren Installation. Anschließend synchronisiert er die Assets und baut die passenden Beispiele mit der lokalen Storybook-Installation. `--no-save` erhält `"*"` in `package.json` und lässt das Root-Lockfile unverändert. Normale Builds und Watch-Rebuilds verwenden den installierten Stand und können ein bereits gebautes Storybook ohne Netzwerkzugriff wiederverwenden. Der explizite Aufruf von `build:storybook` prüft dagegen zuerst npm auf Aktualisierungen. Quell-Commit und Archiv-Prüfsumme werden automatisch ermittelt; Änderungen an den installierten Storybook-Paketen machen den Cache ungültig.
 
 Herkunft, öffentliche APIs, Node-Anforderungen und der Update-Ablauf stehen in [tools/docs/oj-designsystem.md](tools/docs/oj-designsystem.md).
 

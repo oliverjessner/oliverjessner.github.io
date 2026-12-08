@@ -35,24 +35,40 @@ async function writeIfChanged(filename, bytes) {
   return true;
 }
 
-/** Synchronize the installed, locked package before Eleventy's asset copy. */
+async function optionalJson(filename) {
+  try {
+    return JSON.parse(await fs.readFile(filename, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+/** Synchronize the installed package before Eleventy's asset copy. */
 export async function syncDesignSystemAssets({ quiet = false } = {}) {
   let packagePath;
   try {
     packagePath = fileURLToPath(import.meta.resolve("oj-designsystem/package.json"));
   } catch {
-    throw new Error("oj-designsystem is not installed. Run npm ci before building the website.");
+    throw new Error("oj-designsystem is not installed. Run npm install before building the website.");
   }
   const packageRoot = path.dirname(packagePath);
   const packageMetadata = JSON.parse(await fs.readFile(packagePath, "utf8"));
-  const websitePackage = JSON.parse(await fs.readFile(path.join(projectRoot, "package.json"), "utf8"));
-  const lock = JSON.parse(await fs.readFile(path.join(projectRoot, "package-lock.json"), "utf8"));
-  const lockedPackage = lock.packages?.["node_modules/oj-designsystem"];
   if (packageMetadata.name !== "oj-designsystem" ||
-      websitePackage.dependencies?.["oj-designsystem"] !== packageMetadata.version ||
-      lockedPackage?.version !== packageMetadata.version || !lockedPackage.integrity) {
-    throw new Error("oj-designsystem must use the same exact version in package.json, package-lock.json and node_modules. Run npm ci.");
+      typeof packageMetadata.version !== "string" || !packageMetadata.version) {
+    throw new Error("Invalid installed oj-designsystem package. Run npm install before building the website.");
   }
+  // The installed package is authoritative. Locks only supply provenance when
+  // their entry describes that version, and are optional for wildcard installs.
+  const locks = await Promise.all([
+    optionalJson(path.join(projectRoot, "node_modules", ".package-lock.json")),
+    optionalJson(path.join(projectRoot, "package-lock.json")),
+  ]);
+  const provenance = locks.map(lock => lock?.packages?.["node_modules/oj-designsystem"])
+    .filter(entry => entry?.version === packageMetadata.version);
+  const firstString = values => values.find(value => typeof value === "string" && value.length > 0);
+  const artifact = firstString([...provenance.map(entry => entry.resolved), packageMetadata._resolved]);
+  const integrity = firstString([...provenance.map(entry => entry.integrity), packageMetadata._integrity]);
 
   const distribution = path.join(packageRoot, "dist");
   const sourceFiles = await filesBelow(distribution);
@@ -78,9 +94,9 @@ export async function syncDesignSystemAssets({ quiet = false } = {}) {
   const manifest = {
     name: packageMetadata.name,
     version: packageMetadata.version,
-    repository: packageMetadata.repository.url,
-    artifact: lockedPackage.resolved,
-    integrity: lockedPackage.integrity,
+    repository: typeof packageMetadata.repository === "string" ? packageMetadata.repository : packageMetadata.repository?.url,
+    ...(artifact ? { artifact } : {}),
+    ...(integrity ? { integrity } : {}),
     files: Object.fromEntries([...contents].map(([filename, bytes]) => [filename.split(path.sep).join("/"), createHash("sha256").update(bytes).digest("hex")])),
   };
   contents.set("distribution.json", Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`));

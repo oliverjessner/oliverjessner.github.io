@@ -1,3 +1,5 @@
-import source from "../../tools/build/storybook-source.json" with { type: "json" };
+import { readInstalledDesignSystem } from "../../tools/build/build-storybook.js";
 
-export default source;
+export default async function () {
+  return readInstalledDesignSystem();
+}
