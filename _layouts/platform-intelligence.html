@@ -181,11 +181,13 @@ class="strategic-advisor-partners" %}
             site.data['platform-intelligence'].data_analysis.size | modulo: 2 %} {% for case_study in
             site.data['platform-intelligence'].data_analysis %} {% assign case_medium = case_study.medium | default: ''
             | strip %} {% assign case_goal = case_study.goal | default: '' | strip %} {% assign related_article = false
-            %} {% assign case_article_url = '' %} {% assign case_article_external = false %} {% if
+            %} {% assign case_article_url = '' %} {% assign case_article_external = false %}
+            {% assign case_article_id = case_study.id | append: '' | strip %} {% if
             case_study.article_slug %} {% for article in site.posts %} {% if article.slug == case_study.article_slug %}
             {% assign related_article = article %} {% assign case_article_url = article.url | relative_url %} {% break
-            %} {% endif %} {% endfor %} {% endif %} {% if related_article == false and case_medium == 'golem' %} {% for
-            article in site.data.publications.golem %} {% if article.title contains case_study.title %} {% assign
+            %} {% endif %} {% endfor %} {% endif %} {% if related_article == false and case_medium == 'golem' and case_article_id != '' %} {% for
+            article in site.data.publications.golem %} {% assign publication_article_id = article.id | append: '' | strip %}
+            {% if publication_article_id == case_article_id %} {% assign
             related_article = article %} {% assign case_article_url = article.link %} {% assign case_article_external =
             true %} {% break %} {% endif %} {% endfor %} {% endif %} {% assign case_thumbnail = case_study.thumbnail |
             default: '' | strip %} {% if case_thumbnail.size == 0 and related_article %} {% assign case_thumbnail =

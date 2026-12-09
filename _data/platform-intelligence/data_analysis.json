@@ -2,8 +2,8 @@
     {
         "id": "55",
         "medium": "golem",
-        "title": "KI-Labels im Realitätstest: Was Social Media mit Metadaten macht",
-        "article_slug": "ki-labels-im-realitaetstest-was-social-media-mit-metadaten-macht",
+        "title": "Warum wir uns auf KI-Labels nicht verlassen können",
+        "article_slug": "warum-wir-uns-auf-ki-labels-nicht-verlassen-koennen",
         "not_published_yet": false,
         "data_amount": [
             "13 getestete Social-Media-Plattformen",
@@ -124,7 +124,7 @@
         ]
     },
     {
-        "id": 39,
+        "id": 49,
         "medium": "golem",
         "title": "Wie Rhetorik aus dem Weißen Haus Börsenkurse beeinflusst",
         "not_published_yet": false,
@@ -149,7 +149,7 @@
         "topics": ["stock-market", "politics", "market-reactions"]
     },
     {
-        "id": 49,
+        "id": 39,
         "medium": "golem",
         "title": "Wie ich erfolglos versuchte, für KI-Agenten zu arbeiten",
         "not_published_yet": false,
