@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "id": "steam-article", "case_id": "54", "type": "article", "format": "Case Study", "visibility": "all",
+      "title": "KI-Spiele auf Steam", "topic": "Generative KI", "source": "Steam", "method": "manual-validation",
+      "body": "2.803 analysierte Steam-Spiele",
+      "image": "local-ai.svg", "x": 23, "y": 45, "width": 244, "rotation": -5, "tone": "lavender"
+    },
+    {
+      "id": "tiktok-data", "case_id": "51", "type": "social", "format": "Datengrundlage", "visibility": "all",
+      "title": "KI-Propaganda auf TikTok", "topic": "Generative KI", "source": "TikTok", "method": "transcription",
+      "body": "357 KI-generierte Videos",
+      "name": "TikTok", "handle": "21 Pro-AfD-Supporter-Accounts", "initials": "T",
+      "x": 46, "y": 25, "width": 224, "rotation": 4, "tone": "lilac"
+    },
+    {
+      "id": "markets-video", "case_id": "49", "type": "video", "format": "Videoanalyse", "visibility": "all",
+      "title": "Rhetorik und Börsenkurse", "topic": "Politik", "source": "YouTube", "method": "transcription",
+      "media_label": "400 Videos", "image": "local-ai.svg",
+      "x": 46, "y": 70, "width": 244, "rotation": -3, "tone": "lavender"
+    },
+    {
+      "id": "pdf-question", "case_id": "53", "type": "comment", "format": "Recherchefrage", "visibility": "all",
+      "title": "Was bleibt unter dem schwarzen Balken?", "topic": "Datenschutz", "source": "fragdenstaat.de", "method": "manual-validation",
+      "body": "Visuell geschwärzt. Technisch noch lesbar?",
+      "name": "PDF-Analyse", "initials": "PDF",
+      "x": 18, "y": 80, "width": 218, "rotation": 3, "tone": "paper"
+    },
+    {
+      "id": "whatsapp-image", "case_slug": "100-oeffentliche-whatsapp-kanaele-analysiert-was-sie-ueber-selbstdarstellung-und-konsum-zeigen", "type": "image", "format": "Bildanalyse", "visibility": "wide",
+      "title": "Öffentliche WhatsApp-Kanäle", "topic": "Social Media", "source": "WhatsApp", "method": "manual-validation",
+      "body": "100 Kanäle · 5.727 Inhalte",
+      "image": "local-ai.svg",
+      "x": 9, "y": 30, "width": 166, "rotation": -9, "tone": "paper"
+    },
+    {
+      "id": "labels-article", "case_id": "55", "type": "article", "format": "Plattformtest", "visibility": "medium",
+      "title": "Wie verlässlich sind KI-Labels?", "topic": "Generative KI", "source": "Social Media", "method": "platform-testing",
+      "body": "13 getestete Social-Media-Plattformen",
+      "image": "ai-label.svg", "x": 75, "y": 46, "width": 240, "rotation": 5, "tone": "lavender"
+    },
+    {
+      "id": "agents-data", "case_id": "39", "type": "social", "format": "Selbstversuch", "visibility": "medium",
+      "title": "Für KI-Agenten arbeiten", "topic": "Generative KI", "source": "Rent a Human", "method": "platform-testing",
+      "body": "49 Medienberichte und eigener Plattform-Selbstversuch",
+      "name": "Rent a Human", "handle": "30–40 Stunden im Selbstversuch", "initials": "R",
+      "x": 89, "y": 74, "width": 218, "rotation": -4, "tone": "lilac"
+    },
+    {
+      "id": "labels-image", "case_id": "55", "type": "image", "format": "Bildanalyse", "visibility": "wide",
+      "title": "Mit und ohne AI-Metadaten", "topic": "Generative KI", "source": "Social Media", "method": "image-analysis",
+      "image": "ai-label.svg",
+      "x": 91, "y": 25, "width": 174, "rotation": 8, "tone": "paper"
+    },
+    {
+      "id": "steam-question", "case_id": "54", "type": "comment", "format": "Recherchefrage", "visibility": "wide",
+      "title": "Wofür wird generative KI eingesetzt?", "topic": "Generative KI", "source": "Steam", "method": "content-analysis",
+      "body": "Unterschiede zwischen Genres und Einsatzbereichen.",
+      "name": "Steam-Analyse", "initials": "S",
+      "x": 67, "y": 80, "width": 218, "rotation": -2, "tone": "paper"
+    },
+    {
+      "id": "tiktok-video", "case_id": "51", "type": "video", "format": "Videoanalyse", "visibility": "wide",
+      "title": "Narrative und Gegnerbilder", "topic": "Generative KI", "source": "TikTok", "method": "transcription",
+      "media_label": "426 Narrative", "image": "ai-label.svg",
+      "x": 65, "y": 23, "width": 184, "rotation": -5, "tone": "lilac"
+    }
+  ],
+  "relations": [
+    { "from": "steam-article", "to": "tiktok-data", "anchor": "topic", "label": "Gemeinsames Thema: Generative KI" },
+    { "from": "steam-article", "to": "steam-question", "anchor": "source", "label": "Gemeinsame Quelle: Steam" },
+    { "from": "steam-article", "to": "pdf-question", "anchor": "method", "label": "Gemeinsame Methode: manuelle Validierung" },
+    { "from": "tiktok-data", "to": "markets-video", "anchor": "method", "label": "Gemeinsame Methode: Transkription" },
+    { "from": "pdf-question", "to": "whatsapp-image", "anchor": "method", "label": "Gemeinsame Methode: manuelle Validierung" },
+    { "from": "labels-article", "to": "agents-data", "anchor": "method", "label": "Gemeinsame Methode: Plattformtests" },
+    { "from": "labels-article", "to": "labels-image", "anchor": "source", "label": "Gemeinsame Quelle: Social-Media-Plattformen" },
+    { "from": "labels-article", "to": "steam-article", "anchor": "topic", "label": "Gemeinsames Thema: Generative KI" },
+    { "from": "tiktok-data", "to": "tiktok-video", "anchor": "source", "label": "Gemeinsame Quelle: TikTok" }
+  ]
+}

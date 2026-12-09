@@ -1,0 +1,49 @@
+{% assign network = site.data['platform-intelligence'].hero_network %}
+<figure class="content-network" data-content-network aria-label="Interaktives Netzwerk meiner Case Studies">
+    <div class="content-network__label"><span class="content-network__dot" aria-hidden="true"></span>Aus meinen Case Studies</div>
+    <div class="content-network__stage" data-network-stage>
+        <svg class="content-network__lines" data-network-lines aria-hidden="true" focusable="false"></svg>
+        <ul class="content-network__cards" role="list" aria-label="Inhalte auswählen">
+            {% for card in network.cards %}
+            <li class="network-card" data-network-card="{{ card.id }}" data-network-type="{{ card.type }}" data-network-visibility="{{ card.visibility }}" data-network-tone="{{ card.tone }}"
+                style="--card-x: {{ card.x }}%; --card-y: {{ card.y }}%; --card-width: {{ card.width }}px; --card-rotation: {{ card.rotation }}deg;">
+                <button class="network-card__surface" type="button" aria-pressed="false"
+                    aria-label="{{ card.format | escape }}: {{ card.title | escape }}" aria-describedby="network-explanation">
+                    <span class="network-card__format">{{ card.format }}</span>
+                    {% if card.type == 'social' or card.type == 'comment' %}
+                    <span class="network-card__person">
+                        <span class="network-card__avatar" aria-hidden="true">{{ card.initials }}</span>
+                        <span><span class="network-card__name">{{ card.name }}</span>{% if card.handle %}<span class="network-card__handle">{{ card.handle }}</span>{% endif %}</span>
+                    </span>
+                    {% endif %}
+                    {% if card.image %}
+                    <span class="network-card__media network-card__media--{{ card.type }}">
+                        <img src="{{ '/assets/images/platform_intelligence/network/' | append: card.image | relative_url }}" alt="" width="320" height="160" decoding="async" />
+                        {% if card.type == 'video' %}
+                        <span class="network-card__play" aria-hidden="true">▶</span>
+                        <span class="network-card__media-label">{{ card.media_label }}</span>
+                        {% endif %}
+                    </span>
+                    {% endif %}
+                    <span class="network-card__topic network-anchor" data-network-anchor="topic">{{ card.topic }}</span>
+                    <span class="network-card__title">{{ card.title }}</span>
+                    {% if card.body %}<span class="network-card__text">{{ card.body }}</span>{% endif %}
+                    <span class="network-card__meta">
+                        <span class="network-card__source network-anchor" data-network-anchor="source">{{ card.source }}</span>
+                        <span class="network-card__method network-anchor" data-network-anchor="method">{{ card.method }}</span>
+                    </span>
+                    {% if card.type == 'social' or card.type == 'image' %}
+                    <span class="network-card__reactions" aria-hidden="true"><span>♡</span><span>↗</span><span>↩</span></span>
+                    {% endif %}
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <figcaption class="content-network__caption">
+        <p class="content-network__explanation" id="network-explanation" data-network-explanation role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="content-network__selection" data-network-selection>Antippen oder klicken: Auswahl fixieren.</p>
+    </figcaption>
+    <noscript><p class="oj-text">Die Karten zeigen Ausschnitte aus meinen Case Studies. Aktiviere JavaScript, um ihre Verbindungen auszuwählen.</p></noscript>
+    <script type="application/json" data-network-relations>{{ network.relations | jsonify }}</script>
+</figure>

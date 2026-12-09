@@ -3,6 +3,13 @@
 .platform-intelligence article[id] {
   scroll-margin-top: 2rem;
 }
+.strategic-advisor-partners .partner-logo-link {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.strategic-advisor-partners .partner-logo-link img {
+  max-inline-size: min(100%, 10rem);
+}
 .strategic-advisor-case-card {
   height: 100%;
 }

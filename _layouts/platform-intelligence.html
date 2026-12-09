@@ -86,14 +86,17 @@ site.social_default_image | absolute_url %}
     }
 </script>
 
-<section class="oj-hero strategic-advisor-hero" id="top" aria-labelledby="strategic-advisor-hero-title">
+<section class="oj-hero strategic-advisor-hero platform-network-hero" id="top" aria-labelledby="strategic-advisor-hero-title">
     <div class="oj-container">
-        <div class="oj-hero-grid">
-            <div class="oj-hero-copy">
+        {% include framework/blocks/components/platform-content-network.html %}
+        <div class="platform-network-hero__intro">
+            <div>
                 <p class="oj-kicker">Platform Intelligence · OSINT · Analytics</p>
                 <h1 class="oj-display" id="strategic-advisor-hero-title">
                     Ich mache sichtbar, was auf digitalen Plattformen tatsächlich passiert.
                 </h1>
+            </div>
+            <div class="oj-hero-copy">
                 <p class="oj-lead">
                     Ich untersuche Plattformen, Märkte und digitale Ökosysteme mit OSINT und eigenen Datenerhebungen.
                     Dafür kombiniere ich öffentlich zugängliche Quellen, Scraping, APIs, Datenanalyse und manuelle
@@ -104,19 +107,10 @@ site.social_default_image | absolute_url %}
                     anfragen" button_href=page.cta_url %}
                 </div>
             </div>
-            <div class="oj-hero-media">
-                <img
-                    src="{{ '/assets/images/platform_intelligence/header.webp' | relative_url }}"
-                    alt="Visualisierung eines vernetzten Plattform-Ökosystems mit Reichweiten-, Engagement- und Sentiment-Signalen"
-                    width="1000"
-                    height="1309"
-                    fetchpriority="high"
-                    decoding="async"
-                />
-            </div>
         </div>
     </div>
 </section>
+<script type="module" src="{{ '/assets/js/content-network.js' | relative_url }}"></script>
 
 {% include framework/blocks/sections/research-metrics.html %}
 
