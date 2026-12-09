@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { Liquid } from 'liquidjs';
 import { parseDocument, DomUtils } from 'htmlparser2';
 import sharp from 'sharp';
-import { configureCompatibility, minifyHtml } from '../../plugins/eleventy-compat.js';
+import { configureCompatibility, minifyHtml } from '../plugins/eleventy-compat.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const liquid = new Liquid({ jsTruthy: true });

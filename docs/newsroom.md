@@ -6,11 +6,11 @@ Diese Dokumentation beschreibt die Blogübersicht `/blog/`, Kategoriearchive unt
 
 | Bereich | Dateien |
 |---|---|
-| Gemeinsames Artikelmodell, Aufmacher und Herausgeberdaten | `plugins/blog-newsroom.js` |
+| Gemeinsames Artikelmodell, Aufmacher und Herausgeberdaten | `scripts/plugins/blog-newsroom.js` |
 | Blogkonfiguration und Pagination | `_data/blog/newsroom.json`, `blog/blog.11tydata.js`, `blog/index.html` |
-| Kategorie-Metadaten und Archiverzeugung | `_data/blog/categories.json`, `plugins/category-newsroom.js`, `generated/categories.11ty.js` |
+| Kategorie-Metadaten und Archiverzeugung | `_data/blog/categories.json`, `scripts/plugins/category-newsroom.js`, `scripts/generated/categories.11ty.js` |
 | Blog- und Kategorieansichten | `_layouts/blog.html`, `_layouts/category.html`, `_includes/blog/`, `_includes/category/` |
-| Externe Veröffentlichungen | `_data/publications/`, `plugins/publications-page.js`, `pages/publications.md`, `_data/eleventyComputed.js` |
+| Externe Veröffentlichungen | `_data/publications/`, `scripts/plugins/publications-page.js`, `pages/publications.md`, `_data/eleventyComputed.js` |
 | Veröffentlichungsansicht und Filter | `_layouts/publications.html`, `_includes/publications/`, `_includes/framework/blocks/components/publication-list.html`, `assets/js/publications-filter.js` |
 | Gemeinsame Gestaltung und Ergänzungen | `assets/css/_native/theme/components/newsroom.css`, `assets/css/_native/theme/pages/page-category.css`, `assets/css/_native/framework/selfmade/publications.css` |
 | Suche, Menü und Bilder | `assets/js/pagefind-search.js`, `assets/js/hamburger.js`, `scripts/responsive-images.js`, `_includes/blog/featured-story.html`, `_includes/blog/story-row.html` |
@@ -58,7 +58,7 @@ Metadaten wie Anzeigename, Beschreibung, SEO-Titel, Bilder, `video_collection` u
 
 ## Externe Veröffentlichungen
 
-Die Artikel-JSON-Dateien unter `_data/publications/` sind die Inhaltsquelle. `plugins/publications-page.js` normalisiert die Präsentation, sortiert global nach Datum, dedupliziert Artikelziele und berechnet Artikel-/Medienanzahlen. Die ursprünglichen externen URLs bleiben erhalten. Nicht veröffentlichte Einträge und ungültige URLs werden ausgeschlossen; fehlende oder ungültige Daten werden nicht erfunden.
+Die Artikel-JSON-Dateien unter `_data/publications/` sind die Inhaltsquelle. `scripts/plugins/publications-page.js` normalisiert die Präsentation, sortiert global nach Datum, dedupliziert Artikelziele und berechnet Artikel-/Medienanzahlen. Die ursprünglichen externen URLs bleiben erhalten. Nicht veröffentlichte Einträge und ungültige URLs werden ausgeschlossen; fehlende oder ungültige Daten werden nicht erfunden.
 
 Seitenspezifische Ausschlüsse stehen im Frontmatter von `pages/publications.md`:
 
@@ -89,9 +89,9 @@ Nachrichten, Links, RSS und Pagination bleiben ohne JavaScript verfügbar. Die L
 
 | Bereich | Modell-/Template-Test | Gebaute Ausgabe | Browserprüfung |
 |---|---|---|---|
-| Blog | `scripts/tests/blog-newsroom-test.mjs` | `tools/qa/validate-blog-newsroom.js` | `scripts/tests/browser/blog-newsroom.spec.mjs` |
-| Kategorien | `scripts/tests/category-newsroom-test.mjs` | `tools/qa/validate-category-newsroom.js` | `scripts/tests/browser/category-newsroom.spec.mjs` |
-| Veröffentlichungen | `scripts/tests/publications-page-test.mjs` | `tools/qa/validate-publications-page.js` | `scripts/tests/browser/publications.spec.mjs` |
+| Blog | `scripts/tests/blog-newsroom-test.mjs` | `scripts/qa/validate-blog-newsroom.js` | `scripts/tests/browser/blog-newsroom.spec.mjs` |
+| Kategorien | `scripts/tests/category-newsroom-test.mjs` | `scripts/qa/validate-category-newsroom.js` | `scripts/tests/browser/category-newsroom.spec.mjs` |
+| Veröffentlichungen | `scripts/tests/publications-page-test.mjs` | `scripts/qa/validate-publications-page.js` | `scripts/tests/browser/publications.spec.mjs` |
 
 Die Prüfungen decken unter anderem vollständige Archive, eindeutige Einträge, Pagination, Metadaten, strukturierte Daten, reale Suchergebnisse, Filterzustände, Nutzung ohne JavaScript und axe-Regeln ab. Installation und allgemeine Build-Voraussetzungen stehen in der [README](../README.md).
 
@@ -103,7 +103,7 @@ npm run build
 npm run test:browser -- scripts/tests/browser/blog-newsroom.spec.mjs scripts/tests/browser/category-newsroom.spec.mjs scripts/tests/browser/publications.spec.mjs
 ```
 
-`npm run build` enthält die QA. `npm run qa` prüft eine bereits erzeugte Ausgabe erneut. Die Browserprüfungen starten über `playwright.config.mjs` den lokalen Server `tools/qa/serve-built-site.js` auf `127.0.0.1:4192`; sie bauen die Website nicht selbst. Standard ist `_site/`, alternativ liest der Server `SITE_QA_DIRECTORY`. Drittanbieter-Anfragen werden in den Tests blockiert. Aktuelle Browserartefakte entstehen unter dem ignorierten `test-results/`.
+`npm run build` enthält die QA. `npm run qa` prüft eine bereits erzeugte Ausgabe erneut. Die Browserprüfungen starten über `playwright.config.mjs` den lokalen Server `scripts/qa/serve-built-site.js` auf `127.0.0.1:4192`; sie bauen die Website nicht selbst. Standard ist `_site/`, alternativ liest der Server `SITE_QA_DIRECTORY`. Drittanbieter-Anfragen werden in den Tests blockiert. Aktuelle Browserartefakte entstehen unter dem ignorierten `test-results/`.
 
 ### Manuelle Prüfung
 

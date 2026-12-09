@@ -19,7 +19,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'node tools/qa/serve-built-site.js',
+    command: 'node scripts/qa/serve-built-site.js',
     url: 'http://127.0.0.1:4192/blog/',
     reuseExistingServer: false,
     timeout: 15_000,

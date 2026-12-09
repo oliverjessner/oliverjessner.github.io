@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Liquid } from 'liquidjs';
 import { Parser } from 'htmlparser2';
-import { configureCompatibility } from '../../plugins/eleventy-compat.js';
+import { configureCompatibility } from '../plugins/eleventy-compat.js';
 
 const liquid = new Liquid({ jsTruthy: true });
 configureCompatibility({

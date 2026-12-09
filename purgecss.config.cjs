@@ -6,7 +6,7 @@ module.exports = {
         'collections/_posts/**/*.{md,html}',
         'pages/**/*.{md,html}',
         'blog/**/*.{md,html}',
-        'generated/**/*.11ty.js',
+        'scripts/generated/**/*.11ty.js',
         '_data/**/*.{yml,yaml,json}',
         'assets/js/**/*.js',
     ],

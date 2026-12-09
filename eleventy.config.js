@@ -2,15 +2,20 @@ import yaml from "js-yaml";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
-import { syncDesignSystemAssets } from "./tools/build/sync-designsystem.js";
-import { buildDesignSystemStorybook, storybookDirectory } from "./tools/build/build-storybook.js";
+import { syncDesignSystemAssets } from "./scripts/build/sync-designsystem.js";
+import { buildDesignSystemStorybook, storybookDirectory } from "./scripts/build/build-storybook.js";
 import mechanicalKeyboard from "./assets/js/mechanicalKeyboard.js";
 import designsystem from "./assets/js/designsystem.js";
 import searchDocuments from "./assets/js/searchDocuments.js";
+import CategoryPages from "./scripts/generated/categories.11ty.js";
+import GiftGuideRedirects from "./scripts/generated/gift-guide-redirects.11ty.js";
+import NewsSitemap from "./scripts/generated/news-sitemap.11ty.js";
+import NewsSitemapShards from "./scripts/generated/news-sitemap-shards.11ty.js";
+import SearchDocuments from "./scripts/generated/search-documents.11ty.js";
 import {
   configureCompatibility,
   minifyHtml,
-} from "./plugins/eleventy-compat.js";
+} from "./scripts/plugins/eleventy-compat.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", async () => {
@@ -26,6 +31,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("mechanicalKeyboard", mechanicalKeyboard);
   eleventyConfig.addGlobalData("designsystem", designsystem);
   eleventyConfig.addGlobalData("searchDocuments", searchDocuments);
+
+  // Exclude helpers from template discovery without suppressing their watch
+  // dependencies. Virtual paths stay stable for the sitemap's collection lookup.
+  eleventyConfig.ignores.add("scripts/**");
+  eleventyConfig.addTemplate("generated/categories.11ty.js", CategoryPages);
+  eleventyConfig.addTemplate("generated/gift-guide-redirects.11ty.js", GiftGuideRedirects);
+  eleventyConfig.addTemplate("generated/news-sitemap.11ty.js", NewsSitemap);
+  eleventyConfig.addTemplate("generated/news-sitemap-shards.11ty.js", NewsSitemapShards);
+  eleventyConfig.addTemplate("generated/search-documents.11ty.js", SearchDocuments);
 
   // Ruby's YAML parser keeps the last value for duplicate keys. Preserve that
   // behavior for the small amount of legacy front matter that relies on it.
@@ -84,7 +98,7 @@ export default function (eleventyConfig) {
         "assets/images/gen/blog/codesphere_community/header_thumbnail.webp",
     });
   }
-  // generated/gift-guide-redirects.11ty.js combines the handwritten rules with
+  // The GiftGuideRedirects template combines the handwritten rules with
   // permanent redirects derived from gift-guide frontmatter.
   eleventyConfig.addPassthroughCopy("ads.txt");
   eleventyConfig.addPassthroughCopy("llms.txt");
@@ -99,7 +113,7 @@ export default function (eleventyConfig) {
   // during `npm run dev`, including after watch rebuilds.
   eleventyConfig.on("eleventy.after", ({ runMode }) => {
     if (runMode !== "serve") return;
-    for (const script of ["tools/build/build-css.js", "scripts/pagefind-qa.js"]) {
+    for (const script of ["scripts/build/build-css.js", "scripts/pagefind-qa.js"]) {
       const result = spawnSync(process.execPath, [script], { cwd: process.cwd(), stdio: "inherit" });
       if (result.status !== 0) throw new Error(`Development post-processing failed: ${script}`);
     }

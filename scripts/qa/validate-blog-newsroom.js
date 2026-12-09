@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseDocument, DomUtils } from 'htmlparser2';
 import yaml from 'js-yaml';
-import { postUrl } from '../../plugins/blog-newsroom.js';
+import { postUrl } from '../plugins/blog-newsroom.js';
 
 const root = '_site/blog';
 const pages = [path.join(root, 'index.html'), ...fs.readdirSync(path.join(root, 'page'), { withFileTypes: true })

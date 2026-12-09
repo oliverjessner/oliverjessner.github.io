@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import yaml from 'js-yaml';
-import { buildPublicationsPage } from '../../plugins/publications-page.js';
+import { buildPublicationsPage } from '../plugins/publications-page.js';
 
 const frontmatter = file => yaml.load(fs.readFileSync(file, 'utf8').match(/^---\s*\n([\s\S]*?)\n---/)[1]);
 const publications = Object.fromEntries(fs.readdirSync('_data/publications').filter(file => file.endsWith('.json')).map(file => [

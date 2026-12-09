@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Liquid } from 'liquidjs';
 import { parseDocument, DomUtils } from 'htmlparser2';
-import { configureCompatibility } from '../../plugins/eleventy-compat.js';
-import { buildCategoryArchives, buildCategoryNewsroom, categoryPath } from '../../plugins/category-newsroom.js';
-import CategoryPages from '../../generated/categories.11ty.js';
+import { configureCompatibility } from '../plugins/eleventy-compat.js';
+import { buildCategoryArchives, buildCategoryNewsroom, categoryPath } from '../plugins/category-newsroom.js';
+import CategoryPages from '../generated/categories.11ty.js';
 import siteComputed from '../../_data/eleventyComputed.js';
 
 const article = {
@@ -50,7 +50,7 @@ const pages = [
 ];
 const firstArchive = archives[0];
 const firstNewsroom = buildCategoryNewsroom({ ...categoryData, categoryArchive: firstArchive });
-// generated/categories.11ty.js does not enable addAllPagesToCollections.
+// The registered virtual categories template does not enable addAllPagesToCollections.
 // Eleventy therefore exposes only the first category through collections.all,
 // with all archives retained on that record's pagination.pages (size: 1).
 assert.notEqual(generatedCategoryData.pagination.addAllPagesToCollections, true);

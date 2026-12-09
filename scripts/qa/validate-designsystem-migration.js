@@ -7,7 +7,7 @@ import { compareArticleCode } from "./article-code-parity.js";
 const referenceRoot = process.argv[2] && path.resolve(process.argv[2]);
 const candidateRoot = path.resolve(process.argv[3] || "_site");
 if (!referenceRoot || !fs.existsSync(referenceRoot) || !fs.existsSync(candidateRoot)) {
-  console.error("Usage: node tools/qa/validate-designsystem-migration.js <reference-build> [candidate-build]");
+  console.error("Usage: node scripts/qa/validate-designsystem-migration.js <reference-build> [candidate-build]");
   process.exit(2);
 }
 const failures = [];

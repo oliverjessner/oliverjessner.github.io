@@ -1,4 +1,4 @@
-import { archivePosts, buildNewsroom, chronologicalPosts, presentPost } from '../plugins/blog-newsroom.js';
+import { archivePosts, buildNewsroom, chronologicalPosts, presentPost } from '../scripts/plugins/blog-newsroom.js';
 
 export default {
   pagination: {

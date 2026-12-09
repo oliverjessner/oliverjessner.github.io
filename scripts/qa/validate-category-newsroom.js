@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { parseDocument, DomUtils } from 'htmlparser2';
-import { postUrl } from '../../plugins/blog-newsroom.js';
+import { postUrl } from '../plugins/blog-newsroom.js';
 
 const settings = JSON.parse(fs.readFileSync('_data/blog/categories.json', 'utf8')).categories;
 const slug = value => String(value).toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, '');

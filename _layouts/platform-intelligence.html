@@ -191,7 +191,10 @@ class="strategic-advisor-partners" %}
             related_article = article %} {% assign case_article_url = article.link %} {% assign case_article_external =
             true %} {% break %} {% endif %} {% endfor %} {% endif %} {% assign case_thumbnail = case_study.thumbnail |
             default: '' | strip %} {% if case_thumbnail.size == 0 and related_article %} {% assign case_thumbnail =
-            related_article.thumbnail | default: related_article.image | default: '' | strip %} {% endif %} {% assign
+            related_article.thumbnail | default: related_article.image | default: '' | strip %} {% endif %}
+            {% if forloop.first and related_article %}
+            {% assign case_thumbnail = related_article.image | default: case_thumbnail | strip %}
+            {% endif %} {% assign
             case_column_class = 'site-col-12 site-col-lg-6 site-mb-4' %} {% assign case_card_class = 'strategic-advisor-case-card' %}
             {% if featured_case_count == 1 and forloop.first %} {% assign case_column_class = 'site-col-12 site-mb-4' %} {% assign
             case_card_class = 'strategic-advisor-case-card strategic-advisor-case-card--featured' %} {% endif %} {% if

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import markdownIt from 'markdown-it';
 import slugify from '@sindresorhus/slugify';
 import { Liquid } from 'liquidjs';
-import { configureEditorialMarkdown, articleSeoHtml } from '../../plugins/eleventy-compat.js';
+import { configureEditorialMarkdown, articleSeoHtml } from '../plugins/eleventy-compat.js';
 
 const markdown = markdownIt({ html: true });
 configureEditorialMarkdown(markdown);

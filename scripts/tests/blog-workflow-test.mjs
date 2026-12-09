@@ -490,10 +490,10 @@ test('PineFetch app bundles and an explicit binary work without a shell alias', 
                 : location === 'user-app'
                     ? path.join(f.home, 'Applications/PineFetch.app/Contents/MacOS/PineFetch')
                     : location === 'relative'
-                        ? path.join(f.root, 'tools', 'PineFetch')
+                        ? path.join(f.root, 'bin', 'PineFetch')
                         : path.join(f.home, 'custom', 'pinefetch-cli');
             if (location === 'explicit') f.env.PINEFETCH_BIN = binary;
-            if (location === 'relative') f.env.PINEFETCH_BIN = './tools/PineFetch';
+            if (location === 'relative') f.env.PINEFETCH_BIN = './bin/PineFetch';
             f.dependencies.hasCommand = command => ['git', 'codex', 'bulkpixel', binary].includes(command);
             const result = await runBlog({ mode: 'transcription' }, f.dependencies);
             assert.equal(result.complete, true);

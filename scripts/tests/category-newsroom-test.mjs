@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Liquid } from 'liquidjs';
 import { parseDocument, DomUtils } from 'htmlparser2';
-import { configureCompatibility } from '../../plugins/eleventy-compat.js';
-import { postUrl } from '../../plugins/blog-newsroom.js';
-import { buildCategoryArchives, buildCategoryNewsroom, categoryContent, categoryNames, categoryPath, categoryStructuredData } from '../../plugins/category-newsroom.js';
-import CategoryPages from '../../generated/categories.11ty.js';
+import { configureCompatibility } from '../plugins/eleventy-compat.js';
+import { postUrl } from '../plugins/blog-newsroom.js';
+import { buildCategoryArchives, buildCategoryNewsroom, categoryContent, categoryNames, categoryPath, categoryStructuredData } from '../plugins/category-newsroom.js';
+import CategoryPages from '../generated/categories.11ty.js';
 
 const posts = Array.from({ length: 57 }, (_, index) => ({
   inputPath: `./collections/_posts/story-${index}.md`, date: new Date(Date.UTC(2026, 9, 18) - index * 86400000),

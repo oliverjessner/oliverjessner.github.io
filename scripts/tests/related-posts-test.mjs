@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Liquid } from "liquidjs";
 import { parseDocument, DomUtils } from "htmlparser2";
-import { configureCompatibility, relatedPosts } from "../../plugins/eleventy-compat.js";
+import { configureCompatibility, relatedPosts } from "../plugins/eleventy-compat.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const article = (slug, categories, date = "2026-10-01", extra = {}) => ({ url: `/blog/${slug}/`, title: slug, categories, date, ...extra });

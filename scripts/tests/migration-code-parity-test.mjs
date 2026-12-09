@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseDocument } from "htmlparser2";
-import { compareArticleCode } from "../../tools/qa/article-code-parity.js";
+import { compareArticleCode } from "../qa/article-code-parity.js";
 
 const sourceFile = "collections/_posts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md";
 const filename = "blog/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los/index.html";

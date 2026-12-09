@@ -5,7 +5,7 @@ import {
   renderNewsIndex,
   renderNewsUrlset,
   selectNewsArticles,
-} from "../../plugins/news-sitemap.js";
+} from "../plugins/news-sitemap.js";
 
 const now = new Date("2026-09-09T13:00:00Z");
 const site = {

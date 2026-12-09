@@ -48,7 +48,7 @@ Publikationsdatum.
 
 ### Routing, Übersicht und Hosting
 
-`plugins/gift-guides.js` ist die gemeinsame URL-Quelle für Eleventy-Permalinks,
+`scripts/plugins/gift-guides.js` ist die gemeinsame URL-Quelle für Eleventy-Permalinks,
 öffentliche Post-Daten, Blog-/Kategorie-Vorschauen und Linkhub. Die vorhandenen
 Markdown-Dateien werden direkt unter ihrer Geschenke-URL ausgegeben; unter den
 alten Blog-Adressen wird keine zusätzliche HTML-Seite erzeugt.
@@ -58,7 +58,7 @@ alten Blog-Adressen wird keine zusätzliche HTML-Seite erzeugt.
 Content-Datei nötig. Unveröffentlichte Beiträge erscheinen weder in der Übersicht
 noch in den Weiterleitungen. Nicht vorhandene Listen erhalten keine Platzhalter.
 
-`generated/gift-guide-redirects.11ty.js` verbindet beim Build die vorhandene
+`scripts/generated/gift-guide-redirects.11ty.js` verbindet beim Build die vorhandene
 handgeschriebene `_redirects` mit direkten `301!`-Regeln aus den Content-Daten.
 Das Ergebnis liegt in `_site/_redirects`, das Netlify mit dem bestehenden
 Publish-Verzeichnis aus `netlify.toml` verwendet. Die Regeln decken auch

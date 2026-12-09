@@ -1,4 +1,4 @@
-import { giftGuideUrl } from '../../plugins/gift-guides.js';
+import { giftGuideUrl } from '../../scripts/plugins/gift-guides.js';
 
 export default {
   tags: ["posts"],

@@ -38,7 +38,7 @@ function htmlText(html) {
 }
 
 function usage() {
-  console.error("Usage: node tools/qa/compare-builds.js <jekyll-build> [eleventy-build]");
+  console.error("Usage: node scripts/qa/compare-builds.js <jekyll-build> [eleventy-build]");
   process.exit(2);
 }
 

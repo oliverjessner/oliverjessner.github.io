@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Liquid } from 'liquidjs';
 import { parseDocument, DomUtils } from 'htmlparser2';
-import { archivePosts, buildNewsroom, chronologicalPosts, postUrl, presentPost } from '../../plugins/blog-newsroom.js';
-import { configureCompatibility } from '../../plugins/eleventy-compat.js';
+import { archivePosts, buildNewsroom, chronologicalPosts, postUrl, presentPost } from '../plugins/blog-newsroom.js';
+import { configureCompatibility } from '../plugins/eleventy-compat.js';
 
 const settings = JSON.parse(fs.readFileSync('_data/blog/newsroom.json', 'utf8'));
 const posts = Array.from({ length: 57 }, (_, index) => ({

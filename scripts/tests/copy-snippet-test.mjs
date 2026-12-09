@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { Liquid } from 'liquidjs';
 import markdownIt from 'markdown-it';
 import { parseDocument, DomUtils } from 'htmlparser2';
-import { configureEditorialMarkdown, minifyHtml } from '../../plugins/eleventy-compat.js';
+import { configureEditorialMarkdown, minifyHtml } from '../plugins/eleventy-compat.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const liquid = new Liquid({

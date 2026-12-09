@@ -1,8 +1,5 @@
 _site/
 node_modules/
-scripts/
-plugins/
-tools/
 docs/
 prompts/
 .github/

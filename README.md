@@ -36,7 +36,7 @@ npm run build
 Der Build leert `_site/` und führt diese Schritte aus:
 
 1. Der vollständige installierte `oj-designsystem`-Paketinhalt wird nach `assets/vendor/oj-designsystem/` abgeglichen. Die passende Storybook-Quelle wird automatisch über die installierte Paketversion ermittelt und gebaut; Eleventy rendert anschließend Seiten, Posts, Kategorien, Pagination, Feed und Sitemaps.
-2. `tools/build/build-css.js` assembliert die zwei Liquid-CSS-Entrypoints `main.css` und `side-projects-legacy.css`; lokale Font-Definitionen werden unverändert ausgeliefert.
+2. `scripts/build/build-css.js` assembliert die zwei Liquid-CSS-Entrypoints `main.css` und `side-projects-legacy.css`; lokale Font-Definitionen werden unverändert ausgeliefert.
 3. Sharp erzeugt responsive Bildvarianten; das HTML erhält Lade- und LCP-Attribute.
 4. PurgeCSS entfernt nicht verwendete Produktionsregeln.
 5. Pagefind erzeugt den Suchindex.
@@ -81,9 +81,9 @@ npm run build:storybook
 
 Der Befehl aktualisiert Designsystem, Storybook, Framework, Addon und Vite auch bei einem vorhandenen Lockfile oder einer älteren Installation. Anschließend synchronisiert er die Assets und baut die passenden Beispiele mit der lokalen Storybook-Installation. `--no-save` erhält `"*"` in `package.json` und lässt das Root-Lockfile unverändert. Normale Builds und Watch-Rebuilds verwenden den installierten Stand und können ein bereits gebautes Storybook ohne Netzwerkzugriff wiederverwenden. Der explizite Aufruf von `build:storybook` prüft dagegen zuerst npm auf Aktualisierungen. Quell-Commit und Archiv-Prüfsumme werden automatisch ermittelt; Änderungen an den installierten Storybook-Paketen machen den Cache ungültig.
 
-Herkunft, öffentliche APIs, Node-Anforderungen und der Update-Ablauf stehen in [tools/docs/oj-designsystem.md](tools/docs/oj-designsystem.md).
+Herkunft, öffentliche APIs, Node-Anforderungen und der Update-Ablauf stehen in [docs/oj-designsystem.md](docs/oj-designsystem.md).
 
-Die interaktive 3D-Tastatur im Startseiten-Header wird zentral in `assets/js/mechanicalKeyboard.js` konfiguriert. Aufbau, Wiederverwendung und Bedienung stehen in [tools/docs/mechanical-keyboard.md](tools/docs/mechanical-keyboard.md).
+Die interaktive 3D-Tastatur im Startseiten-Header wird zentral in `assets/js/mechanicalKeyboard.js` konfiguriert. Aufbau, Wiederverwendung und Bedienung stehen in [docs/mechanical-keyboard.md](docs/mechanical-keyboard.md).
 
 Die Website verwendet die nativen OJ-Komponenten für Hero, Intro, Split/CTA, Steps, Listen, Kennzahlen und Video Cards. Die beiden benötigten JavaScript-Initialisierungen stehen in [assets/js/oj-website-components.js](assets/js/oj-website-components.js).
 
@@ -138,17 +138,20 @@ eleventy.config.js          Eleventy-Konfiguration
 collections/_posts/        Blogposts
 pages/                      normale Seiten
 blog/                       Blog-Index und Pagination
-generated/                  generierte Kategorien, Suche und News-Sitemaps
 _layouts/                   Liquid-Layouts
 _includes/                  Liquid-Komponenten und Teiltemplates
 _data/                      globale JSON-/JavaScript-Daten
 assets/                     CSS, Browser-JavaScript, Bilder, Fonts und Vendor-Dateien
-plugins/                    Eleventy-Filter und Build-Logik
-scripts/                    Content-, Daten-, Bild- und Suchwerkzeuge
-tools/build/                Produktions-Buildschritte
-tools/qa/                   Build- und Paritätsprüfungen
+scripts/                    Build-, QA-, Content- und Datenwerkzeuge
+scripts/build/              Produktions-Buildschritte
+scripts/generated/          Templates für Kategorien, Suche, Sitemaps und Redirects
+scripts/plugins/            Eleventy-Filter und Build-Logik
+scripts/qa/                 Build- und Paritätsprüfungen
+docs/                       Projektdokumentation
 _site/                      generierte Ausgabe
 ```
+
+Die Templates unter `scripts/generated/` werden in `eleventy.config.js` explizit registriert. Hilfsskripte bleiben von der Template-Suche ausgeschlossen; Änderungen an den importierten Generatoren können weiterhin Watch-Rebuilds auslösen.
 
 Die früheren `site.*`- und `page.*`-Zugriffe werden zentral durch `_data/eleventyComputed.js` bereitgestellt. Dadurch mussten die bestehenden Liquid-Templates nicht großflächig umgeschrieben werden.
 

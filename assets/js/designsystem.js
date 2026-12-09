@@ -1,4 +1,4 @@
-import { readInstalledDesignSystem } from "../../tools/build/build-storybook.js";
+import { readInstalledDesignSystem } from "../../scripts/build/build-storybook.js";
 
 export default async function () {
   return readInstalledDesignSystem();

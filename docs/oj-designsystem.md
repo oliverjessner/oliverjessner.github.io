@@ -4,7 +4,7 @@
 
 The website uses the **published npm package `oj-designsystem`**, declared as `"*"` in `package.json`. The package actually installed in `node_modules` determines the website assets, displayed version and Storybook source. No neighboring checkout or manually maintained source pin is required.
 
-`tools/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oj-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with the installed version, available registry provenance and SHA-256 file hashes. These files are generated from the installed package; do not edit them manually.
+`scripts/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oj-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with the installed version, available registry provenance and SHA-256 file hashes. These files are generated from the installed package; do not edit them manually.
 
 A root `package-lock.json` is optional for the integration. Registry artifact and integrity metadata are taken from a matching installed-package lock entry when available, with installed package metadata as a fallback; unavailable values are omitted. The sync accepts `"*"` without requiring the dependency declaration to equal the resolved version. Missing styles, ESM files, licenses or CSS-referenced assets fail the build. It writes only files whose bytes changed, removes stale distribution files and preserves timestamps when the contents are unchanged. This prevents the Eleventy watcher from continuously rebuilding its own generated assets.
 
@@ -24,7 +24,7 @@ A fresh clone needs only the website repository and npm registry access. Install
 
 The page embeds the original static Storybook, with a separate full-window view at `/designsystem/storybook/`. The iframe isolates the examples from the website's CSS. The page uses native OJ controls and is linked in the footer.
 
-`tools/build/build-storybook.js` reads the installed design-system package version, fetches that exact version's npm registry metadata and downloads the GitHub source archive identified by its `gitHead`. It verifies the source package name and version and uses the matching stories and `.storybook` configuration. It copies the actually installed design-system `dist/` into the build staging directory so the examples use the same distribution as the website.
+`scripts/build/build-storybook.js` reads the installed design-system package version, fetches that exact version's npm registry metadata and downloads the GitHub source archive identified by its `gitHead`. It verifies the source package name and version and uses the matching stories and `.storybook` configuration. It copies the actually installed design-system `dist/` into the build staging directory so the examples use the same distribution as the website.
 
 The script invokes the Storybook CLI from the website's `node_modules`, with the website root as its working directory and explicit paths to the staging configuration and output directory. It does not run upstream `npm ci`, `npm run build-storybook` or upstream prebuild hooks. A successful build is cached in `.cache/oj-storybook/current/storybook-static/`. The cache marker records the installed design-system and toolchain versions; changing either requires a new build, which replaces the cache only after success. Missing or invalid source metadata fails the build rather than selecting an unrelated branch. No separate version, revision or checksum configuration is maintained.
 
@@ -56,7 +56,7 @@ The shared website uses the native Hero/Display, Section Intro/Lead, Split/CTA, 
 
 Ordinary Markdown and directly authored HTML text lists receive `oj-bullet-list` centrally. Checklists, navigation lists and literal code examples retain their own semantics and controller contracts. Editorial text, existing links, IDs, metadata and schema are preserved.
 
-The vendor distribution remains unchanged. The current list has seven original product-design exceptions. Pitchary uses the shared OJ website layout with native Hero, Split Section, cards, buttons and accordions; see its [layout](../../_layouts/side_projects/pitchary.html). Shared count-up and video-preview initialization lives in [oj-website-components.js](../../assets/js/oj-website-components.js).
+The vendor distribution remains unchanged. The current list has seven original product-design exceptions. Pitchary uses the shared OJ website layout with native Hero, Split Section, cards, buttons and accordions; see its [layout](../_layouts/side_projects/pitchary.html). Shared count-up and video-preview initialization lives in [oj-website-components.js](../assets/js/oj-website-components.js).
 
 Asset synchronization runs before Eleventy:
 
@@ -78,7 +78,7 @@ PurgeCSS handles only `_site/assets/css/main.css`. The unchanged design-system d
    npm run build:storybook
    ```
 
-   This runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then `npm run build:vendor` and `node tools/build/build-storybook.js`. `--no-save` preserves the `"*"` declarations and leaves the root lockfile untouched. It refreshes an older installation even when a lockfile exists; a plain `npm install` may reuse the locked versions.
+   This runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then `npm run build:vendor` and `node scripts/build/build-storybook.js`. `--no-save` preserves the `"*"` declarations and leaves the root lockfile untouched. It refreshes an older installation even when a lockfile exists; a plain `npm install` may reuse the locked versions.
 
 3. Review `assets/vendor/oj-designsystem/` and its provenance manifest. The Storybook source follows the installed design-system version automatically, and the cache follows the installed toolchain versions; no source pin or version-specific documentation edit is needed. `npm run test:designsystem` checks the version resolution and offline cache behavior with isolated fixtures.
 4. Capture a production reference outside the repository input and `_site/`. Use the same environment for reference and result:
@@ -94,7 +94,7 @@ No npm publication or design-system source changes are part of this website work
 
 ## Editorial renderer and migration invariants
 
-The reference build exposed two existing Markdown limitations: ordinary Markdown headings had no IDs even though the table of contents generated slug links, and Markdown task markers remained plain text rather than reaching the persisted-checklist controller. `configureEditorialMarkdown()` in `plugins/eleventy-compat.js` restores these centrally through Eleventy's `amendLibrary()` API. It retains the existing Markdown-it engine and syntax highlighter, uses the same slug function/options as Liquid, reserves explicit HTML IDs, and suffixes duplicate generated IDs. No article sources are rewritten.
+The reference build exposed two existing Markdown limitations: ordinary Markdown headings had no IDs even though the table of contents generated slug links, and Markdown task markers remained plain text rather than reaching the persisted-checklist controller. `configureEditorialMarkdown()` in `scripts/plugins/eleventy-compat.js` restores these centrally through Eleventy's `amendLibrary()` API. It retains the existing Markdown-it engine and syntax highlighter, uses the same slug function/options as Liquid, reserves explicit HTML IDs, and suffixes duplicate generated IDs. No article sources are rewritten.
 
 Generated task checkboxes retain the established direct-child DOM contract, are enabled, use `oj-checkbox`, and have visible task text as their accessible name. Their original source marker is retained only in a `data-blog-task-marker` attribute. The `article_seo_html` filter reconstructs that source text solely for the existing articleBody, word-count and reading-time metadata calculations. This preserves the reference JSON-LD exactly while the displayed checklist works as intended; no hidden duplicate text is inserted.
 
@@ -110,6 +110,6 @@ This additive check compares all HTML paths, metadata including Open Graph/Twitt
 
 ## Code-block parity
 
-[article-code-parity.js](../qa/article-code-parity.js) compares ordinary code-block text exactly, including whitespace. Its only source-restoration case targets the PR article's `pr_cleanup_request_template` capture when an archived reference contains malformed `data-copy-source` paragraph children. It reconstructs the explicit paragraph separators and requires exact equality with the unchanged source capture; the candidate must contain one literal text node with exactly that source. There is no general whitespace exemption.
+[article-code-parity.js](../scripts/qa/article-code-parity.js) compares ordinary code-block text exactly, including whitespace. Its only source-restoration case targets the PR article's `pr_cleanup_request_template` capture when an archived reference contains malformed `data-copy-source` paragraph children. It reconstructs the explicit paragraph separators and requires exact equality with the unchanged source capture; the candidate must contain one literal text node with exactly that source. There is no general whitespace exemption.
 
-[migration-code-parity-test.mjs](../../scripts/tests/migration-code-parity-test.mjs) covers the source-exact repair, removed blank lines, altered text or indentation, malformed markup, corrupted references, unrelated articles, ordinary code whitespace changes and missing code blocks.
+[migration-code-parity-test.mjs](../scripts/tests/migration-code-parity-test.mjs) covers the source-exact repair, removed blank lines, altered text or indentation, malformed markup, corrupted references, unrelated articles, ordinary code whitespace changes and missing code blocks.

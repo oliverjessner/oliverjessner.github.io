@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { resolveStorybookSource } from '../../tools/build/build-storybook.js';
+import { resolveStorybookSource } from '../build/build-storybook.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const installed = {
@@ -28,7 +28,7 @@ const responseFor = metadata => new Response(JSON.stringify(metadata), {
 async function installedFixture(t, metadata = {}, { storybookBin = { storybook: 'bin/index.cjs' } } = {}) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'designsystem-build-test-'));
     t.after(() => fs.rm(directory, { recursive: true, force: true }));
-    const buildDirectory = path.join(directory, 'tools', 'build');
+    const buildDirectory = path.join(directory, 'scripts', 'build');
     const packageDirectory = path.join(directory, 'node_modules', 'oj-designsystem');
     await fs.mkdir(buildDirectory, { recursive: true });
     await fs.mkdir(packageDirectory, { recursive: true });
@@ -57,7 +57,7 @@ async function installedFixture(t, metadata = {}, { storybookBin = { storybook: 
     await fs.mkdir(path.dirname(storybookCli), { recursive: true });
     await fs.writeFile(storybookCli, 'throw new Error("Fixture CLI must never be executed");\n');
     const modulePath = path.join(buildDirectory, 'build-storybook.js');
-    await fs.copyFile(path.join(root, 'tools', 'build', 'build-storybook.js'), modulePath);
+    await fs.copyFile(path.join(root, 'scripts', 'build', 'build-storybook.js'), modulePath);
     const build = await import(pathToFileURL(modulePath).href);
     return { directory, packageDirectory, build, storybookCli };
 }
@@ -99,8 +99,8 @@ async function vendorFixture(t, metadata = {}) {
         await fs.mkdir(path.dirname(target), { recursive: true });
         await fs.writeFile(target, contents);
     }
-    const syncPath = path.join(fixture.directory, 'tools', 'build', 'sync-designsystem.js');
-    await fs.copyFile(path.join(root, 'tools', 'build', 'sync-designsystem.js'), syncPath);
+    const syncPath = path.join(fixture.directory, 'scripts', 'build', 'sync-designsystem.js');
+    await fs.copyFile(path.join(root, 'scripts', 'build', 'sync-designsystem.js'), syncPath);
     const vendor = await import(pathToFileURL(syncPath).href);
     return { ...fixture, vendor, files };
 }

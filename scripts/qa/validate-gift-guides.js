@@ -6,7 +6,7 @@ import {
   origin, readGuides, readBaseline, canonicalUrl, redirectAliases, legacyUrl,
   readHtml, parseHtml, htmlFiles, hasClass, textOf, normalizeSpace, allNodes,
   fingerprint, protectedMetadata, bodyFingerprint,
-} from '../../scripts/tests/helpers/gift-guide-fixtures.mjs';
+} from '../tests/helpers/gift-guide-fixtures.mjs';
 
 const root = path.resolve(process.argv[2] || '_site');
 const guides = readGuides();

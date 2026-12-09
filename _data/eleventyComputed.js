@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { buildPublicationsPage } from "../plugins/publications-page.js";
-import { giftGuideUrl } from "../plugins/gift-guides.js";
+import { buildPublicationsPage } from "../scripts/plugins/publications-page.js";
+import { giftGuideUrl } from "../scripts/plugins/gift-guides.js";
 
 function canonicalCategories(data) {
   return Object.keys(data.blog?.categories?.categories || {});

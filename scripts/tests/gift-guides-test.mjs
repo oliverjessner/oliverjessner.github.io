@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { isGiftGuide, giftGuideUrl, giftGuideRedirects, buildGiftGuideRedirects } from '../../plugins/gift-guides.js';
+import { isGiftGuide, giftGuideUrl, giftGuideRedirects, buildGiftGuideRedirects } from '../plugins/gift-guides.js';
 import postDirectory from '../../collections/_posts/_posts.11tydata.js';
 import computed from '../../_data/eleventyComputed.js';
-import { postUrl, chronologicalPosts } from '../../plugins/blog-newsroom.js';
+import { postUrl, chronologicalPosts } from '../plugins/blog-newsroom.js';
 import { bodyFingerprint, fingerprint, protectedMetadata, readBaseline, readGuides } from './helpers/gift-guide-fixtures.mjs';
 
 const item = (slug = 'fuer-menschen-mit-vielen-ideen', extra = {}) => ({

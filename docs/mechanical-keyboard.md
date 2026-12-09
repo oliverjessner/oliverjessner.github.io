@@ -14,7 +14,7 @@ Include `framework/blocks/components/mechanical-keyboard.html` in another templa
 
 ## Geometry and interaction
 
-The graphic uses an inset top, four angled wall planes and a closed rounded body built from closely spaced CSS 3D cross-sections. `plugins/keyboard-geometry.js` derives the tapered body profiles. This gives the rounded corners continuous coverage without intersecting corner facets or dark rendering seams. The dark plum stage and saturated violet/raspberry palette use soft highlights and matte surfaces.
+The graphic uses an inset top, four angled wall planes and a closed rounded body built from closely spaced CSS 3D cross-sections. `scripts/plugins/keyboard-geometry.js` derives the tapered body profiles. This gives the rounded corners continuous coverage without intersecting corner facets or dark rendering seams. The dark plum stage and saturated violet/raspberry palette use soft highlights and matte surfaces.
 
 The camera is tilted by 40 degrees and the caps are 34 units deep. A parent `scale3d()` lowers their Z height to 22% and gently widens their footprint by 7.5% during a press. The release curve adds a small spring overshoot. Idle presses use a gentler compression. Both transforms and timing remain centrally configurable; input feedback lasts 160–180 milliseconds. The contact shadow contracts separately. The board is an invisible positioning plane, with no housing or enclosing frame. CSS container units proportionally scale geometry, font sizes, gaps and perspective at narrow widths.
 

@@ -12,7 +12,7 @@ import sharp from 'sharp';
 import { validateGeneratedBlogpost } from './validate-generated-blogpost.mjs';
 import { saveGeneratedBlogpostImage } from './save-generated-blogpost-image.mjs';
 import { fetchArticleSource } from './article-source.mjs';
-import { giftGuideUrl } from '../../plugins/gift-guides.js';
+import { giftGuideUrl } from '../plugins/gift-guides.js';
 
 const DEFAULT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const LINKHUB_FILES = ['_layouts/linkhub.html', 'scripts/linkhub/linkhub-data.json'];
