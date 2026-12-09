@@ -1,6 +1,6 @@
 {
     "aktuellesLinks": {
-        "title": "Aktuelles",
+        "title": "Aktuelle Artikel",
         "links": [
             {
                 "rubberband": true,
@@ -15,13 +15,6 @@
                 "imgSrc": "golem.webp",
                 "url": "https://www.golem.de/news/ki-kennzeichnung-im-praxistest-warum-wir-uns-auf-ki-labels-nicht-verlassen-koennen-2612-216118.html",
                 "description": "Golem.de"
-            },
-            {
-                "rubberband": true,
-                "title": "Fünf Dinge, die Pokémon von Digimon Story: Time Stranger lernen muss",
-                "imgSrc": "ign.webp",
-                "url": "https://de.ign.com/pokemon-legends-z-a-nintendo-switch-2-edition/154636/funf-dinge-die-pokemon-von-digimon-story-time-stranger-lernen-muss",
-                "description": "IGN"
             },
             {
                 "title": "YouTube Recap 2026 ist in Österreich nicht offiziell verfügbar",
@@ -141,18 +134,28 @@
                 "description": "Mein Eintrag"
             },
             {
-                "title": "Mein Buch: Self Leadership - Dein Erfolg für den Preis eines Starbucks-Kaffees",
-                "url": "https://www.amazon.de/dp/B0DDJKP4WW",
-                "imgSrc": "book.webp",
-                "label": "Self Leadership",
-                "description": "Mein Buch"
-            },
-            {
                 "title": "Book a call with me",
                 "url": "https://intro.co/oliverjessner",
                 "imgSrc": "intro.webp",
                 "label": "Gespräch vereinbaren",
                 "description": "Termin über Intro"
+            }
+        ]
+    },
+    "research": {
+        "title": "Forschung & Datensätze",
+        "links": [
+            {
+                "title": "ORCID",
+                "url": "https://orcid.org/0009-0001-8209-4703",
+                "imgSrc": "orcid.webp",
+                "description": "Mein Forschungsprofil"
+            },
+            {
+                "title": "Zenodo",
+                "url": "https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Jessner%2C%20Oliver%22&l=list&p=1&s=10&sort=bestmatch",
+                "imgSrc": "zenodo.webp",
+                "description": "Meine veröffentlichten Datensätze"
             }
         ]
     },
@@ -183,11 +186,6 @@
                 "title": "OpenEmperor",
                 "url": "https://oliverjessner.at/openemperor/",
                 "imgSrc": "openemperor.webp"
-            },
-            {
-                "title": "ItWorksBut",
-                "url": "https://oliverjessner.at/itworksbut/",
-                "imgSrc": "itworksbut.webp"
             },
             {
                 "title": "GitHub",

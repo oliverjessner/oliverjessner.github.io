@@ -135,6 +135,26 @@ body_classes: page-author-profile
         </div>
     </section>
 
+    {% if page.research_links and page.research_links.size > 0 %}
+    <section class="oj-section" id="forschung-datensaetze" aria-labelledby="author-profile-research-title">
+        <div class="oj-container">
+            <header class="oj-section-intro">
+                <h2 class="oj-section-title" id="author-profile-research-title">Forschung &amp; Datensätze</h2>
+                <p class="oj-lead">Forschungsprofil und offene Daten zu meinen Recherchen.</p>
+            </header>
+            <div class="oj-grid">
+                {% for profile in page.research_links %}
+                <a class="oj-panel oj-panel-interactive oj-stack" href="{{ profile.url | escape }}" target="_blank" rel="noopener noreferrer">
+                    <span class="oj-heading-3">{{ profile.label | escape }}</span>
+                    <span class="oj-text">{{ profile.description | escape }}</span>
+                    <span class="oj-muted" aria-hidden="true">↗</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     <section class="oj-section author-profile-evidence" id="belege-ueber-oliver" aria-labelledby="author-profile-evidence-title">
         <div class="oj-container">
             <header class="oj-section-intro">
