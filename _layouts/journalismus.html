@@ -99,6 +99,9 @@ oder geschrieben habe." %}
 {% endif %}
 
 {% if page.journalism_topics and page.journalism_topics.size > 0 %}
+<div class="oj-container">
+    {% include framework/blocks/components/journalism-topic-teaser.html %}
+</div>
 <section class="oj-section journalism-topics" id="themenfelder" aria-labelledby="journalism-topics-title">
     <div class="oj-container">
         <header class="oj-section-intro">

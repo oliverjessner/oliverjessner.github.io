@@ -1,0 +1,8 @@
+{% assign topic_teaser = site.data.blog.ai_slop.teaser %}
+<aside class="journalism-topic-teaser oj-panel" aria-label="Recherche-Schwerpunkt">
+    <div>
+        <h2 class="oj-heading-3">{{ topic_teaser.title | escape }}</h2>
+        <p class="oj-text">{{ topic_teaser.text | escape }}</p>
+    </div>
+    <a class="oj-button oj-button-secondary" href="{{ topic_teaser.url | relative_url }}">Zum Schwerpunkt <span aria-hidden="true">↗</span></a>
+</aside>

@@ -1,0 +1,59 @@
+{
+  "teaser": {
+    "title": "Recherche-Schwerpunkt: AI Slop & synthetische Medien",
+    "text": "Meine Untersuchungen zu KI-generierten Inhalten: politische Narrative, digitale Märkte und die Verlässlichkeit von KI-Kennzeichnungen.",
+    "url": "/journalismus/ai-slop/"
+  },
+  "definition": "AI Slop ist ein wertender Begriff für minderwertige, häufig massenhaft produzierte KI-Inhalte. Der Einsatz generativer KI allein sagt noch nichts über die Qualität oder den Wahrheitsgehalt eines Inhalts aus.",
+  "research": [
+    {
+      "source": "golem", "id": 55, "anchor": "ki-kennzeichnung",
+      "area": "Kennzeichnung & Transparenz",
+      "display_title": "Wie verlässlich sind KI-Labels?",
+      "metric": {"value": "13", "label": "untersuchte Plattformen"},
+      "finding": "Ein fehlendes KI-Label ist kein Beleg für die Echtheit eines Bildes.",
+      "short_summary": "Ein historischer Vergleich von Plattformen und Uploadwegen zeigt, wann KI-Hinweise sichtbar werden und welche Rolle Herkunftsinformationen spielen.",
+      "essential_limit": "Beobachtet am 15. September 2026: keine allgemeine Erkennungsgenauigkeit und keine Messung des heutigen Plattformverhaltens.",
+      "method_note": "180 im Artikel berichtete Testuploads stehen 156 dokumentierten Einzelergebnissen im Datenrelease gegenüber; die Abweichung erläutert der Begleitartikel.",
+      "question": "Wie verlässlich kennzeichnen soziale Plattformen KI-generierte und KI-bearbeitete Bilder?",
+      "basis": ["13 Plattformen", "180 im Artikel berichtete Testuploads"],
+      "summary": "Ein Vergleich verschiedener Plattformen und Uploadwege untersucht, wann KI-Hinweise sichtbar werden und welche Rolle vorhandene Herkunftsinformationen spielen. Ein fehlendes KI-Label erlaubt keinen verlässlichen Schluss auf die Echtheit eines Bildes.",
+      "limits": "Die Beobachtungen stammen vom 15. September 2026. Sie beschreiben einen historischen Test, nicht das heutige Plattformverhalten oder eine allgemeine Erkennungsgenauigkeit. Der offene Datenrelease enthält 156 dokumentierte Einzelergebnisse. Die Abweichung zum berichteten Testumfang wird im Begleitartikel erläutert.",
+      "materials": [
+        {"label": "Methodik und Datengrundlage", "short_label": "Methodik", "kind": "Begleitartikel", "url": "/blog/2026-12-09-ki-labels-auf-social-media-datensatz-und-methodik/"},
+        {"label": "Datensatz auf Zenodo", "short_label": "Datensatz", "kind": "Forschungsdaten · Version 1.0.1", "url": "https://doi.org/10.5281/zenodo.25017267"}
+      ]
+    },
+    {
+      "source": "golem", "id": 54, "anchor": "steam",
+      "area": "Digitale Märkte & Spiele",
+      "display_title": "Wofür nutzen neue Steam-Spiele KI?",
+      "metric": {"value": "2.803", "label": "untersuchte Steam-Neuerscheinungen"},
+      "finding": "1.168 Spiele legen KI-Einsatz öffentlich offen – 41,67 Prozent der untersuchten Titel.",
+      "card_result": "In den KI-Offenlegungen dominiert Bildmaterial. Auch Musik und Texte werden genannt.",
+      "essential_limit": "Die Erhebung beschreibt öffentliche Entwicklerangaben, keinen Slop-Anteil oder den gesamten KI-Einsatz.",
+      "image_caption": "Artikelbild zur Steam-Recherche.",
+      "question": "Wofür setzen neue Steam-Spiele generative KI ein, und was verraten ihre öffentlichen Angaben darüber?",
+      "basis": ["2.803 untersuchte Neuerscheinungen vom 31. Juli bis 30. August 2026", "1.168 mit öffentlicher KI-Offenlegung · 41,67 Prozent"],
+      "summary": "Die Analyse untersucht öffentlich ausgewiesenen KI-Einsatz und vergleicht Einsatzbereiche, Preise und Nutzerbewertungen.",
+      "limits": "Die Quote beschreibt öffentliche KI-Offenlegungen. Sie misst weder den Anteil minderwertiger Spiele noch den tatsächlichen Gesamtumfang des KI-Einsatzes. Eine fehlende Offenlegung belegt keine KI-freie Entwicklung.",
+      "materials": [
+        {"label": "Steam-Auswertung und Methodik", "kind": "Begleitartikel mit Auswertungstabellen", "url": "/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/"}
+      ]
+    },
+    {
+      "source": "golem", "id": 51, "anchor": "tiktok",
+      "area": "Politische Narrative & synthetische Inhalte",
+      "display_title": "Welche Narrative verbreiten KI-Videos auf TikTok?",
+      "metric": {"value": "357", "label": "untersuchte Videos"},
+      "card_result": "Pro-AfD-Accounts nutzen Gegnerbilder und Verlustängste. Ihre KI-Videos inszenieren einen drohenden Niedergang.",
+      "essential_limit": "Ausgewählte Stichprobe; ein Einfluss auf Wahlentscheidungen wurde nicht gemessen.",
+      "image_caption": "Artikelillustration zur TikTok-Recherche.",
+      "question": "Welche politischen Geschichten erzählen inoffizielle Pro-AfD-Accounts mit KI-generierten Videos?",
+      "basis": ["357 Videos", "21 untersuchte Supporter-Accounts"],
+      "summary": "Die Recherche untersucht wiederkehrende Gegnerbilder, Verlustängste und politische Inszenierungen. Dafür wurden Videos gesichtet, transkribiert und ihre Narrative ausgewertet.",
+      "limits": "Die Ergebnisse beziehen sich auf die ausgewählte Stichprobe. Sie erlauben keine Aussage über die Größe des gesamten Milieus oder einen gemessenen Einfluss auf Wahlentscheidungen.",
+      "materials": []
+    }
+  ]
+}

@@ -26,6 +26,10 @@
                     "url": "/journalismus/publications/"
                 },
                 {
+                    "name": "AI Slop",
+                    "url": "/journalismus/ai-slop/"
+                },
+                {
                     "name": "Tips & leaks",
                     "url": "/journalismus/hinweise/"
                 },
@@ -68,6 +72,10 @@
             {
                 "name": "Publications",
                 "url": "/journalismus/publications/"
+            },
+            {
+                "name": "AI Slop",
+                "url": "/journalismus/ai-slop/"
             },
             {
                 "name": "Tips & leaks",

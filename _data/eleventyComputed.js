@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { buildPublicationsPage } from "../scripts/plugins/publications-page.js";
 import { giftGuideUrl } from "../scripts/plugins/gift-guides.js";
+import { buildJournalismTopic } from "../scripts/plugins/journalism-topic.js";
 
 function canonicalCategories(data) {
   return Object.keys(data.blog?.categories?.categories || {});
@@ -112,6 +113,10 @@ for (const key of pageFrontmatterKeys()) {
 
 export default {
   page: pageComputed,
+  journalismTopic(data) {
+    if (data.layout !== "journalism-topic") return undefined;
+    return buildJournalismTopic(data.blog.ai_slop, data.publications);
+  },
   publicationsNewsroom(data) {
     if (data.layout !== "publications") return undefined;
     return buildPublicationsPage(data);

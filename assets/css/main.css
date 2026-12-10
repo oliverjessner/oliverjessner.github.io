@@ -19,6 +19,7 @@
 {% include_relative _native/framework/selfmade/home.css %}
 {% include_relative _native/framework/selfmade/reach.css %}
 {% include_relative _native/framework/selfmade/journalism.css %}
+{% include_relative site/journalism-topic.css %}
 {% include_relative _native/framework/selfmade/podcast-guest.css %}
 {% include_relative _native/framework/selfmade/section-nav.css %}
 {% include_relative _native/framework/selfmade/social-media-marketing.css %}

@@ -1,0 +1,175 @@
+---
+layout: default
+body_classes: page-journalism-topic
+---
+{% assign topic = journalismTopic %}
+{% assign canonical_url = page.url | absolute_url %}
+{% assign oliver_profile = site.pages | where: 'author_id', 'oliver_jessner' | first %}
+{% assign person_url = oliver_profile.url | default: '/authors/oliverjessner/' | absolute_url %}
+{% assign person_id = person_url | append: '#person' %}
+{% assign orcid_profile = oliver_profile.research_links | where: 'label', 'ORCID' | first %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "de",
+      "about": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": { "@id": {{ canonical_url | append: '#recherchen' | jsonify }} },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": {{ page.image | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "ItemList",
+      "@id": {{ canonical_url | append: '#recherchen' | jsonify }},
+      "name": "Journalistische Recherchen zu AI Slop und synthetischen Medien",
+      "numberOfItems": {{ topic.research.size }},
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "itemListElement": [
+        {% for article in topic.research %}{% unless forloop.first %},{% endunless %}
+        { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+          "@type": "Article",
+          "headline": {{ article.title | jsonify }},
+          "url": {{ article.url | jsonify }},
+          "datePublished": {{ article.date | jsonify }},
+          "author": { "@id": {{ person_id | jsonify }} },
+          "publisher": { "@type": "Organization", "name": {{ article.publisher | jsonify }} }
+        } }
+        {% endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Journalismus", "item": {{ '/journalismus/uebersicht/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": "AI Slop", "item": {{ canonical_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+
+{% assign lead = topic.research | where: 'anchor', 'ki-kennzeichnung' | first %}
+<article class="journalism-topic" data-pagefind-body>
+    <header class="oj-hero topic-hero">
+        <div class="oj-container">
+            <nav class="topic-breadcrumb" aria-label="Seitenpfad">
+                <ol role="list">
+                    <li><a href="{{ '/' | relative_url }}">Startseite</a><span aria-hidden="true">/</span></li>
+                    <li><a href="{{ '/journalismus/uebersicht/' | relative_url }}">Journalismus</a><span aria-hidden="true">/</span></li>
+                    <li><span aria-current="page">AI Slop</span></li>
+                </ol>
+            </nav>
+            <div class="topic-hero__grid">
+                <div class="topic-hero__copy">
+                    <p class="oj-kicker">AI Slop &amp; synthetische Medien</p>
+                    <h1 class="oj-display">Wie KI <br />unser Netz <br />verändert.</h1>
+                    <p class="oj-lead">Ich untersuche synthetische Inhalte, ihre Verbreitung und die Systeme dahinter. Mit eigenen Daten, technischen Tests und journalistischer Recherche.</p>
+                    <div class="oj-hero-actions">
+                        <a class="oj-button oj-button-primary" href="#recherchen">Recherchen entdecken</a>
+                        <a class="oj-button oj-button-secondary" href="#daten">Daten &amp; Methodik</a>
+                    </div>
+                </div>
+                <figure class="topic-hero__figure">
+                    <img src="{{ lead.image | relative_url }}" alt="Zwei Katzen vor und nach der KI-Bearbeitung mit hinzugefügten Hüten, ergänzt um einen Hinweis auf Content Credentials" width="1200" height="675" fetchpriority="high" decoding="async" />
+                    <figcaption>Fotos vor und nach der KI-Bearbeitung. Collage aus meiner Recherche zur KI-Kennzeichnung.</figcaption>
+                </figure>
+            </div>
+            <nav class="topic-jumps" aria-label="Recherchethemen">
+                {% for item in page.section_nav %}
+                <a href="{{ item.href }}"><span class="topic-jumps__number" aria-hidden="true">0{{ forloop.index }}</span>{{ item.label }}<span aria-hidden="true">↘</span></a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="oj-container topic-intro">
+        <p class="oj-text">Drei Recherchen zu Transparenz, digitalen Märkten und politischer Inszenierung.</p>
+    </div>
+
+    <section class="oj-section topic-investigations" id="recherchen" aria-labelledby="topic-research-title">
+        <div class="oj-container">
+            <header class="oj-section-intro">
+                <p class="oj-kicker">Journalistische Untersuchungen</p>
+                <h2 class="oj-section-title" id="topic-research-title">Die Recherchen</h2>
+            </header>
+            <article class="topic-lead" id="{{ lead.anchor }}" aria-labelledby="{{ lead.anchor }}-title" data-topic-research>
+                <div class="topic-lead__heading">
+                    <p class="topic-chapter">01 / {{ lead.area | escape }}</p>
+                    <h3 id="{{ lead.anchor }}-title">{{ lead.display_title | escape }}</h3>
+                    <p class="topic-stat topic-stat--lead"><strong>{{ lead.metric.value }}</strong><span>{{ lead.metric.label }}</span></p>
+                    <p class="oj-card-meta">{{ lead.publisher }} · <time datetime="{{ lead.date }}">{{ lead.date | date: '%d.%m.%Y' }}</time></p>
+                </div>
+                <div class="topic-lead__content">
+                    <p class="topic-lead__finding">{{ lead.finding | escape }}</p>
+                    <p class="oj-text">{{ lead.short_summary | escape }}</p>
+                    <p class="topic-method-note">{{ lead.method_note | escape }}</p>
+                    <p class="topic-essential">{{ lead.essential_limit | escape }}</p>
+                    <div class="topic-actions">
+                        <a class="oj-button oj-button-primary" href="{{ lead.url }}" aria-label="Artikel lesen: {{ lead.title | escape }} ({{ lead.publisher }})">Artikel lesen <span aria-hidden="true">↗</span></a>
+                        {% for material in lead.materials %}
+                        <a class="oj-button {% if forloop.first %}oj-button-secondary{% else %}oj-button-ghost{% endif %}" href="{{ material.url | relative_url }}" aria-label="{{ material.label | escape }}">{{ material.short_label | default: material.label | escape }} <span aria-hidden="true">↗</span></a>
+                        {% endfor %}
+                    </div>
+                    {% include framework/blocks/components/journalism-topic-method.html article=lead %}
+                </div>
+            </article>
+
+            <div class="oj-grid topic-secondary-grid">
+                {% for article in topic.research %}{% unless article.anchor == 'ki-kennzeichnung' %}
+                <article class="oj-card topic-study topic-study--{{ article.anchor }}" id="{{ article.anchor }}" aria-labelledby="{{ article.anchor }}-title" data-topic-research>
+                    <figure class="topic-study__figure">
+                        <img src="{{ article.image | relative_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+                        <figcaption>{{ article.image_caption | escape }}</figcaption>
+                    </figure>
+                    <div class="oj-card-body topic-study__body">
+                        <h3 id="{{ article.anchor }}-title">{{ article.display_title | escape }}</h3>
+                        <p class="topic-stat"><strong>{{ article.metric.value }}</strong><span>{{ article.metric.label | escape }}</span></p>
+                        <p class="topic-study__result">{{ article.card_result | escape }}</p>
+                        <p class="topic-essential">{{ article.essential_limit | escape }}</p>
+                        <p class="oj-card-meta">{{ article.publisher }} · <time datetime="{{ article.date }}">{{ article.date | date: '%d.%m.%Y' }}</time></p>
+                        <div class="topic-actions">
+                            <a class="oj-button oj-button-primary" href="{{ article.url }}" aria-label="Artikel lesen: {{ article.title | escape }} ({{ article.publisher }})">Artikel lesen <span aria-hidden="true">↗</span></a>
+                        </div>
+                        {% include framework/blocks/components/journalism-topic-method.html article=article %}
+                    </div>
+                </article>
+                {% endunless %}{% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="oj-section" id="daten" aria-labelledby="topic-data-title">
+        <div class="oj-container">
+            <header class="oj-section-intro"><p class="oj-kicker">Ressourcen zur Kennzeichnungsrecherche</p><h2 class="oj-section-title" id="topic-data-title">Daten &amp; Methodik</h2></header>
+            <p class="topic-definition"><strong>Begriffliche Einordnung.</strong> {{ site.data.blog.ai_slop.definition | escape }}</p>
+            <ul class="topic-resources site-list-reset" role="list">
+                {% for material in topic.dataMaterials %}
+                <li><a href="{{ material.url | relative_url }}">
+                    <span class="oj-card-meta">{{ material.kind | escape }}</span>
+                    <span class="topic-resources__title">{{ material.label | escape }}<span class="oj-card-meta">{% if material.kind contains 'Forschungsdaten' %}Zenodo · 156 dokumentierte Einzelergebnisse{% else %}oliverjessner.at · Datengrundlage, Zählweisen und Grenzen{% endif %}</span></span>
+                    <span class="topic-resources__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                {% endfor %}
+            </ul>
+            {% if orcid_profile.url %}<p class="topic-orcid oj-card-meta">Weitere Zuordnung der Veröffentlichungen: <a class="oj-link" href="{{ orcid_profile.url | escape }}">Oliver Jessner auf ORCID</a>.</p>{% endif %}
+        </div>
+    </section>
+
+    <section class="oj-section topic-contact" id="kontakt" aria-labelledby="topic-contact-title">
+        <div class="oj-container topic-contact__grid">
+            <header class="oj-section-intro"><p class="oj-kicker">Austausch &amp; Zusammenarbeit</p><h2 id="topic-contact-title">Interviews &amp; <br />gemeinsame Recherchen</h2></header>
+            <div class="oj-stack">
+                <p class="oj-lead">Sie recherchieren zu KI-generierten Inhalten, digitalen Plattformen oder Informationsqualität? Ich freue mich über Anfragen für Interviews, redaktionelle Zusammenarbeit, wissenschaftlichen Austausch und gemeinsame Rechercheprojekte.</p>
+                <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at">Kontakt aufnehmen <span aria-hidden="true">↗</span></a>
+                <p class="oj-text">Oliver Jessner ist Tech- und Wirtschaftsjournalist mit einem Hintergrund in Softwareentwicklung und Datenanalyse. <a class="oj-link" href="{{ '/authors/oliverjessner/' | relative_url }}">Zum Autorenprofil</a></p>
+            </div>
+        </div>
+    </section>
+</article>

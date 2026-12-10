@@ -1,0 +1,16 @@
+{% assign investigation = include.article %}
+<details class="topic-method-detail">
+    <summary>Methodik &amp; Quellen</summary>
+    <div class="topic-method-detail__body oj-stack">
+        <p><strong>Recherchefrage.</strong> {{ investigation.question | escape }}</p>
+        <ul class="oj-bullet-list">{% for fact in investigation.basis %}<li>{{ fact | escape }}</li>{% endfor %}</ul>
+        {% if investigation.finding %}<p>{{ investigation.finding | escape }}</p>{% endif %}
+        <p>{{ investigation.summary | escape }}</p>
+        <p>{{ investigation.limits | escape }}</p>
+        <p class="oj-card-meta">{{ investigation.area | escape }} · {{ investigation.publisher }} · <cite>{{ investigation.title | escape }}</cite></p>
+        <ul class="topic-method-detail__sources site-list-reset" aria-label="Quellen und ergänzende Materialien">
+            <li><a class="oj-link" href="{{ investigation.url }}">Originalartikel bei {{ investigation.publisher }}</a></li>
+            {% for material in investigation.materials %}<li><a class="oj-link" href="{{ material.url | relative_url }}">{{ material.label | escape }}</a><span class="oj-card-meta">{{ material.kind | escape }}</span></li>{% endfor %}
+        </ul>
+    </div>
+</details>
