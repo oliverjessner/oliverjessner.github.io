@@ -9,12 +9,14 @@ product_landing: true
 launch_badges:
     - name: 'Fazier'
       href: 'https://fazier.com/launches/no-bullshit-rss'
-      image: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light'
+      image: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark'
       alt: 'Launched on Fazier'
-      width: 200
+      width: 120
     - name: 'Aura++'
       href: 'https://auraplusplus.com/projects/no-bullshit-rss'
-      label: 'NO-BULLSHIT-RSS on Aura++'
+      image: 'https://auraplusplus.com/images/badges/featured-on-dark.svg'
+      alt: 'Featured on Aura++'
+      width: 120
     - name: 'PeerPush'
       href: 'https://peerpush.com/p/no-bullshit-rss'
       image: 'https://peerpush.com/p/no-bullshit-rss/badge.png'
