@@ -442,9 +442,9 @@ lang: en
         <div class="pinefetch-container" aria-label="Product directories">
             <div class="pinefetch-footer__links">
                 {% for badge in page.launch_badges %}
-                <a href="{{ badge.href | escape }}" target="_blank" rel="noopener noreferrer">
+                <a href="{{ badge.href | escape }}" target="_blank" rel="noopener noreferrer"{% if badge.title %} title="{{ badge.title | escape }}"{% endif %}>
                     {% if badge.image %}
-                    <img src="{{ badge.image | escape }}" alt="{{ badge.alt | escape }}" width="{{ badge.width | default: 200 }}" style="max-width: 100%; height: auto" loading="lazy" decoding="async" />
+                    <img src="{{ badge.image | escape }}" alt="{{ badge.alt | escape }}" width="{{ badge.width | default: 200 }}"{% if badge.height %} height="{{ badge.height | escape }}"{% endif %} style="max-width: 100%; height: auto" loading="lazy" decoding="async" />
                     {% else %}
                     {{ badge.label | default: badge.name | escape }}
                     {% endif %}
