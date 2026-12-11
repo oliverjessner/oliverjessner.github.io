@@ -14,7 +14,7 @@ launch_badges:
       width: 200
     - name: 'Aura++'
       href: 'https://auraplusplus.com/projects/no-bullshit-rss'
-      label: 'No Bullshit RSS on Aura++'
+      label: 'NO-BULLSHIT-RSS on Aura++'
     - name: 'PeerPush'
       href: 'https://peerpush.com/p/no-bullshit-rss'
       image: 'https://peerpush.com/p/no-bullshit-rss/badge.png'
