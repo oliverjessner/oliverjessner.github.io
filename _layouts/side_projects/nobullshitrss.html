@@ -587,6 +587,20 @@ framework/global/seo/software-application-schema.html %} {% if has_valid_faq %}
     </div>
 </section>
 
+{% if page.launch_badges and page.launch_badges.size > 0 %}
+<nav class="container nbs-cta-row" aria-label="Product directories">
+    {% for badge in page.launch_badges %}
+    <a class="nbs-text-link" href="{{ badge.href | escape }}" target="_blank" rel="noopener noreferrer">
+        {% if badge.image %}
+        <img src="{{ badge.image | escape }}" alt="{{ badge.alt | escape }}" width="{{ badge.width | default: 200 }}" style="max-width: 100%; height: auto" loading="lazy" decoding="async" />
+        {% else %}
+        {{ badge.label | default: badge.name | escape }}
+        {% endif %}
+    </a>
+    {% endfor %}
+</nav>
+{% endif %}
+
 {% include side_projects/related-products.html product='no-bullshit-rss' lang='en' %}
 
 <footer class="nbs-footer"><div class="container"><span>NO-BULLSHIT-RSS · {{ current_version }}</span><span>© 2026 <a href="https://oliverjessner.at">Oliver Jessner</a></span></div></footer>
