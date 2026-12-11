@@ -6,6 +6,15 @@ favicon: '/assets/images/side_projects/pinefetch/logo_small.webp'
 lang: en
 open_source: true
 product_landing: true
+launch_badges:
+    - name: 'Fazier'
+      href: 'https://fazier.com/'
+      image: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light'
+      alt: 'Launched on Fazier'
+      width: 200
+    - name: 'Aura++'
+      href: 'https://auraplusplus.com/'
+      label: 'PineFetch on Aura++'
 image: '/assets/images/side_projects/pinefetch/mockups/download_1200.webp'
 permalink: '/pinefetch/'
 description: 'A free Mac app to download videos, transcribe speech, run OCR, generate AI summaries and ask questions about saved transcripts.'
