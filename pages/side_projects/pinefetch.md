@@ -12,9 +12,6 @@ launch_badges:
       image: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light'
       alt: 'Launched on Fazier'
       width: 200
-    - name: 'Aura++'
-      href: 'https://auraplusplus.com/projects/pinefetch'
-      label: 'PineFetch on Aura++'
     - name: 'PeerPush'
       href: 'https://peerpush.com/p/pinefetch'
       label: 'PineFetch on PeerPush'
