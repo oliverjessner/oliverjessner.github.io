@@ -8,13 +8,18 @@ open_source: true
 product_landing: true
 launch_badges:
     - name: 'Fazier'
-      href: 'https://fazier.com'
+      href: 'https://fazier.com/launches/no-bullshit-rss'
       image: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light'
       alt: 'Launched on Fazier'
       width: 200
     - name: 'Aura++'
       href: 'https://auraplusplus.com/projects/no-bullshit-rss'
       label: 'No Bullshit RSS on Aura++'
+    - name: 'PeerPush'
+      href: 'https://peerpush.com/p/no-bullshit-rss'
+      image: 'https://peerpush.com/p/no-bullshit-rss/badge.png'
+      alt: 'NO-BULLSHIT-RSS on PeerPush'
+      width: 230
 permalink: '/no-bullshit-rss/'
 description: 'A free, open-source RSS and Atom reader for Mac. Follow news, track keywords, group related stories and export your research.'
 image: '/assets/images/side_projects/no-bullshit-rss/mockups/feed_cards_1920.webp'
