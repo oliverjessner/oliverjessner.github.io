@@ -1,5 +1,21 @@
 [
     {
+        "title": "Praktikum beim Hebelchinesen!",
+        "slug": "praktikum_beim_hebelchinesen",
+        "related_topics": [
+            "computer-stuff"
+        ],
+        "image": "/assets/images/gen/external_short/praktikum_beim_hebelchinesen/header.webp",
+        "thumbnail": "/assets/images/gen/external_short/praktikum_beim_hebelchinesen/header_thumbnail.webp",
+        "id": 22,
+        "link": "https://www.youtube.com/watch?v=m4fK-A4qQQw",
+        "categories": [
+            "computer-stuff"
+        ],
+        "date": "2026-12-11",
+        "platform": "youtube"
+    },
+    {
         "title": "Xbox auf Android: Was ist bitte mit X1 Box passiert?!",
         "slug": "xbox_auf_android_was_ist_bitte_mit_x1_box_passiert",
         "related_topics": [
