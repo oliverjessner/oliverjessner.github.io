@@ -13,8 +13,11 @@ launch_badges:
       alt: 'Launched on Fazier'
       width: 200
     - name: 'Aura++'
-      href: 'https://auraplusplus.com/'
+      href: 'https://auraplusplus.com/projects/pinefetch'
       label: 'PineFetch on Aura++'
+    - name: 'PeerPush'
+      href: 'https://peerpush.com/p/pinefetch'
+      label: 'PineFetch on PeerPush'
 image: '/assets/images/side_projects/pinefetch/mockups/download_1200.webp'
 permalink: '/pinefetch/'
 description: 'A free Mac app to download videos, transcribe speech, run OCR, generate AI summaries and ask questions about saved transcripts.'
