@@ -45,18 +45,19 @@ external_projects:
       title: 'LinkYard'
       project_types: ['browser-extension']
       href: 'https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp'
-      cta_label: 'Chrome Web Store öffnen'
+      cta_label: 'Zum Chrome Web Store'
       github_url: 'https://github.com/oliverjessner/LinkYard'
       logo: '/assets/images/side_projects/linkyard/logo.webp'
       image: '/assets/images/side_projects/linkyard/overview.webp'
-      description: 'LinkYard sammelt Links per Rechtsklick in projektbezogenen Sammlungen und hält sie in der Chrome-Seitenleiste griffbereit. Alle Links bleiben lokal im Browser – ohne Konto oder Tracking.'
+      image_alt: 'Das Kontextmenü eines Google-Treffers zeigt die LinkYard-Projekte zur Auswahl. Rechts in der Seitenleiste stehen die gespeicherten Links.'
+      description: 'Sammle Links zu Studien für einen Artikel über Mieten. In der Chrome-Seitenleiste findest du sie nach Projekt geordnet. LinkYard speichert deine Links lokal, ohne Konto.'
       operating_system: 'Chrome · Browser-Erweiterung'
       application_category: 'productivity'
       open_source: true
       feature_list:
-          - 'Links per Rechtsklick speichern und in Projekten organisieren'
-          - 'Sammlungen durchsuchen und doppelte Links automatisch vermeiden'
-          - 'Einzelne Projekte oder alle Sammlungen als JSON oder TXT exportieren'
+          - 'Links per Rechtsklick speichern'
+          - 'Im Projekt nach Titel oder URL suchen'
+          - 'Linkliste des Projekts kopieren oder exportieren (TXT, JSON)'
     - slug: 'fetchary'
       title: 'Fetchary'
       project_types: ['cli']
