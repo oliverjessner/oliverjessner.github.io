@@ -10,6 +10,11 @@ categories:
     - KI
     - software-development
     - news
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 60
 description: 'GPT-5.6 Sol, Terra und Luna im Vergleich: Unterschiede bei Leistung, Tempo, API-Preis und ChatGPT-Zugriff. Welches Modell passt zu wem?'
 thumbnail: '/assets/images/gen/blog/gpt-56-sol-terra-und-luna-was-ist-der-unterschied/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-56-sol-terra-und-luna-was-ist-der-unterschied/header.webp'
@@ -168,6 +173,8 @@ Nehmen wir ein System, das täglich 500.000 kurze Texte einer Kategorie zuordnet
 Beim regulären API-Preis für Output ist Sol laut offizieller OpenAI-Übersicht fünfmal so teuer wie Luna. Beim Input liegt der Faktor ebenfalls bei fünf.
 
 Für einen einzelnen Prompt fällt das kaum auf. Bei Millionen Anfragen wird daraus eine Architekturentscheidung.
+
+Für den Vergleich mit anderen Generationen habe ich [Preise und Benchmarks der GPT-Modelle](/category/gpt-modelle/) zusammengestellt.
 
 ## GPT-5.6 vs. GPT-5.5 – was ist neu?
 

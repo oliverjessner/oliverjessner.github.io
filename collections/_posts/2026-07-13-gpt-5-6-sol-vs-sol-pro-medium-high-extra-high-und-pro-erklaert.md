@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: reasoning
+    order: 20
 description: 'GPT-5.6 Sol oder Sol Pro? So unterscheiden sich Medium, High, Extra High und Pro in ChatGPT und der OpenAI API'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-sol-vs-sol-pro-medium-high-extra-high-und-pro-erklaert/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-sol-vs-sol-pro-medium-high-extra-high-und-pro-erklaert/header.webp'
@@ -202,6 +207,8 @@ Das ist mehr als ein Unterschied bei der Benennung. Entwickler müssen in der AP
 
 1. Welches GPT-5.6-Modell soll verwendet werden?
 2. Welcher Reasoning-Modus und welcher Reasoning-Aufwand passen zur Aufgabe?
+
+Wie OpenAI die Denkstufen in anderen Generationen einsetzt, liest du im [Vergleich der GPT-Modelle](/category/gpt-modelle/).
 
 ## ChatGPT und API lassen sich nicht exakt gleichsetzen
 

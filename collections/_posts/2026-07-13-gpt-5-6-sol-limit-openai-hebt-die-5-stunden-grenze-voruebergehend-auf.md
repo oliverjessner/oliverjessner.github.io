@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: preise-und-limits
+    order: 40
 description: 'OpenAI lockert das GPT-5.6-Sol-Limit für Plus, Pro und Business. Was sich bei ChatGPT, Codex und dem 5-Stunden-Fenster ändert'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-sol-limit-openai-hebt-die-5-stunden-grenze-voruebergehend-auf/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-sol-limit-openai-hebt-die-5-stunden-grenze-voruebergehend-auf/header.webp'
@@ -82,6 +87,8 @@ Die aufgehobene 5-Stunden-Grenze sollte nicht als dauerhafte Flatrate verstanden
 Auch während der Lockerung können weiterhin technische Schutzmechanismen gelten. OpenAI verwendet bei ChatGPT teilweise dynamische Limits, die von der Systemauslastung, dem jeweiligen Tarif und Maßnahmen gegen missbräuchliche Nutzung abhängen können.
 
 Für Nutzer bedeutet das: GPT-5.6 Sol steht derzeit großzügiger zur Verfügung. Eine Garantie für unbegrenzte Nachrichten, unbegrenzt lange Agentenläufe oder dauerhaft unveränderte Bedingungen gibt es jedoch nicht.
+
+Wie sich die Regeln für ChatGPT und die API unterscheiden, zeigt der [Überblick über die Nutzungslimits der GPT-Modelle](/category/gpt-modelle/).
 
 ## Warum OpenAI das Nutzungslimit lockert
 

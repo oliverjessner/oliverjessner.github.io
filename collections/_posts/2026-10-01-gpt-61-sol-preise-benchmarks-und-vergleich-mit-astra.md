@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 30
 description: 'GPT-6.1 Sol rückt näher an Astra. Was das OpenAI-Modell kostet, wo es verfügbar ist und worauf Entwickler bei den Benchmarks achten sollten'
 thumbnail: '/assets/images/gen/blog/gpt-61-sol-preise-benchmarks-und-vergleich-mit-astra/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-61-sol-preise-benchmarks-und-vergleich-mit-astra/header.webp'
@@ -79,6 +84,8 @@ OpenAI veröffentlicht in der [Ankündigung zu GPT-6.1 Sol](https://openai.com/i
 Der Reasoning-Aufwand gehört zum Vergleich dazu. Mehr davon kann die Ergebnisse verbessern, benötigt aber zusätzliche Zeit und Token, wie auch die [Dokumentation zur Modellauswahl](https://learn.chatgpt.com/docs/models) erläutert.
 
 **Einordnung:** Diese Leistungswerte stammen aus OpenAIs Evaluierungen, nicht aus einem eigenen Praxistest. Sie beziehen sich auf bestimmte Aufgaben und Einstellungen. Ein gutes Ergebnis in einem Coding-Benchmark ist keine Zusage, dass das Modell jede bestehende Codebasis gleich zuverlässig bearbeiten kann.
+
+Weitere Benchmarks und praktische Tests findest du im [Überblick über die GPT-Modelle](/category/gpt-modelle/).
 
 ## Ist GPT-6.1 Sol in ChatGPT verfügbar?
 

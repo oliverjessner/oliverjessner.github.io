@@ -37,16 +37,12 @@ ask_chatgpt:
         anschließend die wichtigsten Fragen zu meinem Thema, Medium oder Recherchevorhaben, um die Eignung realistisch
         einschätzen zu können
 journalism_topics:
-    - 'Künstliche Intelligenz'
-    - 'Software & Developer Tools'
-    - 'Plattformökonomie & digitale Ökosysteme'
-    - 'Digitale Geschäftsmodelle & Tech-Unternehmen'
-    - 'Startups & Venture Capital'
-    - 'Daten, Plattformen & digitale Souveränität'
-    - 'Open Source & technische Infrastruktur'
-    - 'Security, Privacy & Regulierung'
-    - 'Wirtschaftliche Folgen technologischer Entwicklungen'
-    - 'Gaming & Games-Technologie'
+    - 'Künstliche Intelligenz & synthetische Inhalte'
+    - 'Plattformökonomie & digitale Machtstrukturen'
+    - 'Digitale Geschäftsmodelle & wirtschaftliche Interessen'
+    - 'Desinformation & digitale Manipulation'
+    - 'Datenschutz, Regulierung & digitale Souveränität'
+    - 'Software, Open Source & technische Infrastruktur'
 journalism_data_cases:
     - source: 'golem'
       slug: 'behoerden_pdfs_vertrauliche_daten_trotz_schwaerzung_rekonstruierbar'

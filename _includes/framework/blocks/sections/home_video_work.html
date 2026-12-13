@@ -24,7 +24,10 @@
                             preload="metadata"
                             aria-label="{{ item.title }}"
                         >
-                            <source src="{{ item.file | relative_url }}" type="video/mp4" />
+                            <source src="{{ item.file | relative_url }}" type='video/mp4{% if item.codecs %}; codecs="{{ item.codecs | escape }}"{% endif %}' />
+                            {% if item.fallback_file %}
+                            <source src="{{ item.fallback_file | relative_url }}" type="video/mp4" />
+                            {% endif %}
                         </video>
                     <div class="oj-card-body"><div class="home-video-work__meta oj-card-meta">
                         {% if item.platform %}

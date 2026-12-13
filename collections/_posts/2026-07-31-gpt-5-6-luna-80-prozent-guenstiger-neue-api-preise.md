@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: preise-und-limits
+    order: 20
 description: 'GPT-5.6 Luna wird 80 Prozent günstiger: Das kosten Input- und Output-Tokens jetzt und dafür eignet sich das OpenAI-Modell'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-luna-80-prozent-guenstiger-neue-api-preise/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-luna-80-prozent-guenstiger-neue-api-preise/header.webp'
@@ -49,6 +54,8 @@ GPT-5.6 Luna ist kein Modell, das sich in einer normalen ChatGPT-Unterhaltung di
 Die Preise für ChatGPT- und Codex-Abonnements ändern sich durch die Preissenkung nicht. Luna und das ebenfalls günstiger gewordene GPT-5.6 Terra verbrauchen dort jedoch weniger Nutzungsguthaben.
 
 Für API-Projekte ist die Änderung direkter spürbar. Eine Anwendung, die monatlich 100 Millionen Input-Tokens verarbeitet, zahlt dafür mit Luna theoretisch nur noch 20 statt 100 US-Dollar. Kosten für Output-Tokens, Werkzeugaufrufe und weitere Dienste kommen allerdings hinzu.
+
+Wie viel dieselbe Menge an Tokens bei Sol und Terra kostet, zeigt der [Preisvergleich der GPT-Modelle](/category/gpt-modelle/).
 
 ## Wofür eignet sich GPT-5.6 Luna?
 

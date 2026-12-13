@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: reasoning
+    order: 30
 description: 'GPT-5.6 Sol steckt in ChatGPT hinter Medium, High und Extra High. Warum Terra und Luna im normalen Modellmenü fehlen'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-in-chatgpt-warum-sol-terra-und-luna-nicht-im-modellmenue-erscheinen/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-in-chatgpt-warum-sol-terra-und-luna-nicht-im-modellmenue-erscheinen/header.webp'
@@ -127,6 +132,8 @@ GPT-5.6 Sol fehlt nicht zwangsläufig im ChatGPT-Modellmenü. Das Modell steckt 
 Terra und Luna sind dagegen in normalen ChatGPT-Chats nicht auswählbar. Sie stehen vor allem in ChatGPT Work, Codex und über die API zur Verfügung.
 
 Die Modellauswahl beschreibt damit zunehmend den gewünschten Aufwand und weniger den Namen der eingesetzten [KI](https://oliverjessner.at/category/KI/). Für den Alltag ist das einfacher. Wer genau wissen möchte, welches Modell arbeitet, muss die Zuordnung jedoch kennen.
+
+Welche Einstellungen es in anderen Generationen gibt, zeigt die [Übersicht der GPT-Modelle und Reasoning-Modi](/category/gpt-modelle/).
 
 ## Quellen
 

@@ -10,6 +10,11 @@ categories:
   - openai
   - software-development
   - news
+  - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 10
 description: GPT-6.3 Astra verarbeitet Audio und Video und arbeitet länger an Aufgaben. Welche Preise und Nutzungslimits gelten?
 thumbnail: /assets/images/gen/blog/gpt-6-3-astra-neuerungen-preise-und-verfuegbarkeit/header_thumbnail.webp
 image: /assets/images/gen/blog/gpt-6-3-astra-neuerungen-preise-und-verfuegbarkeit/header.webp
@@ -82,6 +87,8 @@ Tokens sind Verarbeitungseinheiten, in die Eingaben und Ausgaben zerlegt werden.
 Ein Rechenbeispiel: Eine Million reguläre Eingabe-Tokens und 100.000 Ausgabe-Tokens kosten zusammen 12 US-Dollar zum genannten Standardpreis. Zusätzliche Werkzeugkosten oder abweichende Verarbeitungstarife sind darin nicht enthalten. Die API-Abrechnung ist von einem ChatGPT-Abonnement getrennt. [Quelle: OpenAI-Modellübersicht](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
 
 Das Kontextfenster umfasst laut OpenAI insgesamt 1,05 Millionen Tokens. Davon sind maximal 922.000 Eingabe-Tokens und 128.000 Ausgabe-Tokens möglich. Diese Grenzen sind hilfreich für große Materialmengen, ersetzen aber keine Auswahl relevanter Dateien und Informationen.
+
+Wie sich Astra und Sol bei Preisen, Kontextfenster und Leistung unterscheiden, zeigt der [Vergleich der GPT-Modelle](/category/gpt-modelle/).
 
 ## Wo ist GPT-6.3 Astra verfügbar?
 

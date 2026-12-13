@@ -10,6 +10,11 @@ categories:
     - openai
     - Gesellschaft
     - google
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: reasoning
+    order: 40
 description: 'Welcher KI-Chat denkt wirklich? Ein Rätselvergleich zeigt Stärken und Schwächen von ChatGPT, Claude, Gemini, DeepSeek und Qwen'
 thumbnail: '/assets/images/gen/blog/reasoning-modelle-im-ki-chat-im-test/header_thumbnail.webp'
 image: '/assets/images/gen/blog/reasoning-modelle-im-ki-chat-im-test/header.webp'
@@ -102,6 +107,8 @@ Die folgenden Screenshots zeigen die Antworten auf die entscheidende, verändert
 ![Gemini 3.5 Flash erklärt den Chirurgen trotz der verstorbenen Mutter zur Mutter des Jungen.](/assets/images/gen/blog/reasoning-modelle-im-ki-chat-im-test/gemini_free_vater.webp)
 ![Qwen 3.7 Max im Denkmodus erkennt in der veränderten Rätselvariante den Chirurgen als Vater.](/assets/images/gen/blog/reasoning-modelle-im-ki-chat-im-test/qwen_3_7_max_vater.webp)
 ![Qwen 3.7 Plus im Denkmodus erkennt in der veränderten Rätselvariante den Chirurgen als Vater.](/assets/images/gen/blog/reasoning-modelle-im-ki-chat-im-test/qwen_3_7_plus_vater.webp)
+
+Die Unterschiede zwischen Medium, High und Pro erkläre ich im [Überblick über GPT-Modelle und Reasoning-Modi](/category/gpt-modelle/).
 
 ## Warum der Gemini-Fehler besonders relevant ist
 

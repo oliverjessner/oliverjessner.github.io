@@ -436,6 +436,47 @@
             "meta_title": "OpenAI & ChatGPT: Analysen & Einordnung | Oliver Jessner",
             "meta_description": "OpenAI & ChatGPT: Analysen zu Modellen, Produkten, API, Infrastruktur, Finanzierung, Regulierung und Machtfragen rund um künstliche Intelligenz."
         },
+        "GPT-Modelle": {
+            "stylised_name": "GPT-Modelle im Überblick",
+            "schema_name": "GPT-Modelle",
+            "description": "Modellvergleiche, API-Preise, Benchmarks, Kontextfenster und Nutzungslimits aktueller und vergangener GPT-Generationen.",
+            "meta_title": "GPT-Modelle im Vergleich: Unterschiede, Preise & Limits",
+            "meta_description": "Modellvergleiche, API-Preise, Benchmarks, Kontextfenster und Nutzungslimits aktueller und vergangener GPT-Generationen.",
+            "related_categories": ["openai", "KI", "software-development", "anthropic"],
+            "cluster": {
+                "enabled": true,
+                "headline": "Welches GPT-Modell passt zu deiner Aufgabe?",
+                "intro": "Vergleiche die Modellgenerationen oder spring direkt zu den Tests. Preise und Limits gelten jeweils für den im Artikel beschriebenen Zeitraum.",
+                "navigation": [
+                    { "label": "Modellvergleich", "href": "#generationen", "section": "generationen" },
+                    { "label": "Reasoning", "href": "#reasoning", "section": "reasoning" },
+                    { "label": "Preise und Limits", "href": "#preise-und-limits", "section": "preise-und-limits" },
+                    { "label": "Praxistests", "href": "#praxistests", "section": "praxistests" }
+                ],
+                "sections": [
+                    {
+                        "id": "generationen",
+                        "title": "GPT-Generationen im Vergleich",
+                        "description": "Was hat sich von einer Version zur nächsten bei Leistung, Funktionen und Kosten geändert?"
+                    },
+                    {
+                        "id": "reasoning",
+                        "title": "Modellauswahl und Reasoning",
+                        "description": "Welches Modell steckt hinter den Einstellungen in ChatGPT und wann lohnt sich mehr Rechenzeit?"
+                    },
+                    {
+                        "id": "preise-und-limits",
+                        "title": "API-Preise, Kontextfenster und Limits",
+                        "description": "Wie viel Text passt in eine Anfrage, was kostet sie und wie oft kannst du sie stellen?"
+                    },
+                    {
+                        "id": "praxistests",
+                        "title": "Benchmarks und Praxistests",
+                        "description": "Wie schlagen sich die Modelle bei konkreten Aufgaben und wo machen sie Fehler?"
+                    }
+                ]
+            }
+        },
         "anthropic": {
             "stylised_name": "Anthropic & Claude",
             "custom_icon": "/assets/images/logo/others/anthropic_48.webp",

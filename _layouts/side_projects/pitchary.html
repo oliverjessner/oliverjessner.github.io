@@ -5,6 +5,7 @@ layout: default
 {% assign pitchary_audiences = audiences | default: page.audiences %}
 {% assign pitchary_input_output = input_output | default: page.input_output %}
 {% assign pitchary_first_steps = first_steps | default: page.first_steps %}
+{% assign pitchary_source_url = page.software_application.code_repository | append: '/blob/v' | append: page.software_application.software_version %}
 {% include framework/global/seo/software-application-schema.html %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","@id":{{ page.url | absolute_url | append: '#faq' | jsonify }},"mainEntity":[{% for item in page.faq %}{% unless forloop.first %},{% endunless %}{"@type":"Question","name":{{ item.question | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ item.answer | jsonify }}}}{% endfor %}]}
@@ -16,7 +17,8 @@ layout: default
             <nav class="oj-cluster pitchary-nav" aria-label="Pitchary page sections">
                 <a class="oj-link" href="{{ '/product-lab/' | relative_url }}">← Product Lab</a>
                 <a class="oj-link" href="#kunden">Features</a>
-                <a class="oj-link" href="#cli">Automation</a>
+                <a class="oj-link" href="#rechnungserstellung">Invoices</a>
+                <a class="oj-link" href="#integrations">Automation</a>
                 <a class="oj-link" href="#privacy">Privacy</a>
                 <a class="oj-link" href="#install">Installation</a>
             </nav>
@@ -27,7 +29,7 @@ layout: default
                         <p class="oj-kicker">Pitchary · Local CRM for macOS</p>
                     </div>
                     <h1 class="oj-display" id="pitchary-title">Local CRM<br /><span class="oj-display-accent">for freelancers</span></h1>
-                    <p class="oj-lead">Manage customers, track proposals and keep an eye on invoice payments. Locally on your Mac.</p>
+                    <p class="oj-lead">Manage customers, plan follow-ups and create invoices. Track offers and payments locally on your Mac.</p>
                     <div class="oj-hero-actions">
                         <a class="oj-button oj-button-primary" href="#install">Install Pitchary <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                         <a class="oj-button oj-button-secondary" href="{{ page.software_application.code_repository }}" target="_blank" rel="noopener noreferrer">Source code on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -113,25 +115,25 @@ layout: default
     <section class="oj-section" id="data" aria-labelledby="pitchary-data-title">
         <div class="oj-container">
             <header class="oj-section-intro">
-                <h2 class="oj-section-title" id="pitchary-data-title">Import invoices, keep your data local</h2>
+                <h2 class="oj-section-title" id="pitchary-data-title">Create and import invoices locally</h2>
             </header>
             <div class="pitchary-content-grid">
                 {% for item in pitchary_input_output %}
                 <article class="oj-panel oj-stack">
                     <h3 class="oj-heading-3">{{ item.title }}</h3>
                     <p class="oj-text">{{ item.description }}</p>
-                    {% if forloop.last %}<p class="oj-caption"><a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/scripts/backup.js">Backup script</a> · <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/scripts/restore.js">Restore script</a></p>{% endif %}
+                    {% if forloop.last %}<p class="oj-caption"><a class="oj-link" href="{{ pitchary_source_url }}/scripts/backup.js">Backup script</a> · <a class="oj-link" href="{{ pitchary_source_url }}/scripts/restore.js">Restore script</a></p>{% endif %}
                 </article>
                 {% endfor %}
             </div>
-            <p class="oj-caption pitchary-install-note">The invoice feature works with existing PDFs. It does not create new invoices.</p>
+            <p class="oj-caption pitchary-install-note">Issued documents keep their original details after customer or company information changes. <a class="oj-link" href="{{ pitchary_source_url }}/docs/INVOICE_CREATION.md">Invoice creation guide ↗</a></p>
         </div>
     </section>
 
     <section class="oj-section" id="cli" aria-labelledby="pitchary-cli-title">
         <div class="oj-container">
             <header class="oj-section-intro">
-                <p class="oj-kicker">CLI and automation</p>
+                <p class="oj-kicker">Folder monitoring</p>
                 <h2 class="oj-section-title" id="pitchary-cli-title">Import invoice folders automatically</h2>
             </header>
             <div class="pitchary-content-grid">
@@ -146,8 +148,8 @@ layout: default
                 </article>
                 <article class="oj-panel oj-stack">
                     <h3 class="oj-heading-3">Local terminal commands</h3>
-                    <p class="oj-text">The repository includes commands for running Pitchary, setup and MCP. Manage customers in the app or through the supported MCP tools.</p>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/docs/CLI.md">View terminal commands ↗</a>
+                    <p class="oj-text">The repository includes commands for setup, backup and launching MCP. CRM automation uses the documented MCP tools.</p>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/CLI.md">View terminal commands ↗</a>
                 </article>
             </div>
         </div>
@@ -158,31 +160,40 @@ layout: default
             <header class="oj-section-intro">
                 <p class="oj-kicker">Integrations</p>
                 <h2 class="oj-section-title" id="pitchary-integrations-title">Access CRM data through MCP</h2>
-                <p class="oj-lead">Connect your MCP client to the local Pitchary database.</p>
+                <p class="oj-lead">Find CRM records, prepare follow-ups and review your MCP client's activity.</p>
             </header>
             <div class="pitchary-content-grid">
                 <article class="oj-panel oj-stack">
-                    <h3 class="oj-heading-3">Search and create</h3>
+                    <h3 class="oj-heading-3">Customers and contacts</h3>
                     <ul class="oj-bullet-list">
                         <li>Search for customers, contacts and services.</li>
-                        <li>Create records and assign existing tags.</li>
-                        <li>Link contacts to an existing customer.</li>
+                        <li>Create records, link contacts and assign existing tags.</li>
+                        <li>Edit active contacts' names, email, phone, role and LinkedIn link.</li>
                     </ul>
                 </article>
                 <article class="oj-panel oj-stack">
-                    <h3 class="oj-heading-3">Stay in control of changes</h3>
+                    <h3 class="oj-heading-3">Offers and follow-ups</h3>
                     <ul class="oj-bullet-list">
-                        <li>Editing, archiving and deletion stay in the app.</li>
-                        <li>MCP does not change proposals or financial data.</li>
-                        <li>Launch the app first to create the database.</li>
+                        <li>Find offers, read their history and add notes.</li>
+                        <li>Plan dated follow-ups and explicitly mark them complete.</li>
+                        <li>Preview archiving eligibility, then archive or restore selected offers.</li>
                     </ul>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/docs/MCP.md">Set up your MCP client ↗</a>
+                </article>
+                <article class="oj-panel oj-stack">
+                    <h3 class="oj-heading-3">MCP activity log</h3>
+                    <ul class="oj-bullet-list">
+                        <li>Review saved tool calls, including reads, errors and partial results.</li>
+                        <li>Filter by outcome or read/write operation and inspect details.</li>
+                        <li>Keep the log separate from customer and offer contact history.</li>
+                    </ul>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/MCP.md">Set up your MCP client ↗</a>
                 </article>
             </div>
+            <p class="oj-caption pitchary-install-note">Customer and service editing, offer prices and statuses, permanent deletion and financial writes stay in the app.</p>
             <details class="oj-accordion pitchary-install-note">
                 <summary>MCP launch command for the default installation</summary>
                 <div class="oj-accordion-body">
-                    <p class="oj-text">For Pitchary in the Applications folder with the default database. Adjust the database path if you use a custom data folder.</p>
+                    <p class="oj-text">Open the current app once to prepare its database. This command uses Pitchary in the Applications folder with the default database; adjust the path for a custom data folder.</p>
                     {% capture pitchary_mcp_command %}"/Applications/Pitchary.app/Contents/Resources/runtime/bin/node" \
   "/Applications/Pitchary.app/Contents/Resources/runtime/app/src/mcp/server.js" \
   --database "$HOME/Library/Application Support/com.pitchary.app/pitchary.sqlite"{% endcapture %}
@@ -204,18 +215,19 @@ layout: default
                     <ul class="oj-bullet-list">
                         <li>Store customers, proposals and invoice data on your Mac.</li>
                         <li>Extract PDF text and read scanned documents locally with OCR.</li>
-                        <li>Review and complete invoice data yourself without AI.</li>
+                        <li>Create invoice drafts, PDFs and validated XRechnung XML locally.</li>
                     </ul>
                 </article>
                 <article class="oj-panel oj-stack">
                     <h3 class="oj-heading-3">Optional AI recognition</h3>
                     <ul class="oj-bullet-list">
-                        <li>Enable it with your own OpenAI API key.</li>
-                        <li>Extracted invoice text is sent to OpenAI.</li>
+                        <li>Recognize expense invoice details with your own OpenAI API key.</li>
+                        <li>Only extracted expense invoice text is sent; income invoice imports stay local.</li>
                         <li>Internet access and your own API access are required; API costs are additional.</li>
                     </ul>
                 </article>
             </div>
+            <p class="oj-caption pitchary-install-note">Customer logo lookups contact the supplied website or company domain. MCP clients handle returned data according to their own settings.</p>
         </div>
     </section>
 
@@ -232,11 +244,11 @@ layout: default
                     </ul>
                 </article>
                 <article class="oj-panel oj-stack">
-                    <h3 class="oj-heading-3">Know the limits before you start</h3>
+                    <h3 class="oj-heading-3">Made for a local workflow</h3>
                     <ul class="oj-bullet-list">
-                        <li>A local, single-user app; no shared cloud CRM for teams.</li>
-                        <li>Imports existing invoice PDFs; no invoice editor.</li>
-                        <li>Payment tracking and analytics; not a replacement for a full accounting system.</li>
+                        <li>A personal CRM stored on your Mac.</li>
+                        <li>Create PDF and optional XRechnung invoices, or import existing PDFs.</li>
+                        <li>Review payments, revenue and sales results on the dashboard.</li>
                     </ul>
                 </article>
             </div>
@@ -284,18 +296,19 @@ layout: default
                     <h3 class="oj-heading-3">Source code and license</h3>
                     <p class="oj-text">Pitchary is released under the MIT license.</p>
                     <a class="oj-link" href="{{ page.software_application.code_repository }}">View repository ↗</a>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/LICENSE">Read the MIT license ↗</a>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/LICENSE">Read the MIT license ↗</a>
                 </article>
                 <article class="oj-panel oj-stack">
                     <h3 class="oj-heading-3">Guides</h3>
                     <a class="oj-link" href="{{ page.software_application.software_help }}">Features and installation ↗</a>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/docs/MCP.md">Set up MCP ↗</a>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/docs/CLI.md">Local terminal commands ↗</a>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/INVOICE_CREATION.md">Invoice creation ↗</a>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/MCP.md">Set up MCP ↗</a>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/CLI.md">Local terminal commands ↗</a>
                 </article>
                 <article class="oj-panel oj-stack">
                     <h3 class="oj-heading-3">Updates and help</h3>
                     <a class="oj-link" href="{{ page.software_application.release_url }}">Latest release ↗</a>
-                    <a class="oj-link" href="https://github.com/oliverjessner/pitchary/blob/v0.6.5/docs/changelog.md">View changelog ↗</a>
+                    <a class="oj-link" href="{{ pitchary_source_url }}/docs/changelog.md">View changelog ↗</a>
                     <a class="oj-link" href="https://github.com/oliverjessner/pitchary/issues">Report an issue on GitHub ↗</a>
                 </article>
             </div>

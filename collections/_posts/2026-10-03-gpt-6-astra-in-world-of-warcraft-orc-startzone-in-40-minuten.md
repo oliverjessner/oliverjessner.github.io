@@ -9,6 +9,11 @@ categories:
     - openai
     - gaming
     - software-engineering
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 10
 description: 'GPT-6 Astra spielt World of Warcraft ohne Bildausgabe. Der KI-Agent nutzt Serverpakete, Questdaten und eigenen Pathfinder statt Pixeln'
 thumbnail: '/assets/images/gen/blog/gpt-6-astra-in-world-of-warcraft-orc-startzone-in-40-minuten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-6-astra-in-world-of-warcraft-orc-startzone-in-40-minuten/header.webp'
@@ -155,6 +160,8 @@ Hinzu kommt, dass der Test auf einem privaten lokalen Server stattfand. Es gab d
 Der Entwickler weist außerdem darauf hin, dass die Umgebung für diesen ersten Versuch noch nicht vollständig sandboxed war. Theoretisch hätte ein Agent dadurch auf Bereiche des lokalen AzerothCore-Systems zugreifen können, die für die eigentliche Aufgabe nicht vorgesehen waren. Für zukünftige Tests sollen hier stärkere Grenzen eingezogen werden. :chatgpt-content-reference{index="8"}
 
 Der 40-Minuten-Wert ist deshalb vor allem als Ergebnis dieses konkreten Setups interessant und nicht als allgemeiner Vergleich zwischen Mensch und KI.
+
+Weitere [Praxistests mit GPT-Modellen](/category/gpt-modelle/) reichen vom Pokémon-Turnier bis zum automatisierten Softwaretest.
 
 ## Von der Orc-Startzone bis Icecrown Citadel
 

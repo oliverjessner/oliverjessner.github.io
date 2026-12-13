@@ -9,6 +9,11 @@ categories:
     - gaming
     - pokemon
     - nintendo
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 20
 description: 'Vier Sprachmodelle spielen Pokémon Stadium. Der Versuch zeigt Teamwahl, Entscheidungen, Fehler und die Grenzen eines ungewöhnlichen KI-Experiments'
 thumbnail: '/assets/images/gen/blog/ki-im-pokemon-stadium-chatgpt-claude-gemini-und-qwen-im-turnier/header_thumbnail.webp'
 image: '/assets/images/gen/blog/ki-im-pokemon-stadium-chatgpt-claude-gemini-und-qwen-im-turnier/header.webp'
@@ -67,6 +72,8 @@ In den Aufzeichnungen werden folgende Modelle genannt:
 Bei Gemini gibt es allerdings eine Unklarheit. An einer späteren Stelle der Aufzeichnung wird der Teilnehmer als Gemini Flash 3.6 bezeichnet. Welche Gemini-Version tatsächlich durchgehend eingesetzt wurde, lässt sich aus dem Material deshalb nicht eindeutig rekonstruieren.
 
 Noch wichtiger ist eine andere Einschränkung: Es existiert kein unabhängig abspielbares Game-Log. Die aufgezeichneten Spielzustände wurden deshalb nicht nachträglich hinsichtlich Schadensberechnung, Zugreihenfolge oder Attackenlegalität neu berechnet.
+
+Wie sich Luna von Sol und Terra unterscheidet, kannst du im [Vergleich der GPT-Modelle](/category/gpt-modelle/) nachlesen.
 
 ## Die Teams ähnelten sich erstaunlich stark
 

@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: preise-und-limits
+    order: 30
 description: 'GPT-5.6 verarbeitet bis zu 1,05 Millionen Token. Was das bei Code, Dokumenten und langen KI-Workflows praktisch bringt'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-kontextfenster-was-bringen-1-05-millionen-token/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-kontextfenster-was-bringen-1-05-millionen-token/header.webp'
@@ -147,6 +152,8 @@ Eine nicht zwischengespeicherte Eingabe mit ungefähr einer Million Token kostet
 Bei einzelnen Analysen kann das vertretbar sein. Werden jedoch bei jeder kleinen Rückfrage erneut Hunderttausende Token übertragen, steigen Kosten und Latenz schnell an.
 
 Prompt-Caching kann wiederverwendete Inhalte günstiger machen. Trotzdem bleibt eine Architektur sinnvoll, die große Datenbestände nicht unnötig bei jeder Anfrage erneut verarbeitet.
+
+Für die Kostenplanung lohnt sich ein Blick auf die [Kontextfenster und API-Preise der GPT-Modelle](/category/gpt-modelle/).
 
 ## Das Kontextfenster ersetzt RAG nicht vollständig
 

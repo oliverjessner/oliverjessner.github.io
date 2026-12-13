@@ -1,6 +1,6 @@
 {
   "sections": [
-    { "label": "KI", "href": "/category/ki/", "categories": ["KI", "openai", "anthropic", "llm"] },
+    { "label": "KI", "href": "/category/ki/", "categories": ["KI", "openai", "GPT-Modelle", "anthropic", "llm"] },
     { "label": "Technologie", "href": "/category/computer-stuff/", "categories": ["computer-stuff", "software-development", "software-engineering", "cloud", "javascript", "terminal", "web-development", "linux", "macos", "browser", "open-source", "security"] },
     { "label": "E-Mobility", "href": "/category/e-mobility/", "categories": ["e-mobility"] },
     { "label": "Wirtschaft", "href": "/category/wirtschaft/", "categories": ["Wirtschaft", "startups", "aktien", "vc", "Arbeitswelt"] },
@@ -9,6 +9,7 @@
   ],
   "focus": [
     { "label": "KI & Plattformen", "href": "/category/ki/", "description": "Modelle, Macht und die Folgen für den Alltag." },
+    { "label": "GPT-Modelle", "href": "/category/gpt-modelle/", "description": "Vergleiche, Reasoning-Modi, API-Preise und Nutzungslimits." },
     { "label": "Datenschutz", "href": "/category/privacy/", "description": "Wer unsere Daten sammelt und was sich dagegen tun lässt." },
     { "label": "GTA 6", "href": "/category/gta6/", "description": "Technik, Hintergründe und Einordnung vor dem Release." }
   ]

@@ -9,6 +9,11 @@ categories:
     - KI
     - software-development
     - anthropic
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 40
 description: 'OpenAI bringt GPT-6 Sol und Luna: Preise, Benchmarks, Kontextfenster, Codex- und API-Verfügbarkeit kompakt erklärt'
 thumbnail: '/assets/images/gen/blog/openai-gpt-6-sol-und-luna-preise-benchmarks-und-verfuegbarkeit/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-gpt-6-sol-und-luna-preise-benchmarks-und-verfuegbarkeit/header.webp'
@@ -70,6 +75,8 @@ Zum Vergleich: GPT-5.6 Luna kostete 0,20 US-Dollar für Input und 1,20 US-Dollar
 OpenAI fasst die neuen Tarife in seiner Kommunikation als rund 50 Prozent günstigere API-Preise zusammen.
 
 Wichtig ist allerdings eine Einschränkung: Diese Standardpreise gelten für Prompts mit bis zu 272.000 Input-Tokens. Wer einen größeren Teil des verfügbaren Kontextfensters nutzt, fällt in den teureren Long-Context-Tarif.
+
+Die [Preise und Kontextfenster der GPT-Modelle](/category/gpt-modelle/) kannst du auch über mehrere Generationen hinweg vergleichen.
 
 ## 1,05 Millionen Tokens Kontext
 

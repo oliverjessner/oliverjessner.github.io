@@ -9,6 +9,11 @@ categories:
     - KI
     - software-development
     - software-engineering
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: preise-und-limits
+    order: 10
 description: 'OpenAI vereinfacht seine API Usage Tiers: Build, Launch und Grow ersetzen Tier 1 bis 5 und bringen teils deutlich höhere Rate Limits'
 thumbnail: '/assets/images/gen/blog/openai-api-build-launch-grow-ersetzen-die-alten-usage-tiers/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-api-build-launch-grow-ersetzen-die-alten-usage-tiers/header.webp'
@@ -116,6 +121,8 @@ Die Usage Tiers definieren in erster Linie, welche Nutzungs- und Rate-Limits fü
 Auch für die automatische Migration in einen der neuen Tiers verlangt OpenAI keine zusätzliche Zahlung.
 
 Das macht die Änderung vor allem zu einer Vereinfachung des bisherigen Systems und nicht zu einer grundlegenden Änderung der API-Abrechnung.
+
+Die Kosten pro Million Eingabe- und Ausgabe-Tokens findest du im [Preisvergleich der GPT-Modelle](/category/gpt-modelle/).
 
 ## Eigene OpenAI API Limits prüfen
 

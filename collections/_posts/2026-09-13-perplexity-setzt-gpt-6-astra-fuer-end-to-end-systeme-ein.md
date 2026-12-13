@@ -9,6 +9,11 @@ categories:
     - openai
     - software-development
     - software-engineering
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 40
 description: 'Perplexity lässt GPT-6 Astra komplette Softwareabläufe testen und Produktionssysteme überwachen. Entscheidend ist dabei der Grad der Delegation'
 thumbnail: '/assets/images/gen/blog/perplexity-setzt-gpt-6-astra-fuer-end-to-end-systeme-ein/header_thumbnail.webp'
 image: '/assets/images/gen/blog/perplexity-setzt-gpt-6-astra-fuer-end-to-end-systeme-ein/header.webp'
@@ -91,6 +96,8 @@ Diese Zahlen sind allerdings mit Vorsicht zu interpretieren. Es handelt sich um 
 Die grundsätzliche technische Richtung ist trotzdem interessant.
 
 Je besser ein Modell programmieren kann, desto weniger muss ein Entwickler jeden Recherchepfad im Vorfeld definieren. Das Modell kann stattdessen während einer Aufgabe entscheiden, welche Schritte notwendig sind und dafür passenden Code erzeugen.
+
+Wie Astra bei Programmieraufgaben im Vergleich zu Sol abschneidet, zeigen die [Benchmarks der GPT-Modelle](/category/gpt-modelle/).
 
 ## Weniger Kontrolle bedeutet nicht keine Kontrolle
 

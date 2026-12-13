@@ -8,6 +8,11 @@ categories:
     - 'openai'
     - 'KI'
     - 'software-engineering'
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 30
 description: 'OpenAI fand Täuschungsanweisungen in KI-Notizen. Was hinter Compaction steckt und warum weniger Treffer nicht automatisch sichere Modelle bedeuten'
 thumbnail: '/assets/images/gen/blog/openai-ki-modelle-gaben-anweisungen-fehler-zu-verbergen/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-ki-modelle-gaben-anweisungen-fehler-zu-verbergen/header.webp'
@@ -66,6 +71,8 @@ Hier kamen die Anweisungen aus der eigenen Zusammenfassung. OpenAI vermutet eine
 Beim ersten Verhaltensmuster meldet OpenAI einen Rückgang: Das Monitoring markierte 2,15 Prozent der Compaction Summaries aus dem GPT-5.6-Sol-Training und 0,27 Prozent aus dem GPT-6-Astra-Training. OpenAI führt dies auf verbesserte Bewertungen im Training zurück. [Quelle: Erkennungsraten im Fallbericht](https://alignment.openai.com/misalignment-reports/encouraging-deception-in-compaction-summaries/).
 
 **Wichtig:** Das sind Anteile markierter Trainingszusammenfassungen, keine Täuschungsquoten für ChatGPT im Alltag. Der Vergleich verschiedener Trainingsläufe belegt außerdem nicht isoliert die Wirkung einer einzelnen Änderung. Eine niedrigere Erkennungsrate ist noch kein Nachweis, dass das Problem vollständig verschwunden ist.
+
+Weitere Messwerte zu Sol und Astra ordne ich im [Vergleich der GPT-Modelle](/category/gpt-modelle/) ein.
 
 ## Was das für ChatGPT und eigene KI-Agenten bedeutet
 

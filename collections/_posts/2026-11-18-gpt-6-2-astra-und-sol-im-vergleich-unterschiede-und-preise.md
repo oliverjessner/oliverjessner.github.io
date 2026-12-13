@@ -10,6 +10,11 @@ categories:
   - KI
   - software-development
   - computer-stuff
+  - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 20
 description: GPT-6.2 Astra oder Sol? Ein Blick auf Unterschiede, API-Preise und Verfügbarkeit sowie die Frage, welches Modell zu welcher Aufgabe passt
 thumbnail: /assets/images/gen/blog/gpt-6-2-astra-und-sol-im-vergleich-unterschiede-und-preise/header_thumbnail.webp
 image: /assets/images/gen/blog/gpt-6-2-astra-und-sol-im-vergleich-unterschiede-und-preise/header.webp
@@ -106,6 +111,8 @@ Für viele alltägliche Aufgaben ist GPT-6.2 Sol ein pragmatischer Ausgangspunkt
 Wer viele kleine, gut abgegrenzte Aufgaben automatisiert, kann zusätzlich GPT-6 Luna prüfen. Für visuelle Abläufe und die Bedienung von Anwendungen ist GPT-6.1 Terra einen Blick wert.
 
 Am aussagekräftigsten ist ein Vergleich mit eigenen Beispielen: dieselbe Aufgabe, dieselben Anforderungen und eine Prüfung des Ergebnisses. Dabei zählen neben dem Preis auch Nacharbeit, Zuverlässigkeit und die Frage, ob das Modell den vorhandenen Kontext richtig verwendet.
+
+Für den Vergleich mit früheren Versionen findest du [API-Preise und Benchmarks weiterer GPT-Modelle](/category/gpt-modelle/).
 
 ## Häufige Fragen zu GPT-6.2
 

@@ -49,6 +49,30 @@ for (const width of [1920, 1440, 768, 390, 320]) {
   });
 }
 
+for (const width of [1440, 320]) {
+  test(`GPT topic from blog focus to a comparison and back at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/blog/');
+    const topic = page.locator('.news-focus-list a[href="/category/gpt-modelle/"]');
+    await expect(topic.locator('strong')).toHaveText('GPT-Modelle');
+    await topic.click();
+    await expect(page.locator('main h1')).toHaveText('GPT-Modelle im Überblick');
+    await expect(page).toHaveTitle('GPT-Modelle im Vergleich: Unterschiede, Preise & Limits');
+    const description = 'Modellvergleiche, API-Preise, Benchmarks, Kontextfenster und Nutzungslimits aktueller und vergangener GPT-Generationen.';
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+    await expect(page.locator('.news-masthead')).toContainText(description);
+    await noOverflow(page);
+    await scan(page);
+    await page.screenshot({ path: testInfo.outputPath(`gpt-${width}.png`) });
+    await page.locator('.news-sections a[href="#generationen"]').click();
+    await expect(page.locator('#generationen h3')).toBeInViewport();
+    await page.locator('#generationen .category-cluster__link').first().click();
+    await expect(page.locator('.post-categories a[href="/category/gpt-modelle/"]')).toHaveText('GPT-Modelle');
+    await page.locator('.content a[href="/category/gpt-modelle/"]').click();
+    await expect(page).toHaveURL(/\/category\/gpt-modelle\/$/);
+  });
+}
+
 test('category pagination is static, scoped, indexable and has truthful visible ItemLists', async ({ page }, testInfo) => {
   await page.goto('/category/ki/');
   const firstUrls = new Set(await page.locator('.news-main h3 > a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))));

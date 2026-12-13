@@ -9,6 +9,11 @@ categories:
     - openai
     - software-development
     - security
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: generationen
+    order: 50
 description: 'OpenAI bereitet Astra vor: Das neue KI-Modell findet Zero-Day-Lücken und erreicht erstmals die kritische Cyber-Schwelle'
 thumbnail: '/assets/images/gen/blog/openai-astra-neues-gpt-modell-mit-kritischen-cyberfaehigkeiten/header_thumbnail.webp'
 image: '/assets/images/gen/blog/openai-astra-neues-gpt-modell-mit-kritischen-cyberfaehigkeiten/header.webp'
@@ -141,6 +146,8 @@ Wenn die Überwachung eine Aktion in ChatGPT oder Codex stoppt, kann der Nutzer 
 Bei der Nutzung über andere Schnittstellen wie die API soll eine gestoppte Aufgabe dagegen beendet werden.
 
 Für Entwickler ist das eine relevante Veränderung. Je autonomer Modelle mit Dateien, Terminals, Browsern, APIs und anderen Werkzeugen arbeiten können, desto stärker muss die Sicherheitslogik nicht nur Prompts, sondern ganze Aktionsketten berücksichtigen.
+
+Wie sich Astra von Sol, Terra und Luna unterscheidet, zeigt der [Überblick über die GPT-Modelle](/category/gpt-modelle/).
 
 ## Astra wird zunächst nicht vollständig freigegeben
 

@@ -8,6 +8,11 @@ categories:
     - openai
     - KI
     - software-development
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: reasoning
+    order: 10
 description: 'Instant, Medium, High, Extra High oder Pro? Welche ChatGPT-Einstellung sich wann lohnt und warum GPT-6.1 nicht im normalen Chat verfügbar ist'
 thumbnail: '/assets/images/gen/blog/gpt-6-und-gpt-61-instant-medium-high-extra-high-oder-pro/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-6-und-gpt-61-instant-medium-high-extra-high-oder-pro/header.webp'
@@ -291,6 +296,8 @@ Und GPT-6.1 Sol? Das neuere Modell ist besonders für Entwickler und komplexere 
 **Meine Empfehlung: Instant für den Alltag, Medium für normale Wissensarbeit und High für anspruchsvolle Aufgaben.** Extra High und Pro würde ich gezielt einsetzen, wenn die zusätzliche Leistungsfähigkeit tatsächlich gebraucht wird.
 
 Letztlich ist die beste Einstellung nicht zwangsläufig die leistungsstärkste. Es ist diejenige, die eine konkrete Aufgabe mit angemessenem Aufwand zuverlässig erledigt.
+
+Weitere [Vergleiche der GPT-Modelle und ihrer Reasoning-Modi](/category/gpt-modelle/) helfen bei der Auswahl in ChatGPT und der API.
 
 ## Quellen
 

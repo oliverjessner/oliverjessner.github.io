@@ -6,7 +6,9 @@
             <span class="home-focus-paths__eyebrow oj-kicker">{{ page.focus_paths.eyebrow }}</span>
             {% endif %}
             <h2 class="oj-section-title" id="home-focus-paths-title">{{ page.focus_paths.heading }}</h2>
+            {% if page.focus_paths.sub_heading %}
             <p class="home-focus-paths__subheading oj-lead">{{ page.focus_paths.sub_heading }}</p>
+            {% endif %}
         </header>
 
         <div class="home-focus-paths__grid">

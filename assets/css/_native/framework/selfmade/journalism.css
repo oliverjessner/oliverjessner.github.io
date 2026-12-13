@@ -56,6 +56,10 @@
   transform: scale(1.02);
 }
 
+.journalism-topics {
+  --oj-step-min: 18rem;
+}
+
 .journalism-voice-card__link {
   align-self: flex-start;
   margin-top: auto;

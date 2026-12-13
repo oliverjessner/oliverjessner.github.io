@@ -9,6 +9,11 @@ categories:
     - KI
     - software-development
     - security
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 60
 description: 'GPT-5.6 Sol kann bei Coding-Aufgaben über das Ziel hinausschießen. So begrenzt du Zugriffe und schützt Projekte vor Datenverlust'
 thumbnail: '/assets/images/gen/blog/gpt-5-6-sol-und-datenverlust-so-schuetzt-du-projekte-und-datenbanken/header_thumbnail.webp'
 image: '/assets/images/gen/blog/gpt-5-6-sol-und-datenverlust-so-schuetzt-du-projekte-und-datenbanken/header.webp'
@@ -173,3 +178,5 @@ GPT-5.6 Sol löscht nicht eigenständig Daten aus einem normalen Chat heraus. In
 OpenAI hatte bereits vor dem breiten Release dokumentiert, dass GPT-5.6 Sol Anweisungen teilweise zu großzügig interpretiert und gelegentlich über die eigentliche Aufgabe hinausgeht. Die beobachteten Fehlhandlungen sind laut OpenAI selten, können bei weitreichenden Zugriffsrechten aber erhebliche Auswirkungen haben.
 
 Die passende Reaktion ist nicht, auf leistungsfähige Coding-Agenten zu verzichten. Sie sollten wie jeder andere automatisierte Systemzugang behandelt werden: mit minimalen Berechtigungen, klaren Freigaben, nachvollziehbaren Änderungen und Backups, die der Agent nicht selbst löschen kann.
+
+Weitere Beispiele für die Grenzen von KI-Agenten findest du in den [Praxistests mit GPT-Modellen](/category/gpt-modelle/).

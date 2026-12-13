@@ -1,31 +1,32 @@
 ---
 layout: home
 permalink: '/'
-title: 'Technologie verstehen. Systeme <strong>analysieren</strong>. Dinge bauen.'
-description: 'Ich schreibe über KI, Wirtschaft und Plattformmacht und helfe Tech-Produkten dabei, verständlich, relevant und anschlussfähig zu werden.'
+title: 'Was Technologie verspricht. <strong>Was die Daten zeigen.</strong>'
+description: 'Ich bin Oliver Jessner, Tech- und Wirtschaftsjournalist und Gründer von dynamiq. Ich untersuche KI, digitale Plattformen und Geschäftsmodelle mit eigenen Daten, technischen Tests und journalistischer Recherche.'
 image: '/assets/images/home/homepage.webp'
-meta_description: 'Oliver Jessner schreibt über KI, Wirtschaft und Plattformmacht und hilft Tech-Produkten dabei, verständlich, relevant und anschlussfähig zu werden.'
-meta_title: Oliver Jessner | Tech, KI, Startups & Journalismus
+image_alt: 'Oliver Jessner vor einem violetten und pinken Hintergrund'
+meta_description: 'Oliver Jessner, Tech- und Wirtschaftsjournalist und Gründer von dynamiq. Recherchen und technische Tests zu KI, digitalen Plattformen und Geschäftsmodellen.'
+meta_title: 'Oliver Jessner | Tech- und Wirtschaftsjournalist'
 focus_paths:
-    eyebrow: 'Zwei klare Wege'
-    heading: 'Woran ich arbeite'
-    sub_heading: 'Meine Arbeit teilt sich heute in zwei Bereiche: Journalismus unter meinem Namen und datengetriebene Analyse-, Research- und Monitoring-Projekte mit dynamiq.'
+    eyebrow: 'Journalismus und Datenanalyse'
+    heading: 'Was möchtest du herausfinden?'
     items:
-        - title: 'Tech- & Wirtschaftsjournalismus'
-          kicker: '01 · Unter meinem Namen'
+        - title: 'Tech- und Wirtschaftsjournalismus'
+          kicker: 'Für Leser und Redaktionen'
           href: '/journalismus/uebersicht/'
-          description: 'Ich recherchiere und schreibe über Technologie, KI, Software, Plattformen und digitale Geschäftsmodelle – mit Interviews, aktuellen wissenschaftlichen Quellen und datengetriebenen Analysen.'
-          button_text: 'Journalistische Arbeit ansehen'
-        - title: 'dynamiq.'
-          kicker: '02 · Data Analysis & Intelligence'
+          description: 'Entdecke meine Recherchen zu KI und digitalen Plattformen. Erfahre, für welche Medien ich schreibe und wie ich mit Daten und Quellen arbeite.'
+          button_text: 'Zur Journalismus-Übersicht'
+        - title: 'Deine Branche im Blick behalten'
+          kicker: 'Für Unternehmen'
           href: 'https://dynamiq.agency/'
-          description: 'Mit dynamiq. entwickle ich Data-Analysis-, Platform-Intelligence- und Monitoring-Lösungen für Unternehmen – von der Datenerhebung und Analyse bis zur konkreten Entscheidungsgrundlage.'
-          button_text: 'dynamiq. entdecken'
+          description: 'Mit den Plattformanalysen von dynamiq siehst du, welche Themen in deiner Branche an Reichweite gewinnen und welche Accounts die Debatte prägen.'
+          button_text: 'Analysen bei dynamiq'
 
 selected_work:
     eyebrow: 'Selected Journalism'
-    heading: 'Drei Beispiele'
-    sub_heading: 'Drei Texte, die zeigen, wie ich investigativ recherchiere, gesellschaftliche Entwicklungen einordne und komplexe Themen zugänglich mache.'
+    heading: 'Drei Recherchen'
+    sub_heading: 'Was steckt hinter den Versprechen von Tech-Unternehmen? Welche Missstände und Zusammenhänge lassen sich mit Daten aufdecken?'
+    description: 'Ich verbinde investigative Recherche mit eigenen Datenerhebungen, Dokumentenanalysen und technischen Tests. Interviews und Quellenarbeit ergänzen die Auswertung. So entstehen fundierte Geschichten über KI, digitale Plattformen, wirtschaftliche Interessen und ihre gesellschaftlichen Folgen.'
     items:
         - kicker: 'Datenanalyse'
           title: 'KI-Propaganda auf Tiktok: So inszenieren AfD-Supporter den Niedergang Deutschlands'
@@ -58,6 +59,8 @@ video_work:
           platform: 'TikTok'
           views: '180k Views'
           file: '/assets/videos/usb_c_war_gestern.mp4'
+          codecs: 'hvc1.1.6.L150, mp4a.40.2'
+          fallback_file: '/assets/videos/usb_c_war_gestern-h264.mp4'
           href: 'https://www.tiktok.com/@oliverjessner/video/7494649516273011990'
         - title: '4DS – Der neue AYN Thor'
           platform: 'Instagram'
@@ -68,6 +71,8 @@ video_work:
           platform: 'TikTok'
           views: '120k Views'
           file: '/assets/videos/winrar_merch.mp4'
+          codecs: 'hvc1.1.6.L150, mp4a.40.2'
+          fallback_file: '/assets/videos/winrar_merch-h264.mp4'
           href: 'https://www.tiktok.com/@oliverjessner/video/7434164989176466720'
 
 posts:

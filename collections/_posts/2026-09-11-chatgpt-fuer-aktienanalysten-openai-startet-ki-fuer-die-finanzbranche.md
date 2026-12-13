@@ -9,6 +9,11 @@ categories:
     - openai
     - aktien
     - Arbeitswelt
+    - GPT-Modelle
+cluster:
+  GPT-Modelle:
+    section: praxistests
+    order: 50
 description: 'OpenAI startet ChatGPT for Financial Services mit GPT-6 Astra, Finanzdaten und Werkzeugen für Aktienanalysten und Investmentbanker'
 thumbnail: '/assets/images/gen/blog/chatgpt-fuer-aktienanalysten-openai-startet-ki-fuer-die-finanzbranche/header_thumbnail.webp'
 image: '/assets/images/gen/blog/chatgpt-fuer-aktienanalysten-openai-startet-ki-fuer-die-finanzbranche/header.webp'
@@ -98,6 +103,8 @@ OpenAI gibt für GPT-6 Astra einen Wert von 69,9 Prozent an. GPT-5.6 Sol erreich
 Solche Benchmarks sollte man nicht mit einer Fehlerquote im realen Analystenalltag verwechseln. Sie zeigen jedoch, welche Aufgaben OpenAI mit dem Modell verbessern möchte: Informationen nicht nur aus Texten zusammenzufassen, sondern Zahlen und ihre jeweiligen Kontexte über komplexe Dokumente hinweg zu verfolgen.
 
 Gerade bei Finanzdaten ist das entscheidend. Eine Zahl ohne Zeitraum, Bilanzierungsmethode oder dazugehörige Fußnote kann schnell mehr schaden als helfen.
+
+Weitere [Benchmarks der GPT-Modelle](/category/gpt-modelle/) zeigen, wie sich Astra und Sol bei anderen Aufgaben schlagen.
 
 ## Datenschutz und Compliance werden zum Produktmerkmal
 
