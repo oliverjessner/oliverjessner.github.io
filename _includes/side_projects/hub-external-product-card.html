@@ -1,5 +1,6 @@
 {% assign project = include.project %}
 {% assign project_types = project.project_types %}
+{% assign default_image_alt = 'Screenshot der Oberfläche von ' | append: project.title %}
 
 <article
     class="side-projects-overview__product-card side-projects-overview__product-card--{{ project.slug }} oj-card oj-project-card"
@@ -9,7 +10,7 @@
     <figure class="side-projects-overview__product-visual oj-card-media">
         <img
             src="{{ project.image | relative_url }}"
-            alt="Screenshot der Oberfläche von {{ project.title }}"
+            alt="{{ project.image_alt | default: default_image_alt | escape }}"
             loading="lazy"
             decoding="async"
         />
