@@ -36,9 +36,6 @@
 .strategic-advisor-partners .oj-section-title {
   font-size: var(--oj-text-xl);
 }
-.strategic-advisor-partners .oj-lead {
-  font-size: var(--oj-text-md);
-}
 .strategic-advisor-partners .site-row {
   display: grid;
   inline-size: 100%;

@@ -1,6 +1,6 @@
 <div class="research-showcase">
     {% for study in include.studies %}
-        {% assign research_url = nil %}
+        {% assign research_url = study.pdf_url %}
         {% assign companion = nil %}
         {% if study.medium and study.id %}
             {% assign publication = site.data.publications[study.medium] | where: "id", study.id | first %}
@@ -28,9 +28,9 @@
                 {% if research_url and study.not_published_yet != true %}
                 <div class="oj-cluster research-case__links">
                     <a class="oj-button oj-button-primary" href="{{ research_url | escape }}"
-                        {% if study.medium %}target="_blank" rel="noopener"{% endif %}>
-                        {% if study.medium %}Bei {{ study.medium | capitalize | escape }} lesen{% else %}Analyse lesen{% endif %}<span class="oj-sr-only"> – {{ study.title | escape }}</span>
-                        <span aria-hidden="true">{% if study.medium %}↗{% else %}→{% endif %}</span>
+                        {% if study.medium or study.pdf_url %}target="_blank" rel="noopener"{% endif %}>
+                        {% if study.medium %}Bei {{ study.medium | capitalize | escape }} lesen{% else %}Analyse lesen{% endif %}<span class="oj-sr-only"> – {{ study.title | escape }}{% if study.pdf_url %} (PDF){% endif %}</span>
+                        <span aria-hidden="true">{% if study.medium or study.pdf_url %}↗{% else %}→{% endif %}</span>
                     </a>
                     {% if companion.url or study.chart.source %}
                     <div class="oj-cluster">

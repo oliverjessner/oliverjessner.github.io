@@ -57,7 +57,7 @@ test('compact content keeps email safety notes, publication navigation and nativ
     await expect(expertise).toContainText(competency);
   }
   const media = page.getByRole('region', { name: 'Veröffentlicht bei', exact: true });
-  await expect(media).toContainText('Eine Auswahl der Medien, für die ich schreibe oder geschrieben habe.');
+  await expect(media.locator('.partners-section__heading p')).toHaveCount(0);
   await expect(media.locator('.partner-logo-link')).toHaveCount(6);
   for (const outlet of ['diezeit.de', 'golem.de', 't3n', 'IGN', 'it-finanzmagazin', 'GameStar Tech']) {
     await expect(media.getByRole('link', { name: `Veröffentlichungen von Oliver Jessner bei ${outlet} öffnen`, exact: true })).toBeVisible();

@@ -45,7 +45,7 @@ test('research figures, media and study destinations retain their source data', 
     await expect(figure.locator('svg')).not.toContainText('Schema');
     await expect(figure.locator('figcaption.oj-sr-only')).toHaveText(study.chart.caption);
     const link = copy.locator('a.oj-button-primary');
-    if (study.not_published_yet || (!study.medium && !study.article_slug)) {
+    if (study.not_published_yet || (!study.medium && !study.article_slug && !study.pdf_url)) {
       await expect(link).toHaveCount(0);
       continue;
     }
@@ -53,6 +53,10 @@ test('research figures, media and study destinations retain their source data', 
     const href = await link.getAttribute('href');
     if (study.medium === 'golem') {
       expect(href).toBe(publications.find(article => article.id === Number(study.id)).link);
+    } else if (study.pdf_url) {
+      expect(href).toBe(study.pdf_url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener');
     } else {
       expect(href).toMatch(/^\/blog\//);
       expect(href.endsWith(`-${study.article_slug}/`)).toBe(true);
@@ -103,14 +107,22 @@ test('editorial services follow the case studies and lead directly to Oliver', a
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
   }
-  expect(await page.content()).not.toMatch(/dynamiq|chatgpt\.com|claude\.ai|ask-chatgpt|ask-claude/i);
+  await expect(page.locator('main')).not.toContainText(/dynamiq/i);
+  const report = page.locator('main [href*="dynamiq" i], main [src*="dynamiq" i]');
+  await expect(report).toHaveCount(1);
+  await expect(report).toHaveAttribute('href', 'https://dynamiq.agency/assets/pdfs/market_signal_report.pdf');
+  expect(await page.content()).not.toMatch(/chatgpt\.com|claude\.ai|ask-chatgpt|ask-claude/i);
+  const footer = page.locator('footer .menu-bottom');
+  for (const item of data('menu').bottom['work-with-me']) {
+    await expect(footer.locator(`a[href="${item.url}"]`)).toHaveCount(1);
+  }
 });
 
 test('the FAQ schema matches the editorial questions and answers', async ({ page }) => {
   await page.goto(url);
   const items = page.locator('#faq details');
   const questions = await items.locator('summary').allTextContents();
-  expect(questions.length).toBeGreaterThanOrEqual(10);
+  expect(questions).toHaveLength(5);
   expect(new Set(questions).size).toBe(questions.length);
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
     scripts.map(script => JSON.parse(script.textContent)).filter(schema => schema['@type'] === 'FAQPage'));

@@ -110,9 +110,7 @@ site.social_default_image | absolute_url %}
 {% include framework/blocks/sections/research-metrics.html %}
 
 {% include framework/blocks/sections/partners.html type="media_outlet" heading="Veröffentlicht bei"
-heading_id="platform-intelligence-partners-title"
-intro="Ausgewählte Medien, in denen meine Recherchen und Analysen erschienen sind."
-class="strategic-advisor-partners" %}
+heading_id="platform-intelligence-partners-title" class="strategic-advisor-partners" %}
 
 <section class="oj-section strategic-advisor-section strategic-advisor-section--cases" id="case-studies" aria-labelledby="platform-cases-title">
     <div class="oj-container">
@@ -142,7 +140,7 @@ class="strategic-advisor-partners" %}
             </p>
         </header>
         <ul class="oj-grid site-list-reset editorial-services" role="list">
-            {% for service in page.editorial_services %}
+            {% for service in editorial_services %}
             <li>
                 <span class="oj-mono" aria-hidden="true">0{{ forloop.index }}</span>
                 <div class="oj-stack">

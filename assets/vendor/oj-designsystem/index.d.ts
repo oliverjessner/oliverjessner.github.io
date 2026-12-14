@@ -30,7 +30,7 @@ export interface AboutPanelLabels {
   website?: string | null;
   sourceCode?: string | null;
 }
-export interface AboutPanelConfig {
+interface AboutContent {
   appName: string;
   logo?: string | null;
   /** Defaults to an empty alt value beside the application name. */
@@ -39,14 +39,26 @@ export interface AboutPanelConfig {
   description?: string | null;
   author?: string | null;
   license?: string | null;
-  website?: string | null;
-  sourceCode?: string | null;
-  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-  labels?: AboutPanelLabels | null;
-  /** Required when website or sourceCode is configured. The host opens the URL. */
-  onOpenExternal?: (url: string) => void | Promise<void>;
   document?: Document;
 }
+type AboutOpener = (url: string) => void | Promise<void>;
+type AboutActions =
+  | {
+      website?: '' | null;
+      sourceCode?: '' | null;
+      onOpenExternal?: AboutOpener;
+    }
+  | {
+      website?: string | null;
+      sourceCode?: string | null;
+      /** Required when website or sourceCode is configured. The host opens the URL. */
+      onOpenExternal: AboutOpener;
+    };
+export type AboutPanelConfig = AboutContent &
+  AboutActions & {
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    labels?: AboutPanelLabels | null;
+  };
 export interface AboutPanelHandle {
   node: HTMLElement;
   /** Release action listeners; the consumer retains the node and its content. */
@@ -58,13 +70,11 @@ export interface AboutPanelOpenErrorDetail {
 }
 export function createAboutPanel(config: AboutPanelConfig): AboutPanelHandle;
 /** Fixed labels, icons, layout and button order shared by all applications. */
-export interface AboutModalConfig extends Omit<
-  AboutPanelConfig,
-  'headingLevel' | 'labels'
-> {
-  /** Optional CSS color applied only to this dialog through --oj-accent. */
-  accent?: string | null;
-}
+export type AboutModalConfig = AboutContent &
+  AboutActions & {
+    /** Optional CSS color applied only to this dialog through --oj-accent. */
+    accent?: string | null;
+  };
 export interface AboutModalHandle {
   node: HTMLDialogElement;
   /** Mount node first. Focus returns to trigger, or the active element by default. */
