@@ -16,6 +16,7 @@
             <p class="">{{ section_title }}</p>
             <ul>
                 {% for item in menu_section[1] %}
+                {% if item.exclude_on == page.url %}{% continue %}{% endif %}
                 <li class="menu-item-{{ item.name }}">
                     <a class="oj-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
                 </li>

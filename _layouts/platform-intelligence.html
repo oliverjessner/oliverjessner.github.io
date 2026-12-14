@@ -5,8 +5,7 @@ body_classes: platform-intelligence
 
 {% assign site_url = site.url | default: 'https://oliverjessner.at' %} {% assign canonical_url = page.url | absolute_url
 %} {% assign oliver_author = site.data.blog.authors.oliver_jessner %} {% assign oliver_profile = site.pages | where:
-'author_id', 'oliver_jessner' | first %} {% assign person_description = page.meta_description | default:
-page.description %} {% assign person_image_source = oliver_profile.image | default: oliver_author.image | default:
+'author_id', 'oliver_jessner' | first %} {% assign person_image_source = oliver_profile.image | default: oliver_author.image | default:
 '/assets/images/team/oliver.jpg' %} {% unless person_image_source contains '://' %} {% assign person_image_source =
 person_image_source | absolute_url %} {% endunless %} {% assign page_image_url = page.image | default:
 site.social_default_image | absolute_url %}
@@ -21,8 +20,8 @@ site.social_default_image | absolute_url %}
                 "name": "Oliver Jessner",
                 "url": {{ site_url | jsonify }},
                 "mainEntityOfPage": {{ canonical_url | jsonify }},
-                "description": {{ person_description | jsonify }},
-                "jobTitle": "Platform Intelligence und OSINT Consultant, Tech- und Wirtschaftsjournalist, ex-CTO",
+                "description": {{ page.description | jsonify }},
+                "jobTitle": "Unabhängiger Tech- und Wirtschaftsjournalist und Spezialist für Platform Intelligence",
                 "honorificSuffix": "Ing., MBA",
                 "image": {
                     "@type": "ImageObject",
@@ -36,9 +35,9 @@ site.social_default_image | absolute_url %}
                 {% endfor %}]{% endif %}
             },
             {
-                "@type": "ProfessionalService",
-                "@id": {{ canonical_url | append: "#professionalservice" | jsonify }},
-                "name": "Platform Intelligence und OSINT Consulting",
+                "@type": "Service",
+                "@id": {{ canonical_url | append: "#service" | jsonify }},
+                "name": {{ page.title | jsonify }},
                 "url": {{ canonical_url | jsonify }},
                 "description": {{ page.meta_description | default: page.description | jsonify }},
                 "image": {{ page_image_url | jsonify }},
@@ -51,17 +50,15 @@ site.social_default_image | absolute_url %}
                 },
                 "serviceType": [
                     "Platform Intelligence",
-                    "Platform Research",
+                    "Investigative Recherche",
                     "Open Source Intelligence (OSINT)",
-                    "OSINT Research",
-                    "Data Analysis",
-                    "Social Media Analysis",
-                    "Market Intelligence",
-                    "Digital Platform Research"
+                    "Datenjournalismus",
+                    "Technische Plattformtests",
+                    "Redaktionelle Rechercheunterstützung"
                 ],
                 "audience": {
                     "@type": "Audience",
-                    "audienceType": "Unternehmen, Strategie- und Research-Teams, Agenturen, Medien, Investoren und Organisationen"
+                    "audienceType": "Redaktionen, Investigativteams, Verlage, Zeitungen, Magazine, Medienhäuser und Unternehmen"
                 }
             },
             {
@@ -77,7 +74,7 @@ site.social_default_image | absolute_url %}
                     {
                         "@type": "ListItem",
                         "position": 2,
-                        "name": "Platform Intelligence und OSINT Consultant",
+                        "name": {{ page.title | jsonify }},
                         "item": {{ canonical_url | jsonify }}
                     }
                 ]
@@ -99,12 +96,10 @@ site.social_default_image | absolute_url %}
             <div class="oj-hero-copy">
                 <p class="oj-lead">
                     Ich untersuche Plattformen, Märkte und digitale Ökosysteme mit OSINT und eigenen Datenerhebungen.
-                    Dafür kombiniere ich öffentlich zugängliche Quellen, Scraping, APIs, Datenanalyse und manuelle
-                    Validierung zu belastbaren Entscheidungsgrundlagen.
+                    Dabei unterstütze ich Unternehmen, Medienhäuser und Redaktionen bei komplexen datengetriebenen Fragestellungen.
                 </p>
                 <div class="oj-hero-actions">
-                    {% include framework/blocks/components/get_in_touch_button.html button_text="Projekt mit Dynamiq
-                    anfragen" button_href=page.cta_url %}
+                    {% include framework/blocks/components/get_in_touch_button.html button_text="Recherche besprechen" button_href=page.cta_url %}
                 </div>
             </div>
         </div>
@@ -119,46 +114,6 @@ heading_id="platform-intelligence-partners-title"
 intro="Ausgewählte Medien, in denen meine Recherchen und Analysen erschienen sind."
 class="strategic-advisor-partners" %}
 
-{% capture methode_section %}
-<section class="oj-section strategic-advisor-section" id="methode" aria-labelledby="platform-method-title">
-    <div class="oj-container">
-        <header class="oj-section-intro oj-section-intro-center">
-            <p class="oj-kicker">Methode</p>
-            <h2 class="oj-section-title" id="platform-method-title">Von offenen Quellen und Rohdaten zu Platform Intelligence.</h2>
-            <p class="oj-lead">
-                Die OSINT- und Analysemethodik wird aus der Fragestellung abgeleitet. Automatisierte Auswertung und
-                manuelle Prüfung ergänzen einander; Korrelationen werden nicht als automatische Kausalitätsnachweise
-                behandelt.
-            </p>
-        </header>
-        <ol class="oj-steps" role="list">
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">01</span>
-                <h3 class="oj-step-title">Data Collection</h3>
-                <p class="oj-step-description">OSINT-Recherche, Scraping, APIs, Plattform-Schnittstellen und eigene Datenerhebung.</p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">02</span>
-                <h3 class="oj-step-title">Content Understanding</h3>
-                <p class="oj-step-description">
-                    Video- und Audio-Transkription, Entity Extraction, Textanalyse und strukturierte Klassifikation.
-                </p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">03</span>
-                <h3 class="oj-step-title">Pattern &amp; Event Analysis</h3>
-                <p class="oj-step-description">Zeitreihen, Sentiment, Event Matching, Korrelationen und wiederkehrende Muster.</p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">04</span>
-                <h3 class="oj-step-title">Validation</h3>
-                <p class="oj-step-description">Data Cleaning, Stichproben, manuelle Validierung und qualitative Plattformtests.</p>
-            </li>
-        </ol>
-    </div>
-</section>
-{% endcapture %}
-
 <section class="oj-section strategic-advisor-section strategic-advisor-section--cases" id="case-studies" aria-labelledby="platform-cases-title">
     <div class="oj-container">
         <header class="oj-section-header strategic-advisor-case-heading">
@@ -172,162 +127,54 @@ class="strategic-advisor-partners" %}
             </div>
             {% include framework/blocks/components/section-nav.html items=page.section_nav %}
         </header>
-        <div class="oj-grid strategic-advisor-case-grid">
-            {% for case_study in site.data['platform-intelligence'].data_analysis %}
-            {% assign case_medium = case_study.medium | default: '' | strip %}
-            {% assign case_goal = case_study.goal | default: '' | strip %}
-            {% assign case_article_id = case_study.id | append: '' | strip %}
-            {% assign related_article = false %}
-            {% assign case_article_url = '' %}
-            {% assign case_article_external = false %}
-            {% if case_study.article_slug %}
-                {% for article in site.posts %}
-                    {% if article.slug == case_study.article_slug or article.page.fileSlug == case_study.article_slug %}
-                        {% assign related_article = article %}
-                        {% assign case_article_url = article.url | relative_url %}
-                        {% break %}
-                    {% endif %}
-                {% endfor %}
-            {% endif %}
-            {% if related_article == false and case_medium == 'golem' and case_article_id != '' %}
-                {% for article in site.data.publications.golem %}
-                    {% assign publication_article_id = article.id | append: '' | strip %}
-                    {% if publication_article_id == case_article_id %}
-                        {% assign related_article = article %}
-                        {% assign case_article_url = article.link %}
-                        {% assign case_article_external = true %}
-                        {% break %}
-                    {% endif %}
-                {% endfor %}
-            {% endif %}
-            {% assign case_image_src = case_study.thumbnail | default: related_article.image | default: related_article.thumbnail %}
-            {% capture case_link_attributes %}
-                href="{{ case_article_url }}" aria-label="Artikel öffnen: {{ case_study.title | escape }}"
-                {% if case_article_external %}target="_blank" rel="noopener"{% endif %}
-            {% endcapture %}
-            <article class="oj-card oj-project-card strategic-advisor-case-card">
-                {% if case_image_src %}
-                    {% unless case_image_src contains '://' %}
-                        {% assign case_image_src = case_image_src | relative_url %}
-                    {% endunless %}
-                    {% capture case_image %}
-                        <img class="oj-card-media" src="{{ case_image_src }}" alt="" width="1200" height="675"
-                            data-responsive-image="article" sizes="auto, (min-width: 48rem) min(50vw - 36px, 764px), calc(100vw - 40px)"
-                            loading="lazy" decoding="async" />
-                    {% endcapture %}
-                    {% if case_article_url.size > 0 %}
-                    <a class="strategic-advisor-case-card__media" {{ case_link_attributes }} tabindex="-1">{{ case_image }}</a>
-                    {% else %}
-                    <div class="strategic-advisor-case-card__media">{{ case_image }}</div>
-                    {% endif %}
-                {% endif %}
-                <div class="oj-card-body strategic-advisor-case-card__body">
-                    <div class="oj-card-meta strategic-advisor-case-card__meta">
-                        {% if case_study.not_published_yet == true %}
-                        <span class="oj-badge oj-badge-info strategic-advisor-case-card__status strategic-advisor-case-card__status--research"
-                            >In Recherche</span
-                        >
-                        {% else %}
-                        <span class="oj-badge oj-badge-success strategic-advisor-case-card__status">Veröffentlicht</span>
-                        {% endif %} {% if case_medium.size > 0 %}
-                        <span class="oj-badge strategic-advisor-case-card__medium">{{ case_medium | capitalize }}</span>
-                        {% endif %}
-                    </div>
-
-                    <h3 class="oj-card-title strategic-advisor-case-card__title">{{ case_study.title }}</h3>
-
-                    {% if case_goal.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__goal">
-                        <h4 class="oj-heading-4">Ziel</h4>
-                        <p>{{ case_goal }}</p>
-                    </div>
-                    {% endif %} {% if case_study.data_amount and case_study.data_amount.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__data">
-                        <h4 class="oj-heading-4">Datengrundlage</h4>
-                        <ul class="oj-bullet-list">
-                            {% for amount in case_study.data_amount %} {% assign amount_value = amount | default: '' |
-                            strip %} {% if amount_value.size > 0 %}
-                            <li>{{ amount_value | case_amount }}</li>
-                            {% endif %} {% endfor %}
-                        </ul>
-                    </div>
-                    {% endif %} {% if case_study.methods and case_study.methods.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__methods">
-                        <h4 class="oj-heading-4">Methoden</h4>
-                        <div class="oj-cluster strategic-advisor-chip-list">
-                            {% for method in case_study.methods %} {% assign method_name = method | default: '' | strip
-                            %} {% if method_name.size > 0 %}
-                            <span class="oj-tag">{{ method_name }}</span>
-                            {% endif %} {% endfor %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    {% if case_article_url.size > 0 %}
-                    <div class="oj-card-actions">
-                        <a class="oj-link" {{ case_link_attributes }}>
-                            Artikel öffnen <span aria-hidden="true">{% if case_article_external %}↗{% else %}→{% endif %}</span>
-                        </a>
-                    </div>
-                    {% endif %}
-                </div>
-            </article>
-            {% endfor %}
-        </div>
+        {% include framework/blocks/components/research-showcase.html studies=site.data.platform_intelligence.data_analysis %}
     </div>
 </section>
 
-{% include framework/blocks/sections/ask-chatgpt.html config=page.ask_chatgpt id="platform-intelligence-second-opinion"
-%} {{ methode_section }}
-
-<section
-    class="oj-split-section strategic-advisor-dynamiq"
-    data-oj-theme="dark"
-    id="kontakt"
-    aria-labelledby="platform-intelligence-contact-title"
->
+<section class="oj-section editorial-partnership" id="zusammenarbeit" aria-labelledby="editorial-partnership-title">
     <div class="oj-container">
-        <div class="oj-split-section-grid strategic-advisor-dynamiq__cta">
-            <div class="oj-split-section-copy strategic-advisor-dynamiq__copy">
-                <header class="oj-section-intro">
-                <p class="oj-kicker">Platform Intelligence mit Dynamiq</p>
-                <h2 class="oj-section-title" id="platform-intelligence-contact-title">
-                    Welche Frage über eine Plattform lässt sich mit Daten beantworten?
-                </h2>
-                <p class="oj-lead strategic-advisor-dynamiq__text">
-                    Wenn ihr verstehen wollt, was auf einer Plattform tatsächlich passiert, welche Akteure oder
-                    Produkte sichtbar werden oder welche Muster sich über größere Datenmengen zeigen, entwickeln wir
-                    bei Dynamiq daraus eine konkrete Analysefrage und Datenerhebung.
-                </p>
-                </header>
-                <div class="oj-split-section-actions">
-                <a
-                    class="strategic-advisor-dynamiq__link oj-button oj-button-secondary"
-                    href="{{ page.cta_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Projekt mit Dynamiq anfragen <span aria-hidden="true">↗</span>
-                </a>
+        <header class="oj-section-intro">
+            <p class="oj-kicker">Redaktionelle Zusammenarbeit</p>
+            <h2 class="oj-section-title" id="editorial-partnership-title">Technische Recherche für komplexe Geschichten.</h2>
+            <p class="oj-lead">
+                Ich unterstütze Redaktionen, Verlage und Medienhäuser bei investigativen und datenjournalistischen
+                Recherchen, von der ersten Hypothese bis zur überprüfbaren Datengrundlage.
+            </p>
+        </header>
+        <ul class="oj-grid site-list-reset editorial-services" role="list">
+            {% for service in page.editorial_services %}
+            <li>
+                <span class="oj-mono" aria-hidden="true">0{{ forloop.index }}</span>
+                <div class="oj-stack">
+                    <h3 class="oj-heading-2">{{ service.title | escape }}</h3>
+                    <p class="oj-lead">{{ service.text | escape }}</p>
                 </div>
-            </div>
-            <div class="oj-split-section-media strategic-advisor-dynamiq__brand" aria-label="Dynamiq">
-                <div class="oj-panel oj-panel-elevated strategic-advisor-dynamiq__logo">
-                    <img
-                        src="{{ '/assets/images/platform_intelligence/dynamiq_trans.webp' | relative_url }}"
-                        alt=""
-                        width="250"
-                        height="250"
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </div>
-                <p class="oj-caption oj-mono" aria-hidden="true"><span>Platform Intelligence</span><strong>by Dynamiq</strong></p>
-            </div>
-        </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% include framework/blocks/components/get_in_touch_button.html button_text="Recherche besprechen" button_href=page.cta_url %}
     </div>
 </section>
 
-{% include framework/blocks/sections/faq.html items=page.faq heading_id="platform-intelligence-faq-title" %}
+{% include framework/blocks/sections/faq.html items=page.faq eyebrow="FAQ" heading="Fragen zur Zusammenarbeit" heading_id="platform-intelligence-faq-title" %}
+
+<section class="oj-split-section editorial-contact" id="kontakt" aria-labelledby="platform-intelligence-contact-title">
+    <div class="oj-container oj-split-section-grid">
+        <header class="oj-section-intro site-mb-0">
+            <p class="oj-kicker">Kontakt</p>
+            <h2 class="oj-section-title" id="platform-intelligence-contact-title">Welche Geschichte steckt in Ihren Daten?</h2>
+            <p class="oj-lead">
+                Sie arbeiten an einer investigativen Recherche, möchten eine technologische Behauptung überprüfen
+                oder benötigen eine belastbare Datengrundlage? Lassen Sie uns über Ihre Fragestellung sprechen.
+            </p>
+        </header>
+        <div class="oj-stack editorial-contact__author">
+            <img src="{{ '/assets/images/team/oliver.jpg' | relative_url }}" alt="" width="96" height="96" loading="lazy" decoding="async" />
+            <p class="oj-lead"><strong>Oliver Jessner</strong><br />Unabhängiger Journalist und technischer Recherchepartner</p>
+            {% include framework/blocks/components/get_in_touch_button.html button_text="Kontakt aufnehmen" button_href=page.cta_url %}
+        </div>
+    </div>
+</section>
 
 <section
     class="oj-section strategic-advisor-citation"
@@ -341,7 +188,7 @@ class="strategic-advisor-partners" %}
             <h2 class="oj-section-title" id="platform-intelligence-citation-title">Diese Arbeit zitieren</h2>
             <p class="oj-lead">
                 Die auf dieser Seite veröffentlichten Inhalte, Datenerhebungen und Analysen stammen von Oliver Jessner.
-                Du kannst sie mit Namensnennung zitieren. Bitte verlinke nach Möglichkeit auf diese Seite.
+                Sie können sie mit Namensnennung zitieren. Bitte verlinken Sie nach Möglichkeit auf diese Seite.
             </p>
             </header>
             <div class="oj-callout oj-callout-note strategic-advisor-citation__example">

@@ -1,0 +1,12 @@
+{% assign total = 0 %}
+{% for format in include.chart.formats %}{% assign total = total | plus: format[1] %}{% endfor %}
+<text class="rv-value" x="26" y="145">{{ total | research_number }}</text>
+<text x="263" y="140">Beiträge aus {{ include.chart.channels }} Kanälen</text>
+{% for format in include.chart.formats %}
+    <g transform="translate(0 {{ forloop.index0 | times: 37 | plus: 190 }})">
+        <text x="30" y="7">{{ format[0] }}</text>
+        <rect class="rv-track" x="155" y="-8" width="323" height="16" rx="1" />
+        <rect class="rv-secondary" x="155" y="-8" width="{{ format[1] | times: 323 | divided_by: total }}" height="16" />
+        <text class="rv-count" x="570" y="7" text-anchor="end">{{ format[1] | research_number }}</text>
+    </g>
+{% endfor %}

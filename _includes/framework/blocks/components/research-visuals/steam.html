@@ -1,0 +1,18 @@
+{% assign games = include.chart.games %}
+{% assign disclosed = include.chart.disclosed %}
+{% assign missing = games | minus: disclosed %}
+<g transform="rotate(-90 158 214)" stroke-width="29" fill="none">
+    <circle cx="158" cy="214" r="112" stroke="var(--rv-secondary)" />
+    <circle cx="158" cy="214" r="112" stroke="var(--rv-accent)"
+        pathLength="{{ games }}" stroke-dasharray="{{ disclosed }} {{ missing }}" />
+</g>
+<g text-anchor="middle">
+    <text class="rv-stat" x="158" y="218">{{ disclosed | times: 100 | divided_by: games | research_number }}<tspan class="rv-unit"> %</tspan></text>
+    <text class="rv-small" x="158" y="250">von {{ games | research_number }}</text>
+</g>
+<circle class="rv-accent" cx="325" cy="150" r="8" />
+<text class="rv-stat" x="345" y="166">{{ disclosed | research_number }}</text>
+<text x="345" y="197">gefunden</text>
+<circle class="rv-secondary" cx="325" cy="247" r="8" />
+<text class="rv-stat" x="345" y="263">{{ missing | research_number }}</text>
+<text x="345" y="294">nicht gefunden</text>
