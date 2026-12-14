@@ -89,61 +89,124 @@
 .strategic-advisor-case-heading .oj-container {
   padding: 0;
 }
-.strategic-advisor-case-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: var(--oj-space-8);
+/* The tallest study defines the desktop rhythm. At narrow widths each row
+   sizes to its own text, with the graphic always following the article. */
+.research-showcase, .research-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
-@media (max-width: 47.99rem) {
-  .strategic-advisor-case-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.research-case {
+  align-items: center;
+  row-gap: var(--oj-space-8);
+  padding-block: clamp(var(--oj-space-10), 5vw, 5rem);
+  border-block-start: 1px solid var(--oj-border);
 }
-.strategic-advisor-case-card__media {
-  display: block;
-  aspect-ratio: 16 / 9;
-}
-.strategic-advisor-case-card__media img {
-  block-size: 100%;
-}
-.strategic-advisor-case-card__body {
-  gap: var(--oj-space-6);
-  padding: clamp(var(--oj-space-6), 3vw, var(--oj-space-10));
+.research-case__copy {
+  --oj-gap: var(--oj-space-5);
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
-.strategic-advisor-case-card__title {
-  font-size: clamp(var(--oj-text-xl), 2vw, var(--oj-text-3xl));
-  line-height: var(--oj-leading-tight);
-  text-wrap: balance;
-}
-.strategic-advisor-case-card__body > .oj-stack {
-  flex: 1;
-}
-.strategic-advisor-case-card__body > .strategic-advisor-case-card__goal {
-  flex-grow: 1.25;
-}
-.strategic-advisor-case-card__goal p {
+.research-case__index {
   margin: 0;
-  color: var(--oj-text-soft);
+  font-family: var(--oj-font-mono);
+  font-size: var(--oj-text-sm);
 }
-.strategic-advisor-case-card__data {
-  padding-block: var(--oj-space-5);
-  border-block: 1px solid var(--oj-border);
-}
-.strategic-advisor-case-card__data strong {
+.research-case__index span {
   color: var(--oj-accent-text);
-  font-size: var(--oj-text-xl);
-  line-height: var(--oj-leading-tight);
-  font-variant-numeric: tabular-nums;
-}
-.strategic-advisor-case-card__methods .oj-cluster {
-  --oj-gap: var(--oj-space-2);
-}
-.strategic-advisor-case-card .oj-card-actions {
-  padding-block-start: var(--oj-space-5);
-  border-block-start: 1px solid var(--oj-border);
   font-weight: var(--oj-weight-bold);
 }
+.research-case__copy h3 {
+  font-size: clamp(1.65rem, 2.65vw, 2.625rem);
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+.research-case__summary {
+  color: var(--oj-text-soft);
+  font-size: clamp(var(--oj-text-lg), 1.25vw, 1.125rem);
+  line-height: 1.65;
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+.research-case__methods {
+  --oj-gap: var(--oj-space-4);
+  row-gap: var(--oj-space-1);
+  font-size: var(--oj-text-sm);
+  color: var(--oj-text-muted);
+}
+.research-case__methods li::before {
+  content: "";
+  display: inline-block;
+  inline-size: .32em;
+  block-size: .32em;
+  margin-inline-end: var(--oj-space-2);
+  vertical-align: .18em;
+  background: currentColor;
+  border-radius: var(--oj-radius-full);
+}
+.research-case__links {
+  --oj-gap: var(--oj-space-4);
+  row-gap: var(--oj-space-2);
+  font-size: var(--oj-text-md);
+}
+@media (min-width: 62rem) {
+  .research-showcase {
+    grid-auto-rows: 1fr;
+  }
+  .research-case {
+    grid-template-columns: 45% 55%;
+  }
+  .research-case__copy {
+    padding-inline-end: clamp(var(--oj-space-10), 5vw, 5.5rem);
+  }
+}
+
+/* Shared plotting surface. SVG dimensions and type scale together. */
+.research-visual {
+  --rv-accent: color-mix(in srgb, var(--oj-accent) 64%, var(--oj-text));
+  --rv-secondary: var(--oj-info);
+  margin: 0;
+  inline-size: 100%;
+}
+.research-visual svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background: color-mix(in srgb, var(--oj-info) 8%, var(--oj-surface));
+  border-radius: var(--oj-radius-md);
+  font-size: 20px;
+  font-weight: var(--oj-weight-semibold);
+  fill: var(--oj-text);
+}
+.rv-count, .rv-value, .rv-stat {
+  font-family: var(--oj-font-mono);
+}
+.rv-small {
+  font-size: 18px;
+  fill: var(--oj-text-soft);
+}
+.rv-count { font-size: 23px; }
+.rv-value, .rv-stat {
+  font-weight: var(--oj-weight-bold);
+  letter-spacing: -.055em;
+}
+.rv-value { font-size: 78px; }
+.rv-stat { font-size: 50px; }
+.rv-unit { font-size: 28px; }
+.rv-rule { stroke: var(--oj-border-strong); }
+.rv-track { fill: var(--oj-border); }
+.rv-accent { fill: var(--rv-accent); }
+.rv-secondary { fill: var(--rv-secondary); }
+.rv-ink { stroke: var(--oj-text); }
+.rv-lines { stroke: var(--oj-border-strong); stroke-width: 5; }
+.rv-outline, .rv-paper {
+  fill: none;
+  stroke: var(--oj-text-soft);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.rv-paper { fill: var(--oj-surface); }
+.rv-highlight { stroke: var(--rv-accent); }
+
 .platform-intelligence .oj-site-footer a {
   color: var(--oj-text-soft);
 }

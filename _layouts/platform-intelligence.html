@@ -119,46 +119,6 @@ heading_id="platform-intelligence-partners-title"
 intro="Ausgewählte Medien, in denen meine Recherchen und Analysen erschienen sind."
 class="strategic-advisor-partners" %}
 
-{% capture methode_section %}
-<section class="oj-section strategic-advisor-section" id="methode" aria-labelledby="platform-method-title">
-    <div class="oj-container">
-        <header class="oj-section-intro oj-section-intro-center">
-            <p class="oj-kicker">Methode</p>
-            <h2 class="oj-section-title" id="platform-method-title">Von offenen Quellen und Rohdaten zu Platform Intelligence.</h2>
-            <p class="oj-lead">
-                Die OSINT- und Analysemethodik wird aus der Fragestellung abgeleitet. Automatisierte Auswertung und
-                manuelle Prüfung ergänzen einander; Korrelationen werden nicht als automatische Kausalitätsnachweise
-                behandelt.
-            </p>
-        </header>
-        <ol class="oj-steps" role="list">
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">01</span>
-                <h3 class="oj-step-title">Data Collection</h3>
-                <p class="oj-step-description">OSINT-Recherche, Scraping, APIs, Plattform-Schnittstellen und eigene Datenerhebung.</p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">02</span>
-                <h3 class="oj-step-title">Content Understanding</h3>
-                <p class="oj-step-description">
-                    Video- und Audio-Transkription, Entity Extraction, Textanalyse und strukturierte Klassifikation.
-                </p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">03</span>
-                <h3 class="oj-step-title">Pattern &amp; Event Analysis</h3>
-                <p class="oj-step-description">Zeitreihen, Sentiment, Event Matching, Korrelationen und wiederkehrende Muster.</p>
-            </li>
-            <li class="oj-step">
-                <span class="oj-step-number" aria-hidden="true">04</span>
-                <h3 class="oj-step-title">Validation</h3>
-                <p class="oj-step-description">Data Cleaning, Stichproben, manuelle Validierung und qualitative Plattformtests.</p>
-            </li>
-        </ol>
-    </div>
-</section>
-{% endcapture %}
-
 <section class="oj-section strategic-advisor-section strategic-advisor-section--cases" id="case-studies" aria-labelledby="platform-cases-title">
     <div class="oj-container">
         <header class="oj-section-header strategic-advisor-case-heading">
@@ -172,112 +132,11 @@ class="strategic-advisor-partners" %}
             </div>
             {% include framework/blocks/components/section-nav.html items=page.section_nav %}
         </header>
-        <div class="oj-grid strategic-advisor-case-grid">
-            {% for case_study in site.data['platform-intelligence'].data_analysis %}
-            {% assign case_medium = case_study.medium | default: '' | strip %}
-            {% assign case_goal = case_study.goal | default: '' | strip %}
-            {% assign case_article_id = case_study.id | append: '' | strip %}
-            {% assign related_article = false %}
-            {% assign case_article_url = '' %}
-            {% assign case_article_external = false %}
-            {% if case_study.article_slug %}
-                {% for article in site.posts %}
-                    {% if article.slug == case_study.article_slug or article.page.fileSlug == case_study.article_slug %}
-                        {% assign related_article = article %}
-                        {% assign case_article_url = article.url | relative_url %}
-                        {% break %}
-                    {% endif %}
-                {% endfor %}
-            {% endif %}
-            {% if related_article == false and case_medium == 'golem' and case_article_id != '' %}
-                {% for article in site.data.publications.golem %}
-                    {% assign publication_article_id = article.id | append: '' | strip %}
-                    {% if publication_article_id == case_article_id %}
-                        {% assign related_article = article %}
-                        {% assign case_article_url = article.link %}
-                        {% assign case_article_external = true %}
-                        {% break %}
-                    {% endif %}
-                {% endfor %}
-            {% endif %}
-            {% assign case_image_src = case_study.thumbnail | default: related_article.image | default: related_article.thumbnail %}
-            {% capture case_link_attributes %}
-                href="{{ case_article_url }}" aria-label="Artikel öffnen: {{ case_study.title | escape }}"
-                {% if case_article_external %}target="_blank" rel="noopener"{% endif %}
-            {% endcapture %}
-            <article class="oj-card oj-project-card strategic-advisor-case-card">
-                {% if case_image_src %}
-                    {% unless case_image_src contains '://' %}
-                        {% assign case_image_src = case_image_src | relative_url %}
-                    {% endunless %}
-                    {% capture case_image %}
-                        <img class="oj-card-media" src="{{ case_image_src }}" alt="" width="1200" height="675"
-                            data-responsive-image="article" sizes="auto, (min-width: 48rem) min(50vw - 36px, 764px), calc(100vw - 40px)"
-                            loading="lazy" decoding="async" />
-                    {% endcapture %}
-                    {% if case_article_url.size > 0 %}
-                    <a class="strategic-advisor-case-card__media" {{ case_link_attributes }} tabindex="-1">{{ case_image }}</a>
-                    {% else %}
-                    <div class="strategic-advisor-case-card__media">{{ case_image }}</div>
-                    {% endif %}
-                {% endif %}
-                <div class="oj-card-body strategic-advisor-case-card__body">
-                    <div class="oj-card-meta strategic-advisor-case-card__meta">
-                        {% if case_study.not_published_yet == true %}
-                        <span class="oj-badge oj-badge-info strategic-advisor-case-card__status strategic-advisor-case-card__status--research"
-                            >In Recherche</span
-                        >
-                        {% else %}
-                        <span class="oj-badge oj-badge-success strategic-advisor-case-card__status">Veröffentlicht</span>
-                        {% endif %} {% if case_medium.size > 0 %}
-                        <span class="oj-badge strategic-advisor-case-card__medium">{{ case_medium | capitalize }}</span>
-                        {% endif %}
-                    </div>
-
-                    <h3 class="oj-card-title strategic-advisor-case-card__title">{{ case_study.title }}</h3>
-
-                    {% if case_goal.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__goal">
-                        <h4 class="oj-heading-4">Ziel</h4>
-                        <p>{{ case_goal }}</p>
-                    </div>
-                    {% endif %} {% if case_study.data_amount and case_study.data_amount.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__data">
-                        <h4 class="oj-heading-4">Datengrundlage</h4>
-                        <ul class="oj-bullet-list">
-                            {% for amount in case_study.data_amount %} {% assign amount_value = amount | default: '' |
-                            strip %} {% if amount_value.size > 0 %}
-                            <li>{{ amount_value | case_amount }}</li>
-                            {% endif %} {% endfor %}
-                        </ul>
-                    </div>
-                    {% endif %} {% if case_study.methods and case_study.methods.size > 0 %}
-                    <div class="oj-stack strategic-advisor-case-card__methods">
-                        <h4 class="oj-heading-4">Methoden</h4>
-                        <div class="oj-cluster strategic-advisor-chip-list">
-                            {% for method in case_study.methods %} {% assign method_name = method | default: '' | strip
-                            %} {% if method_name.size > 0 %}
-                            <span class="oj-tag">{{ method_name }}</span>
-                            {% endif %} {% endfor %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    {% if case_article_url.size > 0 %}
-                    <div class="oj-card-actions">
-                        <a class="oj-link" {{ case_link_attributes }}>
-                            Artikel öffnen <span aria-hidden="true">{% if case_article_external %}↗{% else %}→{% endif %}</span>
-                        </a>
-                    </div>
-                    {% endif %}
-                </div>
-            </article>
-            {% endfor %}
-        </div>
+        {% include framework/blocks/components/research-showcase.html studies=site.data.platform_intelligence.data_analysis %}
     </div>
 </section>
 
-{% include framework/blocks/sections/ask-chatgpt.html config=page.ask_chatgpt id="platform-intelligence-second-opinion"
-%} {{ methode_section }}
+{% include framework/blocks/sections/ask-chatgpt.html config=page.ask_chatgpt id="platform-intelligence-second-opinion" %}
 
 <section
     class="oj-split-section strategic-advisor-dynamiq"

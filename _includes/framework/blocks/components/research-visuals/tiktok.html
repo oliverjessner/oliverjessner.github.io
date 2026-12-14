@@ -1,0 +1,30 @@
+{% for account in (1..include.chart.accounts) %}
+    {% assign x = forloop.index0 | modulo: 3 | times: 34 | plus: 65 %}
+    {% assign y = forloop.index0 | divided_by: 3 | floor | times: 22 | plus: 92 %}
+    <g transform="translate({{ x }} {{ y }})" class="rv-secondary">
+        <circle cy="-4" r="4.6" />
+        <path d="M-9 8a9 7 0 0 1 18 0Z" />
+    </g>
+{% endfor %}
+<path class="rv-outline" d="M152 95H164V224H152M164 159H224M215 150L224 159L215 168" />
+<g class="rv-paper">
+    <rect x="244" y="107" width="84" height="124" rx="10" />
+    <rect x="255" y="98" width="84" height="124" rx="10" />
+    <rect x="266" y="89" width="84" height="124" rx="10" />
+</g>
+<path class="rv-accent" d="M296 128L329 151L296 174Z" />
+<path class="rv-outline" d="M366 159H420M411 150L420 159L411 168" />
+<g class="rv-paper">
+    <path d="M445 101H555V148H481L463 164V148H445Z" />
+    <path d="M458 175H568V216H550V232L530 216H458Z" />
+</g>
+<path class="rv-ink" d="M462 118H538M462 131H512M474 196H551" stroke-width="4" />
+<g text-anchor="middle">
+    <text class="rv-stat" x="99" y="298">{{ include.chart.accounts }}</text>
+    <text class="rv-stat rv-accent" x="299" y="298">{{ include.chart.videos }}</text>
+    <text class="rv-stat" x="503" y="298">{{ include.chart.narratives }}</text>
+    <text x="99" y="333">Accounts</text>
+    <text x="299" y="333">KI-Videos</text>
+    <text x="503" y="329">codierte</text>
+    <text x="503" y="351">Narrative</text>
+</g>

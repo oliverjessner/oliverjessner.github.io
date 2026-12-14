@@ -14,8 +14,6 @@ cta_url: 'https://dynamiq.agency/'
 section_nav:
     - label: 'Case Studies'
       href: '#case-studies'
-    - label: 'Methode'
-      href: '#methode'
     - label: 'Kontakt'
       href: '#kontakt'
     - label: 'FAQ'

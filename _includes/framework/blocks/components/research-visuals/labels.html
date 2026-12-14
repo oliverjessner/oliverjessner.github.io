@@ -1,0 +1,21 @@
+{% comment %}
+    One row per platform. Each group of four records represents one generator
+    (ChatGPT, Gemini, Firefly) and two upload routes, with/without metadata.
+    Values use publication_label_present from Zenodo 25017267, version 1.0.1.
+{% endcomment %}
+{% assign visible = 0 %}
+{% assign total = 0 %}
+{% for platform in include.chart.matrix %}
+    {% assign marked = platform[1] | remove: "0" %}
+    {% assign total = total | plus: platform[1].size %}
+    {% assign visible = visible | plus: marked.size %}
+{% endfor %}
+{% assign missing = total | minus: visible %}
+{% assign missing_width = missing | times: 520 | divided_by: total %}
+<text class="rv-value rv-accent" x="33" y="174">{{ missing }}</text>
+<text x="37" y="212">ohne KI-Hinweis</text>
+<text class="rv-value" x="563" y="174" text-anchor="end">{{ visible }}</text>
+<text x="563" y="212" text-anchor="end">mit KI-Hinweis</text>
+<rect class="rv-accent" x="37" y="243" width="{{ missing_width }}" height="28" rx="3" />
+<rect x="{{ missing_width | plus: 43 }}" y="243" width="{{ 520 | minus: missing_width }}" height="28" rx="3" />
+<text class="rv-small" x="300" y="313" text-anchor="middle">{{ total }} Uploads auf {{ include.chart.matrix.size }} Plattformen</text>

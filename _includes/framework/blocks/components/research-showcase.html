@@ -1,0 +1,56 @@
+<div class="research-showcase">
+    {% for study in include.studies %}
+        {% assign research_url = nil %}
+        {% assign companion = nil %}
+        {% if study.medium and study.id %}
+            {% assign publication = site.data.publications[study.medium] | where: "id", study.id | first %}
+            {% assign research_url = publication.link %}
+            {% if study.companion_slug %}
+                {% assign companion = site.posts | where: "page.fileSlug", study.companion_slug | first %}
+            {% else %}
+                {% assign source_file = study.medium | append: ".json" %}
+                {% assign companion = site.posts | where: "companion_article.from", source_file | where: "companion_article.id", study.id | first %}
+            {% endif %}
+        {% elsif study.article_slug %}
+            {% assign post = site.posts | where: "page.fileSlug", study.article_slug | first %}
+            {% if post.url %}{% assign research_url = post.url | relative_url %}{% endif %}
+        {% endif %}
+        <article class="research-case" data-visual="{{ study.visual }}" aria-labelledby="study-{{ forloop.index }}">
+            <div class="oj-stack research-case__copy">
+                <p class="oj-kicker research-case__index">
+                    <span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> / {{ study.category | escape }}
+                </p>
+                <h3 class="oj-heading-2" id="study-{{ forloop.index }}">{{ study.title | escape }}</h3>
+                <p class="oj-text research-case__summary">{{ study.summary | escape }}</p>
+                <ul role="list" aria-label="Recherchemethoden" class="oj-cluster site-list-reset research-case__methods">
+                    {% for method in study.methods %}<li>{{ method | escape }}</li>{% endfor %}
+                </ul>
+                {% if research_url and study.not_published_yet != true %}
+                <div class="oj-cluster research-case__links">
+                    <a class="oj-button oj-button-primary" href="{{ research_url | escape }}"
+                        {% if study.medium %}target="_blank" rel="noopener"{% endif %}>
+                        {% if study.medium %}Bei {{ study.medium | capitalize | escape }} lesen{% else %}Analyse lesen{% endif %}<span class="oj-sr-only"> – {{ study.title | escape }}</span>
+                        <span aria-hidden="true">{% if study.medium %}↗{% else %}→{% endif %}</span>
+                    </a>
+                    {% if companion.url or study.chart.source %}
+                    <div class="oj-cluster">
+                        {% if companion.url %}
+                        <a class="oj-link" href="{{ companion.url | relative_url }}">Begleittext<span class="oj-sr-only"> zu „{{ study.title | escape }}“</span></a>
+                        {% endif %}
+                        {% if study.chart.source %}
+                        <a class="oj-link" href="{{ study.chart.source }}">Datensatz<span class="oj-sr-only"> zu „{{ study.title | escape }}“</span></a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            <figure class="research-visual">
+                <svg viewBox="0 28 600 375" width="600" height="375" aria-hidden="true" focusable="false">
+                    {% include framework/blocks/components/research-visuals/{{study.visual}}.html chart=study.chart %}
+                </svg>
+                <figcaption class="oj-sr-only">{{ study.chart.caption | escape }}</figcaption>
+            </figure>
+        </article>
+    {% endfor %}
+</div>

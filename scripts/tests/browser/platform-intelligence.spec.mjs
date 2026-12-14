@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
 const data = file => JSON.parse(fs.readFileSync(`_data/${file}.json`, 'utf8'));
@@ -7,7 +8,9 @@ const metrics = data('platform-intelligence/research_metrics').metrics;
 const media = data('data/partners').filter(partner => partner.type === 'media_outlet');
 const publications = data('publications/golem');
 const url = '/platform-intelligence/';
-const grid = '.strategic-advisor-case-grid';
+const showcase = '#case-studies .research-showcase';
+const rows = `${showcase} > article.research-case`;
+const number = index => String(index + 1).padStart(2, '0');
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1'
@@ -25,18 +28,29 @@ test('research figures, media and study destinations retain their source data', 
     [link.getAttribute('href'), link.querySelector('img').getAttribute('src')]
   ))).toEqual(media.map(partner => [partner.url, `/${partner.image}`]));
 
-  await expect(page.locator(`${grid} > *`)).toHaveCount(cases.length);
+  const studies = page.locator(rows);
+  await expect(studies).toHaveCount(cases.length);
   for (const [index, study] of cases.entries()) {
-    const card = page.locator(`${grid} > article`).nth(index);
-    await expect(card.locator('h3')).toHaveText(study.title);
-    await expect(card).toContainText(study.goal);
-    await expect(card.locator('.strategic-advisor-case-card__methods .oj-tag')).toHaveText(study.methods);
-    const amounts = card.locator('.strategic-advisor-case-card__data');
-    await expect(amounts.locator('li')).toHaveText(study.data_amount);
-    await expect(amounts.locator('strong').first()).toBeVisible();
-    const link = card.locator('.oj-card-actions a');
+    const row = studies.nth(index);
+    await expect(row).toHaveAttribute('data-visual', study.visual);
+    const copy = row.locator('.research-case__copy');
+    await expect(copy).toContainText(number(index));
+    await expect(copy).toContainText(study.category, { ignoreCase: true });
+    await expect(copy.locator('h3')).toHaveText(study.title);
+    await expect(copy.locator('.research-case__summary')).toHaveText(study.summary);
+    await expect(copy.locator('.research-case__methods > li')).toHaveText(study.methods);
+    await expect(copy.getByRole('heading')).toHaveCount(1);
+    const figure = row.locator('figure.research-visual');
+    await expect(figure.locator('svg[aria-hidden="true"]')).toBeVisible();
+    await expect(figure.locator('svg')).not.toContainText('Schema');
+    await expect(figure.locator('figcaption.oj-sr-only')).toHaveText(study.chart.caption);
+    const link = copy.locator('a.oj-button-primary');
+    if (study.not_published_yet || (!study.medium && !study.article_slug)) {
+      await expect(link).toHaveCount(0);
+      continue;
+    }
+    await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
-    await expect(card.locator('a.strategic-advisor-case-card__media')).toHaveAttribute('href', href);
     if (study.medium === 'golem') {
       expect(href).toBe(publications.find(article => article.id === Number(study.id)).link);
     } else {
@@ -44,6 +58,31 @@ test('research figures, media and study destinations retain their source data', 
       expect(href.endsWith(`-${study.article_slug}/`)).toBe(true);
     }
   }
+
+  // The published matrix counts only labels visible after publication.
+  const labels = page.locator(`${rows}[data-visual="labels"]`);
+  await expect(labels).toContainText('180');
+  await expect(labels).not.toContainText('360');
+  const distribution = labels.locator('svg');
+  await expect(distribution.locator('text')).toHaveText([
+    '132', 'ohne KI-Hinweis', '24', 'mit KI-Hinweis', '156 Uploads auf 13 Plattformen',
+  ]);
+  const segments = distribution.locator('rect');
+  await expect(segments).toHaveCount(2);
+  const [missing, visible] = await segments.evaluateAll(bars => bars.map(bar => bar.width.baseVal.value));
+  expect(missing / (missing + visible)).toBeCloseTo(132 / 156, 4);
+  const chart = name => page.locator(`${rows}[data-visual="${name}"] svg`);
+  for (const [name, values] of Object.entries({
+    steam: ['2.803', '1.168', '1.635', '41,67'],
+    redactions: ['4.957', '83'],
+    tiktok: ['21', '357', '426'],
+    whatsapp: ['100', '5.727', '3.446', '1.072', '1.014', '179', '16'],
+    markets: ['>400', '>4.500', '+1', '+3', '+5'],
+    rentahuman: ['22', '30–40', '0'],
+  })) {
+    for (const value of values) await expect(chart(name)).toContainText(value);
+  }
+  await expect(chart('steam').locator('[pathLength]')).toHaveAttribute('stroke-dasharray', '1168 1635');
 });
 
 test('count-up animations keep the figures and the following section stable', async ({ page }) => {
@@ -67,14 +106,31 @@ test('count-up animations keep the figures and the following section stable', as
   expect(await page.evaluate(() => window.metricShifts)).toEqual([]);
 });
 
-// Capture just the requested sections, including the complete first row of cards.
-async function capture(page, first, last, path) {
-  const clip = await page.evaluate(([start, end]) => {
-    const top = document.querySelector(start).getBoundingClientRect().top;
-    const bottom = document.querySelector(end).getBoundingClientRect().bottom;
+async function captureMetrics(page, path) {
+  const clip = await page.evaluate(() => {
+    const top = document.querySelector('#research-metrics').getBoundingClientRect().top;
+    const bottom = document.querySelector('.strategic-advisor-partners').getBoundingClientRect().bottom;
     return { x: 0, y: Math.floor(top + scrollY), width: innerWidth, height: Math.ceil(bottom - top) };
-  }, [first, last]);
+  });
   await page.screenshot({ path, fullPage: true, clip });
+}
+
+function geometry(studies) {
+  return studies.evaluateAll(nodes => {
+    const bounds = node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return { x, y: y + scrollY, width, height };
+    };
+    return nodes.map(row => {
+      const copy = row.querySelector('.research-case__copy');
+      const figure = row.querySelector('figure.research-visual');
+      const visual = figure.querySelector('svg');
+      const clipped = [row, copy, figure, visual].filter(node =>
+        node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1
+      ).map(node => node.className);
+      return { row: bounds(row), copy: bounds(copy), visual: bounds(visual), clipped };
+    });
+  });
 }
 
 for (const colorScheme of ['light', 'dark']) {
@@ -82,6 +138,16 @@ for (const colorScheme of ['light', 'dark']) {
     test(`Platform Intelligence at ${width}px in ${colorScheme} mode`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 1000 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.addInitScript(() => {
+        window.caseShifts = [];
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput && entry.sources.some(source => source.node?.closest?.('#case-studies'))) {
+              window.caseShifts.push(entry.value);
+            }
+          }
+        }).observe({ type: 'layout-shift', buffered: true });
+      });
       await page.goto(url);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.platform-network-hero ~ #research-metrics + .strategic-advisor-partners + #case-studies')).toBeVisible();
@@ -104,30 +170,44 @@ for (const colorScheme of ['light', 'dark']) {
         expect(Math.abs(figure.width - figures[0].width)).toBeLessThanOrEqual(1);
       }
 
-      const cards = page.locator(`${grid} > article`);
-      await expect(cards).toHaveCount(cases.length);
-      const geometry = () => cards.evaluateAll(nodes => nodes.map(node => {
-        const { width, height, x, y, bottom } = node.getBoundingClientRect();
-        const link = node.querySelector('.oj-card-actions a').getBoundingClientRect();
-        return { width, height, x, y: y + scrollY, inset: bottom - link.bottom };
-      }));
-      const before = await geometry();
-      const columns = width < 768 ? 1 : 2;
-      for (const [index, card] of before.entries()) {
-        expect(card.width).toBeCloseTo(before[0].width, 0);
-        expect(card.height).toBeCloseTo(before[0].height, 0);
-        expect(card.inset).toBeCloseTo(before[0].inset, 0);
-        expect(card.x).toBeCloseTo(before[0].x + (index % columns) * (card.width + 32), 0);
-        expect(card.y).toBeCloseTo(before[0].y + Math.floor(index / columns) * (card.height + 32), 0);
-      }
-      for (const image of await page.locator('.strategic-advisor-partners img, .strategic-advisor-case-card__media img').all()) {
+      const studies = page.locator(rows);
+      await expect(studies).toHaveCount(cases.length);
+      const before = await geometry(studies);
+      for (const image of await page.locator('.strategic-advisor-partners img').all()) {
         await image.scrollIntoViewIfNeeded();
         await image.evaluate(node => node.decode());
       }
-      expect(await geometry()).toEqual(before);
+      await captureMetrics(page, testInfo.outputPath('numbers-and-media.png'));
+      const available = await page.locator(showcase).boundingBox();
+      for (const [index, { row, copy, visual, clipped }] of before.entries()) {
+        expect(clipped, cases[index].title).toEqual([]);
+        expect(row.width).toBeCloseTo(available.width, 0);
+        expect(row.x).toBeCloseTo(available.x, 0);
+        if (index) {
+          const previous = before[index - 1].row;
+          expect(row.y).toBeGreaterThanOrEqual(previous.y + previous.height);
+        }
+        expect(visual.width / visual.height).toBeCloseTo(16 / 10, 2);
+        expect(visual.width).toBeCloseTo(before[0].visual.width, 0);
+        expect(visual.height).toBeCloseTo(before[0].visual.height, 0);
+        if (width >= 992) {
+          expect(row.height).toBeCloseTo(before[0].row.height, 0);
+          expect(copy.width).toBeCloseTo(row.width * 0.45, 0);
+          expect(visual.width).toBeCloseTo(row.width * 0.55, 0);
+          expect(visual.x).toBeCloseTo(copy.x + copy.width, 0);
+        } else {
+          expect(copy.width).toBeCloseTo(row.width, 0);
+          expect(visual.width).toBeCloseTo(row.width, 0);
+          expect(visual.y).toBeGreaterThanOrEqual(copy.y + copy.height);
+        }
+        await studies.nth(index).screenshot({ path: testInfo.outputPath(`case-${number(index)}.png`) });
+      }
+      expect(await geometry(studies)).toEqual(before);
+      expect(await page.evaluate(() => window.caseShifts)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      await capture(page, '#research-metrics', '.strategic-advisor-partners', testInfo.outputPath('numbers-and-media.png'));
-      await capture(page, '#case-studies', `${grid} > article`, testInfo.outputPath('case-studies.png'));
+      const result = await new AxeBuilder({ page }).include('#case-studies')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(node => node.target) }))).toEqual([]);
     });
   }
 }
