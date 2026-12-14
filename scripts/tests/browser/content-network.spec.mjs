@@ -77,7 +77,7 @@ test('desktop hover, pinning, switching and all reset paths keep the hero stable
   const heading = await hero.locator('h1').boundingBox();
   const copy = await hero.locator('.oj-hero-copy').boundingBox();
   expect(copy.x).toBeGreaterThan(heading.x + heading.width);
-  await expect(hero.getByRole('link', { name: /Projekt mit Dynamiq/ })).toHaveAttribute('href', 'https://dynamiq.agency/');
+  await expect(hero.getByRole('link', { name: 'Recherche besprechen' })).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
   await page.screenshot({ path: testInfo.outputPath('desktop.png') });
   expect(errors).toEqual([]);
 });
@@ -119,7 +119,7 @@ for (const [width, count] of [[320, 4], [390, 4], [768, 6], [1024, 10]]) {
     await expectAnchoredLines(page);
     expect((await root.boundingBox()).height).toBeCloseTo(before.height, 1);
     await root.screenshot({ path: testInfo.outputPath(`network-${width}.png`) });
-    const cta = page.locator('.platform-network-hero').getByRole('link', { name: /Projekt mit Dynamiq/ });
+    const cta = page.locator('.platform-network-hero').getByRole('link', { name: 'Recherche besprechen' });
     await cta.scrollIntoViewIfNeeded();
     await expect(cta).toBeInViewport();
     if (width < 704) {

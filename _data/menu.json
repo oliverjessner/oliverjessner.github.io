@@ -18,13 +18,10 @@
                     "url": "/journalismus/uebersicht/"
                 },
                 {
-                    "name": "Interviews & Stimmen",
-                    "url": "/journalismus/interviews-stimmen/"
-                },
-                {
                     "name": "Veröffentlichungen",
                     "url": "/journalismus/publications/"
                 },
+
                 {
                     "name": "AI Slop",
                     "url": "/journalismus/ai-slop/"
@@ -32,6 +29,10 @@
                 {
                     "name": "Hinweise & Leaks",
                     "url": "/journalismus/hinweise/"
+                },
+                {
+                    "name": "Interviews & Stimmen",
+                    "url": "/journalismus/interviews-stimmen/"
                 },
                 {
                     "name": "News",

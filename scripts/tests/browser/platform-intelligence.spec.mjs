@@ -45,7 +45,7 @@ test('research figures, media and study destinations retain their source data', 
     await expect(figure.locator('svg')).not.toContainText('Schema');
     await expect(figure.locator('figcaption.oj-sr-only')).toHaveText(study.chart.caption);
     const link = copy.locator('a.oj-button-primary');
-    if (study.not_published_yet || (!study.medium && !study.article_slug)) {
+    if (study.not_published_yet || (!study.medium && !study.article_slug && !study.pdf_url)) {
       await expect(link).toHaveCount(0);
       continue;
     }
@@ -53,6 +53,10 @@ test('research figures, media and study destinations retain their source data', 
     const href = await link.getAttribute('href');
     if (study.medium === 'golem') {
       expect(href).toBe(publications.find(article => article.id === Number(study.id)).link);
+    } else if (study.pdf_url) {
+      expect(href).toBe(study.pdf_url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener');
     } else {
       expect(href).toMatch(/^\/blog\//);
       expect(href.endsWith(`-${study.article_slug}/`)).toBe(true);
@@ -83,6 +87,51 @@ test('research figures, media and study destinations retain their source data', 
     for (const value of values) await expect(chart(name)).toContainText(value);
   }
   await expect(chart('steam').locator('[pathLength]')).toHaveAttribute('stroke-dasharray', '1168 1635');
+});
+
+test('editorial services follow the case studies and lead directly to Oliver', async ({ page }) => {
+  await page.goto(url);
+  const hero = page.locator('.platform-network-hero');
+  await expect(hero.locator('h1')).toHaveText('Ich mache sichtbar, was auf digitalen Plattformen tatsächlich passiert.');
+  await expect(hero.locator('.oj-hero-copy .oj-lead')).toContainText('Unternehmen, Medienhäuser und Redaktionen');
+  const editorial = page.locator('#case-studies + #zusammenarbeit');
+  await expect(editorial.locator('h2')).toHaveText('Technische Recherche für komplexe Geschichten.');
+  await expect(editorial.locator('.editorial-services li h3')).toHaveText([
+    'Investigative Recherche', 'Datenerhebung & Datenjournalismus',
+    'Technische Selbstversuche', 'Recherchekooperationen',
+  ]);
+  const contact = page.locator('#kontakt');
+  await expect(contact.locator('h2')).toHaveText('Welche Geschichte steckt in Ihren Daten?');
+  for (const [section, name] of [[editorial, 'Recherche besprechen'], [contact, 'Kontakt aufnehmen']]) {
+    const link = section.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
+  }
+  await expect(page.locator('main')).not.toContainText(/dynamiq/i);
+  const report = page.locator('main [href*="dynamiq" i], main [src*="dynamiq" i]');
+  await expect(report).toHaveCount(1);
+  await expect(report).toHaveAttribute('href', 'https://dynamiq.agency/assets/pdfs/market_signal_report.pdf');
+  expect(await page.content()).not.toMatch(/chatgpt\.com|claude\.ai|ask-chatgpt|ask-claude/i);
+  const footer = page.locator('footer .menu-bottom');
+  for (const item of data('menu').bottom['work-with-me']) {
+    await expect(footer.locator(`a[href="${item.url}"]`)).toHaveCount(1);
+  }
+});
+
+test('the FAQ schema matches the editorial questions and answers', async ({ page }) => {
+  await page.goto(url);
+  const items = page.locator('#faq details');
+  const questions = await items.locator('summary').allTextContents();
+  expect(questions).toHaveLength(5);
+  expect(new Set(questions).size).toBe(questions.length);
+  const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+    scripts.map(script => JSON.parse(script.textContent)).filter(schema => schema['@type'] === 'FAQPage'));
+  expect(schemas).toHaveLength(1);
+  const answers = await items.locator('.oj-accordion-body').allTextContents();
+  expect(schemas[0].mainEntity).toEqual(questions.map((name, index) => ({
+    '@type': 'Question', name,
+    acceptedAnswer: { '@type': 'Answer', text: answers[index] },
+  })));
 });
 
 test('count-up animations keep the figures and the following section stable', async ({ page }) => {
@@ -204,8 +253,17 @@ for (const colorScheme of ['light', 'dark']) {
       }
       expect(await geometry(studies)).toEqual(before);
       expect(await page.evaluate(() => window.caseShifts)).toEqual([]);
+      const editorial = page.locator('#zusammenarbeit');
+      const services = await editorial.locator('.editorial-services > li').evaluateAll(items =>
+        items.map(item => item.getBoundingClientRect().toJSON()));
+      expect(services).toHaveLength(4);
+      const columns = width >= 768 ? 2 : 1;
+      expect(new Set(services.map(item => item.x)).size).toBe(columns);
+      expect(new Set(services.map(item => item.y)).size).toBe(4 / columns);
+      for (const item of services) expect(item.width).toBeCloseTo(services[0].width, 0);
+      await editorial.screenshot({ path: testInfo.outputPath('editorial.png') });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      const result = await new AxeBuilder({ page }).include('#case-studies')
+      const result = await new AxeBuilder({ page }).include('#case-studies, #zusammenarbeit, #kontakt, #faq')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(result.violations.map(v => ({ id: v.id, nodes: v.nodes.map(node => node.target) }))).toEqual([]);
     });

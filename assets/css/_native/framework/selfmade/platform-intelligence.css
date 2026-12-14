@@ -1,4 +1,4 @@
-/* Platform case composition and dynamiq branding; OJ supplies all shared components. */
+/* Platform Intelligence */
 .platform-intelligence section[id],
 .platform-intelligence article[id] {
   scroll-margin-top: 2rem;
@@ -35,9 +35,6 @@
 }
 .strategic-advisor-partners .oj-section-title {
   font-size: var(--oj-text-xl);
-}
-.strategic-advisor-partners .oj-lead {
-  font-size: var(--oj-text-md);
 }
 .strategic-advisor-partners .site-row {
   display: grid;
@@ -79,7 +76,8 @@
   }
 }
 
-.strategic-advisor-section--cases {
+.strategic-advisor-section--cases,
+.editorial-partnership {
   --oj-content-width: 1600px;
   padding-block: var(--oj-space-12);
 }
@@ -214,38 +212,57 @@
   color: var(--oj-accent-text);
 }
 
-.strategic-advisor-dynamiq {
-  /* Verified dynamiq. palette: Purple Deep, Paper and Lilac. */
-  --oj-accent: #7d34c5;
-  --oj-text: #f4f0e9;
-  --oj-text-soft: #f4f0e9;
-  --oj-text-muted: color-mix(in srgb, #d9b8f5 40%, #f4f0e9);
-  --oj-focus-color: #f4f0e9;
-  background: var(--oj-accent);
+.editorial-partnership,
+.editorial-contact {
+  border-block: 1px solid var(--oj-border);
+  background: var(--oj-surface);
+}
+.editorial-partnership .oj-section-intro {
+  --oj-intro-width: 52rem;
+  margin-block-end: var(--oj-space-12);
+}
+.editorial-services {
+  --oj-gap: clamp(var(--oj-space-8), 4vw, var(--oj-space-12));
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-end: var(--oj-space-12);
+}
+.editorial-services li {
+  --oj-gap: var(--oj-space-3);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+  column-gap: var(--oj-space-4);
+  border-block-start: 1px solid var(--oj-border);
+  padding-block-start: var(--oj-space-6);
+}
+.editorial-services .oj-mono {
+  font-size: var(--oj-text-sm);
+  color: var(--oj-accent-text);
+}
+.editorial-services h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+@media (min-width: 48rem) {
+  .editorial-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.editorial-contact__author {
+  align-items: flex-start;
+  max-inline-size: 32ch;
+}
+.editorial-contact__author img {
+  border-radius: var(--oj-radius-full);
+}
+.editorial-contact__author strong {
   color: var(--oj-text);
-  border-block: 1px solid color-mix(in srgb, var(--oj-text-muted) 35%, var(--oj-accent));
 }
-.strategic-advisor-dynamiq__brand {
-  display: grid;
-  justify-items: center;
-  gap: var(--oj-space-5);
-}
-.strategic-advisor-dynamiq__logo {
-  --oj-surface: #f4f0e9;
-  --oj-bg-elevated: #f4f0e9;
-  --oj-border: transparent;
-  display: grid;
-  place-items: center;
-  width: min(100%, 17rem);
-  aspect-ratio: 1;
-}
-.strategic-advisor-dynamiq__logo img {
-  width: 100%;
-  height: auto;
-}
-.strategic-advisor-dynamiq__brand > p {
-  display: grid;
-  justify-items: center;
-  gap: var(--oj-space-1);
-  margin: 0;
+@media (min-width: 62rem) {
+  .editorial-contact__author {
+    justify-self: center;
+  }
 }
