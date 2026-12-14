@@ -314,4 +314,6 @@ export function configureCompatibility(eleventyConfig) {
   eleventyConfig.addFilter("related_youtube_short", relatedYoutubeShort);
   eleventyConfig.addFilter("markdownify", (value) => markdown.render(String(value ?? "")));
   eleventyConfig.addFilter("category_slug", categorySlug);
+  eleventyConfig.addFilter("case_amount", (value) => markdown.utils.escapeHtml(String(value ?? ""))
+    .replace(/\b\d+(?:[.,–-]\d+)*%?/g, "<strong>$&</strong>"));
 }
