@@ -1,0 +1,14 @@
+<text class="rv-stat" x="28" y="142">&gt;{{ include.chart.streams }}</text>
+<text class="rv-stat" x="287" y="142">&gt;{{ include.chart.mentions | research_number }}</text>
+<text x="30" y="179">Livestreams</text>
+<text x="290" y="179">Unternehmensnennungen</text>
+<text class="rv-small" x="30" y="236">Schlusskurse relativ zum Nasdaq Composite</text>
+<path class="rv-outline" d="M45 265H555" />
+{% for day in include.chart.trading_days %}
+    <g transform="translate({{ day | times: 102 | plus: 45 }} 265)">
+        <circle class="{% if day == 0 %}rv-accent{% else %}rv-secondary{% endif %}" r="8" />
+        <text class="rv-count" text-anchor="middle" y="40">{% if day > 0 %}+{% endif %}{{ day }}</text>
+    </g>
+{% endfor %}
+<text class="rv-small" x="30" y="342">Erwähnung</text>
+<text class="rv-small" x="570" y="342" text-anchor="end">Handelstage danach</text>
