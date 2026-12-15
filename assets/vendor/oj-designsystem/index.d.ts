@@ -72,6 +72,8 @@ export function createAboutPanel(config: AboutPanelConfig): AboutPanelHandle;
 /** Fixed labels, icons, layout and button order shared by all applications. */
 export type AboutModalConfig = AboutContent &
   AboutActions & {
+    /** Language of the standard metadata and action labels. Defaults to English. */
+    language?: AppLanguage;
     /** Optional CSS color applied only to this dialog through --oj-accent. */
     accent?: string | null;
   };
@@ -84,6 +86,32 @@ export interface AboutModalHandle {
   dispose(): void;
 }
 export function createAboutModal(config: AboutModalConfig): AboutModalHandle;
+export type AppLanguage = 'en' | 'de';
+export interface AppSettingsConfig {
+  appName: string;
+  logo: string;
+  version?: string | null;
+  /** Theme scope and owner of the view. Defaults to the current document. */
+  root?: Document | Element;
+  /** Used when the root has no existing initTheme controller. */
+  theme?: ThemeOptions;
+  /** Fallback when no language was saved. Defaults to the scope language or English. */
+  defaultLanguage?: AppLanguage;
+  /** Defaults to 'oj-language'. Use null to disable language storage. */
+  languageStorageKey?: string | null;
+  /** Open an existing host About view instead of the included AboutModal. */
+  onAbout?: (trigger: HTMLButtonElement) => void;
+}
+export interface LanguageChangeDetail {
+  language: AppLanguage;
+}
+export interface AppSettingsHandle {
+  node: HTMLElement;
+  language(): AppLanguage;
+  /** Release listeners and close the owned dialog before removing node. */
+  dispose(): void;
+}
+export function createAppSettings(config: AppSettingsConfig): AppSettingsHandle;
 export interface MultiselectOption {
   value: string;
   label: string;

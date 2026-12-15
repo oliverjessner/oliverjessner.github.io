@@ -1984,6 +1984,34 @@ body.sqlite-hub-lightbox-open {
   line-height: 1.58;
 }
 
+.sqlite-hub-film {
+  max-width: 64rem;
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+}
+
+.sqlite-hub-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--sqlite-hub-border);
+  border-radius: 14px;
+  background: var(--sqlite-hub-bg);
+  box-shadow: var(--sqlite-hub-shadow);
+}
+
+.sqlite-hub-film details {
+  margin-top: 1rem;
+  color: var(--sqlite-hub-muted);
+  line-height: 1.65;
+}
+
+.sqlite-hub-film summary {
+  width: fit-content;
+  color: var(--sqlite-hub-accent);
+  cursor: pointer;
+}
+
 .sqlite-hub-section--testimonials {
   padding-top: 0;
 }

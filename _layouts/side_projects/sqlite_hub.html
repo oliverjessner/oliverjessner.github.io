@@ -62,6 +62,7 @@ lang: en
                 </a>
 
                 <nav class="sqlite-hub-nav__links" aria-label="Section navigation">
+                    {% if page.product_video %}<a href="#release-video">What’s new</a>{% endif %}
                     <a href="#why">Why</a>
                     <a href="#features">Features</a>
                     <a href="#interfaces">Interfaces</a>
@@ -163,6 +164,39 @@ lang: en
                     </ul>
                 </div>
             </div>
+            {% endif %}
+
+            {% if page.product_video %}
+            <section class="sqlite-hub-section" id="release-video" aria-labelledby="release-video-title">
+                <div class="sqlite-hub-shell">
+                    <div class="sqlite-hub-section__intro">
+                        <p class="sqlite-hub-eyebrow">{{ page.product_video.eyebrow }}</p>
+                        <h2 id="release-video-title">{{ page.product_video.heading }}</h2>
+                    </div>
+                    <div class="sqlite-hub-film">
+                        <video
+                            controls
+                            playsinline
+                            preload="none"
+                            poster="{{ page.product_video.poster | relative_url }}"
+                            width="1920"
+                            height="1080"
+                            aria-labelledby="release-video-title"
+                        >
+                            <source src="{{ page.product_video.src | relative_url }}" type="video/mp4" />
+                            <a href="{{ page.product_video.src | relative_url }}">Watch the SQLite Hub release video</a>
+                        </video>
+                        <details>
+                            <summary>Read the video summary</summary>
+                            <ul>
+                                {% for highlight in page.product_video.highlights %}
+                                <li>{{ highlight | escape }}</li>
+                                {% endfor %}
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+            </section>
             {% endif %}
 
             {% if page.testimonials and page.testimonials.items %}
