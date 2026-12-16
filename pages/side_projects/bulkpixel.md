@@ -54,7 +54,8 @@ hero:
         - 'CLI'
     button_label: 'Download for Apple Silicon'
     secondary_button_label: 'GitHub'
-    image_alt: 'BulkPixel batch image converter for macOS with multiple images and WebP export settings'
+    video_src: '/assets/videos/side_projects/bulkpixel/BulkPixel.mp4'
+    video_poster: '/assets/videos/side_projects/bulkpixel/BulkPixel-Cover.png'
     caption: 'One local workflow for image conversion, resizing, naming, and export.'
 what_is:
     eyebrow: 'Overview'

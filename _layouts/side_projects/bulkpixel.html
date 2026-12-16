@@ -69,9 +69,6 @@ body_classes: bulkpixel-page
                             {% if page.comparison_section %}
                             <a href="#comparison">Compare</a>
                             {% endif %}
-                            {% if page.demo and page.demo.video_src %}
-                            <a href="#demo">Demo</a>
-                            {% endif %}
                             <a href="#features">Features</a>
                             {% if page.cli %}
                             <a href="#cli">CLI</a>
@@ -101,6 +98,27 @@ body_classes: bulkpixel-page
                         </p>
                         <h1>{{ page.hero.heading }}</h1>
                         <p class="bulkpixel-lead">{{ page.hero.lead }}</p>
+                    </div>
+
+                    <figure class="bulkpixel-hero__visual-wrap">
+                        <video
+                            class="bulkpixel-hero__visual"
+                            controls
+                            muted
+                            playsinline
+                            preload="none"
+                            poster="{{ page.hero.video_poster | relative_url }}"
+                            width="1920"
+                            height="1080"
+                            aria-label="BulkPixel demo"
+                        >
+                            <source src="{{ page.hero.video_src | relative_url }}" type="video/mp4" />
+                            <a href="{{ page.hero.video_src | relative_url }}">Watch the BulkPixel demo</a>
+                        </video>
+                        <figcaption class="bulkpixel-hero__caption">{{ page.hero.caption }}</figcaption>
+                    </figure>
+
+                    <div class="bulkpixel-hero__details">
                         {% if page.hero.highlights and page.hero.highlights.size > 0 %}
                         <ul class="bulkpixel-hero__facts" aria-label="BulkPixel highlights">
                             {% for highlight in page.hero.highlights %}
@@ -133,28 +151,6 @@ body_classes: bulkpixel-page
                                 {{ page.hero.secondary_button_label }}
                             </a>
                         </div>
-
-                    </div>
-
-                    <div class="bulkpixel-hero__visual-wrap">
-                        <figure class="bulkpixel-hero__visual">
-                            <picture>
-                                <img
-                                    src="{{ page.image | relative_url }}"
-                                    {% if page.image_medium %}
-                                    srcset="{% if page.image_small %}{{ page.image_small | relative_url }} 361w, {% endif %}{{ page.image_medium | relative_url }} 1200w, {{ page.image | relative_url }} 1920w"
-                                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(100vw - 72px), 58vw"
-                                    {% endif %}
-                                    alt="{{ page.hero.image_alt }}"
-                                    width="1920"
-                                    height="1080"
-                                    loading="eager"
-                                    fetchpriority="high"
-                                    decoding="async"
-                                />
-                            </picture>
-                        </figure>
-                        <p class="bulkpixel-hero__caption">{{ page.hero.caption }}</p>
                     </div>
                 </div>
             </section>
@@ -302,34 +298,6 @@ body_classes: bulkpixel-page
                 </div>
             </section>
             {% endfor %}
-            {% endif %}
-
-            {% if page.demo and page.demo.video_src %}
-            <section class="bulkpixel-section bulkpixel-section--demo" id="demo" aria-labelledby="bulkpixel-demo-title">
-                <div class="bulkpixel-shell bulkpixel-demo">
-                    <div class="bulkpixel-demo__copy">
-                        <p class="bulkpixel-kicker">{{ page.demo.eyebrow | default: 'Demo' }}</p>
-                        <h2 id="bulkpixel-demo-title">{{ page.demo.heading }}</h2>
-                        {% if page.demo.text %}
-                        <p>{{ page.demo.text }}</p>
-                        {% endif %}
-                    </div>
-
-                    <div class="bulkpixel-demo__video" aria-label="{{ page.demo.video_title | default: 'BulkPixel demo video' }}">
-                        <iframe
-                            src="{{ page.demo.video_src }}"
-                            title="{{ page.demo.video_title | default: 'BulkPixel demo video' }}"
-                            width="560"
-                            height="315"
-                            frameborder="0"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
-                        ></iframe>
-                    </div>
-                </div>
-            </section>
             {% endif %}
 
             {% if page.formats_section and page.formats_section.formats %}
@@ -640,6 +608,6 @@ body_classes: bulkpixel-page
                 </div>
             </footer>
         </main>
-
+        <script src="{{ '/assets/js/side_projects/bulkpixel.js' | relative_url }}" defer></script>
     </body>
 </html>
