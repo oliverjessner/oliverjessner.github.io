@@ -102,7 +102,7 @@
 }
 
 .pinefetch .pinefetch-hero__copy,
-.pinefetch .pinefetch-hero__image,
+.pinefetch .pinefetch-hero__video,
 .pinefetch .pinefetch-feature,
 .pinefetch .pinefetch-feature__image,
 .pinefetch .pinefetch-screenshots figure,
@@ -182,13 +182,12 @@
   font-size: 0.91rem;
 }
 
-.pinefetch .pinefetch-hero__image,
 .pinefetch .pinefetch-feature__image,
 .pinefetch .pinefetch-screenshots figure {
   margin: 0;
 }
 
-.pinefetch .pinefetch-hero__image img,
+.pinefetch .pinefetch-hero__video,
 .pinefetch .pinefetch-feature__image img,
 .pinefetch .pinefetch-screenshots img {
   display: block;
@@ -198,7 +197,6 @@
   border-radius: 10px;
 }
 
-.pinefetch .pinefetch-hero__image figcaption,
 .pinefetch .pinefetch-feature__image figcaption,
 .pinefetch .pinefetch-screenshots figcaption {
   margin-top: 12px;
@@ -506,7 +504,7 @@
     padding-block: 64px;
   }
 
-  .pinefetch .pinefetch-hero__image {
+  .pinefetch .pinefetch-hero__video {
     max-width: 720px;
   }
 }

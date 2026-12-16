@@ -97,20 +97,20 @@ framework/global/seo/software-application-schema.html %} {% if has_valid_faq %}
             />
             {% endfor %}
             <figure class="nbs-app-window">
-                <img
-                    src="{{ '/assets/images/side_projects/no-bullshit-rss/mockups/feed_cards_1920.webp' | relative_url }}"
-                    srcset="
-                        {{ '/assets/images/side_projects/no-bullshit-rss/mockups/feed_cards_1200.webp' | relative_url }} 1200w,
-                        {{ '/assets/images/side_projects/no-bullshit-rss/mockups/feed_cards_1920.webp' | relative_url }} 1920w
-                    "
-                    sizes="(max-width: 900px) 94vw, 58vw"
-                    alt="NO-BULLSHIT-RSS desktop app showing a chronological feed in card view"
+                <video
+                    data-hero-video
+                    controls
+                    muted
+                    playsinline
+                    preload="none"
+                    poster="{{ '/assets/videos/side_projects/no-bullshit-rss/NO-BULLSHIT-RSS-Cover.png' | relative_url }}"
                     width="1920"
                     height="1080"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                />
+                    aria-label="NO-BULLSHIT-RSS demo"
+                >
+                    <source src="{{ '/assets/videos/side_projects/no-bullshit-rss/NO-BULLSHIT-RSS.mp4' | relative_url }}" type="video/mp4" />
+                    <a href="{{ '/assets/videos/side_projects/no-bullshit-rss/NO-BULLSHIT-RSS.mp4' | relative_url }}">Watch the NO-BULLSHIT-RSS demo</a>
+                </video>
             </figure>
         </div>
     </div>
@@ -606,3 +606,4 @@ framework/global/seo/software-application-schema.html %} {% if has_valid_faq %}
 <footer class="nbs-footer"><div class="container"><span>NO-BULLSHIT-RSS · {{ current_version }}</span><span>© 2026 <a href="https://oliverjessner.at">Oliver Jessner</a></span></div></footer>
 
 <script type="text/javascript" src="{{ '/assets/js/side_projects/no-bullshit-rss.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/side_projects/hero-video.js' | relative_url }}" defer></script>

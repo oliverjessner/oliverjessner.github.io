@@ -1,5 +1,5 @@
 (() => {
-    const video = document.querySelector('.bulkpixel-hero__visual');
+    const video = document.querySelector('video[data-hero-video]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!video || reducedMotion.matches || !('IntersectionObserver' in window)) return;
 
@@ -8,6 +8,7 @@
     let timer;
 
     function stopAutoplay() {
+        visible = false;
         clearTimeout(timer);
         observer.disconnect();
         document.removeEventListener('visibilitychange', scheduleAutoplay);

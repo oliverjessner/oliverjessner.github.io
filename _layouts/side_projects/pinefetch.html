@@ -44,16 +44,21 @@ lang: en
                 </div>
                 <p class="pinefetch-hero__note">Version {{ app.software_version }}. {{ compatibility_note }} Free and open source. No PineFetch account needed.</p>
             </div>
-            <figure class="pinefetch-hero__image">
-                <img
-                    src="{{ '/assets/images/side_projects/pinefetch/mockups/download_361.webp' | relative_url }}"
-                    srcset="{{ '/assets/images/side_projects/pinefetch/mockups/download_361.webp' | relative_url }} 361w, {{ '/assets/images/side_projects/pinefetch/mockups/download_1200.webp' | relative_url }} 1200w"
-                    sizes="(min-width: 900px) 53vw, 100vw"
-                    alt="PineFetch download view with a video preview, format selector and a queue of downloads"
-                    width="1200" height="926" fetchpriority="high" decoding="async"
-                />
-                <figcaption>The download view, with the current queue alongside the link and preset controls.</figcaption>
-            </figure>
+            <video
+                class="pinefetch-hero__video"
+                data-hero-video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="{{ '/assets/videos/side_projects/pinefetch/PineFetch-Cover.png' | relative_url }}"
+                width="1920"
+                height="1080"
+                aria-label="PineFetch demo"
+            >
+                <source src="{{ '/assets/videos/side_projects/pinefetch/PineFetch.mp4' | relative_url }}" type="video/mp4" />
+                <a href="{{ '/assets/videos/side_projects/pinefetch/PineFetch.mp4' | relative_url }}">Watch the PineFetch demo</a>
+            </video>
         </section>
 
         <section class="pinefetch-section pinefetch-container" id="use-cases" aria-labelledby="use-cases-title">
@@ -468,3 +473,4 @@ lang: en
 </div>
 
 <script src="{{ '/assets/js/side_projects/pinefetch.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/side_projects/hero-video.js' | relative_url }}" defer></script>

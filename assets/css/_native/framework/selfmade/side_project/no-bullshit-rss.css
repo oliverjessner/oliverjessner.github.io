@@ -244,7 +244,7 @@
   position: absolute;
   top: 8%;
   left: -2%;
-  z-index: 2;
+  z-index: 4;
   width: 108%;
   margin: 0;
   overflow: hidden;
@@ -254,7 +254,7 @@
   box-shadow: 0 42px 110px rgba(0, 0, 0, 0.68);
   transform: perspective(1400px) rotateY(-3deg) rotateX(1deg);
 }
-.nobullshitrss .nbs-app-window img,
+.nobullshitrss .nbs-app-window video,
 .nobullshitrss .nbs-screenshot img {
   display: block;
   width: 100%;
