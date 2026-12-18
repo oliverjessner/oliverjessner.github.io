@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const dialog = document.querySelector('[data-pinefetch-lightbox]');
-    const links = document.querySelectorAll('.pinefetch-screenshots a[href], [data-pinefetch-screenshot]');
+    const dialog = document.querySelector('[data-app-lightbox]');
+    const links = document.querySelectorAll('[data-app-screenshot]');
     if (!dialog || typeof dialog.showModal !== 'function' || links.length === 0) return;
 
-    const image = dialog.querySelector('[data-pinefetch-lightbox-image]');
-    const caption = dialog.querySelector('[data-pinefetch-lightbox-caption]');
-    const closeButton = dialog.querySelector('[data-pinefetch-lightbox-close]');
+    const image = dialog.querySelector('[data-app-lightbox-image]');
+    const caption = dialog.querySelector('[data-app-lightbox-caption]');
+    const closeButton = dialog.querySelector('[data-app-lightbox-close]');
     if (!image || !caption || !closeButton) return;
 
     let opener = null;

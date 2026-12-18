@@ -1,0 +1,6 @@
+{% assign base = mockups | append: section.image %}
+<figure class="nbs-screenshot" data-reveal>
+    <img src="{{ base | append: '_1200.webp' | relative_url }}"
+         srcset="{{ base | append: '_361.webp' | relative_url }} 361w, {{ base | append: '_1200.webp' | relative_url }} 1200w, {{ base | append: '_1920.webp' | relative_url }} 1920w"
+         sizes="(max-width: 940px) 100vw, 66vw" alt="{{ section.alt | escape }}" width="1920" height="1080" loading="lazy" decoding="async" />
+</figure>

@@ -1,0 +1,7 @@
+{% assign destination = include.link.url %}
+{% if include.link.app_link %}
+    {% assign destination = app[include.link.app_link] %}
+{% elsif include.link.source %}
+    {% assign destination = source_url | append: include.link.source %}
+{% endif %}
+<a href="{{ destination | escape }}"{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ include.link.label }}</a>

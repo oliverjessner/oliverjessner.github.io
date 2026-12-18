@@ -59,6 +59,18 @@ let references = 0;
 let structuredDataBlocks = 0;
 for (const file of htmlFiles) {
   const rawHtml = fs.readFileSync(file, "utf8");
+  if (rawHtml.includes('class="app-hero"')) {
+    const heading = rawHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g, " ").trim();
+    if (!heading || /\b(free|local)\b/i.test(heading)) {
+      broken.push({ file: path.relative(root, file), url: "App landing H1 must be present and omit Free and Local" });
+    }
+    const highlights = [...rawHtml.matchAll(/<span class="app-proof__(?:number|label)">([^<]*)<\/span>/g)]
+      .map(match => match[1].trim());
+    const boilerplate = /\b(?:apple silicon|macos|open[ -]source|free|local[ -]first|accounts? required|subscriptions?|ads)\b|^local$/i;
+    if (highlights.length !== 8 || highlights.some(text => !text || boilerplate.test(text))) {
+      broken.push({ file: path.relative(root, file), url: "Expected four feature highlights without platform, pricing or license copy" });
+    }
+  }
   if (/\b(?:href|src)=["']\/false(?:[?#/"'])/i.test(rawHtml)) {
     broken.push({ file: path.relative(root, file), url: "/false" });
   }

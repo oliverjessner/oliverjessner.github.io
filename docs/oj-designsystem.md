@@ -38,9 +38,9 @@ Storybook's two app documents are excluded from Pagefind and search-engine index
 
 Each shared website HTML document loads `/assets/vendor/oj-designsystem/styles.css` once using Liquid's `relative_url` filter, followed by the website stylesheet. `styles.css` already contains the local Comfortaa and JetBrains Mono font declarations plus Font Awesome; do not add separate `fonts.css`, `fontawesome.css` or external font/icon requests.
 
-The latest explicit scope permits **seven independent original product designs**: SQLite Hub (`/sqlite-hub/`), BulkPixel (`/bulkpixel/`), PineFetch (`/pinefetch/`), OpenEmperor (`/openemperor/`), NO-BULLSHIT-RSS (`/no-bullshit-rss/`), SkipTheVoice (`/skipthevoice/`) and ItWorksBut (`/itworksbut/`). Only those documents load `legacy-product-fonts.css` and `side-projects-legacy.css` instead of the OJ UI and shared website CSS. **Product Lab and Pitchary are entirely OJ**, including its portfolio content, cards and filters. KnotenWerk, RedactionResearch, LinkHub and every other website page also use OJ.
+Seven pages load `legacy-product-fonts.css` and `side-projects-legacy.css` as their base styles. These are SQLite Hub, BulkPixel, PineFetch, OpenEmperor, NO-BULLSHIT-RSS, SkipTheVoice and ItWorksBut. Pitchary uses the OJ base styles and copy controls. Product Lab uses the shared website layout.
 
-There are **two assembled Liquid CSS entrypoints**: `main.css` and `side-projects-legacy.css`. The former `product-hub-legacy.css` loading path and legacy Product Lab content wrapper are removed from the current architecture. The local font-definition stylesheet is served directly, not assembled as another Liquid entrypoint. Only shared `main.css` is purged. Original product fonts are self-hosted with licenses and provenance, isolated to the seven permitted original designs.
+The build assembles two Liquid CSS entrypoints, `main.css` and `side-projects-legacy.css`. PurgeCSS processes `main.css`. The website serves `app-fonts.css`, `legacy-product-fonts.css` and `app-landing.css` directly. Pitchary and the seven pages with legacy base styles share the self-hosted fonts in `app-fonts.css`.
 
 The product stylesheet no longer includes obsolete styles for the homepage, editorial pages, Product Lab, KnotenWerk, RedactionResearch or Duck Deep. Those pages use the shared OJ entrypoint. Unused selectors from earlier SQLite Hub sections and the retired typewriter hero are removed as well. Keep dynamically generated classes and the shared shell used by the original product layouts when pruning styles.
 
@@ -56,7 +56,7 @@ The shared website uses the native Hero/Display, Section Intro/Lead, Split/CTA, 
 
 Ordinary Markdown and directly authored HTML text lists receive `oj-bullet-list` centrally. Checklists, navigation lists and literal code examples retain their own semantics and controller contracts. Editorial text, existing links, IDs, metadata and schema are preserved.
 
-The vendor distribution remains unchanged. The current list has seven original product-design exceptions. Pitchary uses the shared OJ website layout with native Hero, Split Section, cards, buttons and accordions; see its [layout](../_layouts/side_projects/pitchary.html). Shared count-up and video-preview initialization lives in [oj-website-components.js](../assets/js/oj-website-components.js).
+BulkPixel, PineFetch, Pitchary and NO-BULLSHIT-RSS share the [app landing layout](../_layouts/side_projects/app-landing.html) and `app-landing.css`. The [authoring guide](app-landing.md) explains how page front matter selects sections, screenshots and controls. Shared count-up and video-preview initialization lives in [oj-website-components.js](../assets/js/oj-website-components.js).
 
 Asset synchronization runs before Eleventy:
 

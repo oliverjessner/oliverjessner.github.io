@@ -1,0 +1,29 @@
+<div class="app-container app-split{% if section.type == 'feature' %} app-split--media{% endif %}{% if section.reverse %} app-split--reverse{% endif %}">
+    <div class="app-copy">
+        {% include side_projects/app/title.html %}
+        {% unless section.type == 'overview' %}
+            {% if section.lead %}<p class="app-lead">{{ section.lead }}</p>{% endif %}
+            {% if section.body %}<p>{{ section.body }}</p>{% endif %}
+            {% if section.type == 'formats' and section.note %}<p class="app-note">{{ section.note }}</p>{% endif %}
+            {% include side_projects/app/list.html items=section.points %}
+            {% if section.steps %}<ol class="app-list">{% for step in section.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+            {% if section.type == 'feature' and section.note %}<p class="app-note">{{ section.note }}</p>{% endif %}
+            {% if section.docs_url %}<a class="app-text-link" href="{{ section.docs_url }}">{{ section.docs_label }}</a>{% endif %}
+            {% if section.links %}
+            <ul class="app-list">{% for link in section.links %}<li>{% include side_projects/app/link.html link=link %}</li>{% endfor %}</ul>
+            {% endif %}
+        {% endunless %}
+    </div>
+    {% case section.type %}
+    {% when 'overview' %}
+        <div class="app-copy">
+            <p class="app-lead">{{ section.lead }}</p>
+            {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+            {% include side_projects/app/list.html items=section.points %}
+        </div>
+    {% when 'feature' %}
+        {% include side_projects/app/media.html photo=section %}
+    {% when 'formats' %}
+        {% include side_projects/app/table.html %}
+    {% endcase %}
+</div>

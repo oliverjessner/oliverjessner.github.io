@@ -1,0 +1,39 @@
+{% capture install_title %}{{ page.section_title_prefix }}install-title{% endcapture %}
+{% assign install_title = page.install.title_id | default: install_title %}
+<section id="install" aria-labelledby="{{ install_title }}" class="app-section app-section--install">
+    <div class="app-container app-install"{% if page.install.legacy_id %} id="{{ page.install.legacy_id }}"{% endif %}>
+        <header class="app-section__title app-section__title--wide">
+            <p class="app-kicker">Installation guide</p>
+            <h2 id="{{ install_title }}">Install {{ product_name | escape }}</h2>
+        </header>
+        <div class="app-columns">
+            <article class="app-panel app-stack" id="homebrew" data-copy-snippet>
+                <div class="app-install__header">
+                    <h3>Homebrew</h3>
+                    <button class="app-button app-button--small app-button--ghost" type="button" data-copy-button
+                            data-label-default="Copy" data-label-success="Copied" data-label-error="Error"
+                            data-message-success="Command copied." data-message-error="Copy failed.">
+                        <span data-copy-button-label>Copy</span>
+                    </button>
+                </div>
+                <pre class="app-command"><code data-copy-source>{{ app.homebrew_command | escape }}</code></pre>
+                <span class="app-install__status" role="status" data-copy-status></span>
+                <p>{{ page.install.homebrew_text | default: 'One command installs the app and the CLI.' }}</p>
+                <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer">Get Homebrew ↗</a>
+            </article>
+            <article class="app-panel app-stack">
+                <h3>Download for Mac</h3>
+                <div class="app-install__actions">
+                    <a class="app-button" href="{{ app.download_url }}">Download DMG <span aria-hidden="true">↓</span></a>
+                    <a href="{{ app.release_url }}" target="_blank" rel="noopener noreferrer">Release v{{ app.software_version }} ↗</a>
+                </div>
+                <ol class="app-list">
+                    <li>Open the downloaded DMG.</li>
+                    <li>Drag {{ page.title | escape }}.app to Applications and open it.</li>
+                    <li>If macOS cannot verify the developer, follow Apple’s instructions to open the app.</li>
+                </ol>
+                <a href="https://support.apple.com/en-us/102445">Apple’s first-launch instructions</a>
+            </article>
+        </div>
+    </div>
+</section>

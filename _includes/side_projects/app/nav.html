@@ -1,0 +1,16 @@
+<nav class="app-nav" aria-label="{{ product_name | escape }} navigation">
+    <div class="app-container app-nav__inner">
+        <a class="app-brand" href="#top">
+            <img src="{{ logo_path | append: '/logo_small.webp' | relative_url }}" alt="" width="34" height="34" decoding="async" />
+            <span>{{ product_name | escape }}</span>
+        </a>
+        <div class="app-nav__links">
+            {% for link in hero.nav %}
+            <a href="{{ link[1] }}">{{ link[0] }}</a>
+            {% endfor %}
+            <a href="#cli">CLI</a>
+            {% if page.faq.size > 0 %}<a href="#faq">FAQ</a>{% endif %}
+            <a class="app-button app-button--small" href="#install">Download</a>
+        </div>
+    </div>
+</nav>

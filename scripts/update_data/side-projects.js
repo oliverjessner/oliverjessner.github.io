@@ -6,9 +6,9 @@ import yaml from 'js-yaml';
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const projects = [
-    { slug: 'bulkpixel', repo: 'BulkPixel' },
+    { slug: 'bulkpixel', repo: 'BulkPixel', asset: 'BulkPixel_{version}_aarch64_adhoc.dmg' },
     { slug: 'pinefetch', repo: 'PineFetch', asset: 'PineFetch_{version}_aarch64_adhoc.dmg' },
-    { slug: 'nobullshitrss', repo: 'NO-BULLSHIT-RSS' },
+    { slug: 'nobullshitrss', repo: 'NO-BULLSHIT-RSS', asset: 'NO.BULLSHIT.RSS-{version}-arm64.dmg' },
     { slug: 'sqlite_hub', repo: 'sqlite-hub' },
     { slug: 'pitchary', repo: 'pitchary', asset: 'Pitchary_{version}_aarch64.dmg' },
 ];

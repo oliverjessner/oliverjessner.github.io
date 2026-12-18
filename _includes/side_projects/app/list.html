@@ -1,0 +1,5 @@
+{% if include.items.size > 0 %}
+    <ul class="app-list">
+        {% for point in include.items %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+{% endif %}

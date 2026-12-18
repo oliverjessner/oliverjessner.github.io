@@ -1,0 +1,39 @@
+{% capture title_id %}{{ page.section_title_prefix }}{{ section.id }}-title{% endcapture %}
+{% assign title_id = section.title_id | default: title_id %}
+<section id="{{ section.id }}" aria-labelledby="{{ title_id }}" class="app-section{% if section.type == 'cli' %} app-section--cli{% endif %}{% if section.soft %} app-section--soft{% endif %}{% if section.style %} {{ section.style }}{% endif %}">
+    {% case section.type %}
+    {% when 'feature', 'formats', 'overview' %}
+        {% include side_projects/app/split.html %}
+    {% when 'rss-feature' %}
+        {% include side_projects/app/rss-feature.html %}
+    {% else %}
+        <div class="app-container">
+            <header class="app-section__title app-section__title--wide" data-reveal>
+                {% include side_projects/app/title.html %}
+            </header>
+            {% case section.type %}
+            {% when 'cards' %}
+                {% include side_projects/app/cards.html %}
+            {% when 'panels', 'columns' %}
+                {% include side_projects/app/columns.html %}
+            {% when 'gallery' %}
+                <div class="app-gallery">
+                    {% for photo in section.items %}
+                        {% include side_projects/app/media.html photo=photo gallery=true %}
+                    {% endfor %}
+                </div>
+            {% when 'comparison' %}
+                {% include side_projects/app/comparison.html %}
+            {% when 'workflows' %}
+                <nav class="nbs-workflows" data-reveal aria-label="Core product workflows">
+                    {% for item in section.items %}<a href="{{ item.url }}"><span>0{{ forloop.index }}</span> {{ item.label }}</a>{% endfor %}
+                </nav>
+            {% when 'cli' %}
+                {% include side_projects/app/cli.html %}
+            {% when 'text' %}
+                {% include side_projects/app/list.html items=section.points %}
+                {% for link in section.links %}{% include side_projects/app/link.html link=link class='app-text-link' %}{% endfor %}
+            {% endcase %}
+        </div>
+    {% endcase %}
+</section>

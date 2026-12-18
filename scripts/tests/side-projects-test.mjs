@@ -29,6 +29,10 @@ for (const project of projects) {
         assert.equal(data.meta_title, original.meta_title);
     } else if (project.slug === 'pinefetch') {
         assert.equal(data.software_application.download_url, `${releaseBase}/download/v1.2.3/PineFetch_1.2.3_aarch64_adhoc.dmg`);
+    } else if (project.slug === 'bulkpixel') {
+        assert.equal(data.software_application.download_url, `${releaseBase}/download/v1.2.3/BulkPixel_1.2.3_aarch64_adhoc.dmg`);
+    } else if (project.slug === 'nobullshitrss') {
+        assert.equal(data.software_application.download_url, `${releaseBase}/download/v1.2.3/NO.BULLSHIT.RSS-1.2.3-arm64.dmg`);
     } else if (project.slug === 'sqlite_hub') {
         assert.equal(data.software_application.download_url, original.software_application.download_url);
         assert.equal(data.install.release_href, `${releaseBase}/tag/v1.2.3`);

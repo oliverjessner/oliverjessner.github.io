@@ -1,9 +1,10 @@
 ---
-layout: side_projects/bulkpixel
+layout: side_projects/app-landing
 title: 'BulkPixel'
+accent_color: '#22c55e'
 permalink: '/bulkpixel/'
 lang: en
-body_classes: bulkpixel-page
+section_title_prefix: bulkpixel-
 favicon: '/assets/images/side_projects/bulkpixel/logo_small.webp'
 open_source: true
 product_landing: true
@@ -12,15 +13,36 @@ meta_description: 'BulkPixel converts HEIC, TIFF, JPEG XL and website images to 
 meta_title: 'BulkPixel – Free Batch Image Converter for Mac'
 image: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_1920.webp'
 image_medium: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_1200.webp'
-repo_url: 'https://github.com/oliverjessner/BulkPixel'
+hero:
+    product: bulkpixel
+    heading: Batch
+    subheading: Image Converter
+    lead: Convert and resize image batches on your Mac. Reuse presets, automate folders, or bring images from a website into the same local workflow.
+    video_src: /assets/videos/side_projects/bulkpixel/BulkPixel.mp4
+    video_poster: /assets/videos/side_projects/bulkpixel/BulkPixel-Cover.png
+    caption: One local workflow for image conversion, resizing, naming, and export.
+    nav:
+        - [Features, '#features']
+        - [Formats, '#formats']
+        - [Integrations, '#integrations']
+        - [Compare, '#comparison']
+    facts:
+        - [WebP + AVIF, Set export quality]
+        - [Inspector, Check image metadata]
+        - [File sizes, Compare before and after]
+        - [CLI, Script batch exports]
+    final_heading: One preset.
+    final_subheading: A whole batch of images.
 software_application:
     name: 'BulkPixel'
     description: 'BulkPixel is a free, open-source batch image converter for macOS that converts, resizes, and automates image processing locally on the Mac.'
     provider_id: 'oliver_jessner'
     application_category: 'UtilitiesApplication'
     operating_system: 'macOS 26+ on Apple Silicon'
+    macos_minimum: '26'
+    homebrew_command: 'brew install --cask oliverjessner/tap/bulkpixel'
     software_version: '3.4.0'
-    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v3.4.0'
+    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v3.4.0/BulkPixel_3.4.0_aarch64_adhoc.dmg'
     software_help: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
     code_repository: 'https://github.com/oliverjessner/BulkPixel'
     price: '0'
@@ -39,278 +61,270 @@ software_application:
         - 'Image Inspector for dimensions, color information, and metadata'
         - 'Prefix and postfix filename controls'
     release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v3.4.0'
-hero:
-    eyebrow: 'Free · Open source · Apple Silicon · macOS 26+'
-    heading: 'Free Batch Image Converter'
-    lead: 'Convert and resize image batches on your Mac. Reuse presets, automate folders, or bring images from a website into the same local workflow.'
-    highlights:
-        - 'Free and open source'
-        - 'Local-first'
-        - 'macOS 26+'
-        - 'Batch conversion'
-        - 'URL import'
-        - 'Presets'
-        - 'Watched Folders'
-        - 'CLI'
-    button_label: 'Download for Apple Silicon'
-    secondary_button_label: 'GitHub'
-    video_src: '/assets/videos/side_projects/bulkpixel/BulkPixel.mp4'
-    video_poster: '/assets/videos/side_projects/bulkpixel/BulkPixel-Cover.png'
-    caption: 'One local workflow for image conversion, resizing, naming, and export.'
-what_is:
-    eyebrow: 'Overview'
-    heading: 'What is BulkPixel?'
-    lead: 'BulkPixel converts and resizes multiple images together. The free macOS app and its CLI process images locally.'
+sections:
+  - type: cards
+    id: use-cases
+    soft: true
+    eyebrow: Use cases
+    heading: Built for repetitive image workflows
+    text: Prepare image batches for publishing, products and creative work.
+    items:
+      - title: Bloggers and journalists
+        description: Prepare article images and thumbnails in consistent formats and dimensions.
+      - title: Developers
+        description: Generate WebP or AVIF assets and use the BulkPixel CLI in local workflows.
+      - title: Designers
+        description: Create lightweight previews or multiple predefined exports using Presets.
+      - title: Creators
+        description: Process batches of screenshots, photos, or thumbnails without uploading them to an online service.
+  - type: cards
+    id: features
+    eyebrow: Core workflow
+    heading: Batch resize, convert and automate images
+    text: BulkPixel combines a focused desktop interface with reusable automation and terminal access.
+    items:
+      - title: Batch conversion
+        description: Convert multiple images to one shared output format in a single run.
+      - title: URL import
+        description: Import public image URLs or discover images on a website. Track downloads, cancel or retry failures.
+      - title: Batch resizing
+        description: Set either width or height and preserve each image’s aspect ratio.
+      - title: Presets
+        description: Save complete export settings for recurring image workflows.
+      - title: Watched Folders
+        description: Process matching files automatically with assigned Presets.
+      - title: HEIC and HEIF import
+        description: Convert Apple image files to JPEG, PNG, WebP, or AVIF on macOS.
+      - title: CLI
+        description: Use the same conversion pipeline from scripts and terminal workflows.
+      - title: Naming control
+        description: Add an optional prefix or postfix before exporting a batch.
+      - title: Image Inspector
+        description: Review dimensions, format, color information, and embedded metadata.
+  - type: feature
+    id: presets
+    eyebrow: Presets
+    heading: Reuse complete image workflows with Presets
+    text: Save format, size, quality, filename settings and output folder once. Reuse the preset in the app or CLI. A “Blog Header” preset can produce 1600 px WebP files in your chosen folder.
+    caption: Save a complete conversion setup and select it again for recurring image batches.
+    image: presets
+    alt: BulkPixel Presets interface with reusable image format, size, quality, naming, and output settings
+    large: true
+  - type: feature
+    id: batch-conversion
+    eyebrow: Batch conversion
+    heading: Convert hundreds of images in one workflow
+    text: BulkPixel applies one conversion setup to every image in the current batch.
     points:
-        - 'Import local files, public image URLs, or images discovered on a website.'
-        - 'Export JPEG, PNG, WebP, or AVIF to a folder you choose.'
-        - 'Save the settings as a preset for your next batch.'
-formats_section:
-    eyebrow: 'Formats'
+      - Import multiple images with drag and drop, the macOS file picker, or “Add from URL”.
+      - Choose JPEG, PNG, WebP, or AVIF as the shared output format.
+      - Set a target width or height; BulkPixel preserves the aspect ratio automatically.
+      - Adjust quality for JPEG, WebP, and AVIF exports.
+      - Add an optional filename prefix or postfix.
+      - Choose an output folder and export the complete batch together.
+    caption: A focused starting point for batch image conversion on Mac.
+    image: bulkpixel_empty
+    alt: Empty BulkPixel batch conversion workspace ready to import multiple images
+    large: true
+  - type: feature
+    id: watched-folders
+    eyebrow: Watched Folders
+    heading: Automatically process images with Watched Folders
+    text: BulkPixel can monitor a selected folder and apply saved Presets when matching files arrive while the app is running.
+    steps:
+      - Choose a folder.
+      - Select the image formats to watch.
+      - Assign one or more Presets.
+      - Drop an image into the folder.
+      - BulkPixel automatically processes the matching file.
+    caption: Turn a local folder into an automatic, preset-based image workflow.
+    reverse: true
+    note: All listed input formats work with Watched Folders, including TIFF, GIF, JPEG XL, JPEG 2000 and ICO. The app must stay running; subfolders are not watched.
+    image: watched_folders_directory
+    alt: BulkPixel Watched Folders interface for automatically processing new images with Presets
+    large: true
+  - type: feature
+    id: image-inspector
+    eyebrow: Image Inspector
+    heading: Inspect image details before export
+    text: BulkPixel’s Image Inspector shows the dimensions, format, color information, embedded metadata, and privacy-relevant metadata fields for a loaded image without leaving the conversion workflow.
+    caption: Review useful image properties next to the conversion controls.
+    image: image_inspector
+    alt: BulkPixel Image Inspector showing dimensions, format, color information, and embedded metadata
+    large: true
+  - type: feature
+    id: statistics
+    eyebrow: Statistics
+    heading: Review your local conversion history
+    text: BulkPixel tracks conversion totals by format, input and output storage, saved space, processing time, CLI usage, Watched Folder conversions, and the local workflow timeline.
+    caption: Conversion statistics stay available in the desktop app and CLI.
+    soft: true
+    image: statistics
+    alt: BulkPixel statistics panel showing conversions, storage savings, processing time, and timeline
+    large: true
+  - type: formats
+    id: formats
+    eyebrow: Formats
     heading: 'Image formats: import, export and limits'
-    text: 'The desktop app and CLI support the same formats. Every input format below can also trigger a Watched Folder rule.'
-    formats:
-        - name: 'JPEG / JPG'
-          import: 'Yes'
-          export: 'Yes'
-        - name: 'PNG'
-          import: 'Yes'
-          export: 'Yes'
-        - name: 'WebP'
-          import: 'Yes'
-          export: 'Yes'
-        - name: 'AVIF'
-          import: 'Yes'
-          export: 'Yes'
-        - name: 'SVG'
-          import: 'Yes'
-          export: 'No'
-        - name: 'HEIC / HEIF'
-          import: 'Yes'
-          export: 'No'
-        - name: 'TIFF'
-          import: 'Yes'
-          export: 'No'
-        - name: 'GIF'
-          import: 'Yes'
-          export: 'No'
-        - name: 'JPEG XL / JXL'
-          import: 'Yes'
-          export: 'No'
-        - name: 'JPEG 2000 / JP2'
-          import: 'Yes'
-          export: 'No'
-        - name: 'ICO'
-          import: 'Yes'
-          export: 'No'
-    note: 'JPEG, WebP, and AVIF exports use the selected quality setting. PNG exports use lossless compression.'
-    limits:
-        - 'Animated GIF and JPEG XL files become still images of the first frame.'
-        - 'Multipage TIFF files export the first page.'
-        - 'PNG, WebP and AVIF preserve transparency. JPEG places transparent areas on white.'
-        - 'PNG preserves decoded 16-bit channels, including after resizing.'
-        - 'SVG is rasterized. RAW files and PDF documents are not supported inputs.'
-    docs_url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/FORMATS.md'
-    docs_label: 'Read format-specific behavior'
-comparison_section:
-    eyebrow: 'Comparison'
-    heading: 'BulkPixel vs. Converseen vs. ImgConverter'
-    text: 'Choose by your operating system, output formats and workflow.'
-    products:
-        - 'BulkPixel'
-        - 'Converseen'
-        - 'ImgConverter'
+    text: The desktop app and CLI support the same formats. Every input format below can also trigger a Watched Folder rule.
+    note: JPEG, WebP, and AVIF exports use the selected quality setting. PNG exports use lossless compression.
+    docs_url: https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/FORMATS.md
+    docs_label: Read format-specific behavior
+    points:
+      - Animated GIF and JPEG XL files become still images of the first frame.
+      - Multipage TIFF files export the first page.
+      - PNG, WebP and AVIF preserve transparency. JPEG places transparent areas on white.
+      - PNG preserves decoded 16-bit channels, including after resizing.
+      - SVG is rasterized. RAW files and PDF documents are not supported inputs.
+    columns:
+      - Format
+      - Import
+      - Export
     rows:
-        - feature: 'Platforms'
-          bulkpixel: 'macOS 26+; current download for Apple Silicon'
-          converseen: 'Windows, Linux, macOS, FreeBSD'
-          imgconverter: 'Windows, macOS, Linux'
-        - feature: 'Batch workflow'
-          bulkpixel: 'Desktop app, CLI, presets and Watched Folders'
-          converseen: 'Desktop conversion, resizing, rotation and flipping'
-          imgconverter: 'GUI, CLI, presets and watch mode'
-        - feature: 'Format coverage'
-          bulkpixel: '11 input format families; JPEG, PNG, WebP and AVIF export'
-          converseen: '100+ image formats through ImageMagick; check installed codecs'
-          imgconverter: 'JPEG, PNG, WebP, AVIF and TIFF export; JPEG XL with optional plugin'
-        - feature: 'Open-source license'
-          bulkpixel: 'MIT'
-          converseen: 'GPL-3.0-or-later'
-          imgconverter: 'MIT'
-    source_note: 'Documentation checked on 9 November 2026. Codec availability can depend on installed packages.'
-    sources:
-        - label: 'BulkPixel v3.2.0 formats and CLI'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
-        - label: 'Converseen documentation'
-          url: 'https://github.com/Faster3ck/Converseen/blob/main/README.md'
-        - label: 'ImgConverter documentation'
-          url: 'https://github.com/SysAdminDoc/ImgConverter/blob/master/README.md'
-    fit:
-        - 'Choose BulkPixel for repeated image exports on a Mac: convert, resize, name and automate.'
-        - 'Need RAW development, animated output, or detailed pixel editing? Choose a tool built for that task.'
-        - 'Image Inspector reads available metadata. That does not promise that every source tag is copied to an export. Check the format notes for color and bit-depth behavior.'
-presets_section:
-    eyebrow: 'Presets'
-    heading: 'Reuse complete image workflows with Presets'
-    text: 'Save format, size, quality, filename settings and output folder once. Reuse the preset in the app or CLI. A “Blog Header” preset can produce 1600 px WebP files in your chosen folder.'
-    image: '/assets/images/side_projects/bulkpixel/mockups/presets_1920.webp'
-    image_medium: '/assets/images/side_projects/bulkpixel/mockups/presets_1200.webp'
-    image_small: '/assets/images/side_projects/bulkpixel/mockups/presets_361.webp'
-    image_alt: 'BulkPixel Presets interface with reusable image format, size, quality, naming, and output settings'
-    caption: 'Save a complete conversion setup and select it again for recurring image batches.'
-showcase_sections:
-    - id: 'batch-conversion'
-      eyebrow: 'Batch conversion'
-      heading: 'Convert hundreds of images in one workflow'
-      text: 'BulkPixel applies one conversion setup to every image in the current batch.'
-      points:
-          - 'Import multiple images with drag and drop, the macOS file picker, or “Add from URL”.'
-          - 'Choose JPEG, PNG, WebP, or AVIF as the shared output format.'
-          - 'Set a target width or height; BulkPixel preserves the aspect ratio automatically.'
-          - 'Adjust quality for JPEG, WebP, and AVIF exports.'
-          - 'Add an optional filename prefix or postfix.'
-          - 'Choose an output folder and export the complete batch together.'
-      image: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_empty_1920.webp'
-      image_medium: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_empty_1200.webp'
-      image_small: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_empty_361.webp'
-      image_alt: 'Empty BulkPixel batch conversion workspace ready to import multiple images'
-      caption: 'A focused starting point for batch image conversion on Mac.'
-    - id: 'watched-folders'
-      eyebrow: 'Watched Folders'
-      heading: 'Automatically process images with Watched Folders'
-      text: 'BulkPixel can monitor a selected folder and apply saved Presets when matching files arrive while the app is running.'
-      steps:
-          - 'Choose a folder.'
-          - 'Select the image formats to watch.'
-          - 'Assign one or more Presets.'
-          - 'Drop an image into the folder.'
-          - 'BulkPixel automatically processes the matching file.'
-      details: 'All listed input formats work with Watched Folders, including TIFF, GIF, JPEG XL, JPEG 2000 and ICO. The app must stay running; subfolders are not watched.'
-      image: '/assets/images/side_projects/bulkpixel/mockups/watched_folders_directory_1920.webp'
-      image_medium: '/assets/images/side_projects/bulkpixel/mockups/watched_folders_directory_1200.webp'
-      image_small: '/assets/images/side_projects/bulkpixel/mockups/watched_folders_directory_361.webp'
-      image_alt: 'BulkPixel Watched Folders interface for automatically processing new images with Presets'
-      caption: 'Turn a local folder into an automatic, preset-based image workflow.'
-      reverse: true
-    - id: 'image-inspector'
-      eyebrow: 'Image Inspector'
-      heading: 'Inspect image details before export'
-      text: 'BulkPixel’s Image Inspector shows the dimensions, format, color information, embedded metadata, and privacy-relevant metadata fields for a loaded image without leaving the conversion workflow.'
-      image: '/assets/images/side_projects/bulkpixel/mockups/image_inspector_1920.webp'
-      image_medium: '/assets/images/side_projects/bulkpixel/mockups/image_inspector_1200.webp'
-      image_small: '/assets/images/side_projects/bulkpixel/mockups/image_inspector_361.webp'
-      image_alt: 'BulkPixel Image Inspector showing dimensions, format, color information, and embedded metadata'
-      caption: 'Review useful image properties next to the conversion controls.'
-    - id: 'statistics'
-      eyebrow: 'Statistics'
-      heading: 'Review your local conversion history'
-      text: 'BulkPixel tracks conversion totals by format, input and output storage, saved space, processing time, CLI usage, Watched Folder conversions, and the local workflow timeline.'
-      image: '/assets/images/side_projects/bulkpixel/mockups/statistics_1920.webp'
-      image_medium: '/assets/images/side_projects/bulkpixel/mockups/statistics_1200.webp'
-      image_small: '/assets/images/side_projects/bulkpixel/mockups/statistics_361.webp'
-      image_alt: 'BulkPixel statistics panel showing conversions, storage savings, processing time, and timeline'
-      caption: 'Conversion statistics stay available in the desktop app and CLI.'
-      soft: true
-heic_section:
-    eyebrow: 'HEIC and HEIF'
-    heading: 'Convert HEIC images on Mac'
-    lead: 'BulkPixel imports HEIC and HEIF images directly on macOS and converts them to JPEG, PNG, WebP, or AVIF.'
+      - - JPEG / JPG
+        - Yes
+        - Yes
+      - - PNG
+        - Yes
+        - Yes
+      - - WebP
+        - Yes
+        - Yes
+      - - AVIF
+        - Yes
+        - Yes
+      - - SVG
+        - Yes
+        - No
+      - - HEIC / HEIF
+        - Yes
+        - No
+      - - TIFF
+        - Yes
+        - No
+      - - GIF
+        - Yes
+        - No
+      - - JPEG XL / JXL
+        - Yes
+        - No
+      - - JPEG 2000 / JP2
+        - Yes
+        - No
+      - - ICO
+        - Yes
+        - No
+  - type: overview
+    id: heic-converter
+    title_id: bulkpixel-heic-title
+    eyebrow: HEIC and HEIF
+    heading: Convert HEIC images on Mac
+    lead: BulkPixel imports HEIC and HEIF images directly on macOS and converts them to JPEG, PNG, WebP, or AVIF.
     paragraphs:
-        - 'The native macOS decoder applies image orientation and converts color profiles such as Display P3 to sRGB.'
-        - 'HDR sources use the SDR-compatible base image for SDR output.'
-features_intro:
-    eyebrow: 'Core workflow'
-    heading: 'Batch resize, convert and automate images'
-    text: 'BulkPixel combines a focused desktop interface with reusable automation and terminal access.'
-features:
-    - title: 'Batch conversion'
-      description: 'Convert multiple images to one shared output format in a single run.'
-    - title: 'URL import'
-      description: 'Import public image URLs or discover images on a website. Track downloads, cancel or retry failures.'
-    - title: 'Batch resizing'
-      description: 'Set either width or height and preserve each image’s aspect ratio.'
-    - title: 'Presets'
-      description: 'Save complete export settings for recurring image workflows.'
-    - title: 'Watched Folders'
-      description: 'Process matching files automatically with assigned Presets.'
-    - title: 'HEIC and HEIF import'
-      description: 'Convert Apple image files to JPEG, PNG, WebP, or AVIF on macOS.'
-    - title: 'CLI'
-      description: 'Use the same conversion pipeline from scripts and terminal workflows.'
-    - title: 'Naming control'
-      description: 'Add an optional prefix or postfix before exporting a batch.'
-    - title: 'Image Inspector'
-      description: 'Review dimensions, format, color information, and embedded metadata.'
-use_cases:
-    eyebrow: 'Use cases'
-    heading: 'Built for repetitive image workflows'
-    text: 'Prepare image batches for publishing, products and creative work.'
-    items:
-        - title: 'Bloggers and journalists'
-          description: 'Prepare article images and thumbnails in consistent formats and dimensions.'
-        - title: 'Developers'
-          description: 'Generate WebP or AVIF assets and use the BulkPixel CLI in local workflows.'
-        - title: 'Designers'
-          description: 'Create lightweight previews or multiple predefined exports using Presets.'
-        - title: 'Creators'
-          description: 'Process batches of screenshots, photos, or thumbnails without uploading them to an online service.'
-privacy_section:
-    eyebrow: 'Local-first'
-    heading: 'Your images stay on your Mac'
-    lead: 'Local files can be converted offline. No conversion account or cloud upload is required.'
+      - The native macOS decoder applies image orientation and converts color profiles such as Display P3 to sRGB.
+      - HDR sources use the SDR-compatible base image for SDR output.
+  - type: cli
+    id: cli
+    eyebrow: CLI and automation
+    heading: Convert image batches from your terminal.
+    text: Resize a batch of images, reuse a preset from the desktop app and check how much space your exports saved.
+    terminal_title: BulkPixel — batch exports
+    commands:
+      - bulkpixel convert --input a.jpg b.png --output-dir exports --width 1200
+      - bulkpixel presets list
+      - bulkpixel convert --preset "Blog Header" --input cover.png
+      - bulkpixel watched-folders list
+      - bulkpixel stats
+    outputs:
+      - [--input, Convert several files at once]
+      - [--url, Import images from a public URL]
+      - [--preset, Reuse saved export settings]
+      - [stats, Compare input and output sizes]
+    note: BulkPixel keeps existing files unless you pass --overwrite.
+    subheading: Use your own files and presets
     points:
-        - 'Conversion, presets, Watched Folders and statistics run locally.'
-        - 'URL imports need internet access. Images download directly from their host; conversion stays on your Mac.'
-        - 'The browser extension sends the selected image URL to BulkPixel. It does not send cookies, browsing history or page content.'
-        - 'Images requiring browser login cookies are not supported. Save them locally and import the files instead.'
-cli:
-    eyebrow: 'CLI and automation'
-    heading: 'Batch image conversion from the terminal'
-    text: 'The bundled CLI uses the same conversion pipeline as the desktop app. Homebrew installs the bulkpixel command.'
-    points:
-        - 'Convert files and URLs, or apply a saved preset.'
-        - 'Manage presets and Watched Folder rules from scripts.'
-        - 'Read conversion totals with bulkpixel stats.'
-    docs_url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
-    docs_label: 'Read CLI docs'
-    command: |-
-        bulkpixel convert \
-          --input ./image-1.png ./image-2.jpg \
-          --output-dir ./exports \
-          --width 1200 \
-          --format webp \
-          --quality 90
-
-        bulkpixel convert \
-          --preset "Blog Header" \
-          --input ./image-1.png ./image-2.png
-
-        bulkpixel stats
-integrations:
-    eyebrow: 'Integrations'
-    heading: 'Import images from websites and your browser'
-    text: 'Bring remote images into the same queue as your local files.'
+      - Homebrew installs the <code>bulkpixel</code> command with the app.
+      - Replace the example filenames with your own. The first command exports 1200 px wide WebP images to the <code>exports</code> folder.
+      - Replace “Blog Header” with a name from <code>bulkpixel presets list</code>. The preset sets the format, size and output folder.
+    docs_url: https://github.com/oliverjessner/BulkPixel/blob/main/docs/CLI.md
+    docs_label: CLI setup and all commands
+  - type: cards
+    id: integrations
+    eyebrow: Integrations
+    heading: Import images from websites and your browser
+    text: Bring remote images into the same queue as your local files.
     items:
-        - title: 'Import a website’s images'
-          text: 'Choose Add from URL and paste an image or website URL. Import Images downloads discovered images into the queue.'
-          points:
-              - 'Supports public HTTP/HTTPS pages and image URLs.'
-              - 'Website discovery reads HTML; it does not run JavaScript or scan external stylesheets.'
-              - 'Default limit: 50 MB per image, configurable from 1–200 MB.'
-          docs_label: 'Website import and limits'
-          docs_url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md#import-from-urls'
-        - title: 'Send to BulkPixel from your browser'
-          text: 'Right-click an image in Chrome, Chromium, Brave or Edge on macOS. Send to BulkPixel opens the app and adds that image.'
-          points:
-              - 'The extension is bundled with the app; load it manually in your browser.'
-              - 'Follow the setup guide to connect each browser once.'
-              - 'Only the clicked image is imported, not the whole page.'
-          docs_label: 'Set up the browser extension'
-          docs_url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/BROWSER.md'
-faq_intro:
-    eyebrow: 'FAQ'
-    heading: 'Questions about BulkPixel'
-    text: 'Formats, privacy, installation and file safety.'
+      - title: Import a website’s images
+        text: Choose Add from URL and paste an image or website URL. Import Images downloads discovered images into the queue.
+        points:
+          - Supports public HTTP/HTTPS pages and image URLs.
+          - Website discovery reads HTML; it does not run JavaScript or scan external stylesheets.
+          - 'Default limit: 50 MB per image, configurable from 1–200 MB.'
+        docs_label: Website import and limits
+        docs_url: https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md#import-from-urls
+      - title: Send to BulkPixel from your browser
+        text: Right-click an image in Chrome, Chromium, Brave or Edge on macOS. Send to BulkPixel opens the app and adds that image.
+        points:
+          - The extension is bundled with the app; load it manually in your browser.
+          - Follow the setup guide to connect each browser once.
+          - Only the clicked image is imported, not the whole page.
+        docs_label: Set up the browser extension
+        docs_url: https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/BROWSER.md
+  - type: overview
+    id: privacy
+    eyebrow: Local-first
+    heading: Your images stay on your Mac
+    lead: Local files can be converted offline. No conversion account or cloud upload is required.
+    points:
+      - Conversion, presets, Watched Folders and statistics run locally.
+      - URL imports need internet access. Images download directly from their host; conversion stays on your Mac.
+      - The browser extension sends the selected image URL to BulkPixel. It does not send cookies, browsing history or page content.
+      - Images requiring browser login cookies are not supported. Save them locally and import the files instead.
+  - type: comparison
+    id: comparison
+    eyebrow: Comparison
+    heading: BulkPixel vs. Converseen vs. ImgConverter
+    text: Choose by your operating system, output formats and workflow.
+    source_note: Documentation checked on 9 November 2026. Codec availability can depend on installed packages.
+    sources:
+      - label: BulkPixel v3.2.0 formats and CLI
+        url: https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md
+      - label: Converseen documentation
+        url: https://github.com/Faster3ck/Converseen/blob/main/README.md
+      - label: ImgConverter documentation
+        url: https://github.com/SysAdminDoc/ImgConverter/blob/master/README.md
+    fit:
+      - 'Choose BulkPixel for repeated image exports on a Mac: convert, resize, name and automate.'
+      - Need RAW development, animated output, or detailed pixel editing? Choose a tool built for that task.
+      - Image Inspector reads available metadata. That does not promise that every source tag is copied to an export. Check the format notes for color and bit-depth behavior.
+    columns:
+      - Feature
+      - BulkPixel
+      - Converseen
+      - ImgConverter
+    rows:
+      - - Platforms
+        - macOS 26+; current download for Apple Silicon
+        - Windows, Linux, macOS, FreeBSD
+        - Windows, macOS, Linux
+      - - Batch workflow
+        - Desktop app, CLI, presets and Watched Folders
+        - Desktop conversion, resizing, rotation and flipping
+        - GUI, CLI, presets and watch mode
+      - - Format coverage
+        - 11 input format families; JPEG, PNG, WebP and AVIF export
+        - 100+ image formats through ImageMagick; check installed codecs
+        - JPEG, PNG, WebP, AVIF and TIFF export; JPEG XL with optional plugin
+      - - Open-source license
+        - MIT
+        - GPL-3.0-or-later
+        - MIT
+    soft: true
+    fit_heading: Which workflow fits?
+install:
+    legacy_id: cta
+    title_id: bulkpixel-cta-title
+faq_topics: Formats, privacy, installation and file safety.
 faq:
     - question: 'Is BulkPixel free?'
       answer: 'Yes. BulkPixel is free and open source under the MIT license.'
@@ -344,73 +358,23 @@ faq:
       answer: 'The current download requires macOS 26 or later and Apple Silicon, starting with M1. It is not an Intel or universal Mac package.'
     - question: 'Does BulkPixel work on Windows or Linux?'
       answer: 'No. BulkPixel currently targets macOS.'
-open_source_section:
-    eyebrow: 'Open source'
-    heading: 'Free software, documentation and help'
-    lead: 'BulkPixel is free and open source under the MIT license.'
-    body: 'Read the source, check format behavior or report a problem. No account is needed to use the app.'
-    points:
-        - 'Inspect the source code'
-        - 'Adapt the workflow'
-        - 'Use it without an account or lock-in'
-    links:
-        - label: 'MIT license'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/LICENSE'
-        - label: 'Supported formats'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/FORMATS.md'
-        - label: 'CLI documentation'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
-        - label: 'Browser setup'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/BROWSER.md'
-        - label: 'Release notes'
-          url: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/changelog.md'
-        - label: 'Report a problem'
-          url: 'https://github.com/oliverjessner/BulkPixel/issues'
-cta:
-    eyebrow: 'Install and get started'
-    heading: 'Install BulkPixel on your Mac'
-    text: 'For Apple Silicon, M1 or newer, with macOS 26+. Choose the DMG or install the app and CLI with Homebrew.'
-    button_label: 'Download for Apple Silicon'
-    install_steps:
-        - 'Open the downloaded DMG.'
-        - 'Drag BulkPixel.app to Applications and open it.'
-        - 'If macOS cannot verify the developer, follow Apple’s instructions to open the app.'
-    help_url: 'https://support.apple.com/en-us/102445'
-    help_label: 'Apple’s first-launch instructions'
-    first_batch_heading: 'Your first image batch'
-    first_batch_steps:
-        - 'Add images from Finder or Add from URL.'
-        - 'Choose WebP, a width and a separate export folder.'
-        - 'Convert the batch, then save a preset for next time.'
-    homebrew_heading: 'Install BulkPixel and the CLI with Homebrew:'
-    homebrew_commands:
-        - 'brew tap oliverjessner/tap'
-        - 'brew install --cask bulkpixel'
 launch_badges:
     - name: 'PeerPush'
       href: 'https://peerpush.com/p/bulkpixel'
       image: 'https://peerpush.com/p/bulkpixel/badge.png'
       alt: 'BulkPixel on PeerPush'
-      width: 230
     - name: 'EarlyHunt'
       href: 'https://earlyhunt.com/project/bulkpixel'
       image: 'https://earlyhunt.com/badges/earlyhunt-badge-light.svg'
       alt: 'Featured on EarlyHunt'
-      width: 265
-      height: 58
     - name: 'OpenHunts Club'
       href: 'https://openhunts.com'
       image: 'https://cdn.openhunts.com/badges/club.webp'
       alt: 'OpenHunts Club Member'
       title: 'OpenHunts Club'
-      width: 486
-      height: 105
-      display_width: 195
     - name: 'Aura++'
       href: 'https://auraplusplus.com/projects/bulkpixel-batch-image-converter-resizer'
       image: 'https://auraplusplus.com/images/badges/featured-on-dark.svg'
       alt: 'Featured on Aura++'
       title: 'View this project on Aura++'
-      width: 265
-      height: 58
 ---

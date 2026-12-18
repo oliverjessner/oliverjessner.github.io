@@ -1,0 +1,12 @@
+<div class="app-principles{% if section.items.size == 2 %} app-principles--pair{% elsif section.items.size == 4 %} app-principles--four{% endif %}" data-reveal>
+    {% for item in section.items %}
+    <article>
+        <span>{% if item.label %}{{ item.label }}{% else %}0{{ forloop.index }}{% endif %}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{% if item.version %}Version {{ app.software_version }}. {% endif %}{{ item.text | default: item.description }}</p>
+        {% include side_projects/app/list.html items=item.points %}
+        {% if item.docs_url %}<a class="app-text-link" href="{{ item.docs_url }}">{{ item.docs_label }}</a>{% endif %}
+        {% for link in item.links %}{% include side_projects/app/link.html link=link class='app-text-link' %}{% endfor %}
+    </article>
+    {% endfor %}
+</div>

@@ -1,0 +1,16 @@
+<div class="app-table-scroll" tabindex="0" role="region" aria-labelledby="{{ title_id }}"{% if section.hint %} aria-describedby="{{ title_id | remove: '-title' }}-hint"{% endif %}>
+    <table class="app-table{% if section.type == 'comparison' %} app-table--comparison{% endif %}" aria-labelledby="{{ title_id }}">
+        <thead>
+            <tr>{% for column in section.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+            {% for row in section.rows %}
+            <tr>
+                {% for cell in row %}
+                    {% if forloop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

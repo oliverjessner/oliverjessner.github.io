@@ -1,0 +1,37 @@
+{% assign logo = logo_path | append: '/logo_big.webp' %}
+<section class="app-section app-section--final">
+    <div class="app-container app-final" data-reveal>
+        {% for position in (1..2) %}
+        <img class="app-final__mascot app-final__mascot--{{ position }}" src="{{ logo | relative_url }}" alt="" width="300" height="300" aria-hidden="true" loading="lazy" decoding="async" />
+        {% endfor %}
+        <span class="app-kicker">{{ hero.final_eyebrow | default: product_name }}</span>
+        <h2>{{ hero.final_heading }}<br /><span>{{ hero.final_subheading }}</span></h2>
+        <div class="app-cta-row">
+            <a class="app-button app-button--xl" href="#install">Download {{ product_name }}</a>
+            <a class="app-text-link" href="{{ page.software_application.code_repository }}" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
+        </div>
+    </div>
+</section>
+{% if page.launch_badges and page.launch_badges.size > 0 %}
+<nav class="app-container app-cta-row app-directories" aria-label="Product directories">
+    {% for badge in page.launch_badges %}
+    <a class="app-badge" href="{{ badge.href | escape }}" target="_blank" rel="noopener noreferrer"{% if badge.title %} title="{{ badge.title | escape }}"{% endif %}>
+        {% if badge.image %}
+        <img src="{{ badge.image | escape }}" alt="{{ badge.alt | escape }}" loading="lazy" decoding="async" />
+        {% else %}
+        {{ badge.label | default: badge.name | escape }}
+        {% endif %}
+    </a>
+    {% endfor %}
+</nav>
+{% endif %}
+
+{% include side_projects/related-products.html product=hero.product lang='en' %}
+
+<footer class="app-footer">
+    <div class="app-container">
+        <span>{{ product_name }} · {{ page.software_application.software_version }}</span>
+        <span>© 2026 <a href="https://oliverjessner.at/">Oliver Jessner</a></span>
+        <a href="#top">Back to top ↑</a>
+    </div>
+</footer>

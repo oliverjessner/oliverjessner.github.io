@@ -1,0 +1,26 @@
+{% assign photo = include.photo %}
+{% assign base = mockups | append: photo.image %}
+{% assign src = base | append: '_1200.webp' %}
+{% assign full = base | append: '_1920.webp' %}
+{% if photo.full_file %}
+    {% assign src = mockups | append: photo.full_file %}
+    {% assign full = src %}
+{% endif %}
+{% assign size = src | image_dimensions %}
+{% assign zoom = false %}
+{% if section.open_full %}
+    {% assign zoom = full %}
+{% elsif page.lightbox and photo.preview_only != true %}
+    {% assign zoom = src %}
+{% endif %}
+<figure class="app-media{% if include.wide %} app-wide{% endif %}">
+    {% if zoom %}
+    <a href="{{ zoom | relative_url }}" aria-label="{{ photo.label | default: photo.alt | escape }}"{% if page.lightbox %} data-app-screenshot{% else %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    {% endif %}
+    <img src="{{ src | relative_url }}"
+         srcset="{{ base | append: '_361.webp' | relative_url }} 361w, {{ src | relative_url }} {{ size.width }}w{% if photo.large %}, {{ full | relative_url }} 1920w{% endif %}"
+         sizes="{% if include.gallery %}(max-width: 720px) 100vw, (max-width: 940px) 50vw, 33vw{% elsif include.wide %}100vw{% else %}(max-width: 940px) 100vw, 65vw{% endif %}"
+         width="{{ size.width }}" height="{{ size.height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" />
+    {% if zoom %}</a>{% endif %}
+    {% if photo.caption %}<figcaption>{{ photo.caption }}{% if include.gallery and section.open_full %} <span aria-hidden="true">↗</span>{% endif %}</figcaption>{% endif %}
+</figure>

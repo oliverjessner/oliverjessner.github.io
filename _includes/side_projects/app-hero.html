@@ -1,0 +1,56 @@
+<section class="app-hero" id="top" aria-labelledby="{{ hero.product }}-title">
+    <div class="app-container app-hero__inner">
+        <div class="app-hero__copy" data-reveal>
+            <span class="app-kicker"><span class="app-status-dot"></span>{{ product_name | escape }} · Open Local Integrated</span>
+            <h1 id="{{ hero.product }}-title">{{ hero.heading | escape }}{% if hero.subheading %}<br /><span>{{ hero.subheading | escape }}</span>{% endif %}</h1>
+            <p class="app-lead">{{ hero.lead }}</p>
+            <div class="app-cta-row">
+                <a class="app-button app-button--xl" href="{{ app.download_url }}">
+                    Download <span aria-hidden="true">↓</span>
+                </a>
+                <a class="app-button app-button--ghost app-button--xl" href="{{ app.code_repository }}" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+            </div>
+            <p class="app-cta-note">v{{ app.software_version }} <span>·</span> Apple Silicon <span>·</span> macOS {{ app.macos_minimum }}+</p>
+            <a class="app-text-link" href="#install">Installation guide <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="app-hero__visual" data-reveal>
+            <div class="app-hero__glow" aria-hidden="true"></div>
+            {% for sticker in (1..7) %}
+            <img class="app-mascot app-mascot--{{ sticker }}" src="{{ logo_path | append: '/logo_big.webp' | relative_url }}" alt="" width="300" height="300" aria-hidden="true" decoding="async" />
+            {% endfor %}
+            <figure class="app-preview">
+                {% if hero.video_src %}
+                <video class="app-window" data-hero-video controls muted playsinline preload="none"
+                    poster="{{ hero.video_poster | relative_url }}" width="1920" height="1080" aria-label="{{ product_name }} demo">
+                    <source src="{{ hero.video_src | relative_url }}" type="video/mp4" />
+                    <a href="{{ hero.video_src | relative_url }}">Watch the {{ product_name }} demo</a>
+                </video>
+                {% else %}
+                {% assign preview_size = page.image | image_dimensions %}
+                <a class="app-window" href="{{ hero.image_full | default: page.image | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size {{ product_name | escape }} screenshot (new tab)">
+                    <img src="{{ page.image | relative_url }}"
+                        srcset="{% if hero.image_small %}{{ hero.image_small | relative_url }} 361w, {% endif %}{{ page.image | relative_url }} {{ preview_size.width }}w{% if hero.image_full %}, {{ hero.image_full | relative_url }} 1920w{% endif %}"
+                        sizes="(max-width: 940px) 94vw, 55vw" width="{{ preview_size.width }}" height="{{ preview_size.height }}" alt="{{ page.image_alt | escape }}" loading="eager" fetchpriority="high" decoding="async" />
+                </a>
+                {% endif %}
+                {% if hero.caption %}<figcaption>{{ hero.caption }}</figcaption>{% endif %}
+            </figure>
+        </div>
+    </div>
+
+    <div class="app-container app-hero__support" data-reveal>
+        <div class="app-proof">
+            {% for fact in hero.facts %}
+            <div class="app-proof__item">
+                <span class="app-proof__number">{{ fact[0] }}</span>
+                <span class="app-proof__label">{{ fact[1] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<script src="{{ '/assets/js/side_projects/app-landing.js' | relative_url }}" defer></script>
+{% if hero.video_src %}<script src="{{ '/assets/js/side_projects/hero-video.js' | relative_url }}" defer></script>{% endif %}

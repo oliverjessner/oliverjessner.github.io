@@ -1,0 +1,19 @@
+<div class="app-terminal" data-reveal>
+    <div class="app-terminal__bar"><span></span><span></span><span></span><small>{{ section.terminal_title | escape }}</small></div>
+    <div class="app-terminal__body">
+        <div class="app-terminal__commands" role="group" aria-label="{{ product_name | escape }} CLI examples">
+            {% for command in section.commands %}
+            <code{% if forloop.last %} class="app-terminal__highlight"{% endif %}><span aria-hidden="true">$</span> {{ command | escape }}{% if forloop.last %}<i aria-hidden="true"></i>{% endif %}</code>
+            {% endfor %}
+        </div>
+        <div class="app-terminal__aside">
+            {% for output in section.outputs %}<div><span>{{ output[0] }}</span><p>{{ output[1] }}</p></div>{% endfor %}
+            <p class="app-terminal__note">{{ section.note }}</p>
+        </div>
+    </div>
+</div>
+<div class="app-copy app-terminal__guide" data-reveal>
+    <h3>{{ section.subheading }}</h3>
+    {% include side_projects/app/list.html items=section.points %}
+    <a class="app-text-link" href="{{ section.docs_url | escape }}" target="_blank" rel="noopener noreferrer">{{ section.docs_label }} <span aria-hidden="true">→</span></a>
+</div>

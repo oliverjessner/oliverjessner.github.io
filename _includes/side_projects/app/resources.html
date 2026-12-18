@@ -1,0 +1,17 @@
+{% capture resources_title %}{{ page.section_title_prefix }}open-source-title{% endcapture %}
+<section id="open-source" aria-labelledby="{{ resources_title }}" class="app-section">
+    <div class="app-container" data-reveal>
+        <header class="app-section__title app-section__title--wide">
+            <p class="app-kicker">Open source, documentation and help</p>
+            <h2 id="{{ resources_title }}">Free under the MIT License.</h2>
+            <p>Read the code, learn a workflow or report a problem.</p>
+        </header>
+        <div class="app-links">
+            <a href="{{ app.code_repository }}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+            <a href="{{ source_url }}LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
+            <a href="{{ source_url }}README.md" target="_blank" rel="noopener noreferrer">Product guide ↗</a>
+            <a href="{{ app.release_url }}" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
+            <a href="{{ app.code_repository }}/issues" target="_blank" rel="noopener noreferrer">Report a problem ↗</a>
+        </div>
+    </div>
+</section>

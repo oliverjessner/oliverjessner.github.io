@@ -1,0 +1,21 @@
+{% if section.hint %}<p class="nbs-comparison__hint" id="{{ title_id | remove: '-title' }}-hint">{{ section.hint }}</p>{% endif %}
+{% include side_projects/app/table.html %}
+{% if section.recommendation %}
+<div class="nbs-comparison__recommendation">
+    <p><strong>{{ section.recommendation }}</strong></p>
+    {% if section.operation_note %}<p class="nbs-feature__note">{{ section.operation_note }}</p>{% endif %}
+</div>
+{% endif %}
+{% if section.checked_date %}
+<p class="nbs-comparison__checked">Documentation checked on <time datetime="{{ section.checked_date }}">{{ section.checked_label }}</time>.</p>
+<nav class="nbs-comparison__sources" aria-label="Comparison sources">
+    {% for source in section.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+</nav>
+{% elsif section.sources %}
+<div class="app-copy">
+    <p>{{ section.source_note }}</p>
+    <ul class="app-list">{% for source in section.sources %}<li>{% include side_projects/app/link.html link=source %}</li>{% endfor %}</ul>
+    {% if section.fit_heading %}<h3>{{ section.fit_heading }}</h3>{% endif %}
+    {% include side_projects/app/list.html items=section.fit %}
+</div>
+{% endif %}

@@ -1,0 +1,43 @@
+<div class="{% if section.type == 'panels' %}app-grid{% else %}app-columns{% endif %}">
+    {% for item in section.items %}
+    <article class="{% if item.media %}app-split app-wide{% elsif section.type == 'panels' %}app-panel app-stack{% else %}app-block{% endif %}"{% if item.id %} id="{{ item.id }}"{% endif %}>
+        {% if item.media %}<div>{% endif %}
+        <h3{% if item.title_id %} id="{{ item.title_id }}"{% endif %}>{{ item.title }}</h3>
+        {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+        {% include side_projects/app/list.html items=item.points %}
+        {% if item.steps %}<ol class="app-list">{% for step in item.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+        {% for command in item.commands %}<pre class="app-command"><code>{{ command | escape }}</code></pre>{% endfor %}
+        {% for paragraph in item.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if item.caption %}<p class="app-caption">{{ item.caption }}</p>{% endif %}
+        {% if item.caption_links %}
+        <p class="app-caption">
+            {% for link in item.caption_links %}{% unless forloop.first %} · {% endunless %}{% include side_projects/app/link.html link=link %}{% endfor %}
+        </p>
+        {% endif %}
+        {% for link in item.links %}{% include side_projects/app/link.html link=link %}{% endfor %}
+        {% if item.media %}
+        </div>
+        {% for photo in item.media %}
+            {% if forloop.first %}
+                {% include side_projects/app/media.html photo=photo %}
+            {% else %}
+                {% include side_projects/app/media.html photo=photo wide=true %}
+            {% endif %}
+        {% endfor %}
+        {% endif %}
+    </article>
+    {% endfor %}
+</div>
+{% for note in section.notes %}
+    <p class="app-note">{{ note }} {% if forloop.last and section.note_link %}{% include side_projects/app/link.html link=section.note_link %}{% endif %}</p>
+{% endfor %}
+{% if section.snippet %}
+<details class="app-details app-note">
+    <summary>{{ section.snippet.summary }}</summary>
+    <div class="app-answer">
+        <p>{{ section.snippet.intro }}</p>
+        {% include side_projects/app/snippet.html command=section.snippet.command title=section.snippet.title %}
+        <p class="app-caption">{{ section.snippet.caption }}</p>
+    </div>
+</details>
+{% endif %}

@@ -1,0 +1,52 @@
+<div class="app-container {% if section.sources %}nbs-sources__grid{% else %}nbs-feature__grid{% if section.topic_rule %} nbs-feature__grid--topics{% endif %}{% endif %}">
+    {% if section.sources %}{% include side_projects/app/rss-screenshot.html %}{% endif %}
+    <div class="nbs-feature__copy" data-reveal>
+        <span class="app-kicker">{{ section.eyebrow }}</span>
+        <h2 id="{{ title_id }}">{{ section.heading }}</h2>
+        {% if section.lead %}<p class="nbs-feature__lead">{{ section.lead }}</p>{% endif %}
+        {% if section.text %}<p>{{ section.text }}</p>{% endif %}
+        {% include side_projects/app/list.html items=section.points %}
+        {% if section.pills %}
+        <div class="nbs-pills" aria-label="{{ section.pills_label }}">
+            {% for pill in section.pills %}<span>{{ pill }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        {% if section.topic_rule %}
+        <div class="nbs-topic-rule" aria-label="Example local topic rule">
+            <div class="nbs-topic-rule__head"><span>{{ section.topic_rule.name }}</span><small>local rule</small></div>
+            {% for level in section.topic_rule.levels %}
+                <div><strong>{{ level.first }}</strong>{% for term in level offset:1 %}<span>{{ term }}</span>{% endfor %}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% if section.note %}<p class="nbs-feature__note">{{ section.note }}</p>{% endif %}
+        {% for link in section.links %}{% include side_projects/app/link.html link=link class='app-text-link' %}{% endfor %}
+    </div>
+    {% if section.compact_image %}
+    {% assign cards = mockups | append: section.image %}
+    {% assign compact = mockups | append: section.compact_image %}
+    <div class="nbs-feature__media" data-reveal>
+        <div class="nbs-view-toggle" aria-label="Feed screenshot layout">
+            <button type="button" data-feed-view="cards" aria-pressed="true">Cards</button>
+            <button type="button" data-feed-view="compact" aria-pressed="false">Compact</button>
+        </div>
+        <figure class="nbs-screenshot nbs-screenshot--wide">
+            <img
+                data-feed-screenshot
+                data-compact-src="{{ compact | append: '_1200.webp' | relative_url }}"
+                data-compact-srcset="{{ compact | append: '_361.webp' | relative_url }} 361w, {{ compact | append: '_1200.webp' | relative_url }} 1200w, {{ compact | append: '_1920.webp' | relative_url }} 1920w"
+                src="{{ cards | append: '_1200.webp' | relative_url }}"
+                srcset="{{ cards | append: '_361.webp' | relative_url }} 361w, {{ cards | append: '_1200.webp' | relative_url }} 1200w, {{ cards | append: '_1920.webp' | relative_url }} 1920w"
+                sizes="(max-width: 760px) 100vw, 66vw"
+                alt="{{ section.alt | escape }}" data-compact-alt="{{ section.compact_alt | escape }}"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+            />
+        </figure>
+    </div>
+    {% elsif section.sources != true %}
+        {% include side_projects/app/rss-screenshot.html %}
+    {% endif %}
+</div>

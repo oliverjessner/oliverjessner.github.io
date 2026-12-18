@@ -1,0 +1,40 @@
+{% capture faq_title %}{{ page.section_title_prefix }}faq-title{% endcapture %}
+{% assign faq_title = faq_title_id | default: faq_title %}
+<section id="faq" aria-labelledby="{{ faq_title }}" class="app-section app-section--soft">
+    <div class="app-container app-split app-faq">
+        <header class="app-section__title" data-reveal>
+            <p class="app-kicker">FAQ</p>
+            <h2 id="{{ faq_title }}">Questions about {{ product_name | escape }}</h2>
+            {% if faq_topics %}<p>{{ faq_topics }}</p>{% endif %}
+        </header>
+        <div class="app-stack">
+            {% for item in page.faq %}
+            <details class="app-details">
+                <summary>{{ item.question }}</summary>
+                <div class="app-answer">
+                    {{ item.answer | markdownify }}
+                    {% if item.button_href %}<a class="app-text-link" href="{{ item.button_href | escape }}" target="_blank" rel="noopener noreferrer">{{ item.button_label }} →</a>{% endif %}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% if faq_note %}<p class="app-container app-note">{{ faq_note }}</p>{% endif %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": {{ page.url | absolute_url | append: '#faq' | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntity": [
+        {% for item in page.faq %}
+        {
+            "@type": "Question",
+            "name": {{ item.question | strip_html | strip | jsonify }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | markdownify | strip_html | strip | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+    ]
+}
+</script>
