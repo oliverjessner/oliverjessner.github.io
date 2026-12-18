@@ -1,0 +1,39 @@
+{% assign dark_preview = logo_path | append: '/appearance/dark.png' %}
+{% assign light_preview = logo_path | append: '/appearance/light.png' %}
+{% assign preview_size = dark_preview | image_dimensions %}
+{% assign preview_sizes = '(max-width: 940px) 100vw, (min-width: 1440px) 644px, 46vw' %}
+<figure class="app-appearance" data-appearance>
+    <div class="app-appearance__frame">
+        <div class="app-appearance__images">
+            <img src="{{ dark_preview | relative_url }}" alt="{{ page.appearance_preview | escape }}"
+                 width="{{ preview_size.width }}" height="{{ preview_size.height }}"
+                 data-responsive-image="article" sizes="{{ preview_sizes }}" loading="lazy" decoding="async" />
+            <img class="app-appearance__light" src="{{ light_preview | relative_url }}" alt=""
+                 width="{{ preview_size.width }}" height="{{ preview_size.height }}"
+                 data-responsive-image="article" sizes="{{ preview_sizes }}" loading="lazy" decoding="async" />
+        </div>
+        <input type="range" min="0" max="100" value="50" hidden
+               aria-label="Compare Light and Dark Mode in {{ product_name | escape }}" />
+        <span class="app-appearance__divider" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 7-5 5 5 5m8-10 5 5-5 5" />
+            </svg>
+        </span>
+    </div>
+    <figcaption>
+        <button type="button" value="0" aria-pressed="false">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+            Light
+        </button>
+        <span>Drag to compare</span>
+        <button type="button" value="100" aria-pressed="false">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+            </svg>
+            Dark
+        </button>
+    </figcaption>
+</figure>

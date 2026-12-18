@@ -6,6 +6,7 @@ body_classes: nobullshitrss
 landing_script: no-bullshit-rss
 favicon: '/assets/images/side_projects/no-bullshit-rss/favicon.png'
 lang: en
+appearance_preview: NO-BULLSHIT-RSS Analytics with feed statistics and article counts over time
 open_source: true
 product_landing: true
 launch_badges:
@@ -34,6 +35,7 @@ hero:
     lead: Follow RSS and Atom feeds. Track keywords, group related coverage and keep your research on your Mac. Free, open source and without ads or subscriptions.
     video_src: /assets/videos/side_projects/no-bullshit-rss/NO-BULLSHIT-RSS.mp4
     video_poster: /assets/videos/side_projects/no-bullshit-rss/NO-BULLSHIT-RSS-Cover.png
+    video_poster_alt: 'NO-BULLSHIT-RSS app icon with three headlines about the northern lights. Your news, on your Mac.'
     nav:
         - [Features, '#features']
         - [Watchdog, '#watchdog']
@@ -47,6 +49,7 @@ hero:
     final_heading: The web has enough bullshit.
     final_subheading: Your RSS reader doesn’t need any.
 software_application:
+    in_language: ['en', 'de']
     name: 'NO-BULLSHIT-RSS'
     provider_id: 'oliver_jessner'
     application_category: 'NewsApplication'
@@ -159,6 +162,21 @@ sections:
     image: watchdog
     alt: Watchdog inbox with keyword rules, feed filters and matching RSS articles
     style: nbs-feature
+  - type: story
+    id: watchdog-automation
+    image: /assets/images/side_projects/no-bullshit-rss/usage/watchdog.webp
+    command: 'no-bullshit-rss watchdog matches --range 24h | node process.js'
+    en:
+      heading: Automate your news research
+      text: Watchdog automatically scans the RSS feeds you choose for keywords that matter to you. Use the CLI or MCP to bring matches directly into your existing workflows.
+      points:
+        - Track mentions of competitors and other companies
+        - Filter industry news automatically
+        - Forward matches to other apps
+        - Give AI agents access to the latest news
+      command_intro: Send matches from the last 24 hours to your own Node.js script.
+      closing: Your sources, your rules, your automation. Watchdog runs locally on your Mac.
+      alt: Watchdog in Dark Mode showing three matching articles for the selected “Slop” rule
   - type: rss-feature
     id: topics
     eyebrow: 04 / Local topics

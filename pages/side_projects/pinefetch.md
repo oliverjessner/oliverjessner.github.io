@@ -5,6 +5,7 @@ accent_color: '#5af4d4'
 lightbox: true
 favicon: '/assets/images/side_projects/pinefetch/favicon.png'
 lang: en
+appearance_preview: PineFetch’s download window with a video preview and queued downloads
 open_source: true
 product_landing: true
 launch_badges:
@@ -32,6 +33,7 @@ hero:
     lead: Save video and audio. Search speech and on-screen text, get an AI summary or ask questions about a saved transcript.
     video_src: /assets/videos/side_projects/pinefetch/PineFetch.mp4
     video_poster: /assets/videos/side_projects/pinefetch/PineFetch-Cover.png
+    video_poster_alt: 'PineFetch’s pineapple icon beside four video thumbnails. Download videos. Search every word.'
     nav:
         - [Features, '#features']
         - [Screenshots, '#screenshots']
@@ -43,14 +45,15 @@ hero:
     final_heading: Save a video.
     final_subheading: Search every word.
 software_application:
+    in_language: ['en', 'de']
     provider_id: 'oliver_jessner'
     application_category: 'MultimediaApplication'
     operating_system: 'macOS 11+ on Apple Silicon; local transcription requires macOS 14+; online Social Insights require macOS 13.5+'
     macos_minimum: '11'
     homebrew_command: 'brew install --cask oliverjessner/tap/pinefetch'
-    software_version: '3.4.1'
-    release_url: 'https://github.com/oliverjessner/PineFetch/releases/tag/v3.4.1'
-    download_url: 'https://github.com/oliverjessner/PineFetch/releases/download/v3.4.1/PineFetch_3.4.1_aarch64_adhoc.dmg'
+    software_version: '3.4.2'
+    release_url: 'https://github.com/oliverjessner/PineFetch/releases/tag/v3.4.2'
+    download_url: 'https://github.com/oliverjessner/PineFetch/releases/download/v3.4.2/PineFetch_3.4.2_aarch64_adhoc.dmg'
     software_help: 'https://github.com/oliverjessner/PineFetch/blob/v3.0.0/README.md'
     code_repository: 'https://github.com/oliverjessner/PineFetch'
     price: '0'

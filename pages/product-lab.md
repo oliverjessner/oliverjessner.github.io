@@ -5,7 +5,7 @@ body_classes: side-projects-hub
 lang: de
 permalink: '/product-lab/'
 description: 'Open Source Portfolio von Oliver Jessner: offene Werkzeuge und ausgewählte eigenständige Produkte – ergänzend zu unseren proprietären Lösungen bei dynamiq.'
-meta_description: 'Das Open Source Portfolio von Oliver Jessner mit LinkYard, Fetchary, SQLite Hub, SkipTheVoice, PineFetch, BulkPixel, Pitchary und weiteren Projekten.'
+meta_description: 'Das Open Source Portfolio von Oliver Jessner mit SQLite Hub, OpenEmperor, BulkPixel, NO-BULLSHIT-RSS, PineFetch, CloutDock, Pitchary und LinkYard.'
 meta_title: 'Open Source Portfolio | Oliver Jessner'
 image: '/assets/images/og/product-lab.webp'
 image_alt: 'Product Lab von Oliver Jessner – Software, Open Source und eigene Werkzeuge'
@@ -38,7 +38,6 @@ project_urls:
     - '/no-bullshit-rss/'
     - '/pinefetch/'
     - '/cloutdock/'
-    - '/skipthevoice/'
     - '/pitchary/'
 external_projects:
     - slug: 'linkyard'
@@ -58,21 +57,6 @@ external_projects:
           - 'Links per Rechtsklick speichern'
           - 'Im Projekt nach Titel oder URL suchen'
           - 'Linkliste des Projekts kopieren oder exportieren (TXT, JSON)'
-    - slug: 'fetchary'
-      title: 'Fetchary'
-      project_types: ['cli']
-      href: 'https://github.com/oliverjessner/fetchary'
-      cta_label: 'GitHub öffnen'
-      logo: '/assets/images/side_projects/fetchary/logo.webp'
-      image: '/assets/images/side_projects/fetchary/fetchary.webp'
-      description: 'Semantic web extraction. The smarter way to fetch the web. Fetchary extrahiert gezielt Web-Inhalte für Automatisierungen, Recherchen und Node.js-Anwendungen.'
-      operating_system: 'CLI · Node.js-Library · Node.js 26+'
-      application_category: 'developer'
-      open_source: true
-      feature_list:
-          - 'Texte, Bilder, Links und Kontaktdaten gezielt aus Webseiten extrahieren'
-          - 'Metadaten, strukturierte Daten und öffentliche Social-Media-Kennzahlen auslesen'
-          - 'Webseiten per HTTP abrufen und bei Bedarf mit Chromium rendern'
 project_overrides:
     cloutdock:
         project_types: ['desktop-app']
@@ -107,30 +91,13 @@ project_overrides:
     bulkpixel:
         project_types: ['desktop-app', 'cli']
         logo: '/assets/images/side_projects/bulkpixel/logo_small.webp'
-        image: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_1200.webp'
+        image: '/assets/images/side_projects/bulkpixel/mockups/dark/bulkpixel_1200.webp'
         description: 'BulkPixel ist eine Desktop-App mit offenem Quellcode zum Konvertieren und Skalieren vieler Bilder in einem Durchgang.'
         operating_system: 'macOS'
         highlights:
             - 'Viele Bilder gemeinsam konvertieren, skalieren und umbenennen'
             - 'Export-Einstellungen als wiederverwendbare Presets speichern'
             - 'Ordner automatisch überwachen oder Abläufe per CLI starten'
-    itworksbut:
-        project_types: ['cli']
-        description: 'ItWorksBut ist ein CI-Scanner für Node.js-Projekte, der versteckte Risiken in KI-gestütztem JavaScript-, Web-, Tauri- und Electron-Code findet.'
-        highlights:
-            - 'JavaScript-, Node.js-, Web-, Tauri- und Electron-Projekte prüfen'
-            - 'Unsichere APIs, schwache CI und versehentlich eingecheckte Secrets finden'
-            - 'Berichte als Konsole, JSON oder SARIF inklusive Fix-Prompts ausgeben'
-    skipthevoice:
-        project_types: ['saas', 'cli']
-        logo: '/assets/images/side_projects/skipthevoice/logo.webp'
-        image: '/assets/images/side_projects/skipthevoice/mockups/webapp_1200.webp'
-        description: 'SkipTheVoice verwandelt empfangene WhatsApp-Sprachnachrichten lokal in durchsuchbare Transkripte für Webapp, Markdown, KI-Tools und die Kommandozeile.'
-        operating_system: 'macOS, Windows, Linux'
-        highlights:
-            - 'Empfangene WhatsApp-Sprachnachrichten lokal transkribieren'
-            - 'Gespräche und Transkripte in einer Bibliothek durchsuchen'
-            - 'Inhalte als Markdown exportieren oder über die CLI weiterverwenden'
     pitchary:
         project_types: ['desktop-app']
         logo: '/assets/images/side_projects/pitchary/logo_small.webp'

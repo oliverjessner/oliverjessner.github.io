@@ -4,8 +4,6 @@
 {% assign reach_heading_id = include.heading_id | default: 'reach-heading' %}
 {% assign reach_intro = include.intro | default: reach_data.intro %}
 {% assign reach_eyebrow = include.eyebrow %}
-{% assign reach_button_text = include.button_text | default: 'Mehr zu Social Media Marketing' %}
-{% assign reach_button_href = include.button_href | default: '/social-media-marketing/' %}
 
 <section
     class="oj-big-number-section reach-section{% if include.class %} {{ include.class }}{% endif %}"
@@ -13,18 +11,11 @@
     aria-labelledby="{{ reach_heading_id }}"
 >
     <div class="oj-container">
-        <div class="reach-header">
-            <header class="reach-section__heading oj-section-intro">
-                {% if reach_eyebrow %}<p class="reach-section__eyebrow oj-kicker">{{ reach_eyebrow }}</p>{% endif %}
-                <h2 class="oj-section-title" id="{{ reach_heading_id }}">{{ reach_heading }}</h2>
-                {% if reach_intro %}<p class="oj-lead">{{ reach_intro }}</p>{% endif %}
-            </header>
-            {% if include.show_button %}
-            <div class="oj-hero-actions">
-                {% include framework/blocks/components/get_in_touch_button.html button_text=reach_button_text button_href=reach_button_href %}
-            </div>
-            {% endif %}
-        </div>
+        <header class="reach-section__heading oj-section-intro">
+            {% if reach_eyebrow %}<p class="reach-section__eyebrow oj-kicker">{{ reach_eyebrow }}</p>{% endif %}
+            <h2 class="oj-section-title" id="{{ reach_heading_id }}">{{ reach_heading }}</h2>
+            {% if reach_intro %}<p class="oj-lead">{{ reach_intro }}</p>{% endif %}
+        </header>
 
         {% if reach_data.kpis and reach_data.kpis.size > 0 %}
         <div class="reach-summary oj-panel">

@@ -41,7 +41,7 @@ Denn eine App kann funktionieren und trotzdem unsicher sein.
 
 ## It Works But…
 
-Aus genau diesem Problem heraus ist [ItWorksBut](https://oliverjessner.at/itworksbut/) entstanden: ein kleines Tool für JavaScript-, Node.js-, Web-, Tauri- und Electron-Projekte, das typische Vibe-Coding-Fallen sichtbar machen soll, bevor aus einem funktionierenden Prototyp ein unsicheres Live-System wird.
+Aus genau diesem Problem heraus ist ItWorksBut entstanden: ein kleines Tool für JavaScript-, Node.js-, Web-, Tauri- und Electron-Projekte, das typische Vibe-Coding-Fallen sichtbar machen soll, bevor aus einem funktionierenden Prototyp ein unsicheres Live-System wird.
 
 Der Name ist bewusst gewählt. Denn viele dieser Projekte funktionieren auf den ersten Blick: Die App startet, das Formular speichert Daten, das Dashboard sieht fertig aus. Aber darunter können .env-Dateien im Git-Index liegen, Backend-Secrets im Frontend auftauchen, API-Routen ohne echte Authentifizierung erreichbar sein oder Electron- und Tauri-Konfigurationen zu viele Rechte erlauben.
 

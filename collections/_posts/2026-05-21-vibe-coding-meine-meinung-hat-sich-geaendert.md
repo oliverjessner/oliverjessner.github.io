@@ -130,7 +130,7 @@ Das ist nicht grundsätzlich ein Ausschlusskriterium. Aber es bedeutet, dass wir
 
 Ich glaube deshalb, dass wir KI-gestützte Entwicklung stärker mit deterministischen Systemen koppeln sollten. Also mit Werkzeugen, die klare Regeln prüfen. Statische Analyse. Security-Checks. Tests. Konventionen. Architekturregeln. Deployment-Prüfungen. Kostenwarnungen.
 
-So wie [ItWorksBut](https://oliverjessner.at/itworksbut/). Die Idee dahinter
+So wie ItWorksBut. Die Idee dahinter
 ist nicht, KI zu ersetzen. Es geht darum, typische Fehler abzufangen, bevor sie teuer werden. Gerade bei Vibe-Coding-Projekten können solche Werkzeuge helfen, grundlegende Probleme sichtbar zu machen, ohne tausende Euro an Tokens zu verbrennen.
 
 Das ist aus meiner Sicht die realistischere Zukunft: nicht KI statt Softwareentwicklung, sondern KI plus bessere rail guards.

@@ -4,6 +4,8 @@
     {% case section.type %}
     {% when 'feature', 'formats', 'overview' %}
         {% include side_projects/app/split.html %}
+    {% when 'story' %}
+        {% include side_projects/app/story.html %}
     {% when 'rss-feature' %}
         {% include side_projects/app/rss-feature.html %}
     {% else %}

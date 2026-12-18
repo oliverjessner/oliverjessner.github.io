@@ -29,7 +29,7 @@ node scripts/update_data/shorts.js --force-images
 node scripts/update_data/shorts.js --since=2026-09-14
 ```
 
-Der Projekt-Updater liest die aktuellen Release-Tags mit der [Fetchary-Library](https://github.com/oliverjessner/fetchary/blob/main/docs/LIBRARY.md) direkt von den GitHub-Seiten `/releases/latest`. Dazu verwendet er `extractSelector()` mit `.breadcrumb-item-selected a` im HTTP-Modus:
+Der Projekt-Updater liest die aktuellen Release-Tags mit der Fetchary-Library direkt von den GitHub-Seiten `/releases/latest`. Dazu verwendet er `extractSelector()` mit `.breadcrumb-item-selected a` im HTTP-Modus:
 
 | Projekt | GitHub-Repository | Seite |
 | --- | --- | --- |

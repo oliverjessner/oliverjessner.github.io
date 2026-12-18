@@ -25,7 +25,7 @@ image_height: 720
 
 ## Was ich mitbringe
 
-- **[Social Media Marketing](https://oliverjessner.at/social-media-marketing/):** Ich habe mit großen Namen wie Wix Studio und Samsung zusammengearbeitet und weiß, wie man Strategien entwickelt, die Reichweite und Interaktionen steigern. Zielgruppen erreichen? Communitys aufbauen? Check.
+- **Social Media Marketing:** Ich habe mit großen Namen wie Wix Studio und Samsung zusammengearbeitet und weiß, wie man Strategien entwickelt, die Reichweite und Interaktionen steigern. Zielgruppen erreichen? Communitys aufbauen? Check.
 
 - **[Business Development](https://oliverjessner.at/strategic-advisor/):** Mit meiner Erfahrung als Ex-Startup-Gründer, Ex-CTO und fundiertem Wissen aus einem MBA-Studium verbinde ich Theorie und Praxis nahtlos. Ob Marktanalysen, nachhaltige Geschäftsmodelle oder strategische Kooperationen – ich kenne die Stellschrauben, die echtes Wachstum vorantreiben.
 

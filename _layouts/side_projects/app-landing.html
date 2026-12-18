@@ -4,6 +4,10 @@ layout: null
 {% assign app = page.software_application %}
 {% assign hero = page.hero %}
 {% assign product_name = app.name | default: page.title %}
+{% if hero.video_src and hero.video_poster %}
+    {% assign og_image = hero.video_poster %}
+    {% assign og_image_alt = hero.video_poster_alt | default: product_name %}
+{% endif %}
 {% assign logo_path = '/assets/images/side_projects/' | append: hero.product %}
 {% assign mockups = logo_path | append: '/mockups/' %}
 {% assign source_url = app.code_repository | append: '/blob/v' | append: app.software_version | append: '/' %}
@@ -41,6 +45,7 @@ layout: null
                     {% include side_projects/app/section.html %}
                 {% endfor %}
                 {{ content }}
+                {% include side_projects/app/preferences.html %}
                 {% include side_projects/app/install.html %}
                 {% include side_projects/app/resources.html %}
                 {% if page.faq.size > 0 %}{% include side_projects/app/faq.html %}{% endif %}
@@ -48,6 +53,7 @@ layout: null
             {% include side_projects/app-final.html %}
         </main>
         {% if page.lightbox %}{% include side_projects/app/lightbox.html %}{% endif %}
+        <script src="{{ '/assets/js/side_projects/app-landing.js' | relative_url }}" defer></script>
         {% if page.landing_script %}
             <script src="{{ '/assets/js/side_projects/' | append: page.landing_script | append: '.js' | relative_url }}" defer></script>
         {% endif %}

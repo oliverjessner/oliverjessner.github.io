@@ -22,7 +22,6 @@
 {% include_relative site/journalism-topic.css %}
 {% include_relative _native/framework/selfmade/podcast-guest.css %}
 {% include_relative _native/framework/selfmade/section-nav.css %}
-{% include_relative _native/framework/selfmade/social-media-marketing.css %}
 {% include_relative _native/framework/selfmade/platform-intelligence.css %}
 {% include_relative _native/framework/selfmade/about.css %}
 {% include_relative _native/framework/selfmade/contact.css %}

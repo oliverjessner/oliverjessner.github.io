@@ -43,7 +43,7 @@ assert.deepEqual(urls(relatedPosts(current, [...ties].reverse())), urls([ties[2]
 const liquid = new Liquid({ root: path.join(root, "_includes"), jekyllInclude: true, dynamicPartials: false, jsTruthy: true });
 configureCompatibility({ amendLibrary() {}, addFilter: (name, filter) => liquid.registerFilter(name, filter) });
 const layout = fs.readFileSync(path.join(root, "_layouts/post.html"), "utf8");
-const section = layout.match(/{% if page.categories %}\s*{% assign related_posts = [\s\S]*?(?={% if page.marketing_cluster %})/)?.[0];
+const section = layout.match(/{% if page.categories %}\s*{% assign related_posts = [\s\S]*?<\/section>\s*{% endif %}\s*{% endif %}/)?.[0];
 assert.ok(section, "The post layout must use the ranked collection in its related section");
 const context = (posts) => ({ page: current, site: { posts, data: { blog: { categories: { categories: {} } }, videos: { youtube_shortform: [] } } } });
 const html = liquid.parseAndRenderSync(section, context(archive));

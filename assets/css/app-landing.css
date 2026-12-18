@@ -532,6 +532,14 @@
 .app-landing .app-split {
   align-items: center;
 }
+.app-landing .app-story h2 strong {
+  color: var(--app-accent);
+  white-space: nowrap;
+}
+.app-landing .app-story .app-media {
+  justify-self: center;
+  width: min(100%, 32rem);
+}
 .app-landing .app-wide {
   grid-column: 1 / -1;
 }
@@ -799,6 +807,125 @@
   max-width: 80ch;
   line-height: 1.65;
   color: var(--app-muted);
+}
+.app-landing .app-section.app-section--preferences {
+  padding-block: clamp(36px, 5vw, 80px);
+}
+.app-landing .app-section--preferences h2 {
+  margin-bottom: 0;
+}
+.app-landing .app-appearance {
+  --split: 100%;
+  --handle: 44px;
+  margin: 0 12px;
+}
+.app-landing .app-appearance__frame {
+  position: relative;
+  border-radius: 12px;
+}
+.app-landing .app-appearance__images {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  outline: 1px solid var(--app-border-strong);
+}
+.app-landing .app-appearance img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.app-landing .app-appearance__light {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+}
+/* Extend the native track by half a thumb at each end so the divider reaches both edges. */
+.app-landing .app-appearance input {
+  position: absolute;
+  inset: 0 calc(var(--handle) / -2);
+  z-index: 1;
+  width: calc(100% + var(--handle));
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.app-landing .app-appearance input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle);
+  height: var(--handle);
+}
+.app-landing .app-appearance input::-moz-range-thumb {
+  width: var(--handle);
+  height: var(--handle);
+  border: 0;
+}
+.app-landing .app-appearance__divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  transform: translateX(-50%);
+  width: 2px;
+  background: var(--app-accent);
+  box-shadow: 0 0 3px #0009;
+  pointer-events: none;
+}
+.app-landing .app-appearance__divider svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: var(--handle);
+  max-width: none;
+  height: var(--handle);
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--app-bg);
+  background: var(--app-accent);
+  box-shadow: 0 2px 12px #0006;
+}
+.app-landing .app-appearance input:focus-visible + .app-appearance__divider svg {
+  outline: 3px solid var(--app-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--app-bg);
+}
+.app-landing .app-appearance figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: center;
+  line-height: 1.25;
+}
+.app-landing .app-appearance button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-landing .app-appearance button:hover {
+  background: var(--app-surface-raised);
+}
+.app-landing .app-appearance button[aria-pressed="true"] {
+  border-color: var(--app-accent);
+  color: var(--app-accent-strong);
+}
+.app-landing .app-appearance:not([data-ready]) :is(.app-appearance__divider, figcaption) {
+  visibility: hidden;
 }
 .app-landing .app-install .app-columns {
   gap: 24px;

@@ -26,8 +26,6 @@ faq:
 
 KnotenWerk ist mein Versuch, Entscheidungsbäume so simpel zu machen, dass man sie tatsächlich benutzt: ruhig, lokal, exportierbar und ohne Tool-Kram, der vom Denken ablenkt.
 
-Zur Landingpage: [KnotenWerk](https://oliverjessner.at/knotenwerk/).
-
 ## KnotenWerk – Warum ich ein ruhiges Graph-Tool wollte
 
 Es gibt genug Tools, die alles können. Mindmaps, Whiteboards, Notion-Boards, Diagramm-Editoren, Projektplanung, Kollaboration und noch drei KI-Buttons dazu. Genau das ist oft das Problem: Sobald das Tool mehr Aufmerksamkeit will als die Entscheidung selbst, verliere ich den Faden.

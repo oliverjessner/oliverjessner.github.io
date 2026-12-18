@@ -7,7 +7,7 @@ Kopiere eine der vier Dateien in `pages/side_projects/` als Ausgangspunkt. Alle 
 1. Setze `layout: side_projects/app-landing`, `product_landing: true`, Titel, Permalink, Metadaten und `software_application`. Aktualisiere besonders Version, Repository und Download-URL.
 2. Setze `hero.product` auf den Ordnernamen unter `assets/images/side_projects/`. Dort liegen `logo_small.webp` für die Navigation, `logo_big.webp` für die schwebenden Logos und die Screenshots unter `mockups/`. Das Favicon hat einen eigenen Pfad im Feld `favicon`.
 3. Setze `hero.heading` und optional `hero.subheading`. Die H1 beschreibt die Funktion der App. Die Build-Prüfung schließt die Wörter „Free“ und „Local“ aus. Die Zeile darüber entsteht automatisch aus dem App-Namen und „· Open Local Integrated“.
-4. Für Video verwende `hero.video_src` und `hero.video_poster`. Für ein Bild verwende `image` und `image_alt` auf Seitenebene, optional `hero.image_small` und `hero.image_full`.
+4. Bei einem Video unter `hero.video_src` verwendet das Layout `hero.video_poster` auch für Open Graph und Twitter Cards. Beschreibe das Cover in `hero.video_poster_alt`. Für ein Bild verwende `image` und `image_alt` auf Seitenebene, optional `hero.image_small` und `hero.image_full`.
 5. Übernimm für `accent_color` den Hexwert von `--oj-accent` aus dem dunklen Theme der App, etwa `accent_color: '#4d8dff'` für Pitchary. Das Layout verwendet die Farbe für alle Akzente, darunter Buttons, Links, Überschriftenzusätze und das Terminal. Hoverfarben, Verläufe und Schatten leitet das CSS daraus ab.
 6. Passe `hero.nav`, `hero.facts`, `hero.final_heading` und `hero.final_subheading` an. In `hero.nav` stehen die Sprungmarken der App ohne Verweis auf Product Lab. Die feste Navigation ergänzt CLI, FAQ und Download automatisch. Der große Download-Button lädt die DMG über `software_application.download_url`. Die Navigation, der Link „Installation guide“ und der Abschluss führen zu `#install`.
 
@@ -69,7 +69,10 @@ faq:
 | `overview`, `text` | Einleitung oder Aufzählung |
 | `cli` | Terminal mit Befehlen, Erläuterungen, Einrichtung und Dokumentationslink |
 | `feature`, `gallery` | Einzelner Screenshot oder mehrere Bilder unter `items` |
+| `story` | Anwendungsbeispiel links, Screenshot rechts. `image` enthält den vollständigen lokalen Bildpfad, `command` optional ein CLI-Beispiel. Die Sprachfassung (`en` als Standard) enthält `heading`, `text` und `alt` sowie optional `points`, `command_intro` und `closing`. |
 | `formats`, `comparison` | `columns` für die Kopfzeile und `rows` mit gleich vielen Zellen |
+
+Verwende für App-Screenshots immer die Dark-Mode-Aufnahme, auch für mobile Bildgrößen, vergrößerte Ansichten und Vorschaubilder im Product Lab. Nur der interaktive Vergleich in `#preferences` zeigt auch den Light Mode.
 
 Für `image: presets` liest das Layout `mockups/presets_361.webp` und `mockups/presets_1200.webp`. Mit `large: true` oder `open_full: true` benötigt es zusätzlich die Variante `_1920.webp`. `lightbox: true` auf Seitenebene öffnet Bilder in einem Dialog. Für zusätzliche Codebeispiele mit OJ-Kopierbutton wie bei Pitchary setzt die Seite `use_oj_components: true`.
 
@@ -77,6 +80,7 @@ Für `image: presets` liest das Layout `mockups/presets_361.webp` und `mockups/p
 
 Nach den individuellen Abschnitten erzeugt das Layout automatisch die folgenden Inhalte.
 
+- `#preferences` zeigt die verfügbaren Sprachen Deutsch und Englisch sowie Light Mode und Dark Mode. Für die strukturierten Daten steht im Frontmatter unter `software_application` der Eintrag `in_language: ['en', 'de']`. Für den Bildvergleich beschreibst du die Ansicht mit `appearance_preview` auf Seitenebene. Lege zwei gleich große Aufnahmen derselben Ansicht als `appearance/dark.png` und `appearance/light.png` im Bildordner der App ab. Der Regler startet mittig und ist unabhängig vom Ladezustand der Bilder bedienbar. Ohne JavaScript bleibt die dunkle Aufnahme sichtbar.
 - `#install` enthält genau zwei Karten für Homebrew und den DMG-Download. Der Dateiname der App kommt aus `title`. Mit `install.homebrew_text` lassen sich abweichende Voraussetzungen erklären. `install.legacy_id` und `install.title_id` erhalten ältere Sprungmarken.
 - `#open-source` verlinkt Repository, MIT-Lizenz, README, Release und GitHub Issues. Prüfe bei weiteren Apps die Lizenz.
 - `#faq` erzeugt die aufklappbaren Fragen und das zugehörige JSON-LD aus `faq` auf Seitenebene. `faq_topics` steht unter dem Titel. Optional ergänzen `button_href` und `button_label` einen Link in einer Antwort.

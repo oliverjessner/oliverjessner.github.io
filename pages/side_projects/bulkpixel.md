@@ -4,6 +4,7 @@ title: 'BulkPixel'
 accent_color: '#22c55e'
 permalink: '/bulkpixel/'
 lang: en
+appearance_preview: BulkPixel’s image queue and conversion settings
 section_title_prefix: bulkpixel-
 favicon: '/assets/images/side_projects/bulkpixel/logo_small.webp'
 open_source: true
@@ -11,8 +12,8 @@ product_landing: true
 description: 'BulkPixel is a free, open-source batch image converter for macOS that converts, resizes, and automates image processing locally on the Mac.'
 meta_description: 'BulkPixel converts HEIC, TIFF, JPEG XL and website images to JPEG, PNG, WebP or AVIF on Mac. Free, open source, with presets, watched folders and a CLI.'
 meta_title: 'BulkPixel – Free Batch Image Converter for Mac'
-image: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_1920.webp'
-image_medium: '/assets/images/side_projects/bulkpixel/mockups/bulkpixel_1200.webp'
+image: '/assets/images/side_projects/bulkpixel/mockups/dark/bulkpixel_1920.webp'
+image_medium: '/assets/images/side_projects/bulkpixel/mockups/dark/bulkpixel_1200.webp'
 hero:
     product: bulkpixel
     heading: Batch
@@ -20,6 +21,7 @@ hero:
     lead: Convert and resize image batches on your Mac. Reuse presets, automate folders, or bring images from a website into the same local workflow.
     video_src: /assets/videos/side_projects/bulkpixel/BulkPixel.mp4
     video_poster: /assets/videos/side_projects/bulkpixel/BulkPixel-Cover.png
+    video_poster_alt: 'BulkPixel’s green app icon in front of three landscape images. Convert images in bulk. Right on your Mac.'
     caption: One local workflow for image conversion, resizing, naming, and export.
     nav:
         - [Features, '#features']
@@ -34,6 +36,7 @@ hero:
     final_heading: One preset.
     final_subheading: A whole batch of images.
 software_application:
+    in_language: ['en', 'de']
     name: 'BulkPixel'
     description: 'BulkPixel is a free, open-source batch image converter for macOS that converts, resizes, and automates image processing locally on the Mac.'
     provider_id: 'oliver_jessner'
@@ -41,8 +44,8 @@ software_application:
     operating_system: 'macOS 26+ on Apple Silicon'
     macos_minimum: '26'
     homebrew_command: 'brew install --cask oliverjessner/tap/bulkpixel'
-    software_version: '3.4.0'
-    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v3.4.0/BulkPixel_3.4.0_aarch64_adhoc.dmg'
+    software_version: '3.4.1'
+    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v3.4.1/BulkPixel_3.4.1_aarch64_adhoc.dmg'
     software_help: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
     code_repository: 'https://github.com/oliverjessner/BulkPixel'
     price: '0'
@@ -60,7 +63,7 @@ software_application:
         - 'Command-line interface for scripted workflows'
         - 'Image Inspector for dimensions, color information, and metadata'
         - 'Prefix and postfix filename controls'
-    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v3.4.0'
+    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v3.4.1'
 sections:
   - type: cards
     id: use-cases
@@ -107,7 +110,7 @@ sections:
     heading: Reuse complete image workflows with Presets
     text: Save format, size, quality, filename settings and output folder once. Reuse the preset in the app or CLI. A “Blog Header” preset can produce 1600 px WebP files in your chosen folder.
     caption: Save a complete conversion setup and select it again for recurring image batches.
-    image: presets
+    image: dark/presets
     alt: BulkPixel Presets interface with reusable image format, size, quality, naming, and output settings
     large: true
   - type: feature
@@ -123,7 +126,7 @@ sections:
       - Add an optional filename prefix or postfix.
       - Choose an output folder and export the complete batch together.
     caption: A focused starting point for batch image conversion on Mac.
-    image: bulkpixel_empty
+    image: dark/bulkpixel_empty
     alt: Empty BulkPixel batch conversion workspace ready to import multiple images
     large: true
   - type: feature
@@ -140,16 +143,28 @@ sections:
     caption: Turn a local folder into an automatic, preset-based image workflow.
     reverse: true
     note: All listed input formats work with Watched Folders, including TIFF, GIF, JPEG XL, JPEG 2000 and ICO. The app must stay running; subfolders are not watched.
-    image: watched_folders_directory
+    image: dark/watched_folders_directory
     alt: BulkPixel Watched Folders interface for automatically processing new images with Presets
     large: true
+  - type: story
+    id: time-saved
+    soft: true
+    image: /assets/images/side_projects/bulkpixel/usage/saved_time.webp
+    en:
+      heading: How a few clicks saved me <strong>15 hours</strong>
+      text: In under 6 months, I used BulkPixel’s Watched Folders and CLI to automatically convert over 3,600 images. I estimate it would’ve taken me 15 seconds per image by hand. That’s nearly two full workdays saved.
+      alt: BulkPixel statistics showing 3,050 Watched Folder conversions and 679 CLI uses from June to December 2026.
+    de:
+      heading: Wie aus ein paar Klicks <strong>15 Stunden</strong> werden
+      text: In knapp 6 Monaten habe ich mit den Watched Folders und der CLI von BulkPixel über 3.600 Bilder automatisch konvertiert. Bei geschätzten 15 Sekunden Handarbeit pro Bild habe ich mir damit fast zwei komplette Arbeitstage erspart.
+      alt: BulkPixel-Statistik mit 3.050 Konvertierungen über Watched Folders und 679 CLI-Aufrufen von Juni bis Dezember 2026.
   - type: feature
     id: image-inspector
     eyebrow: Image Inspector
     heading: Inspect image details before export
     text: BulkPixel’s Image Inspector shows the dimensions, format, color information, embedded metadata, and privacy-relevant metadata fields for a loaded image without leaving the conversion workflow.
     caption: Review useful image properties next to the conversion controls.
-    image: image_inspector
+    image: dark/image_inspector
     alt: BulkPixel Image Inspector showing dimensions, format, color information, and embedded metadata
     large: true
   - type: feature
@@ -159,7 +174,7 @@ sections:
     text: BulkPixel tracks conversion totals by format, input and output storage, saved space, processing time, CLI usage, Watched Folder conversions, and the local workflow timeline.
     caption: Conversion statistics stay available in the desktop app and CLI.
     soft: true
-    image: statistics
+    image: dark/statistics
     alt: BulkPixel statistics panel showing conversions, storage savings, processing time, and timeline
     large: true
   - type: formats

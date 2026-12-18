@@ -1,0 +1,20 @@
+{% assign story = section[page.lang] | default: section.en %}
+{% assign story_image = section.image | image_dimensions %}
+<div class="app-container app-split app-story">
+    <div class="app-copy">
+        <h2 id="{{ title_id }}">{{ story.heading }}</h2>
+        <p class="app-lead">{{ story.text | escape }}</p>
+        {% include side_projects/app/list.html items=story.points %}
+        {% if section.command %}
+            {% if story.command_intro %}<p>{{ story.command_intro | escape }}</p>{% endif %}
+            <pre class="app-command"><code>{{ section.command | escape }}</code></pre>
+        {% endif %}
+        {% if story.closing %}<p>{{ story.closing | escape }}</p>{% endif %}
+    </div>
+    <figure class="app-media">
+        <img src="{{ section.image | relative_url }}" alt="{{ story.alt | escape }}"
+             width="{{ story_image.width }}" height="{{ story_image.height }}"
+             data-responsive-image="article" sizes="(max-width: 548px) calc(100vw - 36px), 32rem"
+             loading="lazy" decoding="async" />
+    </figure>
+</div>

@@ -7,6 +7,7 @@ lang: en
 open_source: true
 image: '/assets/images/side_projects/itworksbut/mockups/quiet.webp'
 permalink: '/itworksbut/'
+sitemap: false
 description: 'ItWorksBut is a Node.js CI scanner that finds hidden risks in vibe-coded JavaScript, Node.js, web, Tauri, and Electron projects.'
 meta_description: 'ItWorksBut finds hidden risks in vibe-coded JavaScript, Node.js, web, Tauri, and Electron projects: leaked env files, weak CI, unsafe APIs, missing lockfiles, and broad desktop permissions.'
 meta_title: 'ItWorksBut | Vibe Coding Risk Scanner for Node.js Projects'

@@ -4,6 +4,7 @@ title: 'Pitchary'
 accent_color: '#4d8dff'
 permalink: '/pitchary/'
 lang: en
+appearance_preview: Pitchary’s dashboard with sample income, expenses and invoices
 ads: false
 section_title_prefix: pitchary-
 use_oj_components: true
@@ -23,6 +24,7 @@ hero:
     lead: Manage customers, plan follow-ups and create invoices. Track offers and payments locally on your Mac.
     video_src: /assets/videos/side_projects/pitchary/Pitchary.mp4
     video_poster: /assets/videos/side_projects/pitchary/Pitchary-Cover.png
+    video_poster_alt: 'Pitchary shows an accepted pitch and an invoice marked as paid. From pitch to payment. A local CRM for freelancers.'
     nav:
         - [Features, '#kunden']
         - [Invoices, '#rechnungserstellung']
@@ -161,9 +163,9 @@ sections:
       - image: finance-settings-watcher
         caption: Folder watching
         alt: Pitchary settings for watched invoice folders
-      - image: appearance-light
-        caption: Light & dark appearance
-        alt: Pitchary General settings in the light theme, showing language and appearance controls
+      - image: finance-settings
+        caption: Language & appearance
+        alt: Pitchary’s General settings in dark mode with language and appearance options
     open_full: true
   - type: panels
     id: data

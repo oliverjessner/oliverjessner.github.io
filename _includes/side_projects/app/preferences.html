@@ -1,0 +1,16 @@
+{% capture preferences_title %}{{ page.section_title_prefix }}preferences-title{% endcapture %}
+<section id="preferences" aria-labelledby="{{ preferences_title }}" class="app-section app-section--soft app-section--preferences">
+    <div class="app-container app-split">
+        <div>
+            <p class="app-kicker">{{ product_name | escape }} settings</p>
+            <h2 id="{{ preferences_title }}">Language &amp; appearance</h2>
+            <ul class="app-list">
+                <li>Use the app in <strong>German</strong> or <strong>English</strong>.</li>
+                <li>Choose <strong>Light Mode</strong> or <strong>Dark Mode</strong>.</li>
+            </ul>
+        </div>
+        {% if page.appearance_preview %}
+            {% include side_projects/app/appearance.html %}
+        {% endif %}
+    </div>
+</section>

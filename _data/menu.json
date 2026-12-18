@@ -59,10 +59,6 @@
             {
                 "name": "Journalismus",
                 "url": "/journalismus/uebersicht/"
-            },
-            {
-                "name": "Social Media Marketing",
-                "url": "/social-media-marketing/"
             }
         ],
         "Journalismus": [
@@ -123,8 +119,8 @@
                 "url": "/bulkpixel/"
             },
             {
-                "name": "CloutDock",
-                "url": "/cloutdock/"
+                "name": "Pitchary",
+                "url": "/pitchary/"
             },
             {
                 "name": "alle Produkte",
