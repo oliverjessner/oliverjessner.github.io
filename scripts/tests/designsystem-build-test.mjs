@@ -10,9 +10,9 @@ import { resolveStorybookSource } from '../build/build-storybook.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const installed = {
-    name: 'oj-designsystem',
+    name: 'oli-designsystem',
     version: '1.2.3-beta.1+build.2',
-    repository: 'https://github.com/oliverjessner/oj-designsystem',
+    repository: 'https://github.com/oliverjessner/oliDesignsystem',
 };
 const toolchainVersions = {
     storybook: '10.2.3',
@@ -26,15 +26,16 @@ const responseFor = metadata => new Response(JSON.stringify(metadata), {
 });
 
 async function installedFixture(t, metadata = {}, { storybookBin = { storybook: 'bin/index.cjs' } } = {}) {
-    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'designsystem-build-test-'));
+    // Node resolves module paths through symlinks, including /var on macOS.
+    const directory = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'designsystem-build-test-'));
     t.after(() => fs.rm(directory, { recursive: true, force: true }));
     const buildDirectory = path.join(directory, 'scripts', 'build');
-    const packageDirectory = path.join(directory, 'node_modules', 'oj-designsystem');
+    const packageDirectory = path.join(directory, 'node_modules', 'oli-designsystem');
     await fs.mkdir(buildDirectory, { recursive: true });
     await fs.mkdir(packageDirectory, { recursive: true });
     await fs.writeFile(path.join(directory, 'package.json'), JSON.stringify({
         type: 'module',
-        dependencies: { 'oj-designsystem': '*' },
+        dependencies: { 'oli-designsystem': '*' },
         devDependencies: Object.fromEntries(Object.keys(toolchainVersions).map(name => [name, '*'])),
     }));
     await fs.writeFile(path.join(packageDirectory, 'package.json'), JSON.stringify({
@@ -63,7 +64,7 @@ async function installedFixture(t, metadata = {}, { storybookBin = { storybook: 
 }
 
 async function warmStorybookCache(directory, versions = toolchainVersions) {
-    const cache = path.join(directory, '.cache', 'oj-storybook', 'current');
+    const cache = path.join(directory, '.cache', 'oli-storybook', 'current');
     const output = path.join(cache, 'storybook-static');
     await fs.mkdir(output, { recursive: true });
     await Promise.all([
@@ -111,7 +112,7 @@ test('Storybook resolves the installed release version instead of latest', async
         version: installed.version,
         gitHead: revision,
         dist: {
-            tarball: 'https://registry.npmjs.org/oj-designsystem/-/oj-designsystem-1.2.3-beta.1.tgz',
+            tarball: 'https://registry.npmjs.org/oli-designsystem/-/oli-designsystem-1.2.3-beta.1.tgz',
             integrity: 'sha512-published-integrity',
         },
     };
@@ -125,7 +126,7 @@ test('Storybook resolves the installed release version instead of latest', async
     });
     assert.equal(fetch.mock.callCount(), 1);
     assert.equal(fetch.mock.calls[0].arguments[0],
-        'https://registry.npmjs.org/oj-designsystem/1.2.3-beta.1%2Bbuild.2');
+        'https://registry.npmjs.org/oli-designsystem/1.2.3-beta.1%2Bbuild.2');
 });
 
 for (const [description, override] of [
@@ -155,8 +156,8 @@ for (const status of [404, 503]) {
 }
 
 for (const repository of [
-    'git+https://github.com/oliverjessner/oj-designsystem.git',
-    { type: 'git', url: 'https://github.com/oliverjessner/oj-designsystem.git/' },
+    'git+https://github.com/oliverjessner/oliDesignsystem.git',
+    { type: 'git', url: 'https://github.com/oliverjessner/oliDesignsystem.git/' },
 ]) {
     test(`Installed package metadata supports a ${typeof repository} repository without a root lockfile`, async t => {
         const { directory, build } = await installedFixture(t, { repository });
@@ -197,7 +198,7 @@ test('Storybook invalidates a complete cache when the installed toolchain versio
     await assert.rejects(build.buildDesignSystemStorybook(), error => error === sentinel);
     assert.equal(fetch.mock.callCount(), 1);
     assert.equal(fetch.mock.calls[0].arguments[0],
-        'https://registry.npmjs.org/oj-designsystem/1.2.3-beta.1%2Bbuild.2');
+        'https://registry.npmjs.org/oli-designsystem/1.2.3-beta.1%2Bbuild.2');
 });
 
 test('Storybook orchestrates archived stories with installed assets and the local CLI', async t => {
@@ -243,7 +244,7 @@ const staging = path.dirname(config);
 assert.match(path.basename(staging), /^build-/);
 assert.equal(path.dirname(output), staging);
 fs.accessSync(path.join(config, 'main.js'));
-const installedStyles = fs.readFileSync(path.join(root, 'node_modules', 'oj-designsystem', 'dist', 'styles.css'), 'utf8');
+const installedStyles = fs.readFileSync(path.join(root, 'node_modules', 'oli-designsystem', 'dist', 'styles.css'), 'utf8');
 assert.equal(fs.readFileSync(path.join(staging, 'dist', 'styles.css'), 'utf8'), installedStyles);
 fs.mkdirSync(output, { recursive: true });
 for (const name of ['index.html', 'iframe.html']) {
@@ -252,8 +253,8 @@ for (const name of ['index.html', 'iframe.html']) {
 fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ entries: { example: { type: 'story' } } }));
 fs.writeFileSync(path.join(root, 'storybook-cli-invocation.json'), JSON.stringify({ args, cwd: process.cwd(), execPath: process.execPath }));
 `);
-    const metadataUrl = 'https://registry.npmjs.org/oj-designsystem/1.2.3-beta.1%2Bbuild.2';
-    const archiveUrl = `https://codeload.github.com/oliverjessner/oj-designsystem/tar.gz/${revision}`;
+    const metadataUrl = 'https://registry.npmjs.org/oli-designsystem/1.2.3-beta.1%2Bbuild.2';
+    const archiveUrl = `https://codeload.github.com/oliverjessner/oliDesignsystem/tar.gz/${revision}`;
     const fetch = t.mock.method(globalThis, 'fetch', async url => {
         if (url === metadataUrl) return responseFor({ name: installed.name, version: installed.version, gitHead: revision });
         if (url === archiveUrl) return new Response(archive, { headers: { 'content-type': 'application/gzip' } });
@@ -261,7 +262,7 @@ fs.writeFileSync(path.join(root, 'storybook-cli-invocation.json'), JSON.stringif
     });
 
     const output = await build.buildDesignSystemStorybook();
-    assert.equal(output, path.join(directory, '.cache', 'oj-storybook', 'current', 'storybook-static'));
+    assert.equal(output, path.join(directory, '.cache', 'oli-storybook', 'current', 'storybook-static'));
     assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]), [metadataUrl, archiveUrl]);
     const invocation = JSON.parse(await fs.readFile(path.join(directory, 'storybook-cli-invocation.json'), 'utf8'));
     assert.equal(invocation.execPath, process.execPath);
@@ -283,7 +284,7 @@ test('Vendor sync copies the installed wildcard package without requiring a root
     const { directory, vendor, files } = await vendorFixture(t);
     await assert.rejects(fs.access(path.join(directory, 'package-lock.json')), { code: 'ENOENT' });
     const result = await vendor.syncDesignSystemAssets({ quiet: true });
-    const destination = path.join(directory, 'assets', 'vendor', 'oj-designsystem');
+    const destination = path.join(directory, 'assets', 'vendor', 'oli-designsystem');
     const manifest = JSON.parse(await fs.readFile(path.join(destination, 'distribution.json'), 'utf8'));
 
     assert.equal(result.version, installed.version);
@@ -305,18 +306,18 @@ test('Vendor sync uses installed hidden-lock provenance despite an outdated root
     });
     const entry = {
         version: installed.version,
-        resolved: 'https://registry.npmjs.org/oj-designsystem/-/installed-fixture.tgz',
+        resolved: 'https://registry.npmjs.org/oli-designsystem/-/installed-fixture.tgz',
         integrity: `sha512-${createHash('sha512').update('installed fixture tarball').digest('base64')}`,
     };
     await Promise.all([
         fs.writeFile(path.join(directory, 'node_modules', '.package-lock.json'), JSON.stringify({
             lockfileVersion: 3,
-            packages: { 'node_modules/oj-designsystem': entry },
+            packages: { 'node_modules/oli-designsystem': entry },
         })),
         fs.writeFile(path.join(directory, 'package-lock.json'), JSON.stringify({
             lockfileVersion: 3,
             packages: {
-                'node_modules/oj-designsystem': {
+                'node_modules/oli-designsystem': {
                     version: '0.0.1',
                     resolved: 'https://example.test/outdated.tgz',
                     integrity: 'sha512-outdated',
@@ -327,7 +328,7 @@ test('Vendor sync uses installed hidden-lock provenance despite an outdated root
 
     await vendor.syncDesignSystemAssets({ quiet: true });
     const manifest = JSON.parse(await fs.readFile(
-        path.join(directory, 'assets', 'vendor', 'oj-designsystem', 'distribution.json'), 'utf8'));
+        path.join(directory, 'assets', 'vendor', 'oli-designsystem', 'distribution.json'), 'utf8'));
     assert.equal(manifest.version, installed.version);
     assert.equal(manifest.artifact, entry.resolved);
     assert.equal(manifest.integrity, entry.integrity);

@@ -87,7 +87,7 @@ export default function (eleventyConfig) {
   // Exclude assets from template discovery without excluding them from watch.
   // .eleventyignore also suppresses explicitly registered CSS/JS watch targets.
   eleventyConfig.ignores.add("assets/**");
-  eleventyConfig.watchIgnores.add("assets/vendor/oj-designsystem/**");
+  eleventyConfig.watchIgnores.add("assets/vendor/oli-designsystem/**");
   eleventyConfig.watchIgnores.add(".cache/**");
   eleventyConfig.addPassthroughCopy({ [storybookDirectory]: "designsystem/storybook" });
   // Preserve the public thumbnail URL despite the historic double-dot source

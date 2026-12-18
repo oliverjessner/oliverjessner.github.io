@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
-const destination = path.join(projectRoot, "assets", "vendor", "oj-designsystem");
+const destination = path.join(projectRoot, "assets", "vendor", "oli-designsystem");
 
 async function filesBelow(directory, relative = "") {
   let entries;
@@ -48,15 +48,15 @@ async function optionalJson(filename) {
 export async function syncDesignSystemAssets({ quiet = false } = {}) {
   let packagePath;
   try {
-    packagePath = fileURLToPath(import.meta.resolve("oj-designsystem/package.json"));
+    packagePath = fileURLToPath(import.meta.resolve("oli-designsystem/package.json"));
   } catch {
-    throw new Error("oj-designsystem is not installed. Run npm install before building the website.");
+    throw new Error("oli-designsystem is not installed. Run npm install before building the website.");
   }
   const packageRoot = path.dirname(packagePath);
   const packageMetadata = JSON.parse(await fs.readFile(packagePath, "utf8"));
-  if (packageMetadata.name !== "oj-designsystem" ||
+  if (packageMetadata.name !== "oli-designsystem" ||
       typeof packageMetadata.version !== "string" || !packageMetadata.version) {
-    throw new Error("Invalid installed oj-designsystem package. Run npm install before building the website.");
+    throw new Error("Invalid installed oli-designsystem package. Run npm install before building the website.");
   }
   // The installed package is authoritative. Locks only supply provenance when
   // their entry describes that version, and are optional for wildcard installs.
@@ -64,7 +64,7 @@ export async function syncDesignSystemAssets({ quiet = false } = {}) {
     optionalJson(path.join(projectRoot, "node_modules", ".package-lock.json")),
     optionalJson(path.join(projectRoot, "package-lock.json")),
   ]);
-  const provenance = locks.map(lock => lock?.packages?.["node_modules/oj-designsystem"])
+  const provenance = locks.map(lock => lock?.packages?.["node_modules/oli-designsystem"])
     .filter(entry => entry?.version === packageMetadata.version);
   const firstString = values => values.find(value => typeof value === "string" && value.length > 0);
   const artifact = firstString([...provenance.map(entry => entry.resolved), packageMetadata._resolved]);
@@ -76,7 +76,7 @@ export async function syncDesignSystemAssets({ quiet = false } = {}) {
     "licenses/comfortaa-OFL.txt", "licenses/jetbrains-mono-OFL.txt", "licenses/fontawesome-free-LICENSE.txt"];
   for (const filename of required) {
     if (!sourceFiles.includes(filename.split("/").join(path.sep))) {
-      throw new Error(`Incomplete oj-designsystem package: ${filename}`);
+      throw new Error(`Incomplete oli-designsystem package: ${filename}`);
     }
   }
 
@@ -88,7 +88,7 @@ export async function syncDesignSystemAssets({ quiet = false } = {}) {
   for (const filename of ["styles.css", "tokens.css", "fonts.css", "fontawesome.css"]) {
     for (const match of contents.get(filename).toString("utf8").matchAll(/url\(["']?([^\s)"']+)["']?\)/g)) {
       const asset = path.normalize(path.join(path.dirname(filename), match[1]));
-      if (!contents.has(asset)) throw new Error(`Missing local oj-designsystem CSS asset: ${match[1]}`);
+      if (!contents.has(asset)) throw new Error(`Missing local oli-designsystem CSS asset: ${match[1]}`);
     }
   }
   const manifest = {
@@ -112,7 +112,7 @@ export async function syncDesignSystemAssets({ quiet = false } = {}) {
     }
   }
   // Unchanged files retain their timestamps, so a watch build cannot retrigger itself.
-  if (!quiet || changed) console.log(`[designsystem] oj-designsystem ${packageMetadata.version}: ${contents.size} files, ${changed} updated.`);
+  if (!quiet || changed) console.log(`[designsystem] oli-designsystem ${packageMetadata.version}: ${contents.size} files, ${changed} updated.`);
   return { version: packageMetadata.version, files: contents.size, changed };
 }
 

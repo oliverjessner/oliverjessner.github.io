@@ -1,6 +1,6 @@
 # Third-party notices
 
-The oj-designsystem source is MIT licensed. Bundled third-party assets retain their own licenses and copyrights; the complete original license texts are included in `dist/licenses/` on every build and in the npm tarball.
+The oliDesignsystem source is MIT licensed. Bundled third-party assets retain their own licenses and copyrights; the complete original license texts are included in `dist/licenses/` on every build and in the npm tarball.
 
 | Asset             | Pinned source                                                                                                                                      | License / included notice                                                                                                                                                |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

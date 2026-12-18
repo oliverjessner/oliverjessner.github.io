@@ -120,7 +120,7 @@ for (const file of referenceFiles) {
     if (!same(reference.analytics, candidate.analytics)) failures.push(`${file}: analytics/advertising script conditions changed`);
     if (!same(reference.pagefind, candidate.pagefind)) failures.push(`${file}: Pagefind indexing metadata/body hooks changed`);
 
-    const stylesheet = candidate.styles.filter(url => url?.split(/[?#]/, 1)[0].endsWith("/assets/vendor/oj-designsystem/styles.css"));
+    const stylesheet = candidate.styles.filter(url => url?.split(/[?#]/, 1)[0].endsWith("/assets/vendor/oli-designsystem/styles.css"));
     const originalProduct = originalProductPages.has(file);
     if (originalProduct) {
       originalProductDocuments++;
@@ -130,11 +130,11 @@ for (const file of referenceFiles) {
         if (matches.length !== 1) failures.push(`${file}: expected one isolated ${expected}, found ${matches.length}`);
       }
       if (candidate.styles.some(url => url?.split(/[?#]/, 1)[0].endsWith("/assets/css/main.css"))) failures.push(`${file}: shared website CSS leaked into the original product design`);
-    } else if (stylesheet.length !== 1) failures.push(`${file}: expected one oj-designsystem stylesheet, found ${stylesheet.length}`);
+    } else if (stylesheet.length !== 1) failures.push(`${file}: expected one oli-designsystem stylesheet, found ${stylesheet.length}`);
     else {
       stylesheetDocuments++;
       const index = candidate.styles.indexOf(stylesheet[0]);
-      if (index !== 0) failures.push(`${file}: website stylesheet loads before oj-designsystem`);
+      if (index !== 0) failures.push(`${file}: website stylesheet loads before oli-designsystem`);
     }
     if (!originalProduct && !candidate.nodes.some(node => hasClass(node, "oj-site"))) failures.push(`${file}: oj-site root missing`);
     if (!originalProduct) {
@@ -194,7 +194,7 @@ for (const file of ["robots.txt", "llms.txt", "ai.txt", "ads.txt", "_redirects",
   const canonical = value => normalize(file === "feed.xml" ? value.replace(/<lastBuildDate>[\s\S]*?<\/lastBuildDate>/, "<lastBuildDate/>") : value);
   if (canonical(fs.readFileSync(referencePath, "utf8")) !== canonical(fs.readFileSync(candidatePath, "utf8"))) failures.push(`${file}: preserved root/feed/sitemap data changed`);
 }
-const vendorRoot = path.join(candidateRoot, "assets/vendor/oj-designsystem");
+const vendorRoot = path.join(candidateRoot, "assets/vendor/oli-designsystem");
 try {
   const manifest = JSON.parse(fs.readFileSync(path.join(vendorRoot, "distribution.json"), "utf8"));
   for (const [file, checksum] of Object.entries(manifest.files)) {

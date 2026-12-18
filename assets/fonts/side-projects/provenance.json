@@ -135,9 +135,9 @@
   },
   "comfortaa": {
     "source": "Existing unchanged oj-designsystem 0.1.0 WOFF2 distribution",
-    "files_root": "/assets/vendor/oj-designsystem/assets/fonts/",
-    "license": "/assets/vendor/oj-designsystem/licenses/comfortaa-OFL.txt",
-    "original_notices": "/assets/vendor/oj-designsystem/THIRD-PARTY-NOTICES.md",
+    "files_root": "/assets/vendor/oli-designsystem/assets/fonts/",
+    "license": "/assets/vendor/oli-designsystem/licenses/comfortaa-OFL.txt",
+    "original_notices": "/assets/vendor/oli-designsystem/THIRD-PARTY-NOTICES.md",
     "subsets": [
       "cyrillic-ext",
       "cyrillic",

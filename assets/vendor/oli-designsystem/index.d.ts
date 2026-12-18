@@ -3,6 +3,19 @@ export type Cleanup = () => void;
 export type Scope = Document | Element | DocumentFragment | null;
 export function initOJ(root?: Scope): Cleanup;
 export function initAppHeaders(root?: Scope): Cleanup;
+export interface SidebarOptions {
+  /** Override data-oj-sidebar-storage-key for this scope. Null disables storage. */
+  storageKey?: string | null;
+}
+export interface SidebarChangeDetail {
+  collapsed: boolean;
+}
+export function initSidebars(root?: Scope, options?: SidebarOptions): Cleanup;
+/** Returns true only if an initialized sidebar changed state. */
+export function setSidebarCollapsed(
+  sidebar: Element,
+  collapsed: boolean,
+): boolean;
 export type Theme = 'light' | 'dark';
 export type ThemeRoot = Document | Element | null;
 export type ThemeChangeSource = 'init' | 'toggle' | 'system' | 'storage';

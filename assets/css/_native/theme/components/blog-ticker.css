@@ -1,4 +1,4 @@
-/* Website composition; shared UI presentation is supplied by oj-designsystem. */
+/* Website composition; shared UI presentation is supplied by oli-designsystem. */
 .blog-ticker-layout {
   display: grid;
   gap: clamp(2.25rem, 5vw, 4rem);

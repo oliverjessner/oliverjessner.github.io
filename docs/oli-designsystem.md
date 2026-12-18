@@ -1,10 +1,10 @@
-# oj-designsystem in oliverjessner.at
+# oli-designsystem in oliverjessner.at
 
 ## Distribution and provenance
 
-The website uses the **published npm package `oj-designsystem`**, declared as `"*"` in `package.json`. The package actually installed in `node_modules` determines the website assets, displayed version and Storybook source. No neighboring checkout or manually maintained source pin is required.
+The website uses the **published npm package `oli-designsystem`**, declared as `"*"` in `package.json`. The package actually installed in `node_modules` determines the website assets, displayed version and Storybook source. No neighboring checkout or manually maintained source pin is required.
 
-`scripts/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oj-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with the installed version, available registry provenance and SHA-256 file hashes. These files are generated from the installed package; do not edit them manually.
+`scripts/build/sync-designsystem.js` copies the **entire unchanged `dist/`** into `assets/vendor/oli-designsystem/`, preserving the relative font/icon paths, type declarations and original asset licenses. It adds the package's `LICENSE`, `THIRD-PARTY-NOTICES.md` and a generated `distribution.json` with the installed version, available registry provenance and SHA-256 file hashes. These files are generated from the installed package; do not edit them manually.
 
 A root `package-lock.json` is optional for the integration. Registry artifact and integrity metadata are taken from a matching installed-package lock entry when available, with installed package metadata as a fallback; unavailable values are omitted. The sync accepts `"*"` without requiring the dependency declaration to equal the resolved version. Missing styles, ESM files, licenses or CSS-referenced assets fail the build. It writes only files whose bytes changed, removes stale distribution files and preserves timestamps when the contents are unchanged. This prevents the Eleventy watcher from continuously rebuilding its own generated assets.
 
@@ -26,17 +26,17 @@ The page embeds the original static Storybook, with a separate full-window view 
 
 `scripts/build/build-storybook.js` reads the installed design-system package version, fetches that exact version's npm registry metadata and downloads the GitHub source archive identified by its `gitHead`. It verifies the source package name and version and uses the matching stories and `.storybook` configuration. It copies the actually installed design-system `dist/` into the build staging directory so the examples use the same distribution as the website.
 
-The script invokes the Storybook CLI from the website's `node_modules`, with the website root as its working directory and explicit paths to the staging configuration and output directory. It does not run upstream `npm ci`, `npm run build-storybook` or upstream prebuild hooks. A successful build is cached in `.cache/oj-storybook/current/storybook-static/`. The cache marker records the installed design-system and toolchain versions; changing either requires a new build, which replaces the cache only after success. Missing or invalid source metadata fails the build rather than selecting an unrelated branch. No separate version, revision or checksum configuration is maintained.
+The script invokes the Storybook CLI from the website's `node_modules`, with the website root as its working directory and explicit paths to the staging configuration and output directory. It does not run upstream `npm ci`, `npm run build-storybook` or upstream prebuild hooks. A successful build is cached in `.cache/oli-storybook/current/storybook-static/`. The cache marker records the installed design-system and toolchain versions; changing either requires a new build, which replaces the cache only after success. Missing or invalid source metadata fails the build rather than selecting an unrelated branch. No separate version, revision or checksum configuration is maintained.
 
 Eleventy builds Storybook before rendering and copies only `storybook-static/` into the published output. Normal `npm run build`, `npm run dev` and direct Eleventy calls use the installed version and can reuse a warm Storybook cache without network access. They do not update the dependency on normal builds or watch rebuilds.
 
-The explicit `npm run build:storybook` command first runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then synchronizes the vendor assets and builds the matching examples with the resulting local toolchain. Its npm update step includes the development dependencies and may require registry access even when the Storybook cache is warm. Generated source and app output are not committed.
+The explicit `npm run build:storybook` command first runs `npm update --include=dev --no-save oli-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then synchronizes the vendor assets and builds the matching examples with the resulting local toolchain. Its npm update step includes the development dependencies and may require registry access even when the Storybook cache is warm. Generated source and app output are not committed.
 
-Storybook's two app documents are excluded from Pagefind and search-engine indexing. The wrapper page is included in the sitemap and displays the installed design-system package version. `source.json` inside the static app records its automatically resolved version, repository commit, computed archive SHA-256 and installed toolchain versions. The checksum documents the downloaded archive; it is not a separately maintained expected checksum. Deleting `.cache/oj-storybook/current/` forces a fresh source build. Older caches from the previous pinned-source workflow are left untouched.
+Storybook's two app documents are excluded from Pagefind and search-engine indexing. The wrapper page is included in the sitemap and displays the installed design-system package version. `source.json` inside the static app records its automatically resolved version, repository commit, computed archive SHA-256 and installed toolchain versions. The checksum documents the downloaded archive; it is not a separately maintained expected checksum. Deleting `.cache/oli-storybook/current/` forces a fresh source build. Older caches from the previous pinned-source workflow are left untouched.
 
 ## Static loading and watch builds
 
-Each shared website HTML document loads `/assets/vendor/oj-designsystem/styles.css` once using Liquid's `relative_url` filter, followed by the website stylesheet. `styles.css` already contains the local Comfortaa and JetBrains Mono font declarations plus Font Awesome; do not add separate `fonts.css`, `fontawesome.css` or external font/icon requests.
+Each shared website HTML document loads `/assets/vendor/oli-designsystem/styles.css` once using Liquid's `relative_url` filter, followed by the website stylesheet. `styles.css` already contains the local Comfortaa and JetBrains Mono font declarations plus Font Awesome; do not add separate `fonts.css`, `fontawesome.css` or external font/icon requests.
 
 Seven pages load `legacy-product-fonts.css` and `side-projects-legacy.css` as their base styles. These are SQLite Hub, BulkPixel, PineFetch, OpenEmperor, NO-BULLSHIT-RSS, SkipTheVoice and ItWorksBut. Pitchary uses the OJ base styles and copy controls. Product Lab uses the shared website layout.
 
@@ -46,7 +46,7 @@ The product stylesheet no longer includes obsolete styles for the homepage, edit
 
 The website root uses `oj-site` and the documented dark theme. The shared website accent is `--oj-accent: #ff4a4a`, declared after the library stylesheet. Hover, active, border, readable accent text and button foreground colors derive from that token. Shared controls and editorial components use the documented `oj-*` classes and `--oj-*` tokens. Site CSS owns page composition and product-specific illustrations rather than a second generic UI library.
 
-CSS components need no JavaScript initialization. Existing website controllers continue to own navigation, search, copy feedback, checklists, filters and media viewers. If a library behavior is needed, import its named API from the local browser URL `/assets/vendor/oj-designsystem/index.js` with `type="module"`; bare npm imports are not resolvable in this static browser context. Initialize only the required scope and retain the original cleanup function when replacing dynamically mounted components.
+CSS components need no JavaScript initialization. Existing website controllers continue to own navigation, search, copy feedback, checklists, filters and media viewers. If a library behavior is needed, import its named API from the local browser URL `/assets/vendor/oli-designsystem/index.js` with `type="module"`; bare npm imports are not resolvable in this static browser context. Initialize only the required scope and retain the original cleanup function when replacing dynamically mounted components.
 
 ### Native website components
 
@@ -78,9 +78,9 @@ PurgeCSS handles only `_site/assets/css/main.css`. The unchanged design-system d
    npm run build:storybook
    ```
 
-   This runs `npm update --include=dev --no-save oj-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then `npm run build:vendor` and `node scripts/build/build-storybook.js`. `--no-save` preserves the `"*"` declarations and leaves the root lockfile untouched. It refreshes an older installation even when a lockfile exists; a plain `npm install` may reuse the locked versions.
+   This runs `npm update --include=dev --no-save oli-designsystem storybook @storybook/html-vite @storybook/addon-a11y vite`, then `npm run build:vendor` and `node scripts/build/build-storybook.js`. `--no-save` preserves the `"*"` declarations and leaves the root lockfile untouched. It refreshes an older installation even when a lockfile exists; a plain `npm install` may reuse the locked versions.
 
-3. Review `assets/vendor/oj-designsystem/` and its provenance manifest. The Storybook source follows the installed design-system version automatically, and the cache follows the installed toolchain versions; no source pin or version-specific documentation edit is needed. `npm run test:designsystem` checks the version resolution and offline cache behavior with isolated fixtures.
+3. Review `assets/vendor/oli-designsystem/` and its provenance manifest. The Storybook source follows the installed design-system version automatically, and the cache follows the installed toolchain versions; no source pin or version-specific documentation edit is needed. `npm run test:designsystem` checks the version resolution and offline cache behavior with isolated fixtures.
 4. Capture a production reference outside the repository input and `_site/`. Use the same environment for reference and result:
 
    ```sh

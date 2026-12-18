@@ -1,9 +1,9 @@
 ---
 layout: designsystem
-title: OJ Designsystem
+title: oliDesignsystem
 permalink: /designsystem/
-meta_title: OJ Designsystem · Storybook | Oliver Jessner
-meta_description: Komponenten, Design-Tokens und interaktive Beispiele des OJ Designsystems im Storybook.
+meta_title: oliDesignsystem · Storybook | Oliver Jessner
+meta_description: Komponenten, Design-Tokens und interaktive Beispiele von oliDesignsystem im Storybook.
 ads: false
 hide_footer: true
 ---

@@ -1,9 +1,9 @@
 {
-  "name": "oj-designsystem",
-  "version": "1.0.3",
-  "repository": "https://github.com/oliverjessner/oj-designsystem.git",
-  "artifact": "https://registry.npmjs.org/oj-designsystem/-/oj-designsystem-1.0.3.tgz",
-  "integrity": "sha512-geOpvVpHBTtDtIbNdLet7SN6A3DnCshQXA/xmnFzDNDuJmJqlBHZDsrDyN8pbmJIE/45ozPLV8zhn/QHWJbN7Q==",
+  "name": "oli-designsystem",
+  "version": "1.1.0",
+  "repository": "https://github.com/oliverjessner/oliDesignsystem.git",
+  "artifact": "https://registry.npmjs.org/oli-designsystem/-/oli-designsystem-1.1.0.tgz",
+  "integrity": "sha512-BFpJGxWHnrclcVM5qH2gJH/GAVAJymPfah7akJmeKU9I6iD8hn/1HhYnvrwSZZ/CTGttkk8AHogWMysFTemVdA==",
   "files": {
     "assets/fontawesome/fa-brands-400.woff2": "ff66d1cfb67dbe3da432bbe36572cabfa4eef0e591303c2cba111474ba1d15bc",
     "assets/fontawesome/fa-regular-400.woff2": "f4722d10b9e1b41eefe3b51a026312ee1970edb7782f94b0080d3d475945734c",
@@ -26,17 +26,17 @@
     "assets/fonts/jetbrains-mono-latin-wght-normal.woff2": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
     "assets/fonts/jetbrains-mono-vietnamese-wght-italic.woff2": "b156cfa6a1ae7f2a55d324d859f6e6054fcf4655282f0478fcca56cc404324e5",
     "assets/fonts/jetbrains-mono-vietnamese-wght-normal.woff2": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
-    "fontawesome.css": "5b0242d4e7c40f9ae89bfe69af6eb90dae15db8112c0d96569092ac947d5dffb",
-    "fonts.css": "617fb8accad2dfae863a97d0624c86fc89ce17d28299d9edffd3ecd64e37b65c",
-    "index.d.ts": "f6c1c083cc24aadade4aa2ebd7be53281fa13694978a52592f9e57c2c942f376",
-    "index.js": "ef8bce90b0bf75e32dbee2c4e6a93c7ae716c458ba6353d25a05cd7ad914bd16",
+    "fontawesome.css": "252753230e8991dc58f92ce1bfe1531bd1e95cb974ac5834b98ae32b52b8bc92",
+    "fonts.css": "a523af6efd82c0e8cbdad4c6a49050af72ca0e6dff2bfa1f7c7739eedaf0a8ec",
+    "index.d.ts": "aa89ea1cf70853751b6098f553cb1818dac6ab86d9f494b628e350b72045a4f6",
+    "index.js": "e98aa89b8a4886a6eedfdcd3fc185a963443b2e6c574d52f2579ffcda0292091",
     "licenses/comfortaa-OFL.txt": "c89ab37b152eaa07dc5e8d100d6ffb968226a0c4988bdff16a97e73174e9c77c",
     "licenses/fontawesome-free-LICENSE.txt": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced",
     "licenses/jetbrains-mono-OFL.txt": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
-    "styles.css": "1273dc9d0d72b4029183d4cf28f54ee848e95d7afbb2fbb8426650431bc96a14",
-    "theme-init.js": "eee92146063ce422b4436f5be2dfc15850746bfb866795f2b40da7ae18c08bed",
-    "tokens.css": "787d93ae1106efdfc3931efbc9336355efc669b24bdf9262dfad10f78c1b07f6",
+    "styles.css": "5d540f1b6cb881221830abe3a004034fdc57c131c91c0223eb6946feb2f0e1c9",
+    "theme-init.js": "ce39ff05ee289274a50475eb4c58b113531585d6459da59b8f8d1c169696c43e",
+    "tokens.css": "5cae0817017b04bb1e234b391c83f0bdab8da3abb14348b37ee77b83ce76062d",
     "LICENSE": "a427898730d8eb5681d7db4aee6c6af3a820792f2755f29daec2d69e831f004a",
-    "THIRD-PARTY-NOTICES.md": "e7784faeee9c5c789a35d56edcb463681320c7fa59855eee24415c7582693439"
+    "THIRD-PARTY-NOTICES.md": "9e292bd6a06ad656a679b949538baee69381b7a4807fedc50183ed8ff69a8cb1"
   }
 }

@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
-const cacheRoot = path.join(projectRoot, ".cache", "oj-storybook");
+const cacheRoot = path.join(projectRoot, ".cache", "oli-storybook");
 const sourceRoot = path.join(cacheRoot, "current");
 export const storybookDirectory = path.join(sourceRoot, "storybook-static");
 
@@ -38,11 +38,11 @@ async function readInstalledPackage(name) {
 }
 
 export async function readInstalledDesignSystem() {
-  const { metadata } = await readInstalledPackage("oj-designsystem");
+  const { metadata } = await readInstalledPackage("oli-designsystem");
   const repository = (typeof metadata.repository === "string" ? metadata.repository : metadata.repository?.url)
     ?.replace(/^git\+/, "").replace(/\.git\/?$/, "").replace(/\/$/, "");
   if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repository || "")) {
-    throw new Error("The installed oj-designsystem package must declare its GitHub repository.");
+    throw new Error("The installed oli-designsystem package must declare its GitHub repository.");
   }
   return { name: metadata.name, version: metadata.version, repository };
 }
@@ -66,12 +66,12 @@ export async function readStorybookToolchain() {
 export async function resolveStorybookSource(installed) {
   // The published distribution omits Storybook sources. Resolve the matching
   // release commit from npm instead of maintaining a second version pin.
-  const metadataUrl = `https://registry.npmjs.org/oj-designsystem/${encodeURIComponent(installed.version)}`;
+  const metadataUrl = `https://registry.npmjs.org/${installed.name}/${encodeURIComponent(installed.version)}`;
   const response = await fetch(metadataUrl, { signal: AbortSignal.timeout(60_000) });
-  if (!response.ok) throw new Error(`Cannot resolve oj-designsystem@${installed.version}: HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Cannot resolve ${installed.name}@${installed.version}: HTTP ${response.status}`);
   const metadata = await response.json();
   if (metadata.name !== installed.name || metadata.version !== installed.version || !/^[a-f\d]{40}$/i.test(metadata.gitHead || "")) {
-    throw new Error(`npm metadata for oj-designsystem@${installed.version} must contain the matching version and release gitHead.`);
+    throw new Error(`npm metadata for ${installed.name}@${installed.version} must contain the matching version and release gitHead.`);
   }
   return {
     ...installed,
@@ -95,7 +95,7 @@ export async function buildDesignSystemStorybook() {
   }
 
   const source = { ...await resolveStorybookSource(installed), toolchain: toolchain.versions };
-  console.log(`[storybook] Building oj-designsystem ${source.version} (${source.revision.slice(0, 7)}).`);
+  console.log(`[storybook] Building ${source.name} ${source.version} (${source.revision.slice(0, 7)}).`);
   await fs.mkdir(cacheRoot, { recursive: true });
   // Prepare outside Eleventy's input and publish only a successful build.
   const staging = await fs.mkdtemp(path.join(cacheRoot, "build-"));
@@ -111,12 +111,12 @@ export async function buildDesignSystemStorybook() {
     run("tar", ["-xzf", archivePath, "-C", staging, "--strip-components=1"], projectRoot);
     await fs.rm(archivePath);
     const sourcePackage = JSON.parse(await fs.readFile(path.join(staging, "package.json"), "utf8"));
-    if (sourcePackage.name !== "oj-designsystem" || sourcePackage.version !== source.version) {
-      throw new Error(`Storybook source ${source.revision.slice(0, 7)} contains ${sourcePackage.name}@${sourcePackage.version}; expected oj-designsystem@${source.version}.`);
+    if (sourcePackage.name !== source.name || sourcePackage.version !== source.version) {
+      throw new Error(`Storybook source ${source.revision.slice(0, 7)} contains ${sourcePackage.name}@${sourcePackage.version}; expected ${source.name}@${source.version}.`);
     }
     // Use the published assets and this website's devDependencies. The upstream
     // npm script would first rebuild the library with its own build dependencies.
-    const installedPackage = await readInstalledPackage("oj-designsystem");
+    const installedPackage = await readInstalledPackage(installed.name);
     await fs.rm(path.join(staging, "dist"), { recursive: true, force: true });
     await fs.cp(path.join(installedPackage.directory, "dist"), path.join(staging, "dist"), { recursive: true });
     const output = path.join(staging, "storybook-static");
