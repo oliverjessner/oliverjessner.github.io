@@ -16,7 +16,7 @@
     {
       "id": "markets-video", "case_id": "49", "type": "video", "format": "Videoanalyse", "visibility": "all",
       "title": "Rhetorik und Börsenkurse", "topic": "Politik", "source": "YouTube", "method": "transcription",
-      "media_label": "400 Videos", "image": "local-ai.svg",
+      "media_label": "Über 400 Livestreams", "image": "local-ai.svg",
       "x": 46, "y": 70, "width": 244, "rotation": -3, "tone": "lavender"
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "id": "labels-image", "case_id": "55", "type": "image", "format": "Bildanalyse", "visibility": "wide",
-      "title": "Mit und ohne AI-Metadaten", "topic": "Generative KI", "source": "Social Media", "method": "image-analysis",
+      "title": "Bilder mit und ohne Metadaten", "topic": "Generative KI", "source": "Social Media", "method": "image-analysis",
       "image": "ai-label.svg",
       "x": 91, "y": 25, "width": 174, "rotation": 8, "tone": "paper"
     },

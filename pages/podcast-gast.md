@@ -4,12 +4,12 @@ title: 'Oliver Jessner als Podcast-Gast'
 body_classes: podcast-guest-page
 permalink: '/podcast-gast/'
 description: 'Oliver Jessner ist Tech- und Wirtschaftsjournalist und Founder von dynamiq. Als Podcast-Gast spricht er über KI, Technologie, Startups, Plattformen, Social Media und digitale Wirtschaft.'
-meta_title: 'Podcast-Gast für KI, Tech & Startups | Oliver Jessner'
-meta_description: 'Oliver Jessner ist Tech- und Wirtschaftsjournalist und Founder von dynamiq. Als Podcast-Gast spricht er über KI, Technologie, Startups, Plattformen, Social Media und digitale Wirtschaft.'
+meta_title: 'Oliver Jessner als Podcast-Gast zu KI und Datenjournalismus'
+meta_description: 'Gesprächsthemen aus eigenen Recherchen zu KI, digitalen Plattformen und Wirtschaft. Mit Kurzbiografie, Pressefoto und Kontakt für Podcast-Anfragen.'
 image: '/assets/images/about/banner.webp'
 image_alt: 'Porträt von Oliver Jessner, Podcast-Gast für KI, Technologie und Startups'
 podcast_request_mailto: >-
-    mailto:team@oliverjessner.at?subject=Podcast-Gast%20anfragen&amp;body=Hallo%20Oliver%2C%0D%0A%0D%0Ahier%20die%20wichtigsten%20Infos%20zu%20unserem%20Podcast%3A%0D%0A%0D%0ALink%20zum%20Podcast%3A%20%0D%0AHauptthema%20der%20geplanten%20Folge%3A%20%0D%0AFormat%20und%20geplante%20Dauer%3A%20%0D%0AKPIs%20%28z.%20B.%20Downloads%20oder%20H%C3%B6rer%20pro%20Folge%2C%20Abonnenten%20oder%20Reichweite%29%3A%20%0D%0AGeplanter%20Zeitraum%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe
+    mailto:team@oliverjessner.at?subject=Podcast-Gast%20anfragen&amp;body=Hallo%20Oliver%2C%0D%0A%0D%0Ahier%20die%20wichtigsten%20Infos%20zu%20unserem%20Podcast%3A%0D%0A%0D%0AThema%20der%20Folge%3A%20%0D%0AFormat%3A%20%0D%0AGeplante%20Dauer%3A%20%0D%0AWunschtermin%3A%20%0D%0A%0D%0ALink%20zum%20Podcast%20%28optional%29%3A%20%0D%0AReichweite%20%28optional%29%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe
 ask_chatgpt:
     eyebrow: 'Themenidee mit KI'
     heading: 'Noch kein Thema für die nächste Podcast-Folge?'
@@ -68,6 +68,7 @@ featured_research:
     - source: 'golem'
       slug: 'auf_gig_jagd_bei_rent_a_human_wie_ich_erfolglos_versuchte_fuer_ki_agenten_zu_arbeiten'
       label: 'Selbstversuch'
+      description: 'Ich habe 22 Tage nach Arbeit für KI-Agenten gesucht. Nach 30 bis 40 Stunden auf der Plattform hatte ich keinen einzigen Auftrag.'
 
 formats:
     - 'Podcast-Interviews'
@@ -79,10 +80,11 @@ formats:
     - 'Remote-Interviews'
 
 host_bio: >-
-    Oliver Jessner ist Tech- und Wirtschaftsjournalist und Founder von dynamiq, einem Unternehmen für Data Analysis und
-    Platform Intelligence. Er schreibt unter anderem für Die ZEIT, Golem.de, t3n, IGN, GameStar Tech und
-    IT-Finanzmagazin. Sein Hintergrund umfasst mehr als 15 Jahre Softwareentwicklung und Unternehmertum sowie mehrere
-    Jahre als CTO und CEO.
+    Oliver Jessner ist freier Datenjournalist für Tech und Wirtschaft. Er recherchiert zu künstlicher Intelligenz,
+    digitalen Plattformen und Geschäftsmodellen. Für seine Untersuchungen entwickelt er eigene Werkzeuge und verbindet
+    Datenanalysen mit Interviews und technischen Tests. Seine Beiträge erscheinen unter anderem bei Golem.de und in der ZEIT.
+host_bio_business: >-
+    Er hat außerdem die auf Datenanalyse und Monitoring spezialisierte Agentur dynamiq gegründet.
 
 host_questions:
     - 'Welche Entwicklungen rund um KI werden derzeit überschätzt?'
@@ -101,5 +103,5 @@ faq:
     - question: 'Sind Remote-Interviews möglich?'
       answer: 'Ja. Remote-Interviews und Video-Podcasts sind ebenso möglich wie Panels oder Gespräche vor Ort. Für die Aufnahme steht ein dynamisches Mikrofon zur Verfügung.'
     - question: 'Welche Informationen brauchst du für eine Anfrage?'
-      answer: 'Bitte schick mir den Link zu deinem Podcast, das Hauptthema, Format und geplante Dauer, einige Kennzahlen zur Reichweite sowie den gewünschten Zeitraum.'
+      answer: 'Schick mir kurz das Thema, das Format, die geplante Dauer und deinen Wunschtermin. Ein Link zu deinem Podcast und Angaben zur Reichweite sind willkommen, aber optional.'
 ---

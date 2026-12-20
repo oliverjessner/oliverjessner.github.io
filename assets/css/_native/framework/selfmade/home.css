@@ -54,7 +54,6 @@
 }
 .home-focus-paths__item,
 .home-selected-work__item,
-.home-video-work__item,
 .home-blog-teaser .editorial-card {
   height: 100%;
 }
@@ -64,11 +63,6 @@
 .home-selected-work__media img {
   aspect-ratio: 16 / 10;
   object-fit: cover;
-}
-.home-video-work__platform {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--oj-space-2);
 }
 .home-podcast__media img {
   aspect-ratio: 4 / 5;

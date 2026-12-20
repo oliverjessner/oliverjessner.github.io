@@ -49,6 +49,9 @@ post_author_object.name | default: post_author_raw %} {% elsif page.author %} {%
 %} {% endif %} {% assign post_author_profile_url = nil %} {% if post_author_id == 'oliver_jessner' %} {% assign
 post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %} {% assign post_author_profile_url =
 '/authors/#' | append: post_author_id %} {% endif %}
+{% assign first_author_schema_key = first_author_key | default: page.author | default: publisher_name | replace: " ", "_" | downcase %}
+{% if first_author_schema_key == 'oliver' %}{% assign first_author_schema_key = 'oliver_jessner' %}{% endif %}
+{% assign first_author_schema_id = site.data.blog.authors[first_author_schema_key].schema_id %}
 {% assign is_guest_post = false %}
 {% if page.authors and page.authors.size > 0 %}
     {% assign has_oliver_author = false %}
@@ -123,6 +126,9 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
             {% for author in page.authors %}
                 {% assign author_id = author | replace: " ", "_" | downcase %}
                 {% assign author_object = site.data.blog.authors[author_id] %}
+                {% assign default_person_id = site_url | append: "/#author-" | append: author_id %}
+                {% assign author_schema_id = author_object.schema_id | default: default_person_id %}
+                {% if author_id == 'oliver' %}{% assign author_schema_id = site.data.blog.authors.oliver_jessner.schema_id %}{% endif %}
                 {% assign author_profile = site.pages | where: "author_id", author_id | first %}
                 {% assign author_same_as = author_profile.same_as %}
                 {% assign author_name = author_object.name | default: author %}
@@ -133,7 +139,7 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
                 {% endif %}
                 {
                     "@type": "Person",
-                    "@id": {{ site_url | append: "/#author-" | append: author_id | jsonify }},
+                    "@id": {{ author_schema_id | jsonify }},
                     "name": {{ author_name | jsonify }},
                     "url": {{ author_object.website | default: site_url | jsonify }}{% if author_same_as and author_same_as.size > 0 %},
                     "sameAs": [
@@ -147,28 +153,33 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
         {% elsif page.author %}
             {
                 "@type": "Person",
+                {% if first_author_schema_id %}"@id": {{ first_author_schema_id | jsonify }},{% endif %}
                 "name": {{ page.author | jsonify }},
                 "url": {{ site_url | jsonify }}
             }
         {% else %}
             {
                 "@type": "Person",
+                {% if first_author_schema_id %}"@id": {{ first_author_schema_id | jsonify }},{% endif %}
                 "name": {{ publisher_name | jsonify }},
                 "url": {{ site_url | jsonify }}
             }
         {% endif %}],
         "creator": {
             "@type": "Person",
+            {% if first_author_schema_id %}"@id": {{ first_author_schema_id | jsonify }},{% endif %}
             "name": {{ first_author_name | jsonify }},
             "url": {{ first_author_url | jsonify }}
         },
         "accountablePerson": {
             "@type": "Person",
+            {% if first_author_schema_id %}"@id": {{ first_author_schema_id | jsonify }},{% endif %}
             "name": {{ first_author_name | jsonify }},
             "url": {{ first_author_url | jsonify }}
         },
         "copyrightHolder": {
             "@type": "Person",
+            {% if first_author_schema_id %}"@id": {{ first_author_schema_id | jsonify }},{% endif %}
             "name": {{ first_author_name | jsonify }}
         },
         "copyrightNotice": {{ copyright_notice_text | jsonify }},

@@ -25,18 +25,18 @@ oliver_author.image | default: page.image %} {% assign person_image_url = person
                 "inLanguage": {{ language_code | jsonify }},
                 "mainEntity": {
                     "@type": "Person",
-                    "@id": {{ person_url | append: "#person" | jsonify }},
+                    "@id": {{ oliver_author.schema_id | jsonify }},
                     "name": {{ person_name | jsonify }},
                     "url": {{ person_url | jsonify }},
                     "description": {{ person_description | jsonify }},
-                    "jobTitle": {{ person_job_title | jsonify }},
+                    "jobTitle": {{ oliver_author.schema_job_title | default: person_job_title | jsonify }},
                     "image": {
                         "@type": "ImageObject",
                         "url": {{ person_image_url | jsonify }}
                     }{% if oliver_profile.same_as and oliver_profile.same_as.size > 0 %},
                     "sameAs": [{% for link in oliver_profile.same_as %}{{ link | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
                 },
-                "about": { "@id": {{ person_url | append: "#person" | jsonify }} }
+                "about": { "@id": {{ oliver_author.schema_id | jsonify }} }
             },
             {
                 "@type": "BreadcrumbList",
@@ -121,10 +121,12 @@ page.perspectives and page.perspectives.size > 0 %}
             {% for feature in page.featured_research %} {% assign feature_articles = site.data.publications[feature.source] %}
             {% assign feature_article = feature_articles | where: 'slug', feature.slug | first %} {% assign
             feature_publication = site.data.publications.publications | where: 'key', feature.source | first %} {% if
-            feature_article and feature_article.link and feature_article.thumbnail %} {% capture feature_read_more %}Auf
+            feature_article and feature_article.link and feature_article.thumbnail %}
+            {% assign feature_description = feature.description | default: feature_article.description %}
+            {% capture feature_read_more %}Auf
             {{ feature_publication.title | default: feature.source }} lesen{% endcapture %} {% include
             theme/cards/card-editorial.html date=feature_article.date title=feature_article.title
-            description=feature_article.description thumbnail=feature_article.thumbnail url=feature_article.link
+            description=feature_description thumbnail=feature_article.thumbnail url=feature_article.link
             external=true link_target="_blank" link_rel="noopener noreferrer" marker=feature.label
             source_label=feature_publication.title read_more=feature_read_more categories=feature_article.categories %}
             {% endif %} {% endfor %}
@@ -170,6 +172,10 @@ page.perspectives and page.perspectives.size > 0 %}
         <div class="podcast-bio-copy oj-prose">
             <p class="oj-kicker">Freigegebene Kurzbiografie · ca. 50 Wörter</p>
             <blockquote>{{ page.host_bio }}</blockquote>
+            {% if page.host_bio_business %}
+            <p class="oj-kicker">Optionaler Zusatz für Gespräche über Unternehmertum</p>
+            <blockquote>{{ page.host_bio_business }}</blockquote>
+            {% endif %}
         </div>
         <article class="oj-split-section"><div class="oj-split-section-grid">
             <figure class="oj-split-section-media"><img
@@ -213,15 +219,12 @@ page.perspectives and page.perspectives.size > 0 %}
 </section>
 {% endif %}
 
-{% include framework/blocks/sections/ask-chatgpt.html config=page.ask_chatgpt id="podcast-topic-generator" %}
-
 {% include framework/blocks/sections/faq.html items=page.faq heading_id="podcast-faq-title" %}
 
 {% include framework/blocks/sections/get_in_touch.html id="kontakt" heading_id="podcast-contact-title"
-heading="Du planst eine Folge zu KI, Tech oder digitaler Wirtschaft?" text="Schick mir kurz Thema, Format und geplanten
-Zeitraum. Bitte nenne auch den Link zu deinem Podcast, ein paar KPIs zur Reichweite und das Hauptthema der geplanten
-Folge. Ich melde mich zurück, wenn das Thema zu meiner Expertise passt." button_text="Podcast-Gast anfragen"
-button_href=page.podcast_request_mailto %}
+heading="Du planst eine Folge zu KI, Tech oder digitaler Wirtschaft?"
+text="Schick mir kurz das Thema, das Format, die geplante Dauer und deinen Wunschtermin. Ein Link zu deinem Podcast und Angaben zur Reichweite sind willkommen, aber optional."
+button_text="Podcast-Gast anfragen" button_href=page.podcast_request_mailto %}
 
 {% if page.podcast_episodes and page.podcast_episodes.size > 0 %}
 <section class="oj-section podcast-appearances" id="podcast-auftritte" aria-labelledby="podcast-appearances-title">
@@ -258,3 +261,5 @@ button_href=page.podcast_request_mailto %}
     </div>
 </section>
 {% endif %}
+
+{% include framework/blocks/sections/ask-chatgpt.html config=page.ask_chatgpt id="podcast-topic-generator" %}

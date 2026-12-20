@@ -3,15 +3,15 @@ layout: gewinnspiel
 permalink: '/gewinnspiele/razer-prio/'
 body_classes: page-giveaway
 meta_og_type: website
-title: 'Razer Prio gewinnen – Teilnahmebedingungen'
-description: 'Gewinne eine Razer Prio. Teilnahme über TikTok, Instagram oder YouTube Shorts vom 15. bis 20. September 2026.'
+title: 'Razer Prio – Gewinnspiel beendet'
+description: 'Das Gewinnspiel zur Razer Prio endete am 20. September 2026 um 13:00 Uhr. Vielen Dank an alle, die teilgenommen haben. Die ursprünglichen Teilnahmebedingungen findest du weiterhin auf dieser Seite.'
 image: '/assets/images/og/gewinnspiele/razer-prio.webp'
-meta_description: 'Razer Prio gewinnen: Alle Teilnahmebedingungen zur Verlosung auf TikTok, Instagram und YouTube Shorts. Teilnahmeschluss ist der 20. September 2026.'
-meta_title: 'Razer Prio gewinnen – Teilnahmebedingungen'
+meta_description: 'Das Gewinnspiel zur Razer Prio endete am 20. September 2026 um 13:00 Uhr. Hier findest du die ursprünglichen Teilnahmebedingungen im Archiv.'
+meta_title: 'Razer Prio – Gewinnspiel beendet | Teilnahmebedingungen'
 section_nav:
     - label: 'Überblick'
       href: '#ueberblick'
-    - label: 'Short ansehen'
+    - label: 'Video im Archiv'
       href: '#shorts'
     - label: 'Teilnahme'
       href: '#teilnahme'
@@ -30,15 +30,16 @@ section_nav:
 shorts:
     - id: 11
 faq:
-    - question: 'Bis wann kann ich teilnehmen?'
-      answer: 'Die Verlosung endet am 20. September 2026 um 13:00 Uhr. Spätere Teilnahmen werden nicht berücksichtigt.'
-    - question: 'Wie nehme ich teil?'
-      answer: 'Hinterlasse unter dem jeweiligen Gewinnspiel-Post oder -Video einen Kommentar und folge dem jeweiligen Account. Pro Plattform ist eine gültige Teilnahme möglich.'
-    - question: 'Wer darf teilnehmen?'
-      answer: 'Teilnahmeberechtigt sind natürliche Personen ab 18 Jahren mit Wohnsitz in Österreich oder Deutschland. Die Teilnahme ist kostenlos und nicht an einen Kauf gebunden.'
-    - question: 'Wie wird der Gewinner benachrichtigt?'
-      answer: 'Der Gewinner wird über die Plattform kontaktiert, über die die gezogene Teilnahme erfolgt ist, und muss innerhalb von 48 Stunden antworten.'
+    - question: 'Wann endete die Teilnahmefrist?'
+      answer: 'Die Teilnahmefrist endete am 20. September 2026 um 13:00 Uhr. Eine Teilnahme ist nicht mehr möglich.'
+    - question: 'Wie war die Teilnahme geregelt?'
+      answer: 'Wer teilnehmen wollte, musste den jeweiligen Gewinnspiel-Post oder das Video kommentieren und dem Account folgen. Pro Plattform war eine gültige Teilnahme möglich.'
+    - question: 'Wer durfte teilnehmen?'
+      answer: 'Teilnahmeberechtigt waren natürliche Personen ab 18 Jahren mit Wohnsitz in Österreich oder Deutschland. Die Teilnahme war kostenlos und nicht an einen Kauf gebunden.'
+    - question: 'Wie sollte der Gewinner benachrichtigt werden?'
+      answer: 'Die Teilnahmebedingungen sahen eine Nachricht über die Plattform vor, auf der die gezogene Teilnahme erfolgt war. Für die Antwort waren 48 Stunden vorgesehen.'
 giveaway:
+    archived: true
     prize:
         name: 'Razer Prio'
         quantity: 1

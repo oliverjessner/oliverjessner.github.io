@@ -1,6 +1,5 @@
 {% assign journalism_canonical_url = page.url | absolute_url %}
-{% assign journalism_person_url = '/authors/oliverjessner/' | absolute_url %}
-{% assign journalism_person_id = journalism_person_url | append: '#person' %}
+{% assign journalism_person_id = site.data.blog.authors.oliver_jessner.schema_id %}
 {% assign journalism_portfolio_id = journalism_canonical_url | append: '#portfolio' %}
 {% assign journalism_page_image = page.image | default: site.social_default_image | absolute_url %}
 {% assign journalism_portfolio_articles = '' | split: '' %}

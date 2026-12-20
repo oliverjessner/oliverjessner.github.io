@@ -2,6 +2,7 @@
 layout: post
 title: 'WhatsApp als Creator-Plattform: Wie Gen Alpha Marken nutzt (Report 2026)'
 date: 2026-06-26 10:33:20 +0200
+last_modified_at: 2026-12-19 21:07:54 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
 categories:
@@ -37,10 +38,10 @@ WhatsApp gilt vor allem als Messenger. Öffentliche Kanäle machen die App jedoc
 ## Das Wichtigste in Kürze
 
 - 100 öffentliche WhatsApp-Kanäle wurden über 14 Tage beobachtet
-- 7.966 Rohdatensätze wurden erfasst, 5.727 Inhalte ausgewertet
+- 7.966 Nachrichten wurden erfasst, 5.727 Beiträge ausgewertet
 - Die Kanäle wuchsen zusammen von rund 83.000 auf 90.000 Follower
-- Medien mit sichtbaren Kosmetikprodukten: 711
-- Textbeiträge mit ausdrücklicher Markennennung: 42
+- In 711 von 2.102 Bildern und Videos waren Kosmetikprodukte sichtbar (33,8 Prozent)
+- 42 von 3.446 Textbeiträgen nannten ausdrücklich eine Kosmetikmarke (1,22 Prozent)
 - Sämtliche auswertbaren Bilder, Videos und Audios wurden manuell geprüft
 
 ## Für wen dieser Report relevant ist
@@ -108,7 +109,7 @@ Gerade diese Trennung zwischen Messung und Interpretation ist wichtig. Gemessen 
 
 Der stärkste inhaltliche Befund betrifft die visuelle Sichtbarkeit von Marken. In den untersuchten Kanälen wurden Produkte wesentlich häufiger gezeigt als ausdrücklich benannt.
 
-Kosmetik war die prägnanteste Produktgruppe. In 711 der 2.102 ausgewerteten Bilder und Videos war mindestens ein Kosmetikprodukt sichtbar. Insgesamt wurden 82 sichtbare oder genannte Kosmetikmarken identifiziert.
+Kosmetik war die prägnanteste Produktgruppe. In 711 der 2.102 ausgewerteten Bilder und Videos war mindestens ein Kosmetikprodukt sichtbar. Das entspricht 33,8 Prozent. Insgesamt wurden 82 sichtbare oder genannte Kosmetikmarken identifiziert.
 
 Die zehn häufigsten Marken kamen zusammen auf 444 der 711 Kosmetik-Vorkommen. Die Markenlandschaft war damit trotz ihrer grundsätzlichen Vielfalt deutlich konzentriert.
 
@@ -131,7 +132,7 @@ auf.
 
 Die Mischung verbindet leicht verfügbare Alltagsprodukte mit einer aspirativen Beauty-Kultur. Entscheidend ist dabei nicht nur der Markenname. Verpackungen, Farben und charakteristische Produktdesigns machen diese Produkte auch ohne begleitenden Text erkennbar.
 
-Der Unterschied zwischen Text und Bild ist deutlich. Unter 3.446 analysierten Textbeiträgen wurden Kosmetikmarken nur 42-mal ausdrücklich genannt. Das entspricht 1,22 Prozent der Texte.
+In 42 von 3.446 Textbeiträgen wurde eine Kosmetikmarke ausdrücklich genannt. Das entspricht 1,22 Prozent der Texte.
 
 Die Markenpräsenz entsteht somit nicht primär durch klassische Empfehlungen oder ausgeschriebene Produktnamen. Sie entsteht durch Badezimmerregale, GRWM-Videos, Selfcare-Routinen, Tascheninhalte und kurze Alltagsszenen.
 
@@ -295,15 +296,7 @@ WhatsApp verwendet unterschiedliche Nachrichtentypen und Sonderformate. Neben Te
 
 Für die inhaltliche Auswertung wurden nur semantisch belastbare Daten berücksichtigt. Einträge ohne ausreichend interpretierbaren Inhalt wurden ausgeschlossen. Kontakt- und Standortinformationen flossen ausdrücklich nicht in die Analyse ein.
 
-Nach dieser Bereinigung blieben 5.727 relevante Inhalte. Davon waren 3.446 Textbeiträge, 1.072 Videos, 1.014 Bilder, 179 Umfragen und 16 auswertbare Audionachrichten.
-
-- 3.446 Texte, 60,17 Prozent
-- 1.072 Videos, 18,72 Prozent
-- 1.014 Bilder, 17,71 Prozent
-- 179 Umfragen, 3,13 Prozent
-- 16 Audionachrichten, 0,28 Prozent
-
-> Die Verteilung zeigt dennoch, dass diese Kanäle nicht als rein textbasierte Räume verstanden werden können. Mehr als ein Drittel der auswertbaren Beiträge bestand aus Bildern oder Videos. Für die Untersuchung waren visuelle Inhalte daher keine Ergänzung, sondern ein wesentlicher Teil der Datenbasis.
+Nach der Bereinigung blieben 5.727 auswertbare Beiträge. Der [Report „WhatsApp Channel Insights“ (PDF)](https://dynamiq.agency/assets/pdfs/market_signal_report.pdf) weist für den Vergleich 2.102 Bilder und Videos sowie 3.446 Textbeiträge aus. Bei Bildern und Videos habe ich geprüft, ob ein Kosmetikprodukt zu sehen war. Bei Texten zählte die ausdrückliche Nennung einer Kosmetikmarke.
 
 ### Warum automatische Auswertung nicht genügte
 

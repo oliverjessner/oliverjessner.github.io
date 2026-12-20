@@ -52,16 +52,20 @@ body_classes: page-giveaway
         <div class="oj-container">
             <div class="oj-hero-grid">
                 <div class="oj-hero-copy">
-                    <p class="oj-kicker">Gewinnspiel · Teilnahmebedingungen</p>
+                    <p class="oj-kicker">{% if giveaway.archived %}Archiv · {{ giveaway.prize.name }}{% else %}Gewinnspiel · Teilnahmebedingungen{% endif %}</p>
 
-                    <h1 class="oj-display" id="giveaway-title">{{ giveaway.prize.name }} gewinnen</h1>
+                    <h1 class="oj-display" id="giveaway-title">{% if giveaway.archived %}Gewinnspiel beendet{% else %}{{ giveaway.prize.name }} gewinnen{% endif %}</h1>
 
                     <p class="oj-lead">{{ page.description }}</p>
 
                     <div class="oj-hero-actions">
+                        {% if giveaway.archived %}
+                        <a class="oj-button oj-button-primary" href="#bedingungen">Ursprüngliche Teilnahmebedingungen</a>
+                        {% else %}
                         <a class="oj-button oj-button-primary" href="#teilnahme"> Teilnahme ansehen </a>
 
                         <a class="oj-button oj-button-secondary" href="#bedingungen"> Alle Bedingungen lesen </a>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -74,7 +78,7 @@ body_classes: page-giveaway
                         fetchpriority="high"
                     />
 
-                    <figcaption>Verlost wird {{ giveaway.prize.quantity }}× {{ giveaway.prize.name }}.</figcaption>
+                    <figcaption>{% unless giveaway.archived %}Verlost wird {% endunless %}{{ giveaway.prize.quantity }}× {{ giveaway.prize.name }}.</figcaption>
                 </figure>
             </div>
         </div>
@@ -116,7 +120,7 @@ body_classes: page-giveaway
                 </div>
 
                 <div class="oj-stack">
-                    <dt>Wer darf teilnehmen?</dt>
+                    <dt>{% if giveaway.archived %}Wer durfte teilnehmen?{% else %}Wer darf teilnehmen?{% endif %}</dt>
                     <dd>
                         Ab {{ giveaway.minimum_age }} Jahren, Wohnsitz in {% for country in giveaway.eligible_countries
                         %} {{ country }}{% unless forloop.last %} oder {% endunless %} {% endfor %}
@@ -125,7 +129,11 @@ body_classes: page-giveaway
             </dl>
 
             <p class="giveaway-overview__note">
+                {% if giveaway.archived %}
+                Die Teilnahme war kostenlos. Die Teilnahmefrist ist abgelaufen.
+                {% else %}
                 Die Teilnahme ist kostenlos. Es gelten die vollständigen Teilnahmebedingungen unten.
+                {% endif %}
             </p>
         </div>
     </section>
@@ -135,13 +143,21 @@ body_classes: page-giveaway
         <div class="oj-container">
             <div class="oj-section-intro">
                 <p class="oj-kicker">YouTube Shorts</p>
+                {% if giveaway.archived %}
+                <h2 class="oj-section-title" id="giveaway-shorts-title">Ankündigung im Archiv</h2>
+                <p>Das Gewinnspiel ist beendet. Eine Teilnahme ist nicht mehr möglich.</p>
+                {% else %}
                 <h2 class="oj-section-title" id="giveaway-shorts-title">Videos zur Verlosung</h2>
                 <p>Sieh dir die Shorts zur Verlosung an. Für die Teilnahme gelten die Bedingungen auf dieser Seite.</p>
+                {% endif %}
             </div>
             <div class="giveaway-shorts__grid">
                 {% for short_ref in page.shorts %}
                     {% assign short_video = site.data.videos.youtube_shortform | where: 'id', short_ref.id | first %}
                     {% if short_video and short_video.platform == 'youtube' and short_video.link contains 'youtube.com/watch?v=' %}
+                        {% if giveaway.archived %}
+                        <a class="oj-link" href="{{ short_video.link | escape }}" target="_blank" rel="noopener noreferrer">Originalvideo auf YouTube ansehen <span aria-hidden="true">↗</span></a>
+                        {% else %}
                         {% assign youtube_id = short_video.link | split: 'v=' | last | split: '&' | first %}
                         <article class="oj-card oj-video-card oj-video-card-portrait">
                                 <iframe
@@ -158,6 +174,7 @@ body_classes: page-giveaway
                                 <a class="oj-link" href="{{ short_video.link | escape }}" target="_blank" rel="noopener noreferrer">Short auf YouTube ansehen ↗</a>
                             </div>
                         </article>
+                        {% endif %}
                     {% endif %}
                 {% endfor %}
             </div>
@@ -167,7 +184,7 @@ body_classes: page-giveaway
 
     <article class="oj-section giveaway" id="bedingungen" aria-labelledby="giveaway-terms-title">
         <div class="oj-container giveaway__prose oj-stack">
-            <p class="oj-kicker">Vollständige Bedingungen</p>
+            <p class="oj-kicker">{% if giveaway.archived %}Archiv · Ursprüngliche Bedingungen{% else %}Vollständige Bedingungen{% endif %}</p>
 
             <h2 class="oj-section-title" id="giveaway-terms-title">Teilnahmebedingungen zur {{ giveaway.prize.name }}-Verlosung</h2>
 
@@ -191,7 +208,7 @@ body_classes: page-giveaway
 
             <p>Kommentare oder Teilnahmen, die nach dem Teilnahmeschluss eingehen, werden nicht mehr berücksichtigt.</p>
 
-            <h2 class="oj-heading-2" id="teilnahme">So kannst du teilnehmen</h2>
+            <h2 class="oj-heading-2" id="teilnahme">{% if giveaway.archived %}Teilnahmevoraussetzungen{% else %}So kannst du teilnehmen{% endif %}</h2>
 
             <p>Die Teilnahme ist über folgende Plattformen möglich:</p>
 

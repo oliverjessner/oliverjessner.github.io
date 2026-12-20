@@ -26,7 +26,7 @@ body_classes: page-gift-guides page-newsroom
             "mainEntity": {
                 "@type": "ItemList",
                 "@id": {{ gift_guides_url | append: '#guides' | jsonify }},
-                "name": "Geschenkeguides",
+                "name": {{ page.list_title | jsonify }},
                 "itemListOrder": "https://schema.org/ItemListOrderDescending",
                 "numberOfItems": {{ gift_guides.size }},
                 "itemListElement": [
@@ -95,15 +95,15 @@ body_classes: page-gift-guides page-newsroom
 
         <section class="news-archive" aria-labelledby="gift-guides-list-title">
             <div class="news-feed-heading">
-                <h2 id="gift-guides-list-title">Alle Geschenkeguides</h2>
-                <p>{{ gift_guides.size }} {% if gift_guides.size == 1 %}Guide{% else %}Guides{% endif %}</p>
+                <h2 id="gift-guides-list-title">{{ page.list_title | escape }}</h2>
+                <p>{{ gift_guides.size }} {% if gift_guides.size == 1 %}Liste{% else %}Listen{% endif %}</p>
             </div>
             <ol class="news-feed" role="list">
                 {% for guide in gift_guides %}
                 {% assign gift_guide_heading_id = 'gift-guide-' | append: forloop.index %}
                 <li>{% include blog/story-row.html post=guide heading_id=gift_guide_heading_id %}</li>
                 {% else %}
-                <li class="news-empty">Zurzeit sind keine Geschenkeguides veröffentlicht.</li>
+                <li class="news-empty">Zurzeit sind keine Geschenklisten veröffentlicht.</li>
                 {% endfor %}
             </ol>
         </section>

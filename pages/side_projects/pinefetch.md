@@ -30,7 +30,7 @@ hero:
     product: pinefetch
     heading: Save videos and audio.
     subheading: Transcribe. Run OCR.
-    lead: Save video and audio. Search speech and on-screen text, get an AI summary or ask questions about a saved transcript.
+    lead: Search your transcripts and find words shown on screen. Get an AI summary or ask questions about a saved transcript.
     video_src: /assets/videos/side_projects/pinefetch/PineFetch.mp4
     video_poster: /assets/videos/side_projects/pinefetch/PineFetch-Cover.png
     video_poster_alt: 'PineFetch’s pineapple icon beside four video thumbnails. Download videos. Search every word.'

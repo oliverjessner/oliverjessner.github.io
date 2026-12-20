@@ -7,6 +7,7 @@ body_classes: page-author-profile
 {% assign canonical_url = site_url | append: page.url %}
 {% assign author_id = page.author_id | default: 'oliver_jessner' %}
 {% assign author = site.data.blog.authors[author_id] %}
+{% assign default_person_id = canonical_url | append: '#person' %}
 {% assign profile_name = page.person_name | default: author.name | default: page.title %}
 {% assign profile_job = page.job_title | default: author.job %}
 {% assign profile_image_path = page.image | default: author.image %}
@@ -28,13 +29,13 @@ body_classes: page-author-profile
         "name": {{ page.meta_title | default: profile_name | jsonify }},
         "mainEntity": {
             "@type": "Person",
-            "@id": {{ canonical_url | append: "#person" | jsonify }},
+            "@id": {{ author.schema_id | default: default_person_id | jsonify }},
             "name": {{ profile_name | jsonify }},
             "givenName": {{ page.given_name | default: profile_name | jsonify }},
             "familyName": {{ page.family_name | default: "" | jsonify }},
             "alternateName": {{ page.alternate_name | default: author_id | jsonify }},
             "url": {{ canonical_url | jsonify }},
-            "jobTitle": {{ profile_job | jsonify }},
+            "jobTitle": {{ author.schema_job_title | default: profile_job | jsonify }},
             "description": {{ page.meta_description | default: page.description | jsonify }},
             "image": {{ profile_image_url | jsonify }},
             "honorificSuffix": {{ page.honorific_suffix | default: "" | jsonify }},
@@ -159,7 +160,7 @@ body_classes: page-author-profile
         <div class="oj-container">
             <header class="oj-section-intro">
                 <p class="oj-kicker">Externe Nachweise</p>
-                <h2 class="oj-section-title" id="author-profile-evidence-title">Belege über Oliver</h2>
+                <h2 class="oj-section-title" id="author-profile-evidence-title">Autorenprofile und Veröffentlichungen</h2>
                 <p class="oj-lead">Autorenprofile, redaktionelle Veröffentlichungen und weitere externe Identitätsprofile.</p>
             </header>
             <div class="author-profile-evidence__grid">

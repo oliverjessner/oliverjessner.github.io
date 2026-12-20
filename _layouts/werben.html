@@ -34,16 +34,19 @@ body_classes: page-advertising
     {% include framework/blocks/sections/research-metrics.html metrics=page.audience_kpis id="advertising-kpis"
     class="advertising-kpis" list_class="advertising-facts" aria_label="Audience in Zahlen" full_width=true %}
 
-    <aside class="advertising-social-proof" aria-label="Journalistische Referenzen">
-        <div class="oj-container advertising-social-proof__inner">
-            <p class="oj-text">Journalistische Arbeit u. a. für</p>
-            <ul>
-                {% for publication in page.social_proof %}
-                <li>{{ publication }}</li>
-                {% endfor %}
-            </ul>
-        </div>
-    </aside>
+    <section class="oj-split-section advertising-transparency" id="transparenz" aria-labelledby="advertising-transparency-title">
+        <div class="oj-container"><div class="oj-split-section-grid">
+            <header class="oj-section-intro">
+                <p class="oj-kicker">Transparenz</p>
+                <h2 class="oj-section-title" id="advertising-transparency-title">Werbung bleibt Werbung.</h2>
+            </header>
+            <div class="advertising-prose oj-prose">
+                <p class="oj-text">Bezahlte Inhalte auf oliverjessner.at werden transparent als Werbung oder Sponsored Content gekennzeichnet. Eine Buchung beeinflusst weder journalistische Berichterstattung noch Veröffentlichungen für andere Medien.</p>
+                <p class="oj-text">Sponsored Content wird vor Veröffentlichung redaktionell geprüft. Inhalte, Produkte oder Unternehmen können abgelehnt werden, wenn sie nicht zur Website passen.</p>
+                <a href="{{ '/journalismus/uebersicht/' | relative_url }}">Mehr zu meiner journalistischen Arbeit →</a>
+            </div>
+        </div></div>
+    </section>
 
     <section class="oj-section advertising-packages" id="pakete" aria-labelledby="advertising-packages-title">
         <div class="oj-container">
@@ -87,20 +90,6 @@ body_classes: page-advertising
                 <p class="oj-lead">Entscheidend ist nicht nur die Branche. Produkt und Thema müssen zur bestehenden Leserschaft und zum redaktionellen Umfeld der Website passen.</p>
             </header>
             <ul class="oj-bullet-list">{% for topic in page.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
-        </div></div>
-    </section>
-
-    <section class="oj-split-section advertising-transparency" id="transparenz" aria-labelledby="advertising-transparency-title">
-        <div class="oj-container"><div class="oj-split-section-grid">
-            <header class="oj-section-intro">
-                <p class="oj-kicker">Transparenz</p>
-                <h2 class="oj-section-title" id="advertising-transparency-title">Werbung bleibt Werbung.</h2>
-            </header>
-            <div class="advertising-prose oj-prose">
-                <p class="oj-text">Bezahlte Inhalte auf oliverjessner.at werden transparent als Werbung oder Sponsored Content gekennzeichnet. Eine Buchung beeinflusst weder journalistische Berichterstattung noch Veröffentlichungen für andere Medien.</p>
-                <p class="oj-text">Sponsored Content wird vor Veröffentlichung redaktionell geprüft. Inhalte, Produkte oder Unternehmen können abgelehnt werden, wenn sie nicht zur Website passen.</p>
-                <a href="{{ '/journalismus/uebersicht/' | relative_url }}">Mehr zu meiner journalistischen Arbeit →</a>
-            </div>
         </div></div>
     </section>
 

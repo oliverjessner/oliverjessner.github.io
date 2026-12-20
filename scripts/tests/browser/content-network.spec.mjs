@@ -77,7 +77,6 @@ test('desktop hover, pinning, switching and all reset paths keep the hero stable
   const heading = await hero.locator('h1').boundingBox();
   const copy = await hero.locator('.oj-hero-copy').boundingBox();
   expect(copy.x).toBeGreaterThan(heading.x + heading.width);
-  await expect(hero.getByRole('link', { name: 'Recherche besprechen' })).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
   await page.screenshot({ path: testInfo.outputPath('desktop.png') });
   expect(errors).toEqual([]);
 });
@@ -115,6 +114,12 @@ for (const [width, count] of [[320, 4], [390, 4], [768, 6], [1024, 10]]) {
     }));
     expect(dimensions.every(button => button.width >= 120 && button.height >= 44 && button.font >= 13)).toBe(true);
     const before = await root.boundingBox();
+    const intro = await page.locator('.platform-network-hero__intro').boundingBox();
+    if (width < 992) {
+      expect(before.y).toBeGreaterThanOrEqual(intro.y + intro.height);
+    } else {
+      expect(intro.y).toBeGreaterThanOrEqual(before.y + before.height);
+    }
     await card(page, 'steam-article').click();
     await expectAnchoredLines(page);
     expect((await root.boundingBox()).height).toBeCloseTo(before.height, 1);

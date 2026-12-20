@@ -42,11 +42,12 @@ interview_partners.size | minus: named_partners.size %}
         <div class="oj-hero-grid">
             <div class="oj-hero-copy">
                 <p class="oj-kicker">GESPRÄCHE · STIMMEN · KONTEXT</p>
-                <h1 class="oj-display" id="interview-voices-title">Interviews & Stimmen</h1>
+                <h1 class="oj-display" id="interview-voices-title">Gesprächspartner und Stellungnahmen aus meinen Recherchen</h1>
                 <p class="oj-lead">
-                    Fachwissen, Erfahrung und Einordnung aus der Praxis: Diese Menschen, Gruppen und Institutionen haben
-                    zu meinen journalistischen Recherchen beigetragen.
+                    Diese Übersicht enthält ausschließlich Interviews und Recherchegespräche, die ich selbst geführt habe,
+                    sowie Stellungnahmen, die ich für veröffentlichte Beiträge direkt eingeholt habe.
                 </p>
+                <a class="oj-link" href="{{ '/podcast-gast/' | relative_url }}">Podcast- und Interviewanfragen</a>
             </div>
             <dl class="oj-big-number-list" aria-label="Umfang der Gesprächspartner-Übersicht">
                 <div class="oj-big-number"><dt class="oj-big-number-label">namentlich genannte Gesprächspartner</dt><dd class="oj-big-number-value">{{ named_partners.size }}</dd></div>
@@ -161,10 +162,6 @@ displayed_partners | reverse %} {% endif %}
             </div>
             <div class="oj-split-section-copy">
                 <p class="oj-text">
-                    Aufgenommen werden ausschließlich eigene Interviews, Recherchegespräche und direkt eingeholte
-                    Stellungnahmen für veröffentlichte Beiträge.
-                </p>
-                <p class="oj-text">
                     Reine Erwähnungen, Zitate aus Studien, Pressemitteilungen oder anderen Medien zählen bewusst nicht
                     als eigene Gesprächsquelle.
                 </p>
@@ -174,7 +171,7 @@ displayed_partners | reverse %} {% endif %}
 </section>
 
 {% include framework/blocks/sections/faq.html items=page.faq heading_id="journalism-faq-title" %} {% include
-framework/blocks/sections/get_in_touch.html id="kontakt" heading_id="interview-voices-contact-title" heading="Eine
+framework/blocks/sections/get_in_touch.html id="kontakt" confidential_tip=true heading_id="interview-voices-contact-title" heading="Eine
 Perspektive, die in eine Recherche gehört?" text="Du hast Fachwissen, praktische Erfahrung oder belastbare Daten zu
 einem meiner Themen? Schreib mir mit dem konkreten Bezug und einer kurzen Einordnung." button_text="Kontakt aufnehmen"
 button_href="mailto:team@oliverjessner.at?subject=Interview%20oder%20Recherchehinweis" %}

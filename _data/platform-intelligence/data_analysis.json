@@ -1,10 +1,16 @@
 [
   {
+    "anchor": "study-1",
     "id": 55,
     "medium": "golem",
     "category": "Plattformtests",
     "title": "Wann fehlt der KI-Hinweis?",
-    "summary": "Ich habe sechs Bildvarianten über zwei Uploadwege auf 13 Plattformen getestet. Bei allen 78 dokumentierten Uploads ohne Metadaten fehlte der KI-Hinweis. Von den 180 Testuploads im Artikel sind 156 einzeln belegt und hier ausgewertet.",
+    "related_link": {
+      "label": "KI-Kennzeichnung im Detail",
+      "href": "/journalismus/ai-slop/#ki-kennzeichnung"
+    },
+    "summary": "Ich habe sechs Bildvarianten über zwei Uploadwege auf 13 Plattformen getestet. Bei 24 von 156 dokumentierten Uploads erschien ein KI-Hinweis. Bei allen 78 Uploads ohne Metadaten fehlte er.",
+    "limitation": "Von den 180 Testuploads im Artikel sind 156 einzeln dokumentiert. Unterschiedliche Bildgrößen erschweren die isolierte Bewertung des Metadateneinflusses.",
     "methods": ["Upload-Tests", "Metadatenanalyse", "Manuelle Prüfung"],
     "visual": "labels",
     "chart": {
@@ -28,6 +34,7 @@
     }
   },
   {
+    "anchor": "study-2",
     "id": 54,
     "medium": "golem",
     "category": "Digitale Märkte",
@@ -42,11 +49,16 @@
     }
   },
   {
+    "anchor": "study-3",
     "id": 53,
     "medium": "golem",
     "category": "Dokumentenanalyse",
     "title": "Was der schwarze Balken im PDF verdeckt",
-    "summary": "Ich habe Behörden-PDFs aus Deutschland und Österreich geprüft. In einigen deutschen Dokumenten lagen unter schwarzen Balken noch Namen, Adressen und Telefonnummern. Bei einer einzigen Behörde ließen sich 83 Passagen rekonstruieren.",
+    "related_link": {
+      "label": "PDF-Schwärzungen lokal prüfen",
+      "href": "/redaction-research/"
+    },
+    "summary": "Ich habe 4.957 Behörden-PDFs aus Deutschland und Österreich automatisiert auf fehlerhafte Schwärzungen untersucht und auffällige Fundstellen manuell überprüft. Unter schwarzen Balken fanden sich Namen, Adressen und Telefonnummern.",
     "methods": ["Textextraktion", "PDF-Strukturanalyse", "Manuelle Prüfung"],
     "visual": "redactions",
     "chart": {
@@ -56,6 +68,7 @@
     }
   },
   {
+    "anchor": "study-4",
     "id": 51,
     "medium": "golem",
     "category": "Politische Kommunikation",
@@ -71,19 +84,7 @@
     }
   },
   {
-    "pdf_url": "https://dynamiq.agency/assets/pdfs/market_signal_report.pdf",
-    "category": "Mediennutzung",
-    "title": "Wie Marken in WhatsApp-Kanälen auftauchen",
-    "summary": "Zwei Wochen lang habe ich 100 öffentliche Kanäle beobachtet. In 711 Beiträgen waren Kosmetikprodukte zu sehen. Nur 42 Textbeiträge nannten Kosmetikmarken ausdrücklich. Ob für die gezeigten Produkte Geld floss, lässt sich daraus nicht ableiten.",
-    "methods": ["Kanalerhebung", "Bildanalyse", "Manuelle Codierung"],
-    "visual": "whatsapp",
-    "chart": {
-      "channels": 100,
-      "formats": [["Texte", 3446], ["Videos", 1072], ["Bilder", 1014], ["Umfragen", 179], ["Audios", 16]],
-      "caption": "Über 14 Tage wurden 5.727 Beiträge aus 100 öffentlichen WhatsApp-Kanälen ausgewertet. Darunter waren 3.446 Texte, 1.072 Videos, 1.014 Bilder, 179 Umfragen und 16 Audionachrichten."
-    }
-  },
-  {
+    "anchor": "study-6",
     "id": 49,
     "medium": "golem",
     "companion_slug": "was-4500-unternehmensnennungen-ueber-politik-und-boerse-zeigen",
@@ -100,6 +101,7 @@
     }
   },
   {
+    "anchor": "study-7",
     "id": 39,
     "medium": "golem",
     "companion_slug": "rent-a-human-was-nach-meinem-selbstversuch-noch-offen-blieb",
@@ -113,6 +115,27 @@
       "hours": "30–40",
       "assignments": 0,
       "caption": "Vorgesehenes Modell der Plattform. Ein KI-Agent stellt über RentAHuman eine Aufgabe, die ein Mensch übernehmen soll. In meinem Selbstversuch über 22 Tage und 30 bis 40 Stunden kam kein echter Auftrag zustande."
+    }
+  },
+  {
+    "anchor": "study-5",
+    "pdf_label": "Unternehmensanalyse von dynamiq",
+    "pdf_url": "https://dynamiq.agency/assets/pdfs/market_signal_report.pdf",
+    "category": "Mediennutzung",
+    "title": "Wie Marken in WhatsApp-Kanälen auftauchen",
+    "summary": "In 33,8 % der untersuchten Bilder und Videos waren Kosmetikprodukte zu sehen. 1,22 % der Textbeiträge nannten ausdrücklich eine Kosmetikmarke. Ob für die gezeigten Produkte Geld floss, lässt sich daraus nicht ableiten.",
+    "methods": ["Kanalerhebung", "Bildanalyse", "Manuelle Codierung"],
+    "visual": "whatsapp",
+    "chart": {
+      "channels": 100,
+      "days": 14,
+      "messages": 7966,
+      "posts": 5727,
+      "images_and_videos": 2102,
+      "with_cosmetics": 711,
+      "texts": 3446,
+      "with_brand_mention": 42,
+      "caption": "In 14 Tagen wurden 7.966 Nachrichten aus 100 öffentlichen WhatsApp-Kanälen erfasst und 5.727 Beiträge ausgewertet. In 711 von 2.102 Bildern und Videos waren Kosmetikprodukte sichtbar (33,8 %). 42 von 3.446 Textbeiträgen nannten eine Kosmetikmarke (1,22 %)."
     }
   }
 ]

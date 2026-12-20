@@ -36,6 +36,7 @@ body_classes: page-authors
                             {% unless author_url contains '://' %}
                                 {% assign author_url = author_url | absolute_url %}
                             {% endunless %}
+                            {% assign default_person_id = author_url | append: '#person' %}
                             {% assign author_name = author_profile.person_name | default: author.name %}
                             {% assign author_description = author_profile.description | default: author.bio %}
                             {% assign author_image_source = author_profile.image | default: author.image | default: site.social_default_image %}
@@ -54,11 +55,11 @@ body_classes: page-authors
                                     "url": {{ author_url | jsonify }},
                                     "item": {
                                         "@type": "Person",
-                                        "@id": {{ author_url | append: "#person" | jsonify }},
+                                        "@id": {{ author.schema_id | default: default_person_id | jsonify }},
                                         "name": {{ author_name | jsonify }},
                                         "url": {{ author_url | jsonify }},
                                         "description": {{ author_description | jsonify }},
-                                        "jobTitle": {{ author.job | jsonify }},
+                                        "jobTitle": {{ author.schema_job_title | default: author.job | jsonify }},
                                         "image": {
                                             "@type": "ImageObject",
                                             "url": {{ author_image_source | jsonify }}
@@ -123,7 +124,7 @@ body_classes: page-authors
             <div class="author-card-header">
                 {% include framework/blocks/components/author.html name=author.name job=author.job image=author.image
                 author_id=author_id profile_url=false show_website=true %}
-                <div class="author-count oj-badge">Beitraege: {{ author_posts.size }}</div>
+                <div class="author-count oj-badge">{{ author_posts.size }} {% if author_posts.size == 1 %}Beitrag{% else %}Beiträge{% endif %} auf oliverjessner.at</div>
             </div>
 
             {% if author.bio %}
@@ -135,7 +136,7 @@ body_classes: page-authors
             </p>
             {% endif %}
             <div class="author-posts">
-                <div class="author-posts-title">Neueste Beitraege</div>
+                <div class="author-posts-title">Neueste Beiträge</div>
                 <ul class="author-posts-list">
                     {% for post in author_posts_sorted limit: 3 %}
                     <li>

@@ -6,8 +6,8 @@ lang: de
 permalink: '/journalismus/hinweise/'
 favicon: '/assets/images/favicon/journalism_favicon.png'
 description: 'Hinweise zu möglichen Missständen in Tech und Wirtschaft: unverbindlicher Erstkontakt mit Oliver Jessner, technische Recherche, OSINT, digitale Beweissicherung und Quellenschutz.'
-meta_title: 'Vertrauliche Hinweise & Leaks | Oliver Jessner'
-meta_description: 'Hinweise aus Tech und Wirtschaft: unverbindlicher Kontakt mit Oliver Jessner, OSINT, digitale Beweissicherung und vertrauliche journalistische Prüfung.'
+meta_title: 'Vertrauliche Hinweise zu Tech und Wirtschaft – Oliver Jessner'
+meta_description: 'Du hast einen Hinweis auf einen Missstand? So funktioniert der erste Kontakt mit Journalist Oliver Jessner. Bitte zunächst keine sensiblen Details senden.'
 og_image: '/assets/images/og/journalismus.webp'
 og_image_alt: 'Journalismus von Oliver Jessner – Recherche, Analyse und Interviews'
 ads: false

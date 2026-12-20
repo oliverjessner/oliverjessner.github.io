@@ -20,7 +20,7 @@ const publishers = [...new Set(expected.map(article => article.publisher))];
 const articleUrls = expected.map(article => article.link || article.url);
 const profileSource = fs.readFileSync('pages/authors/oliver-jessner.md', 'utf8');
 const profiles = yaml.load(profileSource.match(/^---\s*\n([\s\S]*?)\n---/)[1]).publication_evidence;
-const printCount = pageData.print_publication_count;
+const printRecords = pageData.print_publications;
 const archive = page => page.locator('[data-publication-archive]');
 const rows = page => archive(page).locator('[data-publication-item]');
 const visibleRows = page => archive(page).locator('[data-publication-item]:visible');
@@ -53,7 +53,7 @@ test('complete static archive preserves source articles, chronology, categories,
   })))).toEqual([
     { label: 'Online-Artikel', count: expected.length },
     { label: 'Online-Medien', count: publishers.length },
-    { label: 'Print-Publikationen', count: printCount },
+    { label: 'Print-Publikationen', count: printRecords.length },
   ]);
   const records = await rows(page).evaluateAll(nodes => nodes.map(node => ({
     publisher: node.dataset.publicationPublisher,
@@ -179,7 +179,7 @@ test('publisher history, keyboard focus and legacy deep links preserve the compl
 
 test('schema describes every online article with exact dates, publishers and author attribution', async ({ page }) => {
   await page.goto(url);
-  await expect(page).toHaveTitle('Veröffentlichungen & Recherchen | Oliver Jessner');
+  await expect(page).toHaveTitle('Veröffentlichungen von Oliver Jessner – Artikel und Reportagen');
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', canonical);
   const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.flatMap(node => {
     const schema = JSON.parse(node.textContent);
@@ -242,7 +242,7 @@ test('200% text and 400% equivalent zoom reflow preserve complete headlines and 
   await page.screenshot({ path: testInfo.outputPath('publications-200-percent-text.png') });
 });
 
-test('complete archive, real author profiles and print summary remain accessible without JavaScript', async ({ browser }) => {
+test('complete archive, real author profiles and print references remain accessible without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 1000 } });
   const page = await context.newPage();
   try {
@@ -254,9 +254,19 @@ test('complete archive, real author profiles and print summary remain accessible
     expect(new Set(await rows(page).locator('h3 a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))).toEqual(new Set(articleUrls));
     await expect(page.locator('#autorenprofile a')).toHaveCount(profiles.length);
     const printSection = page.getByRole('heading', { name: 'Print-Veröffentlichungen', exact: true }).locator('xpath=ancestor::section[1]');
-    await expect(printSection).toContainText(String(printCount));
-    // There are no evidenced structured print records in the repository.
-    await expect(printSection.locator('article, img')).toHaveCount(0);
+    const items = printSection.getByRole('listitem');
+    await expect(items).toHaveCount(printRecords.length);
+    for (const [index, entry] of printRecords.entries()) {
+      const item = items.nth(index);
+      await expect(item.getByRole('heading', { level: 3 })).toHaveText(entry.title);
+      await expect(item.locator('time')).toHaveAttribute('datetime', entry.month);
+      await expect(item.locator('p')).toContainText(`${entry.publisher} Nr. ${entry.issue}`);
+      await expect(item.locator('p')).toContainText(`ab Seite ${entry.start_page}`);
+      const link = item.getByRole('link', { name: /Inhaltsverzeichnis .*öffnet in neuem Tab/ });
+      await expect(link).toHaveAttribute('href', entry.contents_url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
     await noOverflow(page);
   } finally { await context.close(); }
 });

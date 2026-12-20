@@ -3,17 +3,17 @@ layout: werben
 body_classes: page-advertising
 permalink: /werben/
 title: 'Werben auf oliverjessner.at | Sponsored Articles & Werbung'
-meta_title: 'Werben auf oliverjessner.at | Sponsored Articles & Werbung'
+meta_title: 'Werbung auf oliverjessner.at – Formate und Preise'
 description: 'Sponsored Articles und exklusive Werbeplatzierungen auf oliverjessner.at. Erreiche eine technologieaffine DACH-Zielgruppe mit Fokus auf KI, Tech und Startups.'
-meta_description: 'Sponsored Articles und exklusive Werbeplatzierungen auf oliverjessner.at. Erreiche eine technologieaffine DACH-Zielgruppe mit Fokus auf KI, Tech und Startups.'
+meta_description: 'Werbeplätze und gekennzeichnete Unternehmensbeiträge auf oliverjessner.at. Formate, Preise, Reichweite und Trennung von redaktioneller Arbeit.'
 ads: false
 contact_url: 'mailto:team@oliverjessner.at?subject=Werbung%20auf%20oliverjessner.at'
 social_distribution: 'Jeden Sponsored Article teile ich zusätzlich auf TikTok, Twitter, Threads und Instagram. So profitiert euer Artikel von meiner bestehenden Reichweite und erreicht meine Community auch über die Website hinaus.'
 section_nav:
     - { label: 'Zielgruppe', href: '#zielgruppe' }
+    - { label: 'Transparenz', href: '#transparenz' }
     - { label: 'Pakete', href: '#pakete' }
     - { label: 'Themen', href: '#themen' }
-    - { label: 'Transparenz', href: '#transparenz' }
     - { label: 'FAQ', href: '#faq' }
     - { label: 'Kontakt', href: '#kontakt' }
 audience_kpis:
@@ -28,13 +28,6 @@ audience_kpis:
       suffix: 'Tech'
       label: 'Thematischer Fokus'
       animate: false
-social_proof:
-    - 'DIE ZEIT'
-    - 'Golem'
-    - 't3n'
-    - 'IGN'
-    - 'Gamestar Tech'
-    - 'IT-Finanzmagazin'
 packages:
     - id: ready
       title: 'Sponsored Article – Ready'
@@ -44,7 +37,7 @@ packages:
       description: 'Ihr liefert den fertigen Artikel inklusive Bildmaterial. Nach redaktioneller Prüfung veröffentliche ich ihn auf oliverjessner.at.'
       features:
           - 'Veröffentlichung auf oliverjessner.at'
-          - 'Dofollow-Link zu eurer Website im Artikel'
+          - 'Verlinkung eurer Website im Artikel'
           - '30 Tage prominent auf der Startseite gepinnt'
           - 'Social-Media-Posts auf TikTok, Twitter, Threads und Instagram'
           - 'Redaktionelle Prüfung vor Veröffentlichung'
@@ -63,7 +56,7 @@ packages:
           - 'Konzeption und Text von Oliver Jessner'
           - 'Redaktionelle Aufbereitung für die Zielgruppe von oliverjessner.at'
           - 'Veröffentlichung auf oliverjessner.at'
-          - 'Dofollow-Link zu eurer Website im Artikel'
+          - 'Verlinkung eurer Website im Artikel'
           - '30 Tage prominent auf der Startseite gepinnt'
           - 'Social-Media-Posts auf TikTok, Twitter, Threads und Instagram'
           - 'Kennzeichnung als Sponsored Content'
@@ -80,7 +73,7 @@ packages:
           - 'Exklusive Anzeigenpräsenz für 30 Tage'
           - 'Keine konkurrierenden Display Ads während des Zeitraums'
           - 'Sponsored Article inklusive'
-          - 'Dofollow-Link zu eurer Website im Artikel'
+          - 'Verlinkung eurer Website im Artikel'
           - 'Sponsored Article 30 Tage prominent auf der Startseite gepinnt'
           - 'Social-Media-Posts auf TikTok, Twitter, Threads und Instagram'
           - 'Kennzeichnung als Werbung / Sponsored Content'
@@ -96,8 +89,8 @@ topics:
 faq:
     - question: 'Wie lange bleibt ein Sponsored Article online?'
       answer: 'Der Artikel bleibt grundsätzlich dauerhaft online. Die prominente Platzierung auf der Startseite gilt für 30 Tage.'
-    - question: 'Ist ein Dofollow-Link enthalten?'
-      answer: 'Ja. Alle drei Pakete enthalten einen Dofollow-Link zu eurer Website im Sponsored Article.'
+    - question: 'Ist ein Link zu unserer Website enthalten?'
+      answer: 'Ja. Alle drei Pakete enthalten einen Link zu eurer Website. Bezahlte Links werden gemäß den Google-Richtlinien mit <code>rel="sponsored"</code> gekennzeichnet. Eine bestimmte Platzierung in Suchmaschinen kann ich nicht zusagen.'
     - question: 'Wird der Artikel als Werbung gekennzeichnet?'
       answer: 'Ja. Bezahlte Inhalte werden transparent als Sponsored Content bzw. Werbung gekennzeichnet.'
     - question: 'Kann jedes Unternehmen einen Artikel buchen?'

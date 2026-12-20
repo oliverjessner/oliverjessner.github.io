@@ -29,16 +29,24 @@ include.companion_article %} {% assign platform = include.platform | default: ""
 
     <div class="oj-card-body">
         {% if authors or date %}
+        {% if date and include.date_format %}
+            {% assign date_label = date | date: include.date_format %}
+        {% else %}
+            {% assign date_label = date | date_to_long_string %}
+        {% endif %}
+        {% if date and include.original_publisher %}
+            {% capture date_label %}{{ date_label }} · {{ include.original_publisher | escape }}{% endcapture %}
+        {% endif %}
         <div class="oj-card-meta">
             {% if authors %}
             <div class="card-authors">
                 {% for author in authors limit: 1 %} {% assign author_id = author | replace: " ", "_" | downcase %} {%
                 assign author_object = site.data.blog.authors[author_id] %} {% include
                 framework/blocks/components/author.html name=author_object.name image=author_object.image date=date
-                author_id=author_id %} {% endfor %}
+                author_id=author_id date_label=date_label %} {% endfor %}
             </div>
             {% elsif date %}
-            <div class="card-date">{{ date | date_to_long_string }}</div>
+            <div class="card-date">{{ date_label }}</div>
             {% endif %}
         </div>
         {% endif %}
@@ -60,7 +68,15 @@ include.companion_article %} {% assign platform = include.platform | default: ""
         <div class="card-description">
             <p>{{ description }}</p>
         </div>
-        {% endif %} {% if categories or companion_article or is_guest_post %}
+        {% endif %}
+        {% if include.original_publisher and include.original_url != blank %}
+        <div class="oj-card-actions">
+            <a class="oj-link" href="{{ include.original_url | escape }}" target="_blank" rel="noopener noreferrer">
+                Originalartikel bei {{ include.original_publisher | escape }} lesen <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+        {% endif %}
+        {% if categories or companion_article or is_guest_post %}
         <div class="oj-cluster site-mt-auto">
             {% if is_guest_post %}<span class="oj-badge">Gastbeitrag</span>{% endif %} {% if companion_article %}
             <div class="card-category card-category--companion">

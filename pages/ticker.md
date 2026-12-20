@@ -4,7 +4,7 @@ body_classes: page-blog page-blog-ticker
 title: 'Tech-Ticker'
 image: '/assets/images/og/ticker.webp'
 description: 'Alle neuen Artikel von Oliver Jessner chronologisch sortiert: Softwareentwicklung, Git, macOS, Künstliche Intelligenz, digitale Tools, Webentwicklung und Retro-Gaming.'
-meta_title: 'Tech-Ticker von Oliver Jessner: Neue Artikel zu KI, Git, macOS und Softwareentwicklung'
+meta_title: 'Tech-Ticker – Neueste Beiträge von Oliver Jessner'
 meta_description: 'Der Tech-Ticker zeigt neue Beiträge zu KI, Git, macOS, Softwareentwicklung, Webentwicklung, digitalen Tools und Retro-Gaming chronologisch im Überblick.'
 permalink: /ticker/
 section_nav:

@@ -8,7 +8,8 @@ const publications = Object.fromEntries(fs.readdirSync('_data/publications').fil
   file.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(`_data/publications/${file}`, 'utf8')),
 ]));
 const page = frontmatter('pages/publications.md');
-const input = { ...page, publications };
+const blog = { categories: JSON.parse(fs.readFileSync('_data/blog/categories.json', 'utf8')) };
+const input = { ...page, publications, blog };
 const original = structuredClone(input);
 const model = buildPublicationsPage(input);
 const excludedPublishers = new Set(page.publications_page?.excluded_publishers || []);
@@ -42,10 +43,20 @@ for (const publisher of model.publishers) {
 assert.equal(model.archive.some(article => article.publisher_key === 'meinbezirk'), false);
 assert.equal(model.publishers.some(publisher => publisher.key === 'meinbezirk'), false);
 assert.equal(buildPublicationsPage({ publications }).archive.some(article => article.url === publications.meinbezirk[0].link), true, 'Exclusion is scoped to this page; the original source remains usable');
-assert.equal(model.print.count, page.print_publication_count);
-assert.equal(model.counts.print, page.print_publication_count);
-assert.deepEqual(model.print.records, [], 'A front matter print count does not create fabricated print articles');
-assert.equal(model.print.has_records, false);
+assert.equal(model.print.count, page.print_publications.length);
+assert.equal(model.counts.print, page.print_publications.length);
+assert.equal(model.print.has_records, true);
+assert.deepEqual(model.print.records.map(({ month_label, ...entry }) => entry), page.print_publications);
+for (const entry of model.print.records) {
+  assert.ok(!model.archive.some(article => article.url === entry.contents_url), 'Print sources stay out of the online archive');
+}
+const printEntry = page.print_publications[0];
+const printOnly = buildPublicationsPage({
+  print_publication_count: 7,
+  print_publications: [printEntry, null, { ...printEntry, start_page: 0 }, { ...printEntry, month: '2024-13' },
+    { ...printEntry, contents_url: 'javascript:alert(1)' }],
+});
+assert.deepEqual(printOnly.counts, { online: 0, outlets: 0, print: 1 }, 'Only complete print records count when provided');
 assert.deepEqual(model.excluded, [{ source: 'meinbezirk', slug: publications.meinbezirk[0].slug, reason: 'publisher_excluded' }], 'Only the explicitly excluded publisher is omitted');
 
 const synthetic = {
@@ -78,12 +89,24 @@ assert.equal(result.archive[1].title, 'Original');
 assert.equal(result.archive[1].url, 'https://EXAMPLE.com:443/latest', 'Dedupe preserves the original article URL verbatim');
 assert.equal(result.archive[1].publisher, 'Canonical Publisher');
 assert.deepEqual(result.archive[1].category_labels, ['KI', 'Privacy']);
+const categoryCases = [
+  [['ki', 'KI', 'social-media', 'Social Media'], ['KI', 'Social Media']],
+  [['social-media', 'Social Media', 'software-development'], ['Social Media', 'software-development']],
+  [['javascript', 'Privacy'], ['javascript', 'Privacy']],
+];
+for (const [categories, expectedKeys] of categoryCases) {
+  const record = { ...synthetic.publications.a[0], categories };
+  const { archive } = buildPublicationsPage({ blog, publications: { a: [record] } });
+  assert.deepEqual(archive[0].category_labels, expectedKeys.map(key => blog.categories.categories[key].stylised_name));
+  assert.deepEqual(archive[0].categories, categories);
+}
 assert.deepEqual(result.archive.slice(-2).map(article => article.date), [null, null], 'Malformed dates remain undated instead of rolling into another date');
 assert.ok(result.archive.slice(-2).every(article => article.date_iso === ''));
 assert.equal(result.publishers.find(publisher => publisher.key === 'missingFromRegistry').title, 'Actual Publisher');
 assert.equal(result.publishers.length, 2, 'Empty outlets are not counted as publishing outlets');
 assert.equal(result.excluded.length, 5);
 assert.deepEqual(result.print.records, []);
+assert.equal(result.print.has_records, false, 'A count alone does not create print records');
 for (const value of [-1, 1.5, 'two', '', null, Infinity, '2 articles', undefined]) assert.equal(buildPublicationsPage({ print_publication_count: value }).counts.print, 0);
 assert.equal(buildPublicationsPage({ print_publication_count: '2' }).counts.print, 2);
 assert.deepEqual(buildPublicationsPage().archive, []);

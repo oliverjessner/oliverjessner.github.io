@@ -7,7 +7,7 @@ body_classes: publications-page
 {% assign canonical_url = page.url | absolute_url %}
 {% assign oliver_profile = site.pages | where: 'author_id', 'oliver_jessner' | first %}
 {% assign person_url = oliver_profile.url | default: '/authors/oliverjessner/' | absolute_url %}
-{% assign person_id = person_url | append: '#person' %}
+{% assign person_id = site.data.blog.authors.oliver_jessner.schema_id %}
 
 <script type="application/ld+json">
 {
@@ -93,7 +93,7 @@ body_classes: publications-page
 
     <section class="news-archive publications-archive" id="veroeffentlichungen" aria-labelledby="publications-archive-title">
         <div class="news-feed-heading">
-            <h2 id="publications-archive-title">Alle Veröffentlichungen</h2>
+            <h2 id="publications-archive-title">Ausgewählte Veröffentlichungen</h2>
             <p>{{ newsroom.counts.online }} Online-Artikel · Neueste zuerst</p>
         </div>
         <div class="publication-filters" data-publication-filters hidden>
@@ -110,10 +110,30 @@ body_classes: publications-page
         <p class="news-empty" data-publication-empty hidden>Für dieses Medium gibt es keine Veröffentlichungen. Wähle ein anderes Medium.</p>
     </section>
 
+    {% if newsroom.print.count > 0 %}
     <section class="publications-print publication-support" id="print" aria-labelledby="publications-print-title">
         <h2 class="news-section-label" id="publications-print-title">Print-Veröffentlichungen</h2>
+        {% if newsroom.print.has_records %}
+        <ul class="publication-print-list" role="list">
+            {% for entry in newsroom.print.records %}
+            <li class="oj-card oj-card-body">
+                <h3 class="oj-card-title">{{ entry.title | escape }}</h3>
+                <p>
+                    <strong>{{ entry.publisher | escape }} Nr. {{ entry.issue }}</strong> ·
+                    <time datetime="{{ entry.month }}">{{ entry.month_label }}</time> · ab Seite {{ entry.start_page }}
+                </p>
+                <a class="oj-link" href="{{ entry.contents_url | escape }}" target="_blank" rel="noopener noreferrer">
+                    Inhaltsverzeichnis (PDF)<span class="oj-sr-only"> für {{ entry.publisher | escape }} Nr. {{ entry.issue }} (öffnet in neuem Tab)</span>
+                    <span class="publication-external" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
         <p><strong>{{ newsroom.counts.print }} Print-Publikationen</strong> ergänzen das Online-Archiv.</p>
+        {% endif %}
     </section>
+    {% endif %}
 
     <section class="publications-profiles publication-support" id="autorenprofile" aria-labelledby="publications-profiles-title">
         <h2 class="news-section-label" id="publications-profiles-title">Autorenprofile</h2>

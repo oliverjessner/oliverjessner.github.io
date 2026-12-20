@@ -1,12 +1,12 @@
-{% assign total = 0 %}
-{% for format in include.chart.formats %}{% assign total = total | plus: format[1] %}{% endfor %}
-<text class="rv-value" x="26" y="145">{{ total | research_number }}</text>
-<text x="263" y="140">Beiträge aus {{ include.chart.channels }} Kanälen</text>
-{% for format in include.chart.formats %}
-    <g transform="translate(0 {{ forloop.index0 | times: 37 | plus: 190 }})">
-        <text x="30" y="7">{{ format[0] }}</text>
-        <rect class="rv-track" x="155" y="-8" width="323" height="16" rx="1" />
-        <rect class="rv-secondary" x="155" y="-8" width="{{ format[1] | times: 323 | divided_by: total }}" height="16" />
-        <text class="rv-count" x="570" y="7" text-anchor="end">{{ format[1] | research_number }}</text>
-    </g>
-{% endfor %}
+{% assign chart = include.chart %}
+{% assign visible_share = chart.with_cosmetics | times: 100 | divided_by: chart.images_and_videos | round: 1 %}
+{% assign mention_share = chart.with_brand_mention | times: 100 | divided_by: chart.texts | round: 2 %}
+<text class="rv-count" x="32" y="80">{{ chart.channels }} öffentliche Kanäle · {{ chart.days }} Tage</text>
+<text x="32" y="115">{{ chart.messages | research_number }} Nachrichten erfasst · {{ chart.posts | research_number }} Beiträge ausgewertet</text>
+<path class="rv-rule" d="M32 143H568 M32 259H568" />
+<text class="rv-stat rv-accent" x="32" y="217">{{ visible_share | research_number }}<tspan class="rv-unit"> %</tspan></text>
+<text x="220" y="194">Kosmetikprodukte sichtbar</text>
+<text class="rv-small" x="220" y="225">{{ chart.with_cosmetics }} von {{ chart.images_and_videos | research_number }} Bildern und Videos</text>
+<text class="rv-stat rv-secondary" x="32" y="333">{{ mention_share | research_number }}<tspan class="rv-unit"> %</tspan></text>
+<text x="220" y="310">Kosmetikmarke genannt</text>
+<text class="rv-small" x="220" y="341">{{ chart.with_brand_mention }} von {{ chart.texts | research_number }} Textbeiträgen</text>

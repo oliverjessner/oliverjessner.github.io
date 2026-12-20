@@ -5,20 +5,20 @@ body_classes: side-projects-hub
 lang: de
 permalink: '/product-lab/'
 description: 'Open Source Portfolio von Oliver Jessner: offene Werkzeuge und ausgewählte eigenständige Produkte – ergänzend zu unseren proprietären Lösungen bei dynamiq.'
-meta_description: 'Das Open Source Portfolio von Oliver Jessner mit SQLite Hub, OpenEmperor, BulkPixel, NO-BULLSHIT-RSS, PineFetch, CloutDock, Pitchary und LinkYard.'
-meta_title: 'Open Source Portfolio | Oliver Jessner'
+meta_description: 'Werkzeuge für Datenanalyse, Transkription, Medienbeobachtung und weitere Aufgaben. Projekte mit Beispielen, Quellcode und Downloads.'
+meta_title: 'Open Source Portfolio von Oliver Jessner'
 image: '/assets/images/og/product-lab.webp'
 image_alt: 'Product Lab von Oliver Jessner – Software, Open Source und eigene Werkzeuge'
 hero:
     eyebrow: 'Open Source Portfolio'
-    heading: 'Software für reale Probleme.'
+    heading: 'Open-Source-Werkzeuge für Datenanalyse und Recherche.'
     lead: 'Neben unseren proprietären Lösungen bei dynamiq. für Unternehmen wächst hier mein Softwareportfolio. Open Source steht im Mittelpunkt; ausgewählte eigenständige Produkte ergänzen die Übersicht.'
     primary_cta_label: 'Projekte ansehen'
     secondary_cta_label: 'Proprietäre Lösungen bei dynamiq.'
     secondary_cta_href: 'https://dynamiq.agency/'
 projects_intro:
     eyebrow: 'Projektübersicht'
-    heading: 'Alle Projekte im Portfolio.'
+    heading: 'Ausgewählte Projekte.'
     text: 'Offener Quellcode steht im Mittelpunkt. Ergänzt wird das Portfolio durch ausgewählte eigenständige Produkte mit klaren Anwendungsfällen.'
 filters:
     - label: 'Alle'
@@ -63,7 +63,7 @@ project_overrides:
         logo: '/assets/images/side_projects/cloutdock/logo.svg'
         image: '/assets/images/side_projects/cloutdock/main.webp'
         image_alt: 'CloutDock-Übersicht mit Follower- und Abonnentenzahlen mehrerer Social-Media-Profile'
-        description: 'CloutDock zeigt Follower- und Abonnentenzahlen mehrerer Social-Media-Profile in der macOS-Menüleiste. Konten, Einstellungen und Messwerte bleiben lokal auf deinem Mac.'
+        description: 'Mit CloutDock behältst du die Follower- und Abonnentenzahlen deiner Social-Media-Kanäle direkt in der macOS-Menüleiste im Blick. Alle Daten bleiben lokal auf deinem Mac.'
         operating_system: 'macOS 14+'
         highlights:
             - 'Follower- und Abonnentenzahlen mehrerer Profile gemeinsam ansehen'
@@ -71,7 +71,7 @@ project_overrides:
             - 'Konten und bisherige Messwerte lokal speichern'
     sqlite-hub:
         project_types: ['saas', 'cli']
-        description: 'SQLite Hub ist ein lokal ausgerichteter SQLite-Arbeitsbereich zum Durchsuchen, Bearbeiten, Abfragen, Analysieren, Visualisieren und Exportieren von Datenbanken.'
+        description: 'Mit SQLite Hub analysierst du SQLite-Datenbanken direkt auf deinem Rechner. Prüfe Tabellen, speichere SQL-Abfragen, visualisiere Zusammenhänge und exportiere deine Ergebnisse.'
         highlights:
             - 'Tabellen durchsuchen, filtern, bearbeiten und mit Testdaten befüllen'
             - 'SQL-Abfragen ausführen, visualisieren und vollständig exportieren'
@@ -102,7 +102,7 @@ project_overrides:
         project_types: ['desktop-app']
         logo: '/assets/images/side_projects/pitchary/logo_small.webp'
         image: '/assets/images/side_projects/pitchary/mockups/dashboard_1200.webp'
-        description: 'Pitchary bündelt Kunden, Angebote und Rechnungen in einem lokalen CRM für den Mac – vom ersten Pitch bis zur Auswertung von Umsatz und Ausgaben.'
+        description: 'Pitchary ist ein lokales CRM für Freelancer auf dem Mac. Verwalte Kunden, erstelle Angebote und Rechnungen und behalte Einnahmen und Ausgaben im Blick.'
         operating_system: 'macOS 26.4+ · Apple Silicon'
         highlights:
             - 'Kunden, Ansprechpartner und Dienstleistungen verwalten'
@@ -112,7 +112,7 @@ project_overrides:
         project_types: ['desktop-app', 'cli']
         logo: '/assets/images/side_projects/no-bullshit-rss/logo_small.webp'
         image: '/assets/images/side_projects/no-bullshit-rss/mockups/feed_cards_1200.webp'
-        description: 'No Bullshit RSS ist ein aufgeräumter RSS-Reader mit eigenen Themen, smarten Filtern, täglichen Zusammenfassungen und ohne Werbelayer.'
+        description: 'Mit NO-BULLSHIT-RSS beobachtest du Nachrichtenquellen, filterst relevante Artikel und bündelst Berichte zu einem Thema. Lokal auf deinem Mac, ohne Werbung und ohne Abo.'
         operating_system: 'macOS (Apple Silicon)'
         highlights:
             - 'Eigene Themen definieren und Artikel automatisch zuordnen'

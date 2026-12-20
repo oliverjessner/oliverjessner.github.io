@@ -5,8 +5,7 @@ body_classes: page-journalism-topic
 {% assign topic = journalismTopic %}
 {% assign canonical_url = page.url | absolute_url %}
 {% assign oliver_profile = site.pages | where: 'author_id', 'oliver_jessner' | first %}
-{% assign person_url = oliver_profile.url | default: '/authors/oliverjessner/' | absolute_url %}
-{% assign person_id = person_url | append: '#person' %}
+{% assign person_id = site.data.blog.authors.oliver_jessner.schema_id %}
 {% assign orcid_profile = oliver_profile.research_links | where: 'label', 'ORCID' | first %}
 
 <script type="application/ld+json">
@@ -56,6 +55,7 @@ body_classes: page-journalism-topic
 </script>
 
 {% assign lead = topic.research | where: 'anchor', 'ki-kennzeichnung' | first %}
+{% assign tiktok = topic.research | where: 'anchor', 'tiktok' | first %}
 <article class="journalism-topic" data-pagefind-body>
     <header class="oj-hero topic-hero">
         <div class="oj-container">
@@ -69,8 +69,12 @@ body_classes: page-journalism-topic
             <div class="topic-hero__grid">
                 <div class="topic-hero__copy">
                     <p class="oj-kicker">AI Slop &amp; synthetische Medien</p>
-                    <h1 class="oj-display">Wie KI <br />unser Netz <br />verändert.</h1>
-                    <p class="oj-lead">Ich untersuche synthetische Inhalte, ihre Verbreitung und die Systeme dahinter. Mit eigenen Daten, technischen Tests und journalistischer Recherche.</p>
+                    <h1 class="oj-display">AI Slop, KI-Kennzeichnung und Propaganda auf TikTok</h1>
+                    <p class="oj-lead">
+                        Wann kennzeichnen Plattformen KI-Bilder? Wie viele neue Steam-Spiele weisen auf KI hin?
+                        Und wie erzählen politische Accounts mit KI-Videos dieselbe Geschichte?
+                        Hier findest du die Ergebnisse, die Datengrundlage und die Grenzen meiner Tests.
+                    </p>
                     <div class="oj-hero-actions">
                         <a class="oj-button oj-button-primary" href="#recherchen">Recherchen entdecken</a>
                         <a class="oj-button oj-button-secondary" href="#daten">Daten &amp; Methodik</a>
@@ -91,6 +95,19 @@ body_classes: page-journalism-topic
 
     <div class="oj-container topic-intro">
         <p class="oj-text">Drei Recherchen zu Transparenz, digitalen Märkten und politischer Inszenierung.</p>
+        <div class="topic-definitions">
+            <section class="topic-definition" aria-labelledby="ai-slop-title">
+                <h2 class="oj-heading-2" id="ai-slop-title">Was ist AI Slop?</h2>
+                <p>{{ site.data.blog.ai_slop.definition | escape }}</p>
+            </section>
+            <section class="topic-definition" aria-labelledby="slopaganda-title">
+                <h2 class="oj-heading-2" id="slopaganda-title">Was ist Slopaganda?</h2>
+                <p>{{ site.data.blog.ai_slop.slopaganda_definition | escape }}</p>
+                {% if tiktok %}
+                <a class="oj-link" href="#{{ tiktok.anchor }}">Zur TikTok-Recherche mit {{ tiktok.metric.value }} KI-Videos</a>
+                {% endif %}
+            </section>
+        </div>
     </div>
 
     <section class="oj-section topic-investigations" id="recherchen" aria-labelledby="topic-research-title">
@@ -107,7 +124,7 @@ body_classes: page-journalism-topic
                     <p class="oj-card-meta">{{ lead.publisher }} · <time datetime="{{ lead.date }}">{{ lead.date | date: '%d.%m.%Y' }}</time></p>
                 </div>
                 <div class="topic-lead__content">
-                    <p class="topic-lead__finding">{{ lead.finding | escape }}</p>
+                    <p class="topic-lead__finding">{{ lead.card_result | escape }}</p>
                     <p class="oj-text">{{ lead.short_summary | escape }}</p>
                     <p class="topic-method-note">{{ lead.method_note | escape }}</p>
                     <p class="topic-essential">{{ lead.essential_limit | escape }}</p>
@@ -148,7 +165,6 @@ body_classes: page-journalism-topic
     <section class="oj-section" id="daten" aria-labelledby="topic-data-title">
         <div class="oj-container">
             <header class="oj-section-intro"><p class="oj-kicker">Ressourcen zur Kennzeichnungsrecherche</p><h2 class="oj-section-title" id="topic-data-title">Daten &amp; Methodik</h2></header>
-            <p class="topic-definition"><strong>Begriffliche Einordnung.</strong> {{ site.data.blog.ai_slop.definition | escape }}</p>
             <ul class="topic-resources site-list-reset" role="list">
                 {% for material in topic.dataMaterials %}
                 <li><a href="{{ material.url | relative_url }}">
@@ -166,8 +182,14 @@ body_classes: page-journalism-topic
         <div class="oj-container topic-contact__grid">
             <header class="oj-section-intro"><p class="oj-kicker">Austausch &amp; Zusammenarbeit</p><h2 id="topic-contact-title">Interviews &amp; <br />gemeinsame Recherchen</h2></header>
             <div class="oj-stack">
-                <p class="oj-lead">Sie recherchieren zu KI-generierten Inhalten, digitalen Plattformen oder Informationsqualität? Ich freue mich über Anfragen für Interviews, redaktionelle Zusammenarbeit, wissenschaftlichen Austausch und gemeinsame Rechercheprojekte.</p>
-                <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at">Kontakt aufnehmen <span aria-hidden="true">↗</span></a>
+                <p class="oj-lead">
+                    Du recherchierst zu KI-Kennzeichnung oder politischer Kommunikation auf TikTok?
+                    Ich erkläre dir die Daten und prüfe mit dir, welche Aussagen sich daraus ableiten lassen.
+                </p>
+                <div class="topic-actions">
+                    <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at">Kontakt aufnehmen <span aria-hidden="true">↗</span></a>
+                    <a class="oj-button oj-button-secondary" href="{{ '/platform-intelligence/' | relative_url }}#zusammenarbeit">Für Redaktionen</a>
+                </div>
                 <p class="oj-text">Oliver Jessner ist Tech- und Wirtschaftsjournalist mit einem Hintergrund in Softwareentwicklung und Datenanalyse. <a class="oj-link" href="{{ '/authors/oliverjessner/' | relative_url }}">Zum Autorenprofil</a></p>
             </div>
         </div>

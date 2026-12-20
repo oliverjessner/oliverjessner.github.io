@@ -9,9 +9,9 @@ const expertiseTitle = 'Technische Recherche und digitale Beweissicherung';
 const publicKey = '/assets/keys/oliver-jessner-public-key.asc';
 const sections = [
   'Welche Hinweise interessieren mich?',
-  expertiseTitle,
   'Veröffentlicht bei',
   'So geht es weiter',
+  expertiseTitle,
   'Vertraulichkeit und Quellenschutz',
 ];
 const warnings = [
@@ -39,6 +39,22 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]));
 
+for (const path of ['/journalismus/uebersicht/', '/journalismus/interviews-stimmen/', '/kontakt/']) {
+  test(`${path} explains confidential first contact before the first email link`, async ({ page }) => {
+    await page.goto(path);
+    const main = page.locator('main');
+    const note = main.getByRole('note').filter({ hasText: 'Du hast einen vertraulichen Hinweis?' });
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('Bitte schick beim ersten Kontakt keine sensiblen Details oder Anhänge.');
+    const linkText = path === '/journalismus/uebersicht/' ? 'So funktioniert der Erstkontakt' : 'Vertraulicher Erstkontakt';
+    await expect(note.getByRole('link', { name: linkText, exact: true })).toHaveAttribute('href', url);
+    expect(await note.evaluate(node => Boolean(node.compareDocumentPosition(
+      document.querySelector('main a[href^="mailto:"]')
+    ) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+    await expect(main).not.toContainText('Dokumente kannst du mir jederzeit zusenden');
+  });
+}
+
 test('compact content keeps email safety notes, publication navigation and native protection anchor', async ({ page }) => {
   await page.goto(url);
   await expect(page.locator('main h1')).toHaveText(title);
@@ -53,9 +69,9 @@ test('compact content keeps email safety notes, publication navigation and nativ
   await expect(page.locator('.hinweise-process')).toContainText(/sorgfältig/i);
   const expertise = page.getByRole('region', { name: expertiseTitle, exact: true });
   await expect(expertise).toBeVisible();
-  for (const competency of [/OSINT/, /Websites/, /Metadaten/, /Integrität/, /Nachvollziehbarkeit/, /Vertraulichkeit/, /journalistische[nr]? Beweisführung/i]) {
-    await expect(expertise).toContainText(competency);
-  }
+  await expect(expertise.locator('p')).toHaveText([
+    'Ich prüfe Dokumente, E-Mails, Websites und Metadaten und gleiche sie mit öffentlich zugänglichen Quellen ab (OSINT). Dabei dokumentiere ich, woher die Informationen stammen und wie ich sie überprüft habe.',
+  ]);
   const media = page.getByRole('region', { name: 'Veröffentlicht bei', exact: true });
   await expect(media.locator('.partners-section__heading p')).toHaveCount(0);
   await expect(media.locator('.partner-logo-link')).toHaveCount(6);
@@ -96,6 +112,7 @@ test('compact content keeps email safety notes, publication navigation and nativ
     await expect(link).toHaveAccessibleDescription(warnings[index]);
     const warning = page.locator('main').getByText(warnings[index], { exact: true });
     await expect(warning).toBeVisible();
+    expect(await link.evaluate(node => node.previousElementSibling.id)).toBe(await link.getAttribute('aria-describedby'));
     // Each warning belongs to its own contact area, rather than a distant footer.
     expect(await link.evaluate((node, message) => {
       for (let area = node.parentElement; area && area.tagName !== 'MAIN'; area = area.parentElement) {

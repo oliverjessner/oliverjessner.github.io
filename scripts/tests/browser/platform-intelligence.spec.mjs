@@ -30,14 +30,24 @@ test('research figures, media and study destinations retain their source data', 
 
   const studies = page.locator(rows);
   await expect(studies).toHaveCount(cases.length);
+  await expect(studies.last()).toHaveAttribute('data-visual', 'whatsapp');
+  await expect(studies.last().locator('a.oj-button-primary')).toContainText('Unternehmensanalyse von dynamiq · PDF');
+  // Published fragment URLs must keep pointing to the same study after reordering.
+  const originalOrder = ['labels', 'steam', 'redactions', 'tiktok', 'whatsapp', 'markets', 'rentahuman'];
+  for (const [index, visual] of originalOrder.entries()) {
+    const anchor = `study-${index + 1}`;
+    const study = studies.filter({ has: page.locator(`h3#${anchor}`) });
+    await expect(study).toHaveAttribute('data-visual', visual);
+    await expect(study).toHaveAttribute('aria-labelledby', anchor);
+  }
   for (const [index, study] of cases.entries()) {
     const row = studies.nth(index);
     await expect(row).toHaveAttribute('data-visual', study.visual);
     const copy = row.locator('.research-case__copy');
-    await expect(copy).toContainText(number(index));
+    await expect(copy.locator('.research-case__index span')).toHaveText(number(index));
     await expect(copy).toContainText(study.category, { ignoreCase: true });
     await expect(copy.locator('h3')).toHaveText(study.title);
-    await expect(copy.locator('.research-case__summary')).toHaveText(study.summary);
+    await expect(copy.locator('.research-case__summary')).toHaveText([study.summary, study.limitation].filter(Boolean));
     await expect(copy.locator('.research-case__methods > li')).toHaveText(study.methods);
     await expect(copy.getByRole('heading')).toHaveCount(1);
     const figure = row.locator('figure.research-visual');
@@ -63,8 +73,18 @@ test('research figures, media and study destinations retain their source data', 
     }
   }
 
+  const pdfTool = studies.filter({ has: page.locator('h3#study-3') })
+    .getByRole('link', { name: 'PDF-Schwärzungen lokal prüfen', exact: true });
+  await expect(pdfTool).toBeVisible();
+  await expect(pdfTool).toHaveAttribute('href', '/redaction-research/');
+  await expect(studies.locator('a[href="/redaction-research/"]')).toHaveCount(1);
+
   // The published matrix counts only labels visible after publication.
   const labels = page.locator(`${rows}[data-visual="labels"]`);
+  const dossier = labels.getByRole('link', { name: 'KI-Kennzeichnung im Detail', exact: true });
+  await expect(dossier).toBeVisible();
+  await expect(dossier).toHaveAttribute('href', '/journalismus/ai-slop/#ki-kennzeichnung');
+  await expect(studies.locator('a[href="/journalismus/ai-slop/#ki-kennzeichnung"]')).toHaveCount(1);
   await expect(labels).toContainText('180');
   await expect(labels).not.toContainText('360');
   const distribution = labels.locator('svg');
@@ -80,7 +100,8 @@ test('research figures, media and study destinations retain their source data', 
     steam: ['2.803', '1.168', '1.635', '41,67'],
     redactions: ['4.957', '83'],
     tiktok: ['21', '357', '426'],
-    whatsapp: ['100', '5.727', '3.446', '1.072', '1.014', '179', '16'],
+    whatsapp: ['100 öffentliche Kanäle · 14 Tage', '7.966 Nachrichten erfasst', '5.727 Beiträge ausgewertet',
+      '33,8 %', '711 von 2.102 Bildern und Videos', '1,22 %', '42 von 3.446 Textbeiträgen'],
     markets: ['>400', '>4.500', '+1', '+3', '+5'],
     rentahuman: ['22', '30–40', '0'],
   })) {
@@ -89,25 +110,36 @@ test('research figures, media and study destinations retain their source data', 
   await expect(chart('steam').locator('[pathLength]')).toHaveAttribute('stroke-dasharray', '1168 1635');
 });
 
-test('editorial services follow the case studies and lead directly to Oliver', async ({ page }) => {
+test('editorial services precede the case studies and lead directly to Oliver', async ({ page }) => {
   await page.goto(url);
   const hero = page.locator('.platform-network-hero');
-  await expect(hero.locator('h1')).toHaveText('Ich mache sichtbar, was auf digitalen Plattformen tatsächlich passiert.');
-  await expect(hero.locator('.oj-hero-copy .oj-lead')).toContainText('Unternehmen, Medienhäuser und Redaktionen');
-  const editorial = page.locator('#case-studies + #zusammenarbeit');
+  await expect(hero.locator('h1')).toHaveText('Datenrecherche und OSINT für Redaktionen');
+  await expect(hero.locator('.oj-hero-copy .oj-lead')).toContainText('eine überprüfte Auswertung mit Quellen und den Grenzen der Methode');
+  for (const [name, target] of [['Beispiele ansehen', '#case-studies'], ['Recherche besprechen', '#kontakt']]) {
+    const link = hero.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', target);
+    await expect(page.locator(target)).toHaveCount(1);
+  }
+  const editorial = page.locator('#zusammenarbeit');
   await expect(editorial.locator('h2')).toHaveText('Technische Recherche für komplexe Geschichten.');
   await expect(editorial.locator('.editorial-services li h3')).toHaveText([
     'Investigative Recherche', 'Datenerhebung & Datenjournalismus',
     'Technische Selbstversuche', 'Recherchekooperationen',
   ]);
   const contact = page.locator('#kontakt');
-  await expect(contact.locator('h2')).toHaveText('Welche Geschichte steckt in Ihren Daten?');
+  await expect(contact.locator('h2')).toHaveText('Welche Frage soll ich für deine Redaktion prüfen?');
+  await expect(contact.locator('header .oj-lead')).toHaveText(
+    'Du arbeitest an einer investigativen Recherche, möchtest eine technologische Behauptung überprüfen ' +
+    'oder brauchst eine belastbare Datengrundlage? Lass uns über deine Fragestellung sprechen.'
+  );
   for (const [section, name] of [[editorial, 'Recherche besprechen'], [contact, 'Kontakt aufnehmen']]) {
     const link = section.getByRole('link', { name, exact: true });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
   }
-  await expect(page.locator('main')).not.toContainText(/dynamiq/i);
+  // Only the WhatsApp report credits dynamiq.
+  expect((await page.locator('main').innerText()).match(/dynamiq/gi)).toHaveLength(1);
   const report = page.locator('main [href*="dynamiq" i], main [src*="dynamiq" i]');
   await expect(report).toHaveCount(1);
   await expect(report).toHaveAttribute('href', 'https://dynamiq.agency/assets/pdfs/market_signal_report.pdf');
@@ -199,7 +231,7 @@ for (const colorScheme of ['light', 'dark']) {
       });
       await page.goto(url);
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('.platform-network-hero ~ #research-metrics + .strategic-advisor-partners + #case-studies')).toBeVisible();
+      await expect(page.locator('.platform-network-hero ~ #research-metrics + .strategic-advisor-partners + #zusammenarbeit + #case-studies')).toBeVisible();
       for (const [section, cap] of [['#research-metrics', 2000], ['.strategic-advisor-partners', 1200], ['#case-studies', 1600]]) {
         const container = page.locator(`${section} > .oj-container`);
         expect((await container.boundingBox()).width).toBeCloseTo(Math.min(width, cap), 0);

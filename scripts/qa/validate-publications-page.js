@@ -86,7 +86,7 @@ const schema = nodes(node => node.name === 'script' && node.attribs.type === 'ap
   return data['@graph'] || [data];
 });
 const list = schema.find(item => item['@type'] === 'ItemList');
-assert.equal(list.numberOfItems, expected.size, 'Online ItemList excludes unstructured print count');
+assert.equal(list.numberOfItems, expected.size, 'Online ItemList excludes print publications');
 assert.deepEqual(list.itemListElement.map(entry => entry.item.url), urls, 'Schema archive matches rendered chronology');
 const person = schema.find(item => item['@type'] === 'Person');
 assert.equal(person.name, 'Oliver Jessner');

@@ -67,6 +67,10 @@
   text-underline-offset: 0.25em;
 }
 
+.interview-voices-hero .oj-display {
+  hyphens: auto;
+}
+
 .interview-voices-medium__heading {
   display: flex;
   gap: var(--oj-space-8);

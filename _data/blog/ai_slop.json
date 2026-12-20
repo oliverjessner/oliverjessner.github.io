@@ -5,20 +5,21 @@
     "url": "/journalismus/ai-slop/"
   },
   "definition": "AI Slop ist ein wertender Begriff für minderwertige, häufig massenhaft produzierte KI-Inhalte. Der Einsatz generativer KI allein sagt noch nichts über die Qualität oder den Wahrheitsgehalt eines Inhalts aus.",
+  "slopaganda_definition": "Slopaganda ist ein Kofferwort aus AI Slop und Propaganda. Es bezeichnet minderwertige, mit generativer KI produzierte Propaganda, die massenhaft über digitale Plattformen verbreitet wird.",
   "research": [
     {
       "source": "golem", "id": 55, "anchor": "ki-kennzeichnung",
       "area": "Kennzeichnung & Transparenz",
       "display_title": "Wie verlässlich sind KI-Labels?",
       "metric": {"value": "13", "label": "untersuchte Plattformen"},
-      "finding": "Ein fehlendes KI-Label ist kein Beleg für die Echtheit eines Bildes.",
-      "short_summary": "Ein historischer Vergleich von Plattformen und Uploadwegen zeigt, wann KI-Hinweise sichtbar werden und welche Rolle Herkunftsinformationen spielen.",
-      "essential_limit": "Beobachtet am 15. September 2026: keine allgemeine Erkennungsgenauigkeit und keine Messung des heutigen Plattformverhaltens.",
-      "method_note": "180 im Artikel berichtete Testuploads stehen 156 dokumentierten Einzelergebnissen im Datenrelease gegenüber; die Abweichung erläutert der Begleitartikel.",
+      "card_result": "Bei 24 von 156 dokumentierten Uploads war nach der Veröffentlichung ein KI-Hinweis sichtbar. Bei keinem der 78 Uploads ohne Metadaten erschien ein solcher Hinweis.",
+      "short_summary": "Ein fehlendes KI-Label ist kein Beleg für die Echtheit eines Bildes.",
+      "essential_limit": "Der Test vom 15. September 2026 erlaubt keine Aussage über die allgemeine Erkennungsgenauigkeit oder das heutige Plattformverhalten.",
+      "method_note": "Von den 180 im Golem-Artikel genannten Testuploads sind 156 im Datensatz einzeln dokumentiert.",
       "question": "Wie verlässlich kennzeichnen soziale Plattformen KI-generierte und KI-bearbeitete Bilder?",
-      "basis": ["13 Plattformen", "180 im Artikel berichtete Testuploads"],
-      "summary": "Ein Vergleich verschiedener Plattformen und Uploadwege untersucht, wann KI-Hinweise sichtbar werden und welche Rolle vorhandene Herkunftsinformationen spielen. Ein fehlendes KI-Label erlaubt keinen verlässlichen Schluss auf die Echtheit eines Bildes.",
-      "limits": "Die Beobachtungen stammen vom 15. September 2026. Sie beschreiben einen historischen Test, nicht das heutige Plattformverhalten oder eine allgemeine Erkennungsgenauigkeit. Der offene Datenrelease enthält 156 dokumentierte Einzelergebnisse. Die Abweichung zum berichteten Testumfang wird im Begleitartikel erläutert.",
+      "basis": ["13 Plattformen mit je zwölf dokumentierten Uploads", "Drei Bildgeneratoren (ChatGPT, Google Gemini und Adobe Firefly)", "Zwei Uploadwege je Generator, jeweils mit und ohne Metadaten"],
+      "summary": "Die ursprüngliche Tabelle enthält 25 positive Einträge. Bei einem mit Adobe Firefly bearbeiteten Bild zeigte LinkedIn den KI-Hinweis nur in der Vorschau. Diesen Hinweis habe ich deshalb nicht mitgezählt.",
+      "limits": "Die Bildvarianten unterschieden sich auch in ihren Abmessungen. Deshalb lässt sich der Einfluss der Metadaten allein nicht bestimmen.",
       "materials": [
         {"label": "Methodik und Datengrundlage", "short_label": "Methodik", "kind": "Begleitartikel", "url": "/blog/2026-12-09-ki-labels-auf-social-media-datensatz-und-methodik/"},
         {"label": "Datensatz auf Zenodo", "short_label": "Datensatz", "kind": "Forschungsdaten · Version 1.0.1", "url": "https://doi.org/10.5281/zenodo.25017267"}

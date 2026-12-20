@@ -3,8 +3,7 @@ layout: default
 body_classes: contact-page
 ---
 
-{% assign site_url = site.url | default: 'https://oliverjessner.at' %} {% assign canonical_url = page.url | absolute_url
-%}
+{% assign canonical_url = page.url | absolute_url %}
 
 <script type="application/ld+json">
     {
@@ -18,9 +17,9 @@ body_classes: contact-page
         "mainEntity": [
             {
                 "@type": "Person",
-                "@id": {{ site_url | append: "#oliver-jessner" | jsonify }},
+                "@id": {{ site.data.blog.authors.oliver_jessner.schema_id | jsonify }},
                 "name": "Oliver Jessner",
-                "jobTitle": "Tech- und Wirtschaftsjournalist",
+                "jobTitle": {{ site.data.blog.authors.oliver_jessner.schema_job_title | jsonify }},
                 "email": "team@oliverjessner.at",
                 "sameAs": ["https://www.linkedin.com/in/oliverjessner/"]
             },
@@ -68,10 +67,11 @@ body_classes: contact-page
                     <ul class="oj-bullet-list" aria-label="Geeignete Anfragen für Oliver Jessner">
                         <li>Redaktionen &amp; Presse</li>
                         <li>Interviews &amp; Gesprächspartner</li>
-                        <li>Podcasts &amp; Speaking</li>
+                        <li>Podcasts und Vorträge</li>
                         <li>Journalistische Kooperationen</li>
                         <li>Allgemeine persönliche Anfragen</li>
                     </ul>
+                    {% include framework/blocks/components/confidential-tip.html %}
                     <div class="oj-split-section-actions">
                         <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at"
                             >E-Mail an Oliver Jessner</a
@@ -93,7 +93,7 @@ body_classes: contact-page
                     >
                 </div>
                 <div class="contact-route__content oj-stack">
-                    <h3 class="oj-heading-3" id="contact-dynamiq-title">Data Analysis &amp; Platform Intelligence</h3>
+                    <h3 class="oj-heading-3" id="contact-dynamiq-title">Datenanalyse für Unternehmen</h3>
                     <p class="oj-lead">
                         Für Unternehmen, Organisationen und Teams, die Daten erheben, analysieren oder kontinuierlich
                         beobachten möchten.
@@ -135,9 +135,9 @@ body_classes: contact-page
                 <h2 class="oj-section-title" id="contact-briefing-title">Drei kurze Infos reichen.</h2>
             </header>
             <ol class="oj-steps oj-steps-vertical" role="list">
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">01</span><p class="oj-step-description">Worum geht es?</p></li>
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">02</span><p class="oj-step-description">Was möchtest du erreichen?</p></li>
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">03</span><p class="oj-step-description">Gibt es einen gewünschten Zeitrahmen?</p></li>
+                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">01</span><p class="oj-step-description">Um welches Thema oder Projekt geht es?</p></li>
+                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">02</span><p class="oj-step-description">Welches Format oder welche Auswertung brauchst du?</p></li>
+                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">03</span><p class="oj-step-description">Bis wann brauchst du das Ergebnis?</p></li>
             </ol>
         </div>
     </div>

@@ -29,7 +29,7 @@ site.social_default_image | absolute_url %}
                 "description": {{ page_description | jsonify }},
                 "inLanguage": {{ language_code | jsonify }},
                 "publisher": {
-                    "@id": {{ person_url | append: "#person" | jsonify }}
+                    "@id": {{ oliver_author.schema_id | jsonify }}
                 }
             },
             {
@@ -43,7 +43,7 @@ site.social_default_image | absolute_url %}
                     "@id": {{ site_url | append: "#website" | jsonify }}
                 },
                 "about": {
-                    "@id": {{ person_url | append: "#person" | jsonify }}
+                    "@id": {{ oliver_author.schema_id | jsonify }}
                 },
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
@@ -52,11 +52,11 @@ site.social_default_image | absolute_url %}
             },
             {
                 "@type": "Person",
-                "@id": {{ person_url | append: "#person" | jsonify }},
+                "@id": {{ oliver_author.schema_id | jsonify }},
                 "name": {{ person_name | jsonify }},
                 "url": {{ person_url | jsonify }},
                 "description": {{ person_description | jsonify }},
-                "jobTitle": {{ person_job_title | jsonify }},
+                "jobTitle": {{ oliver_author.schema_job_title | default: person_job_title | jsonify }},
                 "image": {
                     "@type": "ImageObject",
                     "url": {{ person_image_url | jsonify }}
@@ -94,16 +94,14 @@ contains 'git' or post.categories contains 'css' or post.categories contains 'do
 filtered_cards %}
 
 {% include framework/blocks/sections/partners.html %}
+{% include framework/blocks/sections/home_selected_work.html %}
 {% include framework/blocks/sections/home_focus_paths.html %}
 {% include framework/blocks/sections/get_in_touch.html %}
-{% include framework/blocks/sections/home_selected_work.html %}
-{% include framework/blocks/sections/reach.html %}
 {% if cards.size > 0 %}
 {% include framework/blocks/sections/blog_teaser.html cards=cards limit=limit columns=columns eyebrow=page.posts.eyebrow
 heading=page.posts.heading sub_heading=page.posts.sub_heading view_more_button_text=page.posts.view_more_button_text
 view_more_button_link=page.posts.view_more_button_link view_more_button_align="center" %}
 {% endif %}
-{% include framework/blocks/sections/home_video_work.html %}
 {% include framework/blocks/sections/get_in_touch.html id="kontakt" heading_id="home-contact-heading" %}
 
 <script type="module" src="{{ '/assets/js/mechanical-keyboard.js' | relative_url }}"></script>

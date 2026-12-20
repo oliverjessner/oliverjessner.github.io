@@ -33,7 +33,7 @@ software_application:
 hero:
     status: 'Work in Progress'
     heading: 'An empire. A new beginning.'
-    lead: 'The first recomp project for Emperor: Rise of the Middle Kingdom.'
+    lead: 'An open-source reimplementation of Emperor: Rise of the Middle Kingdom for modern macOS and Linux systems.'
     text: 'An independent clean-room reimplementation in C++20 and SDL3. The growing sandbox brings roads, production, households and walkers to modern macOS and Linux systems, with widescreen support.'
     primary_label: 'Download the alpha'
     primary_href: 'https://github.com/oliverjessner/OpenEmperor/releases/tag/v0.1.0-alpha.1'

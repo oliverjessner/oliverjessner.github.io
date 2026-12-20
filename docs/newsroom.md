@@ -74,7 +74,7 @@ Neue Golem-Einträge und lokale Bilder werden über `scripts/update_data/golem.j
 
 - Alle ausgewählten Online-Artikel stehen sofort vollständig im statischen HTML, auch ohne JavaScript. JavaScript blendet ausschließlich die erweiterten Medienfilter ein; Artikeldaten werden nicht nachgeladen.
 - Medienfilter zeigen sämtliche Artikel des Herausgebers. `publisher` bildet die Auswahl in der URL ab; Neuladen und Zurück/Vorwärts stellen sie wieder her. Unbekannte Werte werden auf „Alle“ zurückgesetzt. Alte Parameter `year` und `limit` werden entfernt, fremde Parameter und Fragmente bleiben erhalten.
-- `print_publication_count` ist eine Informationsangabe. Daraus entstehen keine Print-Artikel oder Online-ItemList-Einträge. Für echte Print-Karten werden belegte Titel, Ausgabe, Datum und weitere bibliografische Angaben sowie eine entsprechende Modellerweiterung benötigt.
+- Print-Beiträge stehen unter `print_publications` in `pages/publications.md`. Pro Beitrag werden Titel (`title`), Medium (`publisher`), Heftnummer (`issue`), Erscheinungsmonat (`month` im Format `YYYY-MM`), Startseite (`start_page`) und der Link zum Inhaltsverzeichnis (`contents_url`) gepflegt. Die Anzahl ergibt sich aus den vollständigen Einträgen. Die Online-Filter und die Online-ItemList bleiben davon unabhängig.
 - Profilkarten beziehen ihre Ziele, lokalen Logos oder Initialen aus `publication_evidence` in `pages/authors/oliver-jessner.md`. Externe Ziele und die Ankündigung eines neuen Tabs beim Ändern der Karten erhalten.
 
 ## Gemeinsame Gestaltung und Bedienung

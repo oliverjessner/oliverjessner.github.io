@@ -26,8 +26,16 @@ site.social_default_image | absolute_url %} {% assign companion_posts = "" | spl
     <div class="oj-container">
         <div class="site-row">
             {% for post in companion_posts %}
+            {% assign source_key = post.companion_article.from | split: '.' | first %}
+            {% assign publisher = site.data.publications.publications | where: 'key', source_key | first %}
+            {% assign publisher_name = publisher.title | default: page.publisher_names[source_key] %}
+            {% assign original = nil %}
+            {% if post.companion_article.id != nil %}
+                {% assign original = site.data.publications[source_key] | where: 'id', post.companion_article.id | first %}
+            {% endif %}
             <div class="site-col-12 site-col-md-6 site-mb-2">
-                {% include theme/cards/card-post.html title=post.title date=post.date description=post.description
+                {% include theme/cards/card-post.html title=post.title date=post.date date_format="%d.%m.%Y" description=post.description
+                original_publisher=publisher_name original_url=original.link
                 thumbnail=post.thumbnail url=post.url authors=post.authors author=post.author style="list" %}
             </div>
             {% endfor %}

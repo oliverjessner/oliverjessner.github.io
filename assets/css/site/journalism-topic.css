@@ -7,8 +7,9 @@
 .topic-breadcrumb a { color: var(--oj-text-soft); text-underline-offset: .25em; }
 .topic-hero { --oj-content-width: 80rem; padding-block: clamp(2rem, 4vw, 4rem) var(--oj-space-6); border-block-end: 1px solid var(--oj-border); }
 .topic-hero__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); align-items: center; gap: clamp(var(--oj-space-6), 4vw, var(--oj-space-12)); }
+.topic-hero__copy { container-type: inline-size; }
 .topic-hero__copy > .oj-kicker { color: var(--topic-accent-ink); }
-.topic-hero h1 { font-size: clamp(3.5rem, 6.2vw, 5.8rem); line-height: 1.06; letter-spacing: -.05em; font-weight: var(--oj-weight-bold); margin-block: var(--oj-space-5) var(--oj-space-8); }
+.topic-hero h1 { font-size: clamp(2rem, 10cqi, 3.5rem); line-height: 1.06; letter-spacing: -.05em; font-weight: var(--oj-weight-bold); margin-block: var(--oj-space-5) var(--oj-space-8); }
 .topic-hero .oj-lead { max-inline-size: 41ch; margin-block-end: var(--oj-space-6); }
 .topic-hero .oj-hero-actions { flex-wrap: wrap; }
 .topic-hero__figure { margin: 0; min-inline-size: 0; }
@@ -22,6 +23,16 @@
 .topic-intro { padding-block: var(--oj-space-8); }
 .topic-intro > p { max-inline-size: 92ch; margin: 0; line-height: 1.7; }
 .topic-intro > .oj-text { font-size: var(--oj-text-lg); }
+.topic-definitions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--oj-space-8);
+  margin-block-start: var(--oj-space-6);
+}
+.topic-definition { display: grid; align-content: start; gap: var(--oj-space-3); }
+.topic-definition h2, .topic-definition p { margin: 0; }
+.topic-definition p { color: var(--oj-text-soft); font-size: var(--oj-text-md); line-height: 1.7; }
+.topic-definition .oj-link { justify-self: start; }
 .topic-investigations { padding-block-start: var(--oj-space-5); }
 .topic-chapter { margin: 0; color: var(--topic-accent-ink); font-size: var(--oj-text-xs); font-weight: var(--oj-weight-bold); letter-spacing: .04em; line-height: 1.7; text-transform: uppercase; }
 .topic-lead { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(var(--oj-space-6), 5vw, var(--oj-space-12)); border-block-start: 2px solid var(--oj-accent); padding-block: var(--oj-space-8) var(--oj-space-12); }
@@ -58,7 +69,6 @@
 .topic-method-detail__body p, .topic-method-detail__body ul { margin-block: 0; }
 .topic-method-detail__sources { display: grid; gap: var(--oj-space-4); }
 .topic-method-detail__sources li { display: grid; gap: var(--oj-space-1); overflow-wrap: anywhere; }
-.topic-definition { max-inline-size: 85ch; margin-block: 0 var(--oj-space-6); color: var(--oj-text-soft); font-size: var(--oj-text-md); line-height: 1.7; }
 .topic-resources { border-block-start: 1px solid var(--oj-border-strong); }
 .topic-resources li { border-block-end: 1px solid var(--oj-border); }
 .topic-resources a { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr) auto; gap: var(--oj-space-6); align-items: center; padding-block: var(--oj-space-5); color: var(--oj-text); text-decoration: none; }
@@ -81,7 +91,6 @@
 .page-journalism-topic .oj-site-footer a:focus-visible { color: var(--oj-text); text-decoration-thickness: 2px; }
 @media (max-width: 61.99rem) {
   .topic-hero__grid { grid-template-columns: 1fr 1fr; }
-  .topic-hero h1 { font-size: clamp(3rem, 6.5vw, 4rem); }
   .topic-hero .oj-lead { font-size: var(--oj-text-lg); }
   .topic-lead { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--oj-space-6); }
   .topic-secondary-grid { grid-template-columns: 1fr; }
@@ -92,8 +101,7 @@
   .topic-hero { padding-block-start: var(--oj-space-6); }
   .topic-breadcrumb { margin-block-end: var(--oj-space-6); }
   .topic-hero__grid, .topic-lead, .topic-secondary-grid, .topic-contact__grid { grid-template-columns: 1fr; }
-  .topic-hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); margin-block-end: var(--oj-space-5); }
-  .topic-hero h1 br { display: none; }
+  .topic-hero h1 { margin-block-end: var(--oj-space-5); }
   .topic-hero__figure figcaption { font-size: 11px; }
   .topic-jumps { gap: var(--oj-space-6); }
   .topic-jumps a { gap: var(--oj-space-2); font-size: var(--oj-text-sm); }

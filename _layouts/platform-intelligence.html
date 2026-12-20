@@ -16,12 +16,12 @@ site.social_default_image | absolute_url %}
         "@graph": [
             {
                 "@type": "Person",
-                "@id": {{ site_url | append: "#oliver-jessner" | jsonify }},
+                "@id": {{ oliver_author.schema_id | jsonify }},
                 "name": "Oliver Jessner",
                 "url": {{ site_url | jsonify }},
                 "mainEntityOfPage": {{ canonical_url | jsonify }},
                 "description": {{ page.description | jsonify }},
-                "jobTitle": "Unabhängiger Tech- und Wirtschaftsjournalist und Spezialist für Platform Intelligence",
+                "jobTitle": {{ oliver_author.schema_job_title | jsonify }},
                 "honorificSuffix": "Ing., MBA",
                 "image": {
                     "@type": "ImageObject",
@@ -46,7 +46,7 @@ site.social_default_image | absolute_url %}
                     "name": "DACH"
                 },
                 "provider": {
-                    "@id": {{ site_url | append: "#oliver-jessner" | jsonify }}
+                    "@id": {{ oliver_author.schema_id | jsonify }}
                 },
                 "serviceType": [
                     "Platform Intelligence",
@@ -85,24 +85,26 @@ site.social_default_image | absolute_url %}
 
 <section class="oj-hero strategic-advisor-hero platform-network-hero" data-oj-theme="dark" id="top" aria-labelledby="strategic-advisor-hero-title">
     <div class="oj-container">
-        {% include framework/blocks/components/platform-content-network.html %}
         <div class="platform-network-hero__intro">
             <div>
                 <p class="oj-kicker">Platform Intelligence · OSINT · Analytics</p>
                 <h1 class="oj-display" id="strategic-advisor-hero-title">
-                    Ich mache sichtbar, was auf digitalen Plattformen tatsächlich passiert.
+                    Datenrecherche und OSINT für Redaktionen
                 </h1>
             </div>
             <div class="oj-hero-copy">
                 <p class="oj-lead">
-                    Ich untersuche Plattformen, Märkte und digitale Ökosysteme mit OSINT und eigenen Datenerhebungen.
-                    Dabei unterstütze ich Unternehmen, Medienhäuser und Redaktionen bei komplexen datengetriebenen Fragestellungen.
+                    Ich untersuche öffentliche Plattformen, Dokumente und Videos für investigative Geschichten.
+                    Du bekommst eine überprüfte Auswertung mit Quellen und den Grenzen der Methode.
+                    Auf Wunsch schreibe ich den Beitrag gemeinsam mit deiner Redaktion.
                 </p>
                 <div class="oj-hero-actions">
-                    {% include framework/blocks/components/get_in_touch_button.html button_text="Recherche besprechen" button_href=page.cta_url %}
+                    <a class="oj-button oj-button-secondary" href="#case-studies">Beispiele ansehen</a>
+                    <a class="oj-button oj-button-primary" href="#kontakt">Recherche besprechen</a>
                 </div>
             </div>
         </div>
+        {% include framework/blocks/components/platform-content-network.html %}
     </div>
 </section>
 <script type="module" src="{{ '/assets/js/content-network.js' | relative_url }}"></script>
@@ -111,23 +113,6 @@ site.social_default_image | absolute_url %}
 
 {% include framework/blocks/sections/partners.html type="media_outlet" heading="Veröffentlicht bei"
 heading_id="platform-intelligence-partners-title" class="strategic-advisor-partners" %}
-
-<section class="oj-section strategic-advisor-section strategic-advisor-section--cases" id="case-studies" aria-labelledby="platform-cases-title">
-    <div class="oj-container">
-        <header class="oj-section-header strategic-advisor-case-heading">
-            <div class="oj-section-intro site-mb-0">
-                <p class="oj-kicker">Case Studies</p>
-                <h2 class="oj-section-title" id="platform-cases-title">Platform Intelligence <span>in der Praxis.</span></h2>
-                <p class="oj-lead">
-                    Ausgewählte datengetriebene Untersuchungen, bei denen aus Plattformdaten überprüfbare Erkenntnisse
-                    entstanden sind.
-                </p>
-            </div>
-            {% include framework/blocks/components/section-nav.html items=page.section_nav %}
-        </header>
-        {% include framework/blocks/components/research-showcase.html studies=site.data.platform_intelligence.data_analysis %}
-    </div>
-</section>
 
 <section class="oj-section editorial-partnership" id="zusammenarbeit" aria-labelledby="editorial-partnership-title">
     <div class="oj-container">
@@ -154,16 +139,32 @@ heading_id="platform-intelligence-partners-title" class="strategic-advisor-partn
     </div>
 </section>
 
+<section class="oj-section strategic-advisor-section strategic-advisor-section--cases" id="case-studies" aria-labelledby="platform-cases-title">
+    <div class="oj-container">
+        <header class="oj-section-header strategic-advisor-case-heading">
+            <div class="oj-section-intro site-mb-0">
+                <p class="oj-kicker">Case Studies</p>
+                <h2 class="oj-section-title" id="platform-cases-title">Platform Intelligence <span>in der Praxis.</span></h2>
+                <p class="oj-lead">
+                    Ich mache sichtbar, was auf digitalen Plattformen tatsächlich passiert.
+                </p>
+            </div>
+            {% include framework/blocks/components/section-nav.html items=page.section_nav %}
+        </header>
+        {% include framework/blocks/components/research-showcase.html studies=site.data.platform_intelligence.data_analysis %}
+    </div>
+</section>
+
 {% include framework/blocks/sections/faq.html items=page.faq eyebrow="FAQ" heading="Fragen zur Zusammenarbeit" heading_id="platform-intelligence-faq-title" %}
 
 <section class="oj-split-section editorial-contact" id="kontakt" aria-labelledby="platform-intelligence-contact-title">
     <div class="oj-container oj-split-section-grid">
         <header class="oj-section-intro site-mb-0">
             <p class="oj-kicker">Kontakt</p>
-            <h2 class="oj-section-title" id="platform-intelligence-contact-title">Welche Geschichte steckt in Ihren Daten?</h2>
+            <h2 class="oj-section-title" id="platform-intelligence-contact-title">Welche Frage soll ich für deine Redaktion prüfen?</h2>
             <p class="oj-lead">
-                Sie arbeiten an einer investigativen Recherche, möchten eine technologische Behauptung überprüfen
-                oder benötigen eine belastbare Datengrundlage? Lassen Sie uns über Ihre Fragestellung sprechen.
+                Du arbeitest an einer investigativen Recherche, möchtest eine technologische Behauptung überprüfen
+                oder brauchst eine belastbare Datengrundlage? Lass uns über deine Fragestellung sprechen.
             </p>
         </header>
         <div class="oj-stack editorial-contact__author">

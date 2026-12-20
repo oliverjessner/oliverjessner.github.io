@@ -30,7 +30,7 @@ unless person_image_first_char == '/' %} {% assign person_image_path = '/' | app
                 "description": {{ page_description | jsonify }},
                 "inLanguage": {{ language_code | jsonify }},
                 "publisher": {
-                    "@id": {{ person_url | append: "#person" | jsonify }}
+                    "@id": {{ oliver_author.schema_id | jsonify }}
                 }
             },
             {
@@ -73,11 +73,11 @@ unless person_image_first_char == '/' %} {% assign person_image_path = '/' | app
             },
             {
                 "@type": "Person",
-                "@id": {{ person_url | append: "#person" | jsonify }},
+                "@id": {{ oliver_author.schema_id | jsonify }},
                 "name": {{ person_name | jsonify }},
                 "url": {{ person_url | jsonify }},
                 "description": {{ person_description | jsonify }},
-                "jobTitle": {{ person_job_title | jsonify }},
+                "jobTitle": {{ oliver_author.schema_job_title | default: person_job_title | jsonify }},
                 "image": {
                     "@type": "ImageObject",
                     "url": {{ person_image_url | jsonify }}

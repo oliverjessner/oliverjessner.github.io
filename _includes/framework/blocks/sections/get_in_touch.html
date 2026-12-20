@@ -16,6 +16,9 @@
                     <h2 class="oj-section-title" id="{{ contact_heading_id }}">{{ contact_heading }}</h2>
                     <p class="oj-lead">{{ contact_text }}</p>
                 </header>
+                {% if include.confidential_tip %}
+                    {% include framework/blocks/components/confidential-tip.html %}
+                {% endif %}
                 <div class="oj-split-section-actions get-in-touch__actions">
                     {% include framework/blocks/components/get_in_touch_button.html button_variant="light"
                     button_text=contact_button_text button_href=contact_button_href %}

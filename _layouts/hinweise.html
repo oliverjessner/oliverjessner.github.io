@@ -15,7 +15,7 @@ body_classes: hinweise-page
             "name": {{ page.title | jsonify }},
             "description": {{ page.meta_description | jsonify }},
             "inLanguage": "de",
-            "about": { "@type": "Person", "name": "Oliver Jessner", "jobTitle": "Tech- und Wirtschaftsjournalist" }
+            "about": { "@type": "Person", "@id": {{ site.data.blog.authors.oliver_jessner.schema_id | jsonify }}, "name": "Oliver Jessner", "jobTitle": {{ site.data.blog.authors.oliver_jessner.schema_job_title | jsonify }} }
         },
         {
             "@type": "BreadcrumbList",
@@ -48,8 +48,8 @@ body_classes: hinweise-page
             </div>
             <aside class="hinweise-first-contact oj-panel oj-stack" aria-labelledby="hinweise-contact-title">
                 <p class="oj-kicker" id="hinweise-contact-title">Erstkontakt</p>
-                <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at?subject=Kontaktanfrage" aria-describedby="hinweise-email-note">Kontakt aufnehmen <span aria-hidden="true">↗</span></a>
                 <p class="hinweise-note" id="hinweise-email-note">Normale E-Mails sind nicht Ende-zu-Ende verschlüsselt. Bitte sende zunächst keine sensiblen Details oder Dokumente.</p>
+                <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at?subject=Kontaktanfrage" aria-describedby="hinweise-email-note">Kontakt aufnehmen <span aria-hidden="true">↗</span></a>
                 <p class="hinweise-note">Für verschlüsselte E-Mails an team@oliverjessner.at steht mein öffentlicher PGP-Schlüssel bereit.</p>
                 <a class="oj-link" href="{{ '/assets/keys/oliver-jessner-public-key.asc' | relative_url }}" download="oliver-jessner-public-key.asc">PGP Public Key herunterladen (.asc) <span aria-hidden="true">↓</span></a>
                 <a class="oj-link" href="#quellenschutz">Über Vertraulichkeit und Quellenschutz <span aria-hidden="true">↓</span></a>
@@ -63,16 +63,6 @@ body_classes: hinweise-page
             <ul class="oj-bullet-list hinweise-topics">
                 {% for topic in page.topics %}<li>{{ topic | escape }}</li>{% endfor %}
             </ul>
-        </section>
-
-        <section class="hinweise-section hinweise-split" aria-labelledby="hinweise-expertise-title">
-            <header>
-                <h2 class="oj-section-title" id="hinweise-expertise-title">Technische Recherche und digitale Beweissicherung</h2>
-            </header>
-            <div class="oj-stack">
-                <p>Ich bin auf Open Source Intelligence (OSINT), technische Recherche und digitale Beweissicherung spezialisiert. Ich recherchiere, analysiere und verifiziere öffentlich zugängliche Informationen und untersuche digitale Plattformen, technische Zusammenhänge und umfangreiche Datensätze.</p>
-                <p>Dokumente, E-Mails, Websites und Metadaten sichere, speichere, organisiere und prüfe ich strukturiert. Dabei berücksichtige ich Integrität, Nachvollziehbarkeit und Vertraulichkeit. Für die journalistische Beweisführung verknüpfe ich Quellen, überprüfe Aussagen und rekonstruiere Ereignisse. Die Ergebnisse dokumentiere ich nachvollziehbar.</p>
-            </div>
         </section>
 
     </div>
@@ -92,6 +82,15 @@ body_classes: hinweise-page
             </ol>
         </section>
 
+        <section class="hinweise-section hinweise-split" aria-labelledby="hinweise-expertise-title">
+            <header>
+                <h2 class="oj-section-title" id="hinweise-expertise-title">Technische Recherche und digitale Beweissicherung</h2>
+            </header>
+            <div class="oj-stack">
+                <p>Ich prüfe Dokumente, E-Mails, Websites und Metadaten und gleiche sie mit öffentlich zugänglichen Quellen ab (OSINT). Dabei dokumentiere ich, woher die Informationen stammen und wie ich sie überprüft habe.</p>
+            </div>
+        </section>
+
         <section class="hinweise-section" id="quellenschutz" aria-labelledby="hinweise-protection-title">
             <div class="oj-panel hinweise-protection hinweise-split">
                 <header class="oj-stack">
@@ -101,8 +100,8 @@ body_classes: hinweise-page
                 </header>
                 <div class="oj-stack">
                     <p>Dokumente können Hinweise auf ihre Herkunft enthalten. Absolute Anonymität kann ich nicht garantieren.</p>
-                    <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at?subject=Kontaktanfrage" aria-describedby="hinweise-final-note">Erstkontakt per E-Mail <span aria-hidden="true">↗</span></a>
                     <p class="hinweise-note" id="hinweise-final-note">Nur für einen allgemeinen Erstkontakt. Bitte keine vertraulichen Dateien per E-Mail senden.</p>
+                    <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at?subject=Kontaktanfrage" aria-describedby="hinweise-final-note">Erstkontakt per E-Mail <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>

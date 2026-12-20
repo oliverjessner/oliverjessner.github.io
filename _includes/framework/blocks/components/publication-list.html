@@ -10,7 +10,7 @@
                     {% if article.description %}<p class="news-row__summary">{{ article.description | escape }}</p>{% endif %}
                     {% if article.category_labels.size > 0 %}
                     <ul class="publication-topics oj-cluster" role="list" aria-label="Themen">
-                        {% for category in article.category_labels %}<li><span class="oj-tag">{{ site.data.blog.categories.categories[category].stylised_name | default: category | escape }}</span></li>{% endfor %}
+                        {% for category in article.category_labels %}<li><span class="oj-tag">{{ category | escape }}</span></li>{% endfor %}
                     </ul>
                     {% endif %}
                 </div>

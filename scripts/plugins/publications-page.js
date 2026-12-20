@@ -31,10 +31,13 @@ function publicationDate(value) {
   return { value, day, timestamp };
 }
 
-function categoryLabels(categories) {
+const categoryKey = value => value.normalize('NFKC').toLocaleLowerCase('de').replace(/\s+/g, '-');
+
+function categoryLabels(categories, names) {
   const seen = new Set();
   return (Array.isArray(categories) ? categories : [categories]).flatMap(value => {
-    const label = cleanText(value).replace(/\s+/g, ' ');
+    const raw = cleanText(value).replace(/\s+/g, ' ');
+    const label = names.get(categoryKey(raw)) || raw;
     const key = label.normalize('NFKC').toLocaleLowerCase('de');
     if (!label || seen.has(key)) return [];
     seen.add(key);
@@ -49,8 +52,25 @@ function validPrintCount(value) {
   return Number.isSafeInteger(count) && count >= 0 ? count : 0;
 }
 
+function printPublications(data) {
+  if (!Array.isArray(data.print_publications)) {
+    return { count: validPrintCount(data.print_publication_count), records: [], has_records: false };
+  }
+  const monthFormat = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const records = data.print_publications.filter(item =>
+    cleanText(item?.title) && cleanText(item.publisher) && articleUrl(item.contents_url)
+    && Number.isSafeInteger(item.issue) && item.issue > 0
+    && Number.isSafeInteger(item.start_page) && item.start_page > 0
+    && /^\d{4}-(0[1-9]|1[0-2])$/.test(item.month)
+  ).map(item => ({ ...item, month_label: monthFormat.format(new Date(`${item.month}-01T00:00:00Z`)) }));
+  return { count: records.length, records, has_records: records.length > 0 };
+}
+
 export function buildPublicationsPage(data = {}) {
   const sources = data.publications || {};
+  const categoryNames = new Map(Object.entries(data.blog?.categories?.categories || {}).map(
+    ([key, category]) => [categoryKey(key), category.stylised_name]
+  ));
   const settings = data.publications_page || {};
   const excludedPublishers = new Set(Array.isArray(settings.excluded_publishers) ? settings.excluded_publishers.map(cleanText) : []);
   const registry = (Array.isArray(sources.publications) ? sources.publications : []).filter(publisher => cleanText(publisher?.key));
@@ -105,7 +125,7 @@ export function buildPublicationsPage(data = {}) {
           publisher_slug: publisher.slug,
           date: date?.value || null,
           date_iso: date?.day || '',
-          category_labels: categoryLabels(record.categories),
+          category_labels: categoryLabels(record.categories, categoryNames),
           image: cleanText(record.image) || cleanText(record.thumbnail),
           thumbnail: cleanText(record.thumbnail) || cleanText(record.image),
         },
@@ -123,14 +143,12 @@ export function buildPublicationsPage(data = {}) {
   const archive = [...unique.values()];
   for (const article of archive) publisherByKey.get(article.publisher_key).count += 1;
   const publishers = [...publisherByKey.values()].filter(publisher => publisher.count > 0);
-  const printCount = validPrintCount(data.print_publication_count);
+  const print = printPublications(data);
   return {
     archive,
     publishers,
-    counts: { online: archive.length, outlets: publishers.length, print: printCount },
-    // Only an informational count is evidenced in current front matter. A count
-    // must never turn into invented print articles or online ItemList entries.
-    print: { count: printCount, records: [], has_records: false },
+    counts: { online: archive.length, outlets: publishers.length, print: print.count },
+    print,
     excluded,
   };
 }

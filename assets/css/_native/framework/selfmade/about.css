@@ -4,13 +4,12 @@
   scroll-margin-top: 2rem;
 }
 
-.about-path__note a,
-.about-personal a {
-  text-underline-offset: 0.2em;
+.about-path__bio {
+  margin: var(--oj-space-5) 0 0;
 }
 
-.about-path__note {
-  margin: var(--oj-space-5) 0 0;
+.about-personal a {
+  text-underline-offset: 0.2em;
 }
 
 .about-products {

@@ -1,6 +1,6 @@
 ---
 layout: side_projects/app-landing
-title: 'NO BULLSHIT RSS'
+title: 'NO-BULLSHIT-RSS'
 accent_color: '#fedd3e'
 body_classes: nobullshitrss
 landing_script: no-bullshit-rss

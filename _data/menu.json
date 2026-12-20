@@ -5,13 +5,10 @@
             "url": "/"
         },
         {
-            "name": "Platform Intelligence",
-            "url": "/platform-intelligence/"
-        },
-        {
-            "name": "Journalismus",
+            "name": "Recherchen",
             "url": "/journalismus/uebersicht/",
             "weight": 2,
+            "submenu_id": "site-submenu-3",
             "child": [
                 {
                     "name": "Übersicht",
@@ -21,24 +18,23 @@
                     "name": "Veröffentlichungen",
                     "url": "/journalismus/publications/"
                 },
-
                 {
                     "name": "AI Slop",
                     "url": "/journalismus/ai-slop/"
-                },
-                {
-                    "name": "Hinweise & Leaks",
-                    "url": "/journalismus/hinweise/"
                 },
                 {
                     "name": "Interviews & Stimmen",
                     "url": "/journalismus/interviews-stimmen/"
                 },
                 {
-                    "name": "News",
-                    "url": "/blog/"
+                    "name": "Hinweise und Leaks",
+                    "url": "/journalismus/hinweise/"
                 }
             ]
+        },
+        {
+            "name": "Für Redaktionen",
+            "url": "/platform-intelligence/"
         },
         {
             "name": "Kontakt",
@@ -111,7 +107,7 @@
                 "url": "/pinefetch/"
             },
             {
-                "name": "NO BULLSHIT RSS",
+                "name": "NO-BULLSHIT-RSS",
                 "url": "/no-bullshit-rss/"
             },
             {

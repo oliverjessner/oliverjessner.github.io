@@ -7,8 +7,8 @@ author_id: 'oliver_jessner'
 person_name: 'Oliver Jessner'
 given_name: 'Oliver'
 family_name: 'Jessner'
-meta_description: 'Oliver Jessner ist Tech- und Wirtschaftsjournalist und Founder von dynamiq. Sein Hintergrund umfasst über 15 Jahre Softwareentwicklung und Unternehmertum sowie mehrere Jahre als CTO und CEO.'
-meta_title: 'Oliver Jessner | Tech- und Wirtschaftsjournalist'
+meta_description: 'Veröffentlichungen, offene Datensätze, ORCID und externe Autorenprofile von Oliver Jessner, freiem Datenjournalisten für Tech und Wirtschaft.'
+meta_title: 'Oliver Jessner – Autorenprofil, Datensätze und Publikationen'
 alternate_name: 'oliver_jessner'
 job_title: 'Tech- & Wirtschaftsjournalist | Founder @ dynamiq. | 15+ Years in Tech'
 honorific_suffix: 'Ing., MBA'
@@ -30,7 +30,7 @@ section_nav:
       href: '#journalistische-schwerpunkte'
     - label: 'Forschung & Datensätze'
       href: '#forschung-datensaetze'
-    - label: 'Belege'
+    - label: 'Veröffentlichungen'
       href: '#belege-ueber-oliver'
     - label: 'Weitere Profile'
       href: '#weitere-profile'
@@ -75,7 +75,7 @@ publication_evidence:
     - label: 'DIE ZEIT Autorenprofil'
       url: 'https://www.zeit.de/autoren/J/Oliver-_Jessner/index'
       logo: '/assets/images/linkhub/diezeit.webp'
-    - label: 'Golem.de Autorenprofil'
+    - label: 'Beiträge bei Golem.de'
       url: 'https://www.golem.de/search/?q=oliver%20jessner'
       logo: '/assets/images/linkhub/golem.webp'
     - label: 'IGN Autorenprofil'
@@ -87,7 +87,7 @@ publication_evidence:
     - label: 'Muck Rack'
       url: 'https://muckrack.com/oliverjessner'
       initials: 'MR'
-    - label: 'IT-Finanzmagazin'
+    - label: 'Beiträge beim IT-Finanzmagazin'
       url: 'https://www.it-finanzmagazin.de/?s=oliver+jessner'
       logo: '/assets/images/linkhub/it-finanzmagazin.webp'
 internal_profiles:
@@ -116,27 +116,14 @@ same_as:
 image: '/assets/images/team/oliver.jpg'
 ---
 
-## Über Oliver Jessner {#ueber-oliver}
+<h2 id="ueber-oliver">Über Oliver Jessner</h2>
 
 Oliver Jessner ist Tech- und Wirtschaftsjournalist mit technischem Hintergrund in Softwareentwicklung, Produktentwicklung und Unternehmensführung.
 
 Seine Arbeit verbindet technische Analyse mit wirtschaftlichen, strategischen und gesellschaftlichen Fragestellungen. Dabei geht es nicht nur darum, wie Technologien funktionieren, sondern auch darum, welche Interessen, Abhängigkeiten und wirtschaftlichen Folgen mit ihrem Einsatz verbunden sind.
 
-Schwerpunkte seiner Arbeit sind:
+<h2 id="journalistische-schwerpunkte">Journalistische Schwerpunkte</h2>
 
-- Analyse komplexer Technologien und ihrer praktischen Auswirkungen.
-- Investigative und datenbasierte Recherchen zu digitalen Plattformen, Unternehmen und technologischen Entwicklungen.
-- Einordnung von Markt-, Geschäfts- und Produktstrategien.
-- Verbindung technischer Details mit wirtschaftlichem und gesellschaftlichem Kontext.
-
-## Journalistische Schwerpunkte {#journalistische-schwerpunkte}
-
-Die journalistischen Schwerpunkte liegen insbesondere auf:
-
-- Künstlicher Intelligenz, AI-Infrastruktur, Anwendungen, Risiken und Geschäftsmodellen.
-- Startups, Venture Capital, Unternehmensstrategien und digitaler Wirtschaft.
-- Softwareentwicklung, Developer Tools, Open Source und technischer Infrastruktur.
-- Social Media, Plattformökonomie und Platform Intelligence.
-- OSINT, datenbasierter Recherche und digitalen Investigationsmethoden.
-- Digitaler Souveränität, Plattformabhängigkeiten und technologischer Resilienz.
-- Technologiepolitik und den politischen sowie gesellschaftlichen Auswirkungen digitaler Systeme.
+- **KI und synthetische Medien** – KI-Kennzeichnung, AI Slop, politische Kommunikation und KI-generierte Inhalte.
+- **Plattformen und Geschäftsmodelle** – Digitale Märkte, soziale Netzwerke, Software, Unternehmen und wirtschaftliche Interessen.
+- **Datenjournalismus und investigative Recherche** – Eigene Datenerhebungen, OSINT, Dokumentenanalysen, technische Plattformtests und Selbstversuche.

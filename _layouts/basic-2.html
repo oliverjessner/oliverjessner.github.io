@@ -12,6 +12,8 @@ body_classes: page-basic page-basic-2
   {% assign schema_person_profile = site.pages | where: 'author_id', schema_person_id | first %}
   {% assign person_name = schema_person_profile.person_name | default: schema_person_author.name | default: 'Oliver Jessner' %}
   {% assign person_url = schema_person_profile.url | default: '/authors/oliverjessner/' | absolute_url %}
+  {% assign default_person_id = person_url | append: '#person' %}
+  {% assign person_id = schema_person_author.schema_id | default: default_person_id %}
   {% assign person_description = schema_person_profile.description | default: page.meta_description | default: page.description %}
   {% assign person_job_title = schema_person_profile.job_title | default: schema_person_author.job %}
   {% assign person_image_path = schema_person_profile.image | default: schema_person_author.image | default: page.image %}
@@ -38,10 +40,10 @@ body_classes: page-basic page-basic-2
                   "description": {{ page_description | jsonify }},
                   "inLanguage": {{ language_code | jsonify }},
                   "about": {
-                      "@id": {{ person_url | append: "#person" | jsonify }}
+                      "@id": {{ person_id | jsonify }}
                   },
                   "mainEntity": {
-                      "@id": {{ person_url | append: "#person" | jsonify }}
+                      "@id": {{ person_id | jsonify }}
                   },
                   "primaryImageOfPage": {
                       "@type": "ImageObject",
@@ -50,11 +52,11 @@ body_classes: page-basic page-basic-2
               },
               {
                   "@type": "Person",
-                  "@id": {{ person_url | append: "#person" | jsonify }},
+                  "@id": {{ person_id | jsonify }},
                   "name": {{ person_name | jsonify }},
                   "url": {{ person_url | jsonify }},
                   "description": {{ person_description | jsonify }},
-                  "jobTitle": {{ person_job_title | jsonify }},
+                  "jobTitle": {{ schema_person_author.schema_job_title | default: person_job_title | jsonify }},
                   "image": {
                       "@type": "ImageObject",
                       "url": {{ person_image_url | jsonify }}

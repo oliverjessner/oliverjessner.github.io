@@ -8,34 +8,6 @@
 .page-advertising .advertising-kpis {
   padding: 0 0 clamp(var(--oj-space-12), 6vw, 5rem);
 }
-.page-advertising .advertising-social-proof {
-  padding: clamp(2.25rem, 4vw, 3.5rem) 0;
-}
-.page-advertising .advertising-social-proof__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--oj-space-5) var(--oj-space-10);
-}
-.page-advertising .advertising-social-proof p {
-  margin: 0;
-}
-.page-advertising .advertising-social-proof ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem var(--oj-space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.page-advertising .advertising-social-proof li {
-  white-space: nowrap;
-}
-.page-advertising .advertising-social-proof li:not(:last-child)::after {
-  margin-left: var(--oj-space-4);
-  content: "·";
-}
 .page-advertising .advertising-package-grid {
   display: grid;
   align-items: stretch;
@@ -106,15 +78,6 @@
   }
 }
 @media (max-width: 767.98px) {
-  .page-advertising .advertising-social-proof__inner {
-    display: grid;
-  }
-  .page-advertising .advertising-social-proof ul {
-    gap: 0.65rem 0.8rem;
-  }
-  .page-advertising .advertising-social-proof li:not(:last-child)::after {
-    margin-left: 0.8rem;
-  }
   .page-advertising .advertising-package__price {
     min-height: 0;
   }

@@ -38,7 +38,9 @@
 .publication-topics li { min-inline-size: 0; max-inline-size: 100%; }
 .publication-topics .oj-tag { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 .publication-support { border-block-start: 1px solid var(--oj-border); padding-block: var(--oj-space-5); }
-.publications-print > p { color: var(--oj-text-soft); font-size: .9375rem; }
+.publication-print-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--oj-space-3); }
+.publication-print-list .oj-link { align-self: flex-start; margin-block-start: auto; font-size: .9375rem; }
+.publications-print p { color: var(--oj-text-soft); font-size: .9375rem; }
 .publications-print strong { color: var(--oj-text); }
 .publication-profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--oj-space-3); }
 .publication-profile-grid > li { min-inline-size: 0; container-type: inline-size; }
@@ -63,7 +65,7 @@
   .publication-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 39.99rem) {
-  .publication-profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .publication-print-list, .publication-profile-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47.99rem) {
   /* Allow the existing header to reflow on this page at enlarged text sizes. */

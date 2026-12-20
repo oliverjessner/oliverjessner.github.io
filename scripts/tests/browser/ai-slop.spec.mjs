@@ -4,7 +4,8 @@ import fs from 'node:fs';
 
 const url = '/journalismus/ai-slop/';
 const source = JSON.parse(fs.readFileSync('_data/publications/golem.json', 'utf8'));
-const annotations = JSON.parse(fs.readFileSync('_data/blog/ai_slop.json', 'utf8')).research;
+const topic = JSON.parse(fs.readFileSync('_data/blog/ai_slop.json', 'utf8'));
+const annotations = topic.research;
 const ids = [55, 54, 51];
 
 test.beforeEach(async ({ page }) => {
@@ -17,8 +18,9 @@ test('three source-backed investigations, scoped figures, real materials and col
   page.on('pageerror', error => errors.push(error.message));
   const response = await page.goto(url);
   expect(response.status()).toBe(200);
-  await expect(page.locator('main h1')).toHaveText('Wie KI unser Netz verändert.');
-  await expect(page).toHaveTitle('AI Slop & synthetische Medien: Recherchen | Oliver Jessner');
+  await expect(page.locator('main h1')).toHaveText('AI Slop, KI-Kennzeichnung und Propaganda auf TikTok');
+  await expect(page.locator('.topic-hero .oj-lead')).toContainText('Wann kennzeichnen Plattformen KI-Bilder?');
+  await expect(page).toHaveTitle('AI Slop und KI-generierte Inhalte – Recherchen von Oliver Jessner');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://oliverjessner.at' + url);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://oliverjessner.at' + url);
   await expect(page.locator('[data-topic-research]')).toHaveCount(3);
@@ -31,7 +33,9 @@ test('three source-backed investigations, scoped figures, real materials and col
     await expect(card.getByRole('link', { name: /Artikel lesen:/ })).toHaveAttribute('href', record.link);
   }
   const labels = page.locator('#ki-kennzeichnung');
-  for (const text of ['13 Plattformen', '180 im Artikel berichtete Testuploads', '156 dokumentierte Einzelergebnisse', '15. September 2026', 'nicht das heutige Plattformverhalten']) await expect(labels).toContainText(text);
+  for (const text of ['15. September 2026', 'allgemeine Erkennungsgenauigkeit', 'heutige Plattformverhalten']) {
+    await expect(labels.locator('.topic-essential')).toContainText(text);
+  }
   await expect(page.locator('main')).not.toContainText('360');
   for (const text of ['2.803', '1.168', '41,67 Prozent', '31. Juli bis 30. August 2026', 'weder den Anteil minderwertiger Spiele']) await expect(page.locator('#steam')).toContainText(text);
   for (const text of ['357 Videos', '21 untersuchte Supporter-Accounts', 'Wahlentscheidungen']) await expect(page.locator('#tiktok')).toContainText(text);
@@ -39,12 +43,15 @@ test('three source-backed investigations, scoped figures, real materials and col
   await expect(page.locator('#daten')).toContainText('Forschungsdaten');
   await expect(page.locator('#daten')).toContainText('Begleitartikel');
   await expect(page.locator('#daten').getByRole('link', { name: /auf ORCID/ })).toHaveAttribute('href', 'https://orcid.org/0009-0001-8209-4703');
-  await expect(page.locator('#kontakt').getByRole('link', { name: 'Kontakt aufnehmen' })).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
+  const contact = page.locator('#kontakt');
+  await expect(contact.locator('.oj-lead')).toContainText('Du recherchierst zu KI-Kennzeichnung oder politischer Kommunikation auf TikTok?');
+  await expect(contact.getByRole('link', { name: 'Kontakt aufnehmen' })).toHaveAttribute('href', 'mailto:team@oliverjessner.at');
+  await expect(contact.getByRole('link', { name: 'Für Redaktionen' })).toHaveAttribute('href', '/platform-intelligence/#zusammenarbeit');
   const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => scripts.flatMap(script => JSON.parse(script.textContent)['@graph'] || []));
   expect(graph.find(item => item['@type'] === 'ItemList').numberOfItems).toBe(3);
   expect(graph.filter(item => item['@type'] === 'Person')).toHaveLength(0);
   expect(graph.some(item => item['@type'] === 'ScholarlyArticle')).toBe(false);
-  expect(graph.find(item => item['@type'] === 'CollectionPage').about['@id']).toBe('https://oliverjessner.at/authors/oliverjessner/#person');
+  expect(graph.find(item => item['@type'] === 'CollectionPage').about['@id']).toBe('https://oliverjessner.at/#oliverjessner');
   const breadcrumb = graph.find(item => item['@type'] === 'BreadcrumbList');
   expect(breadcrumb.itemListElement.map(item => item.name)).toEqual(['Startseite', 'Journalismus', 'AI Slop']);
   expect(errors).toEqual([]);
@@ -64,8 +71,8 @@ test('standard sitemap and Pagefind include the topic route', async ({ page }) =
 
 test('desktop and mobile navigation, active states, footer and both topic teasers', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.menu-main__link[aria-current="location"]')).toContainText('Journalismus');
-  await page.getByRole('button', { name: 'Journalismus: Untermenü öffnen' }).click();
+  await expect(page.locator('.menu-main__link[aria-current="location"]')).toContainText('Recherchen');
+  await page.getByRole('button', { name: 'Recherchen: Untermenü öffnen' }).click();
   await expect(page.locator('.menu-main a[aria-current="page"]')).toHaveAttribute('href', url);
   const nav = await page.locator('.menu-main .dropdown-menu a').evaluateAll(links => links.map(link => link.getAttribute('href')));
   expect(nav.indexOf(url)).toBe(nav.indexOf('/journalismus/publications/') + 1);
@@ -95,6 +102,15 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     }
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const splitWords = await page.locator('.topic-hero h1').evaluate(heading => {
+      const range = document.createRange();
+      return [...heading.textContent.matchAll(/\p{L}+/gu)].filter(match => {
+        range.setStart(heading.firstChild, match.index);
+        range.setEnd(heading.firstChild, match.index + match[0].length);
+        return range.getClientRects().length > 1;
+      }).map(match => match[0]);
+    });
+    expect(splitWords).toEqual([]);
     for (const theme of ['dark', 'light']) {
       await page.evaluate(theme => document.documentElement.setAttribute('data-oj-theme', theme), theme);
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -138,12 +154,15 @@ test('editorial hierarchy preserves the hero and aligns the research cards', asy
   expect(bounds.width).toBeGreaterThan(500);
   expect(bounds.width / bounds.height).toBeCloseTo(1200 / 675, 2);
   expect(bounds.y + bounds.height).toBeLessThan(1000);
-  expect(await hero.locator('h1').evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThan(80);
+  expect(await hero.locator('h1').evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(48);
   await expect(hero.locator('.topic-hero__entry')).toHaveCount(0);
   await expect(page.locator('.topic-jumps a')).toHaveText(['01Kennzeichnung↘', '02Steam↘', '03TikTok↘']);
   await expect(page.locator('#ki-kennzeichnung img')).toHaveCount(0);
   await expect(page.locator('#ki-kennzeichnung .topic-stat strong')).toHaveText('13');
-  await expect(page.locator('#ki-kennzeichnung .topic-lead__finding')).toHaveText('Ein fehlendes KI-Label ist kein Beleg für die Echtheit eines Bildes.');
+  await expect(page.locator('#ki-kennzeichnung .topic-lead__finding')).toHaveText(
+    'Bei 24 von 156 dokumentierten Uploads war nach der Veröffentlichung ein KI-Hinweis sichtbar. ' +
+    'Bei keinem der 78 Uploads ohne Metadaten erschien ein solcher Hinweis.'
+  );
   await expect(page.locator('#steam .topic-stat strong')).toHaveText('2.803');
   await expect(page.locator('#steam .topic-essential')).toContainText('öffentliche Entwicklerangaben');
   await expect(page.locator('#tiktok figcaption')).toHaveText('Artikelillustration zur TikTok-Recherche.');
@@ -161,6 +180,19 @@ test('editorial hierarchy preserves the hero and aligns the research cards', asy
     expect(await page.locator('#' + id + ' figure img').evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
   }
   await expect(page.locator('.topic-resources li')).toHaveCount(2);
+});
+
+test('definitions precede the investigations and link to the TikTok study', async ({ page }) => {
+  await page.goto(url);
+  const intro = page.locator('.topic-intro');
+  await expect(page.locator('.topic-intro + #recherchen')).toHaveCount(1);
+  await expect(intro.locator('h2')).toHaveText(['Was ist AI Slop?', 'Was ist Slopaganda?']);
+  await expect(intro.locator('.topic-definition p')).toHaveText([topic.definition, topic.slopaganda_definition]);
+  await expect(page.locator('#daten')).not.toContainText(topic.definition);
+  const link = intro.getByRole('link', { name: 'Zur TikTok-Recherche mit 357 KI-Videos' });
+  await expect(link).toHaveAttribute('href', '#tiktok');
+  await link.click();
+  await expect(page.locator('#tiktok')).toBeInViewport();
 });
 
 test('compact results retain detailed findings and sources inside the disclosures', async ({ page }) => {
@@ -183,9 +215,15 @@ test('compact results retain detailed findings and sources inside the disclosure
   await expect(steamMethod.locator('.topic-method-detail__body')).toBeVisible();
   await expect(steamMethod.getByRole('link', { name: 'Steam-Auswertung und Methodik' })).toHaveAttribute('href', '/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/');
   await expect(page.locator('#tiktok details')).toContainText('21 untersuchte Supporter-Accounts');
-  await expect(page.locator('.topic-intro')).not.toContainText('wertender Begriff');
-  await expect(page.locator('#daten .topic-definition')).toContainText('wertender Begriff');
-  await expect(page.locator('#ki-kennzeichnung .topic-method-note')).toContainText('180 im Artikel berichtete Testuploads stehen 156 dokumentierten Einzelergebnissen');
+  const labels = page.locator('#ki-kennzeichnung');
+  await expect(labels.locator('.topic-method-note')).toHaveText('Von den 180 im Golem-Artikel genannten Testuploads sind 156 im Datensatz einzeln dokumentiert.');
+  await expect(labels.getByText('Ein fehlendes KI-Label ist kein Beleg für die Echtheit eines Bildes.', { exact: true })).toBeVisible();
+  const method = labels.locator('details');
+  await expect(method).not.toContainText('Bei 24 von 156');
+  await expect(method).not.toContainText('Ein fehlendes KI-Label');
+  for (const text of ['13 Plattformen', '25 positive Einträge', 'LinkedIn', 'nur in der Vorschau', 'Abmessungen']) {
+    await expect(method).toContainText(text);
+  }
   await expect(page.locator('#ki-kennzeichnung .topic-essential')).toBeVisible();
 });
 

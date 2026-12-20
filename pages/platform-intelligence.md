@@ -5,13 +5,15 @@ lang: de
 permalink: /platform-intelligence/
 title: 'Platform Intelligence und OSINT für Redaktionen'
 description: 'Als unabhängiger Journalist und technischer Recherchepartner untersuche ich digitale Plattformen, Märkte und Netzwerke für Redaktionen, Verlage und Unternehmen.'
-meta_title: 'Platform Intelligence für Redaktionen | Oliver Jessner'
-meta_description: 'Oliver Jessner unterstützt Redaktionen, Verlage und Unternehmen bei investigativen Recherchen mit OSINT, eigenen Datenerhebungen und technischen Tests.'
+meta_title: 'Datenrecherche und OSINT für Redaktionen – Oliver Jessner'
+meta_description: 'Ich erhebe Plattformdaten, prüfe Dokumente und teste technische Behauptungen. Für Redaktionen liefere ich Auswertungen oder erarbeite gemeinsam mit ihnen den Beitrag.'
 meta_og_type: website
 image: '/assets/images/og/platform-intelligence.webp'
 image_alt: 'Platform Intelligence von Oliver Jessner – OSINT, Plattformen und Datenanalyse'
 cta_url: 'mailto:team@oliverjessner.at'
 section_nav:
+    - label: 'Zusammenarbeit'
+      href: '#zusammenarbeit'
     - label: 'Case Studies'
       href: '#case-studies'
     - label: 'Kontakt'
