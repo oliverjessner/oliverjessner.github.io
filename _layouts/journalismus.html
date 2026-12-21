@@ -7,34 +7,22 @@ body_classes: journalismus
 
 <section class="oj-hero journalism-hero" id="hero" aria-labelledby="journalism-hero-title">
     <div class="oj-container">
-        <div class="oj-hero-grid">
+        {% include framework/blocks/components/journalism-recorder.html %}
+        <div class="journalism-hero__intro">
+            <h1 class="oj-display" id="journalism-hero-title">
+                Investigative Recherchen <strong>zu KI, Plattformen und Wirtschaft</strong>
+            </h1>
             <div class="oj-hero-copy">
-                <p class="oj-kicker">Oliver Jessner · Journalist</p>
-                <h1 class="oj-display" id="journalism-hero-title">Investigative Recherchen zu KI, Plattformen und Wirtschaft</h1>
                 <p class="oj-lead">
-                    Ich prüfe, was Tech-Unternehmen versprechen und wie ihre Produkte tatsächlich funktionieren.
-                    Dafür erhebe ich Daten, werte Dokumente aus und spreche mit Betroffenen und Fachleuten.
-                    Meine Recherchen erscheinen unter anderem bei Golem.de und in der ZEIT.
+                    Ich bin Oliver Jessner, freier Datenjournalist. Ich teste Plattformen, prüfe Dokumente und spreche mit
+                    Betroffenen. Meine Recherchen erscheinen unter anderem bei Golem.de und in der ZEIT.
                 </p>
-                <ul class="oj-bullet-list" aria-label="Journalistische Arbeitsfelder">
-                    <li>Artikel, Analysen und Interviews</li>
-                    <li>Datenjournalismus und investigative Recherche</li>
-                    <li>Technische Analyse mit journalistischer Einordnung</li>
-                </ul>
-            </div>
-            <div class="oj-hero-media">
-                <img
-                    alt="{{ page.image_alt | escape }}"
-                    src="{{ page.image | relative_url }}"
-                    width="1200"
-                    height="1572"
-                    fetchpriority="high"
-                    decoding="async"
-                />
+                <a class="oj-button oj-button-secondary" href="{{ '/journalismus/publications/' | relative_url }}">Alle Veröffentlichungen <span aria-hidden="true">→</span></a>
             </div>
         </div>
     </div>
 </section>
+<script type="module" src="{{ '/assets/js/journalism-recorder.js' | relative_url }}"></script>
 
 {% include framework/blocks/components/section-nav.html items=page.section_nav %}
 

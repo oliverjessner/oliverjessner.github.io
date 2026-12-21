@@ -1,10 +1,6 @@
 {
     "main": [
         {
-            "name": "Home",
-            "url": "/"
-        },
-        {
             "name": "Recherchen",
             "url": "/journalismus/uebersicht/",
             "weight": 2,

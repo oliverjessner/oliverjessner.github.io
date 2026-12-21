@@ -1,0 +1,54 @@
+{% assign tracks = page.journalism_recorder %}
+<div class="press-tape" data-tape role="group" aria-label="Ausgewählte Artikel zum Durchblättern">
+    <div class="tape-shell">
+        <div class="tape-face">
+            <div class="tape-well" aria-hidden="true">
+                <div class="tape-cassette">
+                    <div class="tape-label">
+                        <div class="tape-brand"><b>A</b><i>RECHERCHEN</i><span>60</span></div>
+                        <div class="tape-band">
+                            <div class="tape-window">
+                                <div class="tape-reel"><span class="tape-hub"></span></div>
+                                <div class="tape-meter"></div>
+                                <div class="tape-reel"><span class="tape-hub"></span></div>
+                            </div>
+                        </div>
+                        <div class="tape-type"><span>TYPE I</span><span>NORMAL POSITION</span></div>
+                    </div>
+                    <div class="tape-guide"><i></i><i></i></div>
+                    <b class="tape-screw"></b><b class="tape-screw"></b><b class="tape-screw"></b><b class="tape-screw"></b>
+                </div>
+            </div>
+            <div class="tape-main">
+                <div class="tape-screen" aria-live="polite" aria-atomic="true">
+                    <span class="tape-counter"><span data-position>01</span> / {% if tracks.size < 10 %}0{% endif %}{{ tracks.size }}</span>
+                    {% for track in tracks %}
+                    {% assign article = site.data.publications[track.source] | where: "slug", track.slug | first %}
+                    {% assign publisher = site.data.publications.publications | where: "key", track.source | first %}
+                    {% if forloop.first %}{% assign first_link = article.link %}{% endif %}
+                    <div class="tape-track" data-story="{{ article.link | escape }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                        <span class="tape-credit">{{ publisher.title | escape }} <time datetime="{{ article.date }}">{{ article.date | date: '%d.%m.%Y' }}</time></span>
+                        <span class="tape-headline">{{ track.headline | escape }}</span>
+                    </div>
+                    {% endfor %}
+                    <div class="tape-progress" aria-hidden="true" style="--tape-count: {{ tracks.size }}">
+                        {% for track in tracks %}<i{% if forloop.first %} class="lit"{% endif %}></i>{% endfor %}
+                    </div>
+                </div>
+                <div class="tape-controls">
+                    <button class="tape-key" type="button" data-step="-1" aria-label="Vorheriger Artikel" disabled>
+                        <svg viewBox="0 0 36 22" aria-hidden="true"><path d="M18 2Q18 0 16 1L1 10Q-1 11 1 12L16 21Q18 22 18 20ZM35 2Q35 0 33 1L18 10Q16 11 18 12L33 21Q35 22 35 20Z"/></svg>
+                    </button>
+                    <button class="tape-key" type="button" data-step="1" aria-label="Nächster Artikel" disabled>
+                        <svg viewBox="0 0 36 22" aria-hidden="true"><path d="M18 2Q18 0 20 1L35 10Q37 11 35 12L20 21Q18 22 18 20ZM1 2Q1 0 3 1L18 10Q20 11 18 12L3 21Q1 22 1 20Z"/></svg>
+                    </button>
+                    <a class="tape-key tape-open" href="{{ first_link | escape }}" target="_blank" rel="noopener noreferrer"
+                       aria-label="Lesen – {{ tracks.first.headline | escape }} (neuer Tab)">Lesen
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="tape-vents" aria-hidden="true"></div>
+        </div>
+    </div>
+</div>
