@@ -8,8 +8,8 @@ favicon: '/assets/images/favicon/journalism_favicon.png'
 description: 'Hinweise zu möglichen Missständen in Tech und Wirtschaft: unverbindlicher Erstkontakt mit Oliver Jessner, technische Recherche, OSINT, digitale Beweissicherung und Quellenschutz.'
 meta_title: 'Vertrauliche Hinweise zu Tech und Wirtschaft – Oliver Jessner'
 meta_description: 'Du hast einen Hinweis auf einen Missstand? So funktioniert der erste Kontakt mit Journalist Oliver Jessner. Bitte zunächst keine sensiblen Details senden.'
-og_image: '/assets/images/og/journalismus.webp'
-og_image_alt: 'Journalismus von Oliver Jessner – Recherche, Analyse und Interviews'
+og_image: '/assets/images/og/hinweise.webp'
+og_image_alt: 'Zwei Sprechblasen mit Anführungszeichen und Tonspur. Kontakt zu Oliver Jessner für Hinweise und Leaks aus Tech und Wirtschaft.'
 ads: false
 topics:
     - 'Missstände bei Tech-Unternehmen, Plattformen, Startups und Investoren.'

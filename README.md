@@ -129,7 +129,7 @@ Wichtige Frontmatter-Felder sind `title`, `description`, `date`, `layout`, `cate
 
 Das optionale Feld `editorial_type` unterstützt `news`, `analysis`, `investigation`, `opinion` und `tutorial`. Eigene Recherchen werden über `investigation` oder die bestehende Kategorie `recherche` erkannt. Alte Artikel benötigen keine neuen Felder. Ressorts und Fokus-Themen der Blog-Übersicht stehen in `_data/blog/newsroom.json`; vorhandene Kategorie-URLs und Schlagwörter bleiben erhalten. Konfiguration und Prüfungen für Blog, Kategorien und Publikationen stehen in [docs/newsroom.md](docs/newsroom.md).
 
-`ads: false` deaktiviert AdSense inklusive Auto- und Vignettenanzeigen sowie den Abschnitt „Werben auf oliverjessner.at“ im Artikel. Ohne `ads` oder mit `ads: true` bleibt Werbung aktiviert. Neue Artikel erhalten standardmäßig `ads: true`.
+`ads: false` deaktiviert AdSense inklusive Auto- und Vignettenanzeigen im Artikel. Ohne `ads` oder mit `ads: true` bleibt AdSense aktiviert. Neue Artikel erhalten standardmäßig `ads: true`.
 
 `news: true` nimmt einen veröffentlichten Beitrag für 48 Stunden ab seinem ursprünglichen Veröffentlichungsdatum in `/news-sitemap.xml` auf. Die Sitemap enthält maximal 1.000 Artikel pro Datei und wird bei Bedarf in nummerierte Shards aufgeteilt. Konfiguration und Zeitzone stehen in `_data/site.json`.
 

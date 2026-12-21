@@ -84,10 +84,6 @@
         ],
         "Blog": [
             {
-                "name": "Advertising",
-                "url": "/werben/"
-            },
-            {
                 "name": "News",
                 "url": "/blog/"
             },

@@ -49,7 +49,6 @@ Die verlinkten Seiten sind die maßgeblichen Quellen für aktuelle Angaben. Jour
 
 - [Platform Intelligence und OSINT](https://oliverjessner.at/platform-intelligence/): Methoden und Beispiele zur Untersuchung öffentlich zugänglicher Plattformdaten.
 - [dynamiq](https://dynamiq.agency/): Unternehmensangebote für Data Analysis, Platform Intelligence, Research und Monitoring.
-- [Werbung und Kooperationen](https://oliverjessner.at/werben/): Informationen zu Sponsored Articles und Werbeplatzierungen auf dieser Website.
 
 ## Optional
 

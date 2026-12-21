@@ -9,6 +9,8 @@ meta_title: 'Veröffentlichungen von Oliver Jessner – Artikel und Reportagen'
 meta_description: 'Beiträge bei Golem.de, DIE ZEIT, IGN, GameStar Tech und IT-Finanzmagazin. Online-Artikel nach Medium und Datum sowie Veröffentlichungen in Print.'
 image: '/assets/images/journalism/banner.webp'
 image_alt: 'Oliver Jessner vor einer Collage seiner journalistischen Veröffentlichungen'
+og_image: '/assets/images/og/veroeffentlichungen.webp'
+og_image_alt: 'Drei aufgefächerte Karten zeigen Artikel von Oliver Jessner für DIE ZEIT, Golem.de und IGN.'
 print_publications:
     - title: 'Schnellere und effizientere Projekte mit Bun'
       publisher: 't3n'

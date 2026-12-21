@@ -509,10 +509,6 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
 </div>
 {% endif %}
 
-{% unless page.ads == false %}
-{% include framework/blocks/sections/post_advertising.html %}
-{% endunless %}
-
 {% if page.categories %}
 {% assign related_posts = page | related_posts: site.posts, 3 %}
 {% assign related_posts_count = related_posts.size %}

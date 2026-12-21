@@ -8,8 +8,8 @@ description: 'Als unabhängiger Journalist und technischer Recherchepartner unte
 meta_title: 'Datenrecherche und OSINT für Redaktionen – Oliver Jessner'
 meta_description: 'Ich erhebe Plattformdaten, prüfe Dokumente und teste technische Behauptungen. Für Redaktionen liefere ich Auswertungen oder erarbeite gemeinsam mit ihnen den Beitrag.'
 meta_og_type: website
-image: '/assets/images/og/platform-intelligence.webp'
-image_alt: 'Platform Intelligence von Oliver Jessner – OSINT, Plattformen und Datenanalyse'
+image: '/assets/images/og/platform-network.webp'
+image_alt: 'Vier vernetzte Karten zu generativer KI. Platform Intelligence von Oliver Jessner – Datenrecherche und OSINT für Redaktionen.'
 cta_url: 'mailto:team@oliverjessner.at'
 section_nav:
     - label: 'Zusammenarbeit'

@@ -42,7 +42,7 @@ Seven pages load `legacy-product-fonts.css` and `side-projects-legacy.css` as th
 
 The build assembles two Liquid CSS entrypoints, `main.css` and `side-projects-legacy.css`. PurgeCSS processes `main.css`. The website serves `app-fonts.css`, `legacy-product-fonts.css` and `app-landing.css` directly. Pitchary and the seven pages with legacy base styles share the self-hosted fonts in `app-fonts.css`.
 
-The product stylesheet no longer includes obsolete styles for the homepage, editorial pages, Product Lab, KnotenWerk, RedactionResearch or Duck Deep. Those pages use the shared OJ entrypoint. Unused selectors from earlier SQLite Hub sections and the retired typewriter hero are removed as well. Keep dynamically generated classes and the shared shell used by the original product layouts when pruning styles.
+The product stylesheet no longer includes obsolete styles for the homepage, editorial pages, Product Lab, KnotenWerk or RedactionResearch. Those pages use the shared OJ entrypoint. Unused selectors from earlier SQLite Hub sections and the retired typewriter hero are removed as well. Keep dynamically generated classes and the shared shell used by the original product layouts when pruning styles.
 
 The website root uses `oj-site` and the documented dark theme. The shared website accent is `--oj-accent: #ff4a4a`, declared after the library stylesheet. Hover, active, border, readable accent text and button foreground colors derive from that token. Shared controls and editorial components use the documented `oj-*` classes and `--oj-*` tokens. Site CSS owns page composition and product-specific illustrations rather than a second generic UI library.
 

@@ -114,6 +114,8 @@ same_as:
     - 'https://youtube.com/@oliverjessner'
     - 'https://www.instagram.com/oliverjessner/'
 image: '/assets/images/team/oliver.jpg'
+og_image: '/assets/images/og/autorenprofil.webp'
+og_image_alt: 'Profilkarte mit Porträt von Oliver Jessner, Datenjournalist für Technologie und Wirtschaft. Publikationen und offene Datensätze.'
 ---
 
 <h2 id="ueber-oliver">Über Oliver Jessner</h2>

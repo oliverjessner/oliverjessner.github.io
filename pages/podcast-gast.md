@@ -8,6 +8,8 @@ meta_title: 'Oliver Jessner als Podcast-Gast zu KI und Datenjournalismus'
 meta_description: 'Gesprächsthemen aus eigenen Recherchen zu KI, digitalen Plattformen und Wirtschaft. Mit Kurzbiografie, Pressefoto und Kontakt für Podcast-Anfragen.'
 image: '/assets/images/about/banner.webp'
 image_alt: 'Porträt von Oliver Jessner, Podcast-Gast für KI, Technologie und Startups'
+og_image: '/assets/images/og/podcast-gast.webp'
+og_image_alt: 'Kopfhörer und Studiomikrofon. Oliver Jessner als Podcast-Gast zu KI, Plattformen und Datenjournalismus.'
 podcast_request_mailto: >-
     mailto:team@oliverjessner.at?subject=Podcast-Gast%20anfragen&amp;body=Hallo%20Oliver%2C%0D%0A%0D%0Ahier%20die%20wichtigsten%20Infos%20zu%20unserem%20Podcast%3A%0D%0A%0D%0AThema%20der%20Folge%3A%20%0D%0AFormat%3A%20%0D%0AGeplante%20Dauer%3A%20%0D%0AWunschtermin%3A%20%0D%0A%0D%0ALink%20zum%20Podcast%20%28optional%29%3A%20%0D%0AReichweite%20%28optional%29%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe
 ask_chatgpt:

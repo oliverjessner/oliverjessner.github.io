@@ -5,6 +5,8 @@ title: 'Was Technologie verspricht. <strong>Was die Daten zeigen.</strong>'
 description: 'Ich bin Oliver Jessner, freier Datenjournalist für Tech und Wirtschaft. Ich untersuche, wie Plattformen mit KI-Inhalten umgehen, prüfe Dokumente und teste die Versprechen von Tech-Unternehmen.'
 image: '/assets/images/home/homepage.webp'
 image_alt: 'Oliver Jessner vor einem violetten und pinken Hintergrund'
+og_image: '/assets/images/og/home.webp'
+og_image_alt: 'Die Tasten bilden die Wörter „Datenanalyse“ und „Journalismus“. Oliver Jessner – Was Technologie verspricht. Was die Daten zeigen.'
 meta_description: 'Oliver Jessner recherchiert zu KI, Plattformen und digitalen Geschäftsmodellen. Eigene Daten, technische Tests und ausgewählte Veröffentlichungen.'
 meta_title: 'Oliver Jessner – Freier Datenjournalist für Tech und Wirtschaft'
 focus_paths:

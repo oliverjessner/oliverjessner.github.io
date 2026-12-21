@@ -9,6 +9,8 @@ meta_title: 'Interviews und Stellungnahmen aus Oliver Jessners Recherchen'
 meta_description: 'Mit wem Oliver Jessner für seine Artikel gesprochen hat. Fachleute, Betroffene und Institutionen mit Links zu den jeweiligen Veröffentlichungen.'
 image: '/assets/images/journalism/banner.webp'
 image_alt: 'Oliver Jessner vor einer Collage seiner journalistischen Veröffentlichungen'
+og_image: '/assets/images/og/interviews-stimmen.webp'
+og_image_alt: 'Zwei Sprechblasen mit Anführungszeichen und einer Tonspur. Interviews und Stimmen – Menschen hinter den Recherchen von Oliver Jessner.'
 faq:
     - question: 'Welche Expertinnen und Experten hat Oliver Jessner für seine Recherchen interviewt?'
       answer: 'Für meine journalistischen Recherchen spreche ich regelmäßig mit Fachleuten aus Technologie, Wirtschaft, Wissenschaft und Gesellschaft. Eine Auswahl der bisherigen Interviews und Stimmen findest du auf dieser Seite.'

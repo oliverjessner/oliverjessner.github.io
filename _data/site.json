@@ -8,6 +8,7 @@
   "paginate_path": "/blog/page/:num",
   "category_dir": "category",
   "social_default_image": "/assets/images/og/default-social-image.webp",
+  "social_default_image_alt": "Drei Tasten mit O, J und Eingabesymbol. Oliver Jessner – Datenjournalismus zu Technologie und Wirtschaft.",
   "news_sitemap": {
     "name": "Oliver Jessner",
     "language": "de"
