@@ -21,8 +21,8 @@
       "summary": "Die ursprüngliche Tabelle enthält 25 positive Einträge. Bei einem mit Adobe Firefly bearbeiteten Bild zeigte LinkedIn den KI-Hinweis nur in der Vorschau. Diesen Hinweis habe ich deshalb nicht mitgezählt.",
       "limits": "Die Bildvarianten unterschieden sich auch in ihren Abmessungen. Deshalb lässt sich der Einfluss der Metadaten allein nicht bestimmen.",
       "materials": [
-        {"label": "Methodik und Datengrundlage", "short_label": "Methodik", "kind": "Begleitartikel", "url": "/blog/2026-12-09-ki-labels-auf-social-media-datensatz-und-methodik/"},
-        {"label": "Datensatz auf Zenodo", "short_label": "Datensatz", "kind": "Forschungsdaten · Version 1.0.1", "url": "https://doi.org/10.5281/zenodo.25017267"}
+        {"label": "Methodik und Datengrundlage", "short_label": "Methodik", "kind": "Begleitartikel", "resource_note": "KI-Labels auf Social Media · Versuchsaufbau und Auswertung", "url": "/blog/2026-12-09-ki-labels-auf-social-media-datensatz-und-methodik/"},
+        {"label": "Datensatz auf Zenodo", "short_label": "Datensatz", "kind": "Forschungsdaten · Version 1.0.1", "resource_note": "KI-Labels auf Social Media · 156 dokumentierte Einzelergebnisse", "url": "https://doi.org/10.5281/zenodo.25017267"}
       ]
     },
     {
@@ -39,7 +39,8 @@
       "summary": "Die Analyse untersucht öffentlich ausgewiesenen KI-Einsatz und vergleicht Einsatzbereiche, Preise und Nutzerbewertungen.",
       "limits": "Die Quote beschreibt öffentliche KI-Offenlegungen. Sie misst weder den Anteil minderwertiger Spiele noch den tatsächlichen Gesamtumfang des KI-Einsatzes. Eine fehlende Offenlegung belegt keine KI-freie Entwicklung.",
       "materials": [
-        {"label": "Steam-Auswertung und Methodik", "kind": "Begleitartikel mit Auswertungstabellen", "url": "/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/"}
+        {"label": "Steam-Auswertung und Methodik", "kind": "Begleitartikel mit Auswertungstabellen", "resource_note": "KI-Offenlegungen auf Steam · Auswahl und Grenzen der Stichprobe", "url": "/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/"},
+        {"label": "Steam-Datensatz auf Zenodo", "kind": "Forschungsdaten · Version 1.0.0", "resource_note": "Sieben aggregierte Tabellen zu 2.803 Spielen · CSV und JSON", "url": "https://doi.org/10.5281/zenodo.25493602"}
       ]
     },
     {

@@ -19,8 +19,15 @@ for (const article of model.research) {
   assert.equal(article.publisher, 'Golem.de');
   assert.ok(fs.existsSync('.' + article.image));
 }
-assert.equal(model.dataMaterials.length, 2);
-assert.ok(model.dataMaterials.some(material => material.url === 'https://doi.org/10.5281/zenodo.25017267'));
+assert.deepEqual(model.dataMaterials.map(material => material.url), [
+  '/blog/2026-12-09-ki-labels-auf-social-media-datensatz-und-methodik/',
+  'https://doi.org/10.5281/zenodo.25017267',
+  '/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/',
+  'https://doi.org/10.5281/zenodo.25493602',
+]);
+assert.deepEqual(model.dataMaterials, model.research.flatMap(article => article.materials));
+assert.match(model.dataMaterials[1].resource_note, /156 dokumentierte Einzelergebnisse/);
+assert.match(model.dataMaterials[3].resource_note, /2\.803 Spielen/);
 assert.equal(JSON.stringify({ config, publications }), before, 'Inputs remain unchanged');
 const modified = structuredClone(publications);
 const edited = modified.golem.find(article => article.id === 55);
@@ -31,7 +38,7 @@ optional.research[0].materials.push({ label: '', kind: 'Datensatz', url: '/leer/
   { label: 'Unsicher', kind: 'Datensatz', url: 'javascript:alert(1)' },
   { label: 'Extern', kind: 'Datensatz', url: '//invalid.example/' },
   { label: 'Leerzeichen', kind: 'Datensatz', url: '/invalid path/' });
-assert.equal(buildJournalismTopic(optional, publications).dataMaterials.length, 2);
+assert.deepEqual(buildJournalismTopic(optional, publications).dataMaterials, model.dataMaterials);
 assert.throws(() => buildJournalismTopic({ research: [{ source: 'golem', id: 999 }] }, publications), /incomplete/);
 assert.throws(() => buildJournalismTopic({ research: [config.research[0], config.research[0]] }, publications), /Duplicate/);
 console.log('[journalism-topic-test] PASS: real source IDs, chronology, metadata updates, local images, immutable inputs and absent/invalid material handling.');

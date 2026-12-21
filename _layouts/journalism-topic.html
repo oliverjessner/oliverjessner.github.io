@@ -164,12 +164,15 @@ body_classes: page-journalism-topic
 
     <section class="oj-section" id="daten" aria-labelledby="topic-data-title">
         <div class="oj-container">
-            <header class="oj-section-intro"><p class="oj-kicker">Ressourcen zur Kennzeichnungsrecherche</p><h2 class="oj-section-title" id="topic-data-title">Daten &amp; Methodik</h2></header>
+            <header class="oj-section-intro"><p class="oj-kicker">KI-Labels und KI auf Steam</p><h2 class="oj-section-title" id="topic-data-title">Daten &amp; Methodik</h2></header>
             <ul class="topic-resources site-list-reset" role="list">
                 {% for material in topic.dataMaterials %}
                 <li><a href="{{ material.url | relative_url }}">
                     <span class="oj-card-meta">{{ material.kind | escape }}</span>
-                    <span class="topic-resources__title">{{ material.label | escape }}<span class="oj-card-meta">{% if material.kind contains 'Forschungsdaten' %}Zenodo · 156 dokumentierte Einzelergebnisse{% else %}oliverjessner.at · Datengrundlage, Zählweisen und Grenzen{% endif %}</span></span>
+                    <span class="topic-resources__title">
+                        {{ material.label | escape }}
+                        {% if material.resource_note %}<span class="oj-card-meta">{{ material.resource_note | escape }}</span>{% endif %}
+                    </span>
                     <span class="topic-resources__arrow" aria-hidden="true">↗</span>
                 </a></li>
                 {% endfor %}

@@ -7,6 +7,9 @@ const source = JSON.parse(fs.readFileSync('_data/publications/golem.json', 'utf8
 const topic = JSON.parse(fs.readFileSync('_data/blog/ai_slop.json', 'utf8'));
 const annotations = topic.research;
 const ids = [55, 54, 51];
+const steamDoi = 'https://doi.org/10.5281/zenodo.25493602';
+const steamRecord = 'https://zenodo.org/records/25493602';
+const steamPost = '/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/';
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1'
@@ -39,7 +42,12 @@ test('three source-backed investigations, scoped figures, real materials and col
   await expect(page.locator('main')).not.toContainText('360');
   for (const text of ['2.803', '1.168', '41,67 Prozent', '31. Juli bis 30. August 2026', 'weder den Anteil minderwertiger Spiele']) await expect(page.locator('#steam')).toContainText(text);
   for (const text of ['357 Videos', '21 untersuchte Supporter-Accounts', 'Wahlentscheidungen']) await expect(page.locator('#tiktok')).toContainText(text);
-  await expect(page.locator('#daten').getByRole('link', { name: /Datensatz auf Zenodo/ })).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.25017267');
+  await expect(page.locator('#daten').getByRole('link', { name: /156 dokumentierte Einzelergebnisse/ })).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.25017267');
+  const steamData = page.locator('#daten').getByRole('link', { name: /Steam-Datensatz auf Zenodo/ });
+  await expect(steamData).toHaveAttribute('href', steamDoi);
+  await expect(steamData).toContainText('Version 1.0.0');
+  await expect(steamData).toContainText('Sieben aggregierte Tabellen zu 2.803 Spielen');
+  await expect(page.locator('#daten').getByRole('link', { name: /Steam-Auswertung und Methodik/ })).toHaveAttribute('href', steamPost);
   await expect(page.locator('#daten')).toContainText('Forschungsdaten');
   await expect(page.locator('#daten')).toContainText('Begleitartikel');
   await expect(page.locator('#daten').getByRole('link', { name: /auf ORCID/ })).toHaveAttribute('href', 'https://orcid.org/0009-0001-8209-4703');
@@ -131,12 +139,27 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   });
 }
 
+test('Steam companion, author profile and Linkhub link to the same Zenodo release', async ({ page }) => {
+  await page.goto(steamPost);
+  await expect(page.locator(`main a[href="${steamRecord}"]`)).toBeVisible();
+  await expect(page.locator(`main a[href="${steamDoi}"]`)).toBeVisible();
+  const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent)));
+  expect(schemas.find(schema => schema['@type'] === 'BlogPosting').citation).toMatchObject({
+    '@type': 'Dataset', '@id': steamDoi, version: '1.0.0', license: 'https://creativecommons.org/licenses/by/4.0/',
+  });
+  await page.goto('/authors/oliverjessner/');
+  await expect(page.locator('#forschung-datensaetze').getByRole('link', { name: /KI auf Steam/ })).toHaveAttribute('href', steamRecord);
+  await page.goto('/linkhub.html');
+  await expect(page.locator('#section-research').getByRole('link', { name: /KI auf Steam/ })).toHaveAttribute('href', steamRecord);
+});
+
 test('all research and material links remain available without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(url);
   await expect(page.locator('[data-topic-research]')).toHaveCount(3);
-  await expect(page.locator('#daten a')).toHaveCount(3);
+  await expect(page.locator('#daten a')).toHaveCount(5);
+  await expect(page.locator('#daten').getByRole('link', { name: /Steam-Datensatz auf Zenodo/ })).toHaveAttribute('href', steamDoi);
   const details = page.locator('#ki-kennzeichnung details');
   await details.locator('summary').click();
   await expect(details.locator('.topic-method-detail__body')).toBeVisible();
@@ -179,7 +202,7 @@ test('editorial hierarchy preserves the hero and aligns the research cards', asy
   for (const id of ['steam', 'tiktok']) {
     expect(await page.locator('#' + id + ' figure img').evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
   }
-  await expect(page.locator('.topic-resources li')).toHaveCount(2);
+  await expect(page.locator('.topic-resources li')).toHaveCount(4);
 });
 
 test('definitions precede the investigations and link to the TikTok study', async ({ page }) => {
@@ -213,7 +236,8 @@ test('compact results retain detailed findings and sources inside the disclosure
   await expect(steamMethod).toContainText('41,67 Prozent');
   await steamMethod.locator('summary').click();
   await expect(steamMethod.locator('.topic-method-detail__body')).toBeVisible();
-  await expect(steamMethod.getByRole('link', { name: 'Steam-Auswertung und Methodik' })).toHaveAttribute('href', '/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/');
+  await expect(steamMethod.getByRole('link', { name: 'Steam-Auswertung und Methodik' })).toHaveAttribute('href', steamPost);
+  await expect(steamMethod.getByRole('link', { name: 'Steam-Datensatz auf Zenodo' })).toHaveAttribute('href', steamDoi);
   await expect(page.locator('#tiktok details')).toContainText('21 untersuchte Supporter-Accounts');
   const labels = page.locator('#ki-kennzeichnung');
   await expect(labels.locator('.topic-method-note')).toHaveText('Von den 180 im Golem-Artikel genannten Testuploads sind 156 im Datensatz einzeln dokumentiert.');

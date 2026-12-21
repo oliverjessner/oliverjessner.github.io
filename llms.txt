@@ -22,6 +22,7 @@ Die verlinkten Seiten sind die maßgeblichen Quellen für aktuelle Angaben. Jour
 - [Veröffentlichungen](https://oliverjessner.at/journalismus/publications/): Verzeichnis externer Artikel mit Links zu den jeweiligen Medien und Originalveröffentlichungen.
 - [Interviews und Stimmen](https://oliverjessner.at/journalismus/interviews-stimmen/): Gesprächspartner und eingeholte Stellungnahmen mit zugehörigen Veröffentlichungen.
 - [Begleitartikel](https://oliverjessner.at/companion/): Eigene Hintergrundtexte und Ergänzungen zu extern veröffentlichten Arbeiten.
+- [KI-Offenlegungen auf Steam](https://doi.org/10.5281/zenodo.25493602) – Zenodo, Version 1.0.0. Sieben aggregierte Tabellen zu 2.803 Neuerscheinungen, erhoben am 31. August 2026. Die Quote von 41,67 % beschreibt öffentliche KI-Hinweise in der Stichprobe.
 
 ## Blog und Themen
 

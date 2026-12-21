@@ -94,6 +94,17 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
         "description": {{ post_description | jsonify }},
         "abstract": {{ post_description | jsonify }},
         "articleBody": {{ article_body | jsonify }},
+        {% if page.companion_article.dataset %}
+        {% assign cited_dataset = page.companion_article.dataset %}
+        "citation": {
+            "@type": "Dataset",
+            "@id": {{ 'https://doi.org/' | append: cited_dataset.doi | jsonify }},
+            "identifier": {{ cited_dataset.doi | jsonify }},
+            "name": {{ cited_dataset.name | jsonify }},
+            "version": {{ cited_dataset.version | jsonify }},
+            "license": {{ cited_dataset.license | jsonify }}
+        },
+        {% endif %}
         "articleSection": {{ primary_section | jsonify }},
         "keywords": {{ keywords_value | jsonify }},
         "inLanguage": {{ language_code | jsonify }},

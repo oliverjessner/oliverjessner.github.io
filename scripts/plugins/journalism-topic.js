@@ -27,5 +27,5 @@ export function buildJournalismTopic(config, publications) {
     };
   }).sort((a, b) => b.date.localeCompare(a.date));
   // Eleventy probes computed dependencies with sparse array proxies.
-  return { research, dataMaterials: research.find(article => article?.anchor === 'ki-kennzeichnung')?.materials || [] };
+  return { research, dataMaterials: research.flatMap(article => article?.materials ?? []) };
 }

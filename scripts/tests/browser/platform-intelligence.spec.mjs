@@ -108,6 +108,8 @@ test('research figures, media and study destinations retain their source data', 
     for (const value of values) await expect(chart(name)).toContainText(value);
   }
   await expect(chart('steam').locator('[pathLength]')).toHaveAttribute('stroke-dasharray', '1168 1635');
+  await expect(page.locator(`${rows}[data-visual="steam"]`).getByRole('link', { name: /^Datensatz/ }))
+    .toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.25493602');
 });
 
 test('editorial services precede the case studies and lead directly to Oliver', async ({ page }) => {

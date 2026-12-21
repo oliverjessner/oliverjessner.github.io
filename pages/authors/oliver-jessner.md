@@ -68,6 +68,9 @@ research_links:
     - label: 'Zenodo'
       url: 'https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Jessner%2C%20Oliver%22&l=list&p=1&s=10&sort=bestmatch'
       description: 'Meine veröffentlichten Datensätze zu datenbasierten Recherchen'
+    - label: 'KI auf Steam'
+      url: 'https://zenodo.org/records/25493602'
+      description: 'Sieben Tabellen zu KI-Offenlegungen bei 2.803 Steam-Spielen auf Zenodo'
 external_profiles:
     - label: 'Salzburgwiki'
       url: 'https://wiki.sn.at/wiki/Oliver_Jessner'

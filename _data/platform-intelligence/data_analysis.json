@@ -43,6 +43,7 @@
     "methods": ["Store-Abfragen", "API-Auswertung", "Textklassifikation"],
     "visual": "steam",
     "chart": {
+      "source": "https://doi.org/10.5281/zenodo.25493602",
       "games": 2803,
       "disclosed": 1168,
       "caption": "Stichprobe vom 31. August 2026. Bei 1.168 von 2.803 Spielen war eine KI-Offenlegung auffindbar, das sind 41,67 Prozent. Bei 1.635 fand ich keine."

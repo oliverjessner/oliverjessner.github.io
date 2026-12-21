@@ -163,6 +163,12 @@
                 "url": "https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Jessner%2C%20Oliver%22&l=list&p=1&s=10&sort=bestmatch",
                 "imgSrc": "zenodo.webp",
                 "description": "Meine veröffentlichten Datensätze"
+            },
+            {
+                "title": "KI auf Steam",
+                "url": "https://zenodo.org/records/25493602",
+                "imgSrc": "zenodo.webp",
+                "description": "Zenodo · Sieben Tabellen zu 2.803 Spielen"
             }
         ]
     },

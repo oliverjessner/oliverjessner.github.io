@@ -2,13 +2,14 @@
 layout: post
 title: 'KI auf Steam: Daten und Methodik zu 2.803 Spielen'
 date: 2026-11-09 00:00:00 +0100
+last_modified_at: 2026-12-21 15:46:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: article
 categories:
     - KI
     - gaming
     - recherche
-description: 'Alle Auswertungstabellen zu meiner Golem-Recherche über KI auf Steam: Einsatzbereiche, Werkzeuge, Genres, Preise und Reviews von 2.803 Spielen'
+description: 'Daten und Methodik zur KI-Offenlegung bei 2.803 Steam-Spielen. Sieben aggregierte Tabellen zu Einsatzbereichen, Werkzeugen, Genres, Preisen und Reviews auf Zenodo.'
 thumbnail: '/assets/images/gen/blog/ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/header_thumbnail.webp'
 image: '/assets/images/gen/blog/ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/header.webp'
 image_width: 1280
@@ -17,7 +18,14 @@ image_alt: 'Datengrafik: Von 2.803 erfassten Steam-Spielen haben 1.168 eine KI-O
 companion_article:
     from: golem.json
     id: 54
+    dataset:
+        name: 'Generative AI Disclosures in 2,803 New Steam Releases (31 August 2026)'
+        doi: '10.5281/zenodo.25493602'
+        version: '1.0.0'
+        license: 'https://creativecommons.org/licenses/by/4.0/'
 faq:
+    - question: 'Wo kann ich die Daten zu KI auf Steam herunterladen?'
+      answer: 'Auf Zenodo unter der DOI 10.5281/zenodo.25493602. Version 1.0.0 enthält sieben aggregierte Tabellen als CSV und JSON sowie die Methodik, Feldbeschreibungen und Prüfcode. Die Daten lassen sich nicht nach einzelnen Spielen aufschlüsseln.'
     - question: 'Welche Daten zur Steam-KI-Recherche stehen hier?'
       answer: 'Der Artikel enthält die vollständigen aggregierten Auswertungstabellen: KI-Offenlegung, Preise, Reviews, Einsatzbereiche, genannte Werkzeuge und Genres einschließlich der 140 Genre-Kategorie-Kombinationen. Die Methodik und Bezugsgrößen stehen direkt bei den Tabellen.'
     - question: 'Bedeutet eine fehlende KI-Offenlegung, dass ein Spiel ohne KI entwickelt wurde?'
@@ -36,6 +44,12 @@ ads: true
 Für meine [Golem-Analyse „Wie viel AI Slop steckt in 2.803 Neuerscheinungen?“](https://www.golem.de/news/ki-spiele-auf-steam-wie-viel-ai-slop-steckt-in-2-803-neuerscheinungen-2610-214633.html) habe ich Steam-Spiele und ihre öffentlichen Angaben zum Einsatz generativer KI untersucht. Hier veröffentliche ich die vollständige aggregierte Auswertung als Tabellen, zusammen mit der Methodik und den Grenzen der Stichprobe.
 
 Die Zahlen bilden den damaligen Erhebungsstand ab. Die folgenden Tabellen zeigen, wie häufig KI-Offenlegungen gefunden wurden, welche Einsatzbereiche und Werkzeuge darin vorkommen und wie sich Preise, Reviews und Genre-Zuordnungen verteilen.
+
+## Datensatz herunterladen
+
+Auf [Zenodo kannst du den Steam-Datensatz als ZIP-Archiv herunterladen](https://zenodo.org/records/25493602). Die sieben Tabellen liegen jeweils als CSV und JSON vor. Im Archiv findest du außerdem die Feldbeschreibungen, die Methodik und den Code zur Prüfung der Tabellen.
+
+Ich habe die Ergebnisse für die Stichprobe von 2.803 Spielen zusammengefasst. Das Archiv enthält keine Einzeldaten zu den Spielen. Die Daten stammen vom 31. August 2026. Am 21. Dezember 2026 habe ich sie als Version 1.0.0 auf Zenodo veröffentlicht.
 
 ## Was wurde untersucht?
 
@@ -328,5 +342,11 @@ Der Reviewvergleich berücksichtigt nur Spiele mit **mindestens zehn erfassten R
 Die Review-Abfrage berücksichtigt alle Sprachen und Kaufarten. 669 Spiele hatten zum Erhebungszeitpunkt keine Reviews und gehen nicht in diesen Vergleich ein. Der Mittelwert über Spiele ist kein über sämtliche Einzelreviews gepoolter positiver Anteil.
 
 Diese Gruppenunterschiede belegen keine Ursache. Genres, Preisniveau, Veröffentlichungszeitpunkt und weitere Eigenschaften können sich ebenfalls unterscheiden. Aus der Auswertung lässt sich daher nicht ableiten, dass KI den niedrigeren Preis oder die schlechtere Bewertung verursacht hat.
+
+## Daten weiterverwenden und zitieren
+
+Der Datensatz steht unter [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Jessner, Oliver (2026). _Generative AI Disclosures in 2,803 New Steam Releases (31 August 2026)._ Version 1.0.0. Zenodo. [DOI 10.5281/zenodo.25493602](https://doi.org/10.5281/zenodo.25493602).
 
 Wer die Tabellen weiterverwendet, sollte den Datenstand, die verwendeten Filter und den Nenner einer Prozentangabe mit angeben. Die journalistische Einordnung und die untersuchten Spielbeispiele stehen im [Originalartikel bei Golem](https://www.golem.de/news/ki-spiele-auf-steam-wie-viel-ai-slop-steckt-in-2-803-neuerscheinungen-2610-214633.html).
