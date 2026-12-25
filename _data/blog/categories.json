@@ -412,6 +412,13 @@
             "meta_title": "JavaScript: Tipps & Guides | Oliver Jessner",
             "meta_description": "JavaScript: Sprache, Ökosystem, Patterns, Tooling und konkrete Beispiele für Browser, Node.js und Full Stack Projekte."
         },
+        "ecmascript": {
+            "stylised_name": "ECMAScript",
+            "description": "ECMAScript ist der Sprachstandard für JavaScript. Mit den Beispielen zu ES2024 gruppierst du Daten, prüfst UTF-16-Strings und wartest auf Ereignisse im Browser oder auf einen Node.js-Worker.",
+            "meta_title": "ECMAScript 2024 – JavaScript-Beispiele | Oliver Jessner",
+            "meta_description": "Sechs JavaScript-Beispiele zu ECMAScript 2024 zeigen, wie du Arrays gruppierst, Unicode prüfst und auf Ereignisse oder Worker wartest.",
+            "related_categories": ["javascript", "web-development", "software-development"]
+        },
         "css": {
             "stylised_name": "Cascading Style Sheets",
             "custom_icon": "/assets/images/logo/others/css_48.webp",

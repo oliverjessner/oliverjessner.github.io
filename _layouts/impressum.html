@@ -33,6 +33,7 @@ provider_image_source | absolute_url %} {% endunless %}
                 "@type": "Person",
                 "@id": {{ site.data.blog.authors.oliver_jessner.schema_id | jsonify }},
                 "name": {{ provider_name | jsonify }},
+                "vatID": {{ page.vat_id | jsonify }},
                 "url": {{ provider_url | jsonify }},
                 "description": {{ provider_description | jsonify }},
                 "jobTitle": {{ site.data.blog.authors.oliver_jessner.schema_job_title | default: provider_job_title | jsonify }},
@@ -81,13 +82,21 @@ provider_image_source | absolute_url %} {% endunless %}
                         Ing. Oliver Jessner, MBA<br />
                         5020 Salzburg<br />
                         Österreich<br /><br />
+                        Website: <a href="https://oliverjessner.at">https://oliverjessner.at</a><br />
                         E-Mail: team @ oliverjessner.at
                     </p>
 
+                    <h2>Unternehmensdaten / Unternehmensgegenstand</h2>
+                    <p>Umsatzsteuer-Identifikationsnummer (UID): {{ page.vat_id | escape }}</p>
+
+                    <h3>FG Unternehmensberatung, Buchhaltung und Informationstechn.</h3>
                     <p>
-                        <strong>Unternehmensdaten / Unternehmensgegenstand</strong><br />
-                        Umsatzsteuer-Identifikationsnummer (UID): ATU84049316<br />
+                        <strong>Gewerbewortlaut</strong><br />
+                        Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik
                     </p>
+
+                    <h3>FG Werbung und Marktkommunikation</h3>
+                    <p>Werbeagentur</p>
 
                     <p>
                         <strong>Redaktionelle Verantwortung</strong><br />
