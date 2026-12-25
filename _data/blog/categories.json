@@ -414,9 +414,9 @@
         },
         "ecmascript": {
             "stylised_name": "ECMAScript",
-            "description": "ECMAScript ist der Sprachstandard für JavaScript. Mit den Beispielen zu ES2024 gruppierst du Daten, prüfst UTF-16-Strings und wartest auf Ereignisse im Browser oder auf einen Node.js-Worker.",
-            "meta_title": "ECMAScript 2024 – JavaScript-Beispiele | Oliver Jessner",
-            "meta_description": "Sechs JavaScript-Beispiele zu ECMAScript 2024 zeigen, wie du Arrays gruppierst, Unicode prüfst und auf Ereignisse oder Worker wartest.",
+            "description": "Hier erklären wir nach und nach alle Neuerungen in ECMAScript 2024, 2025, 2026 und künftigen Versionen. An praktischen JavaScript-Beispielen zeigen wir dir, was sich mit jedem Update ändert und wie du die neuen Funktionen einsetzt.",
+            "meta_title": "ECMAScript-Updates ab 2024 mit Beispielen | Oliver Jessner",
+            "meta_description": "Wie verändert sich JavaScript mit ECMAScript 2024, 2025, 2026 und künftigen Versionen? Probiere die neuen Funktionen mit unseren Codebeispielen aus.",
             "related_categories": ["javascript", "web-development", "software-development"]
         },
         "css": {
