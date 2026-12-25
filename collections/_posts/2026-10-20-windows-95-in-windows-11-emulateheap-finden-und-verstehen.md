@@ -4,6 +4,7 @@ title: 'Windows 95 in Windows 11: EmulateHeap finden und verstehen'
 date: 2026-10-20 09:46:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - computer-stuff
     - gaming

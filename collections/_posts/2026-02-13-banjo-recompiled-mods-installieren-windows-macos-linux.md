@@ -7,6 +7,7 @@ date: 2026-02-13 16:10:00 +0100
 last_modified_at: 2026-08-01 21:40:37 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - emulation

@@ -4,6 +4,7 @@ title: '10 macOS-Terminal-Tools: Serie im Überblick'
 date: 2026-01-12 14:12:45 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - macos
     - terminal

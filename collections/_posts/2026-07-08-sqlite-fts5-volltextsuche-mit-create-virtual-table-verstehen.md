@@ -4,6 +4,7 @@ title: 'SQLite FTS5: Volltextsuche mit CREATE VIRTUAL TABLE verstehen'
 date: 2026-07-08 21:33:07 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - sqlite

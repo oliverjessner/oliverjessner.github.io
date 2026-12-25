@@ -4,6 +4,7 @@ title: 'Bash: Prozesse per Regex finden und sicher beenden'
 date: 2026-01-14 14:22:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - software-development

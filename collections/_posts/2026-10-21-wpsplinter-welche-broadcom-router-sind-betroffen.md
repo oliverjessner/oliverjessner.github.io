@@ -4,6 +4,7 @@ title: 'WPSplinter: Welche Broadcom-Router sind betroffen?'
 date: 2026-10-21 10:06:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - computer-stuff
     - Privacy

@@ -4,6 +4,7 @@ title: 'TypeScript-Typen aus SQLite-Schema generieren'
 date: 2026-06-25 10:30:48 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - in-eigener-sache

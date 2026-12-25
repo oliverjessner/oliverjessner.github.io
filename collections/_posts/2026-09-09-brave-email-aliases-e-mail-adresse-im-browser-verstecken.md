@@ -4,6 +4,7 @@ title: 'Brave Email Aliases – E-Mail-Adresse im Browser verstecken'
 date: 2026-09-09 10:44:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - browser
     - Privacy

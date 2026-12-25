@@ -4,6 +4,7 @@ title: 'SQLite-Datenbank richtig sichern: Warum das Kopieren der Datei nicht imm
 date: 2026-06-25 09:04:01 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - software-engineering

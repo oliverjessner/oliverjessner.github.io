@@ -5,6 +5,7 @@ date: 2026-04-02 13:00:00 +0100
 last_modified_at: 2026-06-11 13:00:10 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - Privacy
     - authorship

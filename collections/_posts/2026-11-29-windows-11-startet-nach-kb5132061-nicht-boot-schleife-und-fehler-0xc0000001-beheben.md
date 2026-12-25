@@ -5,6 +5,7 @@ date: 2026-11-29 17:20:11 +0100
 authors:
   - oliver_jessner
 meta_og_type: article
+editorial_type: tutorial
 categories:
   - microsoft
   - computer-stuff

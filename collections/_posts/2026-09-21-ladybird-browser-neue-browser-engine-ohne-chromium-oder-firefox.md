@@ -4,6 +4,7 @@ title: 'Ladybird Browser – neue Browser-Engine ohne Chromium oder Firefox'
 date: 2026-09-21 11:40:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - browser
     - macos

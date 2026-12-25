@@ -4,6 +4,7 @@ title: 'defaults – macOS-Tweaks ohne GUI'
 date: 2026-01-12 12:12:10 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - macos
     - terminal

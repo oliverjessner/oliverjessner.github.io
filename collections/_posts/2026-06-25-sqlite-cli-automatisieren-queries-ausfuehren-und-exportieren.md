@@ -4,6 +4,7 @@ title: 'SQLite CLI automatisieren: Queries ausführen und exportieren'
 date: 2026-06-25 09:55:59 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - software-development

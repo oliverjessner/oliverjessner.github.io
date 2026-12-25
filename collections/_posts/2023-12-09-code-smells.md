@@ -4,6 +4,7 @@ title: 'Code smells - Wie riecht guter Code?'
 date: 2023-12-09 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - web-development
     - javascript

@@ -4,6 +4,7 @@ title: 'Die dunklen Seiten von JavaScript '
 date: 2024-01-08 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - computer-stuff
     - software-engineering

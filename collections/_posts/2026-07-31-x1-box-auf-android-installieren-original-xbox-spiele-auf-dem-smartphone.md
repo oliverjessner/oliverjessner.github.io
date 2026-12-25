@@ -4,6 +4,7 @@ title: 'X1 BOX auf Android installieren: Original-Xbox-Spiele auf dem Smartphone
 date: 2026-07-31 13:11:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - emulation

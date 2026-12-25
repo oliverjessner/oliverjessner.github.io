@@ -4,6 +4,7 @@ title: 'Bash: Prüfen, ob ein Programm installiert ist'
 date: 2026-01-14 12:50:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

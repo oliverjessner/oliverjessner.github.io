@@ -5,6 +5,7 @@ date: 2026-11-19 11:16:08 +0100
 authors:
     - oliver_jessner
 meta_og_type: article
+editorial_type: tutorial
 categories:
     - macos
     - web-development

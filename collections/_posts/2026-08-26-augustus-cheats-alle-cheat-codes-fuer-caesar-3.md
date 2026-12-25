@@ -4,6 +4,7 @@ title: 'Augustus Cheats: Alle Cheat-Codes für Caesar 3'
 date: 2026-08-26 08:04:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - emulation

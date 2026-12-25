@@ -4,6 +4,7 @@ title: 'Bash: Prüfen, ob ein String einen Teilstring enthält'
 date: 2026-01-14 13:03:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

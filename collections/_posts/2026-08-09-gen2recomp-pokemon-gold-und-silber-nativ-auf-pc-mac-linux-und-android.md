@@ -4,6 +4,7 @@ title: 'Gen2Recomp: Pokémon Gold und Silber nativ auf PC, Mac, Linux und Androi
 date: 2026-08-09 09:13:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - emulation

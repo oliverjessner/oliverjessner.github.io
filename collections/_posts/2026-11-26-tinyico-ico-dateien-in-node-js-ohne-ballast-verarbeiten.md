@@ -5,6 +5,7 @@ date: 2026-11-26 11:51:48 +0100
 authors:
     - oliver_jessner
 meta_og_type: article
+editorial_type: tutorial
 categories:
     - javascript
     - software-development

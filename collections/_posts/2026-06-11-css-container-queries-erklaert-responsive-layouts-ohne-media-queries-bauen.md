@@ -4,6 +4,7 @@ title: 'CSS Container Queries erklärt: Responsive Layouts ohne Media Queries ba
 date: 2026-06-11 15:00:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - css
     - software-development

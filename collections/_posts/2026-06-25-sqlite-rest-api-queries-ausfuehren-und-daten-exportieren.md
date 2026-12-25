@@ -4,6 +4,7 @@ title: 'SQLite REST API: Queries ausführen und Daten exportieren'
 date: 2026-06-25 10:08:23 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - in-eigener-sache

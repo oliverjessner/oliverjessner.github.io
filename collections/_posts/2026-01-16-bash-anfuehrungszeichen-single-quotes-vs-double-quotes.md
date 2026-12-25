@@ -4,6 +4,7 @@ title: 'Bash-Anfuehrungszeichen: Single Quotes vs. Double Quotes'
 date: 2026-01-16 20:00:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

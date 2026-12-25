@@ -4,6 +4,7 @@ title: 'Pokémon Rot in First Person und Widescreen spielen mit gen1recomp'
 date: 2026-08-06 14:38:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - emulation

@@ -4,6 +4,7 @@ title: 'Gehaltsverhandlungen'
 date: 2024-08-06 01:05:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - self-improvement
     - leadership

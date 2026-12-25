@@ -4,6 +4,7 @@ title: 'Windows blockiert ReFS auf USB-Laufwerken ab Januar 2027'
 date: 2026-10-20 10:41:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - microsoft
     - computer-stuff

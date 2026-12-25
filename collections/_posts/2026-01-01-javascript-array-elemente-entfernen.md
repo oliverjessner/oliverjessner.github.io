@@ -4,6 +4,7 @@ title: 'JavaScript: Bestimmtes Element aus einem Array entfernen'
 date: 2026-01-01 20:55:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - javascript
     - computer-stuff

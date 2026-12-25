@@ -4,6 +4,7 @@ title: 'Windows 11: Update KB5124010 lässt Spiele und Apps abstürzen'
 date: 2026-10-05 10:20:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - microsoft
     - gaming

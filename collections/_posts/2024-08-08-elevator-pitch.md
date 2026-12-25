@@ -4,6 +4,7 @@ title: 'Elevator Pitch'
 date: 2024-08-08 01:30:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - self-improvement
     - leadership

@@ -4,6 +4,7 @@ title: 'Gen1Recomp: Shiny Odds einstellen und Shiny-Rate ändern'
 date: 2026-08-15 15:55:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - emulation

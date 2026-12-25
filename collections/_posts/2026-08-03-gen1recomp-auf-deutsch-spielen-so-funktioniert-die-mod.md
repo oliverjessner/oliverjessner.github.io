@@ -5,6 +5,7 @@ date: 2026-08-03 12:15:00 +0200
 last_modified_at: 2026-08-05 10:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - emulation

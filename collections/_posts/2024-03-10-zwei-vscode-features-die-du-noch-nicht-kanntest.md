@@ -4,6 +4,7 @@ title: 'Zwei VSCode Features, die du noch nicht kanntest'
 date: 2024-03-10 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - computer-stuff

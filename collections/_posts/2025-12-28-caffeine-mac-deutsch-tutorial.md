@@ -5,6 +5,7 @@ date: 2025-12-28 12:10:10 +0100
 last_modified_at: 2026-05-17 00:00:37 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - macos
     - computer-stuff

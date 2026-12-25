@@ -4,6 +4,7 @@ title: 'Die 5 meistgestellten Git-Fragen – einfach erklärt'
 date: 2026-01-02 16:10:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - git
     - computer-stuff

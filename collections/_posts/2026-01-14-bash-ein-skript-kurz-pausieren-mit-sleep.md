@@ -4,6 +4,7 @@ title: 'Bash: Ein Skript kurz pausieren mit sleep'
 date: 2026-01-14 16:17:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

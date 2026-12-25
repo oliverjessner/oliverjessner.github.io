@@ -5,6 +5,7 @@ date: 2026-12-04 11:57:42 +0100
 authors:
   - oliver_jessner
 meta_og_type: article
+editorial_type: tutorial
 categories:
   - KI
   - openai

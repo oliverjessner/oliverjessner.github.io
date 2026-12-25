@@ -4,6 +4,7 @@ title: 'CSS if(): Inline Conditionals ohne Extra Regeln'
 date: 2026-01-20 15:00:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - css
     - web-development

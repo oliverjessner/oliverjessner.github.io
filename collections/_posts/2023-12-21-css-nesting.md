@@ -4,6 +4,7 @@ title: 'Nativer Support für CSS Nesting - Willkommen in der Zukunft'
 date: 2023-12-21 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - web-development
     - css

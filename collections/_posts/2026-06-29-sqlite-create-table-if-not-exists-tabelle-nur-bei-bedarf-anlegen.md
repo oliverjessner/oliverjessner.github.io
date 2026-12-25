@@ -4,6 +4,7 @@ title: 'SQLite CREATE TABLE IF NOT EXISTS – Tabelle nur bei Bedarf anlegen'
 date: 2026-06-29 09:20:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - sqlite

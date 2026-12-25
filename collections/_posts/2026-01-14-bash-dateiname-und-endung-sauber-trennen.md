@@ -4,6 +4,7 @@ title: 'Bash: Dateiname und Endung sauber trennen'
 date: 2026-01-14 12:15:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

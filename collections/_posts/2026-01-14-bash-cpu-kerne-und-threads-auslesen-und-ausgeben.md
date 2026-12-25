@@ -4,6 +4,7 @@ title: 'Bash: CPU Kerne und Threads auslesen und ausgeben'
 date: 2026-01-14 14:40:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

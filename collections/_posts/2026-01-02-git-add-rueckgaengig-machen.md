@@ -5,6 +5,7 @@ date: 2026-01-02 13:01:00 +0100
 last_modified_at: 2026-05-17 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - git
     - computer-stuff

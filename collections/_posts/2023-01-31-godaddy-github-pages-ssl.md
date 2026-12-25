@@ -5,6 +5,7 @@ last_modified_at: 2026-06-16 08:55:37 +0200
 date: 2023-02-07
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - web-development
     - computer-stuff

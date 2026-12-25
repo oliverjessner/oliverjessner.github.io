@@ -4,6 +4,7 @@ title: 'Gen1Recomp auf AYN Thor und ANBERNIC RG DS installieren'
 date: 2026-08-05 13:15:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - emulation

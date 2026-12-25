@@ -4,6 +4,7 @@ title: 'Gen1Recomp auf Android: Pokémon-Stadium-ROM in den richtigen Ordner kop
 date: 2026-08-11 08:00:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - recomp
     - pokemon

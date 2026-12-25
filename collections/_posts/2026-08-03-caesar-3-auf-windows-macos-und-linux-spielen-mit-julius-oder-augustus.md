@@ -4,6 +4,7 @@ title: 'Caesar 3 auf Windows, macOS und Linux spielen – mit Julius oder August
 date: 2026-08-03 11:10:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - linux

@@ -4,6 +4,7 @@ title: 'CSS attr(): Attribute-Werte in CSS nutzen'
 date: 2026-01-20 15:06:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - css
     - web-development

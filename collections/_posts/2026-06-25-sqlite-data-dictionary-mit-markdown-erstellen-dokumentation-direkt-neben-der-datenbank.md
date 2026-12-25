@@ -4,6 +4,7 @@ title: 'SQLite Data Dictionary mit Markdown erstellen: Dokumentation direkt nebe
 date: 2026-06-25 10:35:45 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - in-eigener-sache

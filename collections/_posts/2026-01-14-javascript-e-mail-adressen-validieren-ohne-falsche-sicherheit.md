@@ -5,6 +5,7 @@ last_modified_at: 2026-08-01 21:40:37 +0200
 date: 2026-01-14 15:25:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - javascript
     - web-development

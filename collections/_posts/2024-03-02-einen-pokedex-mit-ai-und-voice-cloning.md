@@ -5,6 +5,7 @@ date: 2024-03-02 00:00:00 +0200
 last_modified_at: 2026-07-23 07:10:37 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - javascript
     - software-engineering

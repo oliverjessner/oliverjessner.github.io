@@ -4,6 +4,7 @@ title: 'PHP2Shell: Betroffene PHP-Versionen und Sicherheitsupdates'
 date: 2026-10-21 20:24:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - software-development
     - web-development

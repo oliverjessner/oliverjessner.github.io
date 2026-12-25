@@ -4,6 +4,7 @@ title: 'Bash: Nutzer anhalten und Ja, Nein oder Abbrechen abfragen'
 date: 2026-01-14 14:17:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - terminal
     - linux

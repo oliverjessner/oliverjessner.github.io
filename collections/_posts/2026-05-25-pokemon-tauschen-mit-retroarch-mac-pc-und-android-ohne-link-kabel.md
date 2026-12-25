@@ -5,6 +5,7 @@ date: 2026-05-25 12:00:51 +0100
 last_modified_at: 2026-07-23 20:11:37 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - emulation

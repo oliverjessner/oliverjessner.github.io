@@ -4,6 +4,7 @@ title: 'Wie funktioniert watch unter Mac eigentlich? Tutorial'
 date: 2025-12-28 12:25:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - macos
     - computer-stuff

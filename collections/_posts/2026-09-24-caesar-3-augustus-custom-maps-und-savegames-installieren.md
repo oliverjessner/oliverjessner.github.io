@@ -4,6 +4,7 @@ title: 'Caesar 3 Augustus: Custom Maps und Savegames installieren'
 date: 2026-09-24 13:55:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - gaming
     - macos

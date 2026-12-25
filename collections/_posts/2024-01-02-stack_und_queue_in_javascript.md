@@ -4,6 +4,7 @@ title: 'Warum du etwas über Stacks lernen musst in 2024'
 date: 2024-01-02 00:00:00 +0200
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - computer-stuff
     - software-engineering

@@ -4,6 +4,7 @@ title: 'PS5-Jailbreak: Firmware prüfen und Relapse richtig einordnen'
 date: 2026-11-13 11:49:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: article
+editorial_type: tutorial
 tags: ['posts']
 permalink: '/blog/2026-11-13-ps5-jailbreak-firmware-pruefen-relapse/'
 weight: 999

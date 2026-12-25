@@ -4,6 +4,7 @@ title: 'JavaScript: Ersten Buchstaben eines Strings großschreiben'
 date: 2026-01-01 17:35:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: 'article'
+editorial_type: tutorial
 categories:
     - javascript
     - computer-stuff
