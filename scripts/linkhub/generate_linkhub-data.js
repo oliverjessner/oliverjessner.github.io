@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import chalk from 'chalk';
-import yaml from 'js-yaml';
-import { giftGuideUrl } from '../plugins/gift-guides.js';
+import { postUrl } from '../plugins/blog-newsroom.js';
+import { publishedArticleSources, readArticleSource } from '../plugins/article-sources.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,7 +11,6 @@ const linkhubDataPath = path.join(__dirname, 'linkhub-data.json');
 const zeitLinksPath = path.join(__dirname, '..', '..', '_data', 'publications', 'zeit.json');
 const golemLinksPath = path.join(__dirname, '..', '..', '_data', 'publications', 'golem.json');
 const ignLinksPath = path.join(__dirname, '..', '..', '_data', 'publications', 'ign.json');
-const postsPath = path.join(__dirname, '..', '..', 'collections', '_posts');
 const socialMediaLinksPath = path.join(__dirname, '..', '..', '_data', 'data', 'social.json');
 const partnersPath = path.join(__dirname, '..', '..', '_data', 'data', 'partners.json');
 const exceptions = Object.freeze({
@@ -21,17 +20,6 @@ const exceptions = Object.freeze({
 
 function readJson(filePath) {
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-}
-
-function readFrontMatter(filePath) {
-    const content = fs.readFileSync(filePath, 'utf8');
-    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-
-    if (!match) {
-        return {};
-    }
-
-    return yaml.load(match[1], { schema: yaml.JSON_SCHEMA }) || {};
 }
 
 function parseDate(value) {
@@ -57,38 +45,15 @@ function getNewestArticle(filePath) {
 }
 
 function getNewestPost(postFile, siteUrl) {
-    const selectedPath = postFile ? path.resolve(__dirname, '../..', postFile) : null;
-    if (selectedPath && (path.dirname(selectedPath) !== postsPath || !selectedPath.endsWith('.md'))) {
-        throw new Error('The selected Linkhub post must be a Markdown file in collections/_posts.');
-    }
-    const newestPost = selectedPath ? {
-        fileName: path.basename(selectedPath),
-        frontMatter: readFrontMatter(selectedPath),
-    } : fs
-        .readdirSync(postsPath)
-        .filter(function (fileName) {
-            return fileName.endsWith('.md');
-        })
-        .map(function (fileName) {
-            const filePath = path.join(postsPath, fileName);
-            const frontMatter = readFrontMatter(filePath);
-
-            return {
-                fileName,
-                frontMatter,
-                timestamp: parseDate(frontMatter.date) || parseDate(fileName.slice(0, 10)),
-            };
-        })
-        .sort(function (a, b) {
-            return b.timestamp - a.timestamp;
-        })[0];
-    const slug = newestPost.fileName.replace(/\.md$/, '');
+    const newestPost = postFile ? readArticleSource(postFile) : publishedArticleSources()
+        .map(item => ({ ...item, timestamp: parseDate(item.data.date) || parseDate(path.basename(item.inputPath).slice(0, 10)) }))
+        .sort((a, b) => b.timestamp - a.timestamp)[0];
 
     return {
-        title: newestPost.frontMatter.title,
+        title: newestPost.data.title,
         imgSrc: 'oj.webp',
-        url: `${siteUrl.replace(/\/$/, '')}${giftGuideUrl(newestPost.frontMatter) || `/blog/${slug}/`}`,
-        description: 'Blog',
+        url: `${siteUrl.replace(/\/$/, '')}${postUrl(newestPost)}`,
+        description: newestPost.data.editorial_type === 'tutorial' ? 'Tutorial' : 'Blog',
     };
 }
 

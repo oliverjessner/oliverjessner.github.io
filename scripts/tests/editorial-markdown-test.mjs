@@ -57,10 +57,8 @@ const plainSeo = html => liquid.parseAndRenderSync('{{ html | strip_html | strip
 assert.equal(plainSeo(articleSeoHtml(tasks)), plainSeo(markdownIt({ html: true }).render(taskSource)));
 assert.equal(articleSeoHtml('<p>Normal content</p>'), '<p>Normal content</p>');
 
-const filename = 'collections/_posts/2026-06-19-marketing-fuer-solodevs-101-0-euro-marketing.md';
-const actualFilename = fs.readdirSync('collections/_posts').find(file => file.startsWith('2026-06-19-marketing-fuer-solodevs-101'));
-assert.ok(actualFilename, `Checklist article missing: ${filename}`);
-const source = fs.readFileSync(`collections/_posts/${actualFilename}`, 'utf8').replace(/^---[\s\S]*?\n---\s*\n/, '');
+const filename = 'collections/_tuts/2026-06-19-marketing-fuer-solodevs-101-wie-du-dein-produkt-sichtbar-machst.md';
+const source = fs.readFileSync(filename, 'utf8').replace(/^---[\s\S]*?\n---\s*\n/, '');
 const expectedTasks = [...source.matchAll(/^\s*- \[[ xX]\]\s+/gm)].length;
 const rendered = markdown.render(source);
 assert.equal((rendered.match(/task-list-item-checkbox/g) || []).length, expectedTasks);

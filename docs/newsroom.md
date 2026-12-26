@@ -1,13 +1,13 @@
 # Newsroom warten
 
-Diese Dokumentation beschreibt die Blogübersicht `/blog/`, Kategoriearchive unter `/category/<slug>/` und das externe Veröffentlichungsarchiv `/journalismus/publications/`. Alle Seiten entstehen statisch mit Eleventy und Liquid.
+Diese Dokumentation beschreibt die Übersichten `/blog/` und `/tutorials/`, Kategoriearchive unter `/category/<slug>/` und das externe Veröffentlichungsarchiv `/journalismus/publications/`. Alle Seiten entstehen statisch mit Eleventy und Liquid.
 
 ## Dateien und Zuständigkeiten
 
 | Bereich | Dateien |
 |---|---|
 | Gemeinsames Artikelmodell, Aufmacher und Herausgeberdaten | `scripts/plugins/blog-newsroom.js` |
-| Blogkonfiguration und Pagination | `_data/blog/newsroom.json`, `blog/blog.11tydata.js`, `blog/index.html` |
+| Archivkonfiguration und Pagination | `_data/blog/newsroom.json`, `scripts/plugins/article-archive.js`, `blog/`, `tutorials/` |
 | Kategorie-Metadaten und Archiverzeugung | `_data/blog/categories.json`, `scripts/plugins/category-newsroom.js`, `scripts/generated/categories.11ty.js` |
 | Blog- und Kategorieansichten | `_layouts/blog.html`, `_layouts/category.html`, `_includes/blog/`, `_includes/category/` |
 | Externe Veröffentlichungen | `_data/publications/`, `scripts/plugins/publications-page.js`, `pages/publications.md`, `_data/eleventyComputed.js` |
@@ -15,14 +15,21 @@ Diese Dokumentation beschreibt die Blogübersicht `/blog/`, Kategoriearchive unt
 | Gemeinsame Gestaltung und Ergänzungen | `assets/css/_native/theme/components/newsroom.css`, `assets/css/_native/theme/pages/page-category.css`, `assets/css/_native/framework/selfmade/publications.css` |
 | Suche, Menü und Bilder | `assets/js/pagefind-search.js`, `assets/js/hamburger.js`, `scripts/responsive-images.js`, `_includes/blog/featured-story.html`, `_includes/blog/story-row.html` |
 
-## Blog: Artikel und Aufmacher
+## Blog und Tutorials
 
-Die Artikelquellen liegen in `collections/_posts/`. Artikel mit `published: false` werden ausgeschlossen; individuelle Permalinks und die dauerhaften URLs der Kaufberatungen werden berücksichtigt.
+| Archiv | Markdown-Ordner | Auswahl vor der Seiteneinteilung |
+|---|---|---|
+| `/blog/` | `collections/_posts/` | Nachrichten und alle weiteren Beiträge ohne den Typ `tutorial` |
+| `/tutorials/` | `collections/_tuts/` | Beiträge mit `editorial_type: tutorial`, auch bei `news: true` |
+
+Beim Umordnen die Markdown-Datei mit unverändertem Namen verschieben und das Feld `editorial_type` entsprechend setzen. Der Ordner `_tuts` liefert `tutorial` als Standardwert. Der Artikel behält seine URL unter `/blog/<dateiname>/` oder seinen individuellen Permalink. Beide Verzeichnisse speisen `collections.posts` und damit Kategorien, RSS, Suche, Sitemap und Autorenprofile. `news: true` steuert unabhängig davon die News-Sitemap. Entwürfe mit `published: false` bleiben ausgeschlossen.
+
+Die Auswahl „Zum Einstieg“ und die Themenlinks für Tutorials stehen in `_data/blog/newsroom.json` unter `tutorials`. Die Seitenleiste überspringt Beiträge, die bereits auf der aktuellen Archivseite erscheinen. Themenzahlen auf `/tutorials/` zählen nur Tutorials. Die verlinkten Kategorien enthalten alle Beitragsarten.
 
 - `featured: true` bestimmt den Aufmacher. Bei mehreren Markierungen gewinnt der neueste veröffentlichte Artikel; ohne Markierung ist der neueste Artikel der Aufmacher.
 - Ein kuratierter Aufmacher wird vor der Pagination an den Anfang verschoben und aus dem übrigen Strom entfernt. Jeder Artikel belegt insgesamt genau einen Archivplatz.
 - Pro Seite gibt es 24 Plätze. Auf Seite 1 werden bis zu vier Artikel als Aufmacher und Nebenmeldungen dargestellt; sie erscheinen dort nicht nochmals im Feed. Folgeseiten zeigen den chronologischen Feed.
-- Folgeseiten liegen unter `/blog/page/2/` usw. Die ItemList der jeweiligen Seite bleibt auch bei einem älteren Aufmacher chronologisch sortiert.
+- Folgeseiten liegen unter `/blog/page/2/` und `/tutorials/page/2/`. Die ItemList der jeweiligen Seite bleibt auch bei einem älteren Aufmacher chronologisch sortiert.
 - `pinned` beeinflusst die Archivsortierung nicht.
 - `editorial_type` unterstützt `news`, `analysis`, `investigation`, `opinion` und `tutorial`. Eigene Recherchen werden über `investigation` oder die Kategorie `recherche` erkannt. Bestehende Artikel benötigen das Feld nicht.
 
@@ -89,7 +96,7 @@ Nachrichten, Links, RSS und Pagination bleiben ohne JavaScript verfügbar. Die L
 
 | Bereich | Modell-/Template-Test | Gebaute Ausgabe | Browserprüfung |
 |---|---|---|---|
-| Blog | `scripts/tests/blog-newsroom-test.mjs` | `scripts/qa/validate-blog-newsroom.js` | `scripts/tests/browser/blog-newsroom.spec.mjs` |
+| Blog und Tutorials | `scripts/tests/blog-newsroom-test.mjs` | `scripts/qa/validate-blog-newsroom.js` | `scripts/tests/browser/blog-newsroom.spec.mjs` |
 | Kategorien | `scripts/tests/category-newsroom-test.mjs` | `scripts/qa/validate-category-newsroom.js` | `scripts/tests/browser/category-newsroom.spec.mjs` |
 | Veröffentlichungen | `scripts/tests/publications-page-test.mjs` | `scripts/qa/validate-publications-page.js` | `scripts/tests/browser/publications.spec.mjs` |
 

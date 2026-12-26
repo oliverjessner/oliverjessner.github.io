@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
 import { parseDocument, DomUtils } from 'htmlparser2';
+import { publishedArticleSources } from '../plugins/article-sources.js';
 import { postUrl } from '../plugins/blog-newsroom.js';
 
 const settings = JSON.parse(fs.readFileSync('_data/blog/categories.json', 'utf8')).categories;
 const slug = value => String(value).toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-const posts = fs.readdirSync('collections/_posts').filter(file => file.endsWith('.md')).map(file => ({ inputPath: `./collections/_posts/${file}`, data: yaml.load(fs.readFileSync(`collections/_posts/${file}`, 'utf8').match(/^---\s*\n([\s\S]*?)\n---/)[1], { json: true }) })).filter(post => post.data.published !== false);
+const posts = publishedArticleSources();
 const categories = new Map(Object.keys(settings).map(name => [slug(name), name]));
 for (const post of posts) for (const name of post.data.categories || []) if (!categories.has(slug(name))) categories.set(slug(name), name);
 const find = (doc, predicate) => DomUtils.findAll(predicate, doc.children || []);

@@ -66,5 +66,5 @@ This is a reusable template block.
 Der erste dokumentierte Custom-Baustein ist der Copy-Button für Templates. Beispiel im Repo:
 
 ```text
-collections/_posts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md
+collections/_tuts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md
 ```

@@ -9,7 +9,7 @@ RESET="\033[0m"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 SITE_URL="${SITE_URL:-https://oliverjessner.at}"
-BLOG_BASE_URL="${SITE_URL%/}/blog"
+ARTICLE_PATHS=('collections/_posts/*.md' 'collections/_tuts/*.md')
 STATE_FILE="${REPO_ROOT}/.git/indexnow-last-submitted-commit"
 SLEEP_SECONDS="${SLEEP_SECONDS:-2}"
 
@@ -68,15 +68,15 @@ collect_changed_posts_from_range() {
   fi
 
   if [[ "${range}" == "HEAD" ]]; then
-    git -C "${REPO_ROOT}" show --name-only --format='' -z HEAD -- collections/_posts
+    git -C "${REPO_ROOT}" show --name-only --format='' --diff-filter=AM -z HEAD -- "${ARTICLE_PATHS[@]}"
     return 0
   fi
 
-  git -C "${REPO_ROOT}" diff --name-only -z --diff-filter=AM "${range}" -- collections/_posts
+  git -C "${REPO_ROOT}" diff --name-only -z --diff-filter=AM "${range}" -- "${ARTICLE_PATHS[@]}"
 }
 
 collect_changed_posts_from_worktree() {
-  git -C "${REPO_ROOT}" diff --name-only -z -- collections/_posts
+  git -C "${REPO_ROOT}" diff --name-only -z --diff-filter=AM -- "${ARTICLE_PATHS[@]}"
 }
 
 main() {
@@ -151,7 +151,7 @@ main() {
         printf "${BLUE}No changed blog posts found in range %s.${RESET}\n" "${range}"
         ;;
       worktree)
-        printf "${BLUE}No changed blog posts found in collections/_posts.${RESET}\n"
+        printf "${BLUE}No changed articles in collections/_posts or collections/_tuts.${RESET}\n"
         ;;
     esac
     exit 0
@@ -171,20 +171,22 @@ main() {
 
   local submitted=0
   local total=${#changed_posts[@]}
-  local path filename slug url
+  local path url
 
   for ((i = 0; i < total; i++)); do
     path="${changed_posts[$i]}"
-    filename="$(basename "${path}")"
-    slug="${filename%.md}"
-    slug="${slug#????-??-??-}"
-
-    if [[ -z "${slug}" || "${slug}" == "${filename%.md}" ]]; then
-      printf "${RED}Could not derive slug from:${RESET} %s\n" "${path}" >&2
-      exit 1
-    fi
-
-    url="${BLOG_BASE_URL}/${slug}"
+    [[ -f "${REPO_ROOT}/${path}" ]] || continue
+    url="$(
+      cd "${REPO_ROOT}"
+      node --input-type=module -e '
+        import { readArticleSource } from "./scripts/plugins/article-sources.js";
+        import { postUrl } from "./scripts/plugins/blog-newsroom.js";
+        const item = readArticleSource(process.argv[1]);
+        if (item.data.published !== false) process.stdout.write(postUrl(item));
+      ' "${path}"
+    )"
+    [[ -n "${url}" ]] || continue
+    url="${SITE_URL%/}${url}"
 
     printf "${GREEN}Submitting:${RESET} %s\n" "${url}"
     (

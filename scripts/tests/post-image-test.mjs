@@ -25,17 +25,10 @@ function renderHero(image, extra = {}) {
     return DomUtils.findAll(node => node.type === 'tag' && node.name === 'img', document.children);
 }
 
-const articles = [
-    '2025-12-31-git-letzten-commit-rueckgaengig-machen.md',
-    '2026-05-17-wie-funktioniert-gitignore.md.md',
-    '2026-01-23-browser-aus-europa-alternativen-zwischen-privacy-nachhaltigkeit-und-power-user-features.md',
-    '2026-07-09-gpt-56-sol-terra-und-luna-was-ist-der-unterschied.md',
-    '2026-08-03-gen1recomp-auf-deutsch-spielen-so-funktioniert-die-mod.md',
-    '2025-12-28-caffeine-mac-deutsch-tutorial.md',
-    '2026-07-13-gpt-5-6-sol-vs-sol-pro-medium-high-extra-high-und-pro-erklaert.md',
-];
+const articles = JSON.parse(fs.readFileSync(path.join(root, 'scripts/tests/fixtures/seo-recovery-baseline.json'), 'utf8'))
+    .map(entry => entry.source);
 for (const article of articles) {
-    const source = fs.readFileSync(path.join(root, 'collections/_posts', article), 'utf8');
+    const source = fs.readFileSync(path.join(root, article), 'utf8');
     const image = source.match(/^image:\s*['"]([^'"]+)['"]/m)?.[1];
     assert.ok(image, `${article} must retain its Hero image`);
     const metadata = await sharp(path.join(root, image.replace(/^\/+/, ''))).metadata();

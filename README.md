@@ -93,7 +93,7 @@ Die aktuelle Nutzerpräzisierung erlaubt sieben ursprüngliche Produktdesigns: *
 
 Für App-Landingpages steuert die Markdown-Datei unter `pages/side_projects/` den Header und die Reihenfolge der Abschnitte. Siehe [App-Landingpages erstellen](docs/app-landing.md).
 
-Blogposts liegen in `collections/_posts/`. Verwendet werden weiterhin Markdown, YAML-Frontmatter und Liquid. Standardwerte, URL-Erzeugung und `published: false` werden zentral in `collections/_posts/_posts.11tydata.js` abgebildet.
+Blogposts liegen in `collections/_posts/`, Tutorials mit `editorial_type: tutorial` in `collections/_tuts/`. Eleventy erzeugt daraus die getrennten Übersichten `/blog/` und `/tutorials/`. Beide Ordner verwenden die Standardwerte und Artikel-URLs aus `collections/_posts/_posts.11tydata.js`. Beim Verschieben eines Artikels bleiben sein Dateiname und sein Permalink erhalten.
 
 Für Kaufberatungen gibt es `layout: buying-guide`: Produktdaten im Frontmatter erzeugen die nummerierten Produktabschnitte, Bilder und Kaufbuttons automatisch. Aufbau und Beispiel stehen in [Buying Guides schreiben](docs/buying-guides.md).
 
@@ -125,7 +125,7 @@ Wichtige Frontmatter-Felder sind `title`, `description`, `date`, `layout`, `cate
 
 `og_image` und `og_image_alt` überschreiben das Vorschaubild und dessen Alternativtext für Open Graph und Twitter. Ohne diese Angaben werden weiterhin `image` und `image_alt` verwendet. So kann eine Seite ein eigenes Social-Vorschaubild erhalten und ihr sichtbares Hero-Bild behalten.
 
-`featured: true` wählt einen Artikel als Aufmacher auf der ersten Blog-Archivseite aus. Bei mehreren markierten Artikeln gewinnt der neueste; ohne Markierung ist es der neueste veröffentlichte Artikel. Drei weitere aktuelle Artikel stehen daneben. Jeder Artikel belegt genau einen der 24 Plätze pro Archivseite und erscheint insgesamt einmal im paginierten Archiv. Der übrige Nachrichtenfeed bleibt chronologisch. `pinned` bleibt als bestehendes Metadatum erhalten, beeinflusst die Reihenfolge des Nachrichtenarchivs aber nicht mehr.
+`featured: true` bestimmt den Aufmacher pro Archiv. Bei mehreren Markierungen gewinnt der neueste markierte Artikel. Ohne Markierung erscheint der neueste veröffentlichte Artikel zuerst. Drei weitere aktuelle Artikel stehen daneben. Jeder Artikel belegt genau einen der 24 Plätze pro Archivseite und erscheint insgesamt einmal im paginierten Archiv. Der übrige Feed bleibt chronologisch. `pinned` beeinflusst die Reihenfolge der Archive nicht.
 
 Das optionale Feld `editorial_type` unterstützt `news`, `analysis`, `investigation`, `opinion` und `tutorial`. Eigene Recherchen werden über `investigation` oder die bestehende Kategorie `recherche` erkannt. Alte Artikel benötigen keine neuen Felder. Ressorts und Fokus-Themen der Blog-Übersicht stehen in `_data/blog/newsroom.json`; vorhandene Kategorie-URLs und Schlagwörter bleiben erhalten. Konfiguration und Prüfungen für Blog, Kategorien und Publikationen stehen in [docs/newsroom.md](docs/newsroom.md).
 
@@ -137,9 +137,11 @@ Das optionale Feld `editorial_type` unterstützt `news`, `analysis`, `investigat
 
 ```text
 eleventy.config.js          Eleventy-Konfiguration
-collections/_posts/        Blogposts
+collections/_posts/         Nachrichten und weitere Blogposts
+collections/_tuts/          Tutorials
 pages/                      normale Seiten
 blog/                       Blog-Index und Pagination
+tutorials/                  Tutorial-Index und Pagination
 _layouts/                   Liquid-Layouts
 _includes/                  Liquid-Komponenten und Teiltemplates
 _data/                      globale JSON-/JavaScript-Daten

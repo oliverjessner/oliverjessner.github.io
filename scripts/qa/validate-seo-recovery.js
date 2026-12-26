@@ -125,7 +125,7 @@ for (const entry of baseline) {
 
 // Different layouts, intentional exclusions/overrides, and real quote regressions.
 for (const [url, source, noindex, canonical] of [
-  ['/', 'pages/home.md'], ['/blog/', 'blog/index.html'],
+  ['/', 'pages/home.md'], ['/blog/', 'blog/index.html'], ['/tutorials/', 'tutorials/index.html'],
   ['/product-lab/', 'pages/product-lab.md'], ['/pinefetch/', 'pages/side_projects/pinefetch.md'],
   ['/impressum/', 'pages/impressum.md', true], ['/search/', 'pages/search.md', true],
   ['/linkhub.html', 'pages/linkhub.md', false, '/linkhub'],
@@ -137,12 +137,15 @@ for (const [url, source, noindex, canonical] of [
 }
 const category = JSON.parse(fs.readFileSync('_data/blog/categories.json', 'utf8')).categories.KI;
 metadata('/category/ki/', category.meta_title, category.meta_description);
-const pagination = document('/blog/page/2/index.html');
-assert.match(pagination.meta.robots[0], /\bnoindex\b/i);
+for (const archive of ['blog', 'tutorials']) {
+  const pagination = document(`/${archive}/page/2/index.html`);
+  assert.match(pagination.meta.robots[0], /\bnoindex\b/i);
+}
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replaceAll('&amp;', '&'));
 assert.equal(new Set(locations).size, locations.length);
+for (const archive of ['blog', 'tutorials']) assert.ok(locations.includes(`${origin}/${archive}/`));
 for (const url of locations) {
   const file = resolveLocal(new URL(url));
   if (file?.endsWith('.html')) assert.ok(!/\b(?:noindex|none)\b/i.test(document(file).meta.robots?.[0] || ''), `Sitemap lists noindex: ${url}`);
@@ -153,4 +156,4 @@ for (const file of files) {
   assert.ok(!/SEO_Rettungsplan.*\.xlsx$/i.test(file), `Private workbook: ${file}`);
   assert.ok(!file.startsWith('/docs/'), `Internal documentation published: ${file}`);
 }
-console.log(`[seo-recovery-qa] PASS: 7 original article routes/anchors/dates/images/schema, ${references} exact internal links, 10 layout/metadata controls, ${locations.length} sitemap routes; private exports/docs excluded.`);
+console.log(`[seo-recovery-qa] PASS: 7 original article routes/anchors/dates/images/schema, ${references} exact internal links, layout and metadata controls, ${locations.length} sitemap routes; private exports/docs excluded.`);

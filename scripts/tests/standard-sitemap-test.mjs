@@ -34,6 +34,7 @@ for (const [category, expectedRobots] of [['empty', 'noindex, follow'], ['videos
 
 const posts = [
   article,
+  { ...article, inputPath: './collections/_tuts/example.md', data: { ...article.data, editorial_type: 'tutorial' } },
   { ...article, inputPath: './collections/_posts/noindex.md', data: { ...article.data, meta_robots: 'NoIndex, Follow' } },
   { ...article, inputPath: './collections/_posts/none.md', data: { ...article.data, meta_robots: 'none' } },
   { ...article, inputPath: './collections/_posts/excluded.md', data: { ...article.data, sitemap: false } },
@@ -47,6 +48,8 @@ const pages = [
     { url: '/excluded/', sitemap: false },
     { url: '/404.html' },
     { url: '/blog/page/2/' },
+    { url: '/tutorials/' },
+    { url: '/tutorials/page/2/' },
 ];
 const firstArchive = archives[0];
 const firstNewsroom = buildCategoryNewsroom({ ...categoryData, categoryArchive: firstArchive });
@@ -89,6 +92,8 @@ function sitemapUrls(input) {
 }
 const expected = [
   'https://oliverjessner.at/blog/indexable/',
+  'https://oliverjessner.at/blog/example/',
+  'https://oliverjessner.at/tutorials/',
   'https://oliverjessner.at/overview/',
   'https://oliverjessner.at/linkhub',
   'https://oliverjessner.at/category/articles/',

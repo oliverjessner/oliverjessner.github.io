@@ -275,6 +275,13 @@ test('the title controls the post filename, image paths, date, and publication U
     }
 });
 
+test('tutorials have their own source directory and keep the dated article URL', () => {
+    const source = article().replace('layout: post', 'layout: post\neditorial_type: tutorial');
+    const prepared = prepareArticle(source, TIMESTAMP, SITE);
+    assert.equal(prepared.post, 'collections/_tuts/2026-10-26-aepfel-oel-und-gruesse-node-js.md');
+    assert.equal(prepared.url, `${SITE}/blog/2026-10-26-aepfel-oel-und-gruesse-node-js/`);
+});
+
 test('prepared gift guides retain their explicit evergreen URL across editorial years', () => {
     const source = article().replace('layout: post', 'layout: post\ncontentType: gift-guide\nslug: gamer');
     const prepared = prepareArticle(source, TIMESTAMP, SITE);

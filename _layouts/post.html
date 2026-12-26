@@ -6,8 +6,19 @@ body_classes: page-post page-post-1 google-anno-skip
 {% assign post_content_type = page.contentType | default: contentType %}
 {% assign post_is_gift_guide = false %}
 {% if post_content_type == 'gift-guide' %}{% assign post_is_gift_guide = true %}{% endif %}
+{% assign archive_path = '/blog/' %}
+{% assign archive_name = 'Blog' %}
+{% if page.editorial_type == 'tutorial' %}
+    {% assign archive_path = '/tutorials/' %}
+    {% assign archive_name = 'Tutorials' %}
+    {% assign breadcrumb_name = archive_name %}
+    {% assign breadcrumb_path = archive_path %}
+{% elsif post_is_gift_guide %}
+    {% assign breadcrumb_name = 'Geschenke' %}
+    {% assign breadcrumb_path = '/geschenke/' %}
+{% endif %}
 {% assign site_url = site.url | default: 'https://oliverjessner.at' %} {% assign canonical_url = site_url | append:
-page.url %} {% assign blog_url = site_url | append: '/blog/' %} {% assign language_code = page.lang | default: site.lang
+page.url %} {% assign blog_url = site_url | append: archive_path %} {% assign language_code = page.lang | default: site.lang
 | default: 'de' %} {% assign seo_article_content = content | article_seo_html %} {% capture article_plain_raw %}{{ seo_article_content | strip_html | strip_newlines }}{% endcapture %} {% assign
 article_plain = article_plain_raw | replace: ' ', ' ' | replace: ' ', ' ' | replace: ' ', ' ' | strip %} {% assign
 article_body = article_plain | truncate: 12000, '' %} {% assign article_word_count = article_plain | split: ' ' | size
@@ -85,7 +96,7 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
         "isPartOf": {
             "@type": "Blog",
             "@id": {{ blog_url | append: "#blog" | jsonify }},
-            "name": {{ site.title | append: " Blog" | jsonify }},
+            "name": {{ site.title | append: " " | append: archive_name | jsonify }},
             "url": {{ blog_url | jsonify }}
         },
         "name": {{ page.title | jsonify }},
@@ -217,7 +228,7 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
     }
 </script>
 
-{% if post_is_gift_guide %}
+{% if breadcrumb_path %}
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -233,8 +244,8 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Geschenke",
-                "item": {{ '/geschenke/' | absolute_url | jsonify }}
+                "name": {{ breadcrumb_name | jsonify }},
+                "item": {{ breadcrumb_path | absolute_url | jsonify }}
             },
             {
                 "@type": "ListItem",
@@ -269,7 +280,7 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
 <article class="post-pagefind" data-pagefind-body>
     <div hidden data-pagefind-ignore>
         <span data-pagefind-meta="type">blogpost</span>
-        <span data-pagefind-meta="typeLabel">Blogpost</span>
+        <span data-pagefind-meta="typeLabel">{% if page.editorial_type == 'tutorial' %}Tutorial{% else %}Blogpost{% endif %}</span>
         <span data-pagefind-meta="date">{{ page.date | date: '%Y-%m-%d' }}</span>
         <span data-pagefind-meta="description">{{ post_description }}</span>
         {% if page.categories %}
@@ -284,11 +295,11 @@ post_author_profile_url = '/authors/oliverjessner/' %} {% elsif post_author_id %
     <div class="oj-container post-header">
         <div class="site-row site-justify-content-center">
             <div class="site-col-12 site-col-lg-8">
-                {% if post_is_gift_guide %}
+                {% if breadcrumb_path %}
                 <nav class="oj-breadcrumb site-mb-4" aria-label="Brotkrümelnavigation" data-pagefind-ignore>
                     <ol>
                         <li><a href="{{ '/' | relative_url }}">Startseite</a></li>
-                        <li><a href="{{ '/geschenke/' | relative_url }}">Geschenke</a></li>
+                        <li><a href="{{ breadcrumb_path | relative_url }}">{{ breadcrumb_name }}</a></li>
                         <li><span aria-current="page">{{ page.title | escape }}</span></li>
                     </ol>
                 </nav>

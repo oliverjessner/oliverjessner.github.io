@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { parseDocument } from "htmlparser2";
 import { compareArticleCode } from "../qa/article-code-parity.js";
 
-const sourceFile = "collections/_posts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md";
+const sourceFile = "collections/_tuts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md";
 const filename = "blog/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los/index.html";
 const source = fs.readFileSync(sourceFile, "utf8").match(/{% capture pr_cleanup_request_template %}([\s\S]*?){% endcapture %}/)?.[1].trim();
 assert.ok(source, "The unchanged PR template source must exist");

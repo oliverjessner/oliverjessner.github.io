@@ -26,7 +26,8 @@ Die verlinkten Seiten sind die maßgeblichen Quellen für aktuelle Angaben. Jour
 
 ## Blog und Themen
 
-- [Blog](https://oliverjessner.at/blog/): Artikel, Analysen, Tutorials, Tests und persönliche Einordnungen.
+- [Blog](https://oliverjessner.at/blog/) – Nachrichten, Analysen, Tests und persönliche Einordnungen.
+- [Tutorials](https://oliverjessner.at/tutorials/) – Praktische Anleitungen für JavaScript, Git, Bash, SQLite, macOS und weitere Themen.
 - [Chronologischer Ticker](https://oliverjessner.at/ticker/): Neue Blogartikel in zeitlicher Reihenfolge.
 - [Künstliche Intelligenz](https://oliverjessner.at/category/ki/): KI-Anwendungen, Infrastruktur, Risiken und gesellschaftliche Auswirkungen.
 - [Softwareentwicklung](https://oliverjessner.at/category/software-development/): Programmierung, Architektur, Werkzeuge und praktische Entwicklungsabläufe.

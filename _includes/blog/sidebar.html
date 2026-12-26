@@ -1,4 +1,16 @@
-<aside class="news-sidebar" aria-label="Recherchen und weitere Themen">
+<aside class="news-sidebar" aria-label="{% if newsroom.tutorials %}Einstieg und weitere Tutorials{% else %}Recherchen und weitere Themen{% endif %}">
+    {% if newsroom.tutorials %}
+    {% if newsroom.starters.size > 0 %}
+    <section class="news-module news-module--research oj-panel" aria-labelledby="tutorial-starters-title">
+        <h2 id="tutorial-starters-title">Zum Einstieg</h2>
+        <ul class="news-link-list" role="list">
+            {% for story in newsroom.starters %}
+            <li><h3><a href="{{ story.url | relative_url }}">{{ story.title | escape }}</a></h3></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    {% else %}
     <section class="news-module news-module--research oj-panel" id="recherchen" aria-labelledby="news-research-title">
         <p class="news-eyebrow">Selbst recherchiert</p>
         <h2 id="news-research-title">Eigene Recherchen</h2>
@@ -31,10 +43,11 @@
     </section>
     {% endif %}
 
+    {% endif %}
     <section class="news-module news-module--rss" aria-labelledby="news-rss-title">
         <span class="news-rss-symbol" aria-hidden="true">{% include blog/icon.html name='rss' %}</span>
         <h2 id="news-rss-title">Neue Artikel im Feed</h2>
-        <p>Direkt in deinem RSS-Reader. Ohne Algorithmus, in deiner Reihenfolge.</p>
+        <p>{% if newsroom.tutorials %}Neue Tutorials und Nachrichten direkt in deinem RSS-Reader.{% else %}Direkt in deinem RSS-Reader. Ohne Algorithmus, in deiner Reihenfolge.{% endif %}</p>
         <a class="news-more" href="{{ '/feed.xml' | relative_url }}">RSS-Feed abonnieren <span aria-hidden="true">→</span></a>
     </section>
 </aside>

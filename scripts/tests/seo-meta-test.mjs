@@ -59,4 +59,8 @@ assert.equal(fallback.meta.description, site.description);
 assert.equal(fallback.meta.robots, 'max-image-preview:large');
 assert.equal((await render({ url: '/search/', meta_robots: 'noindex, follow' })).meta.robots, 'noindex, follow');
 assert.equal((await render({ url: '/blog/page/2/' }, { paginator: { page: 2 } })).meta.robots, 'noindex, max-image-preview:large');
+const tutorialPage = await render({ url: '/tutorials/page/2/', title: 'Tutorials' }, { paginator: { page: 2 } });
+assert.deepEqual(tutorialPage.titles, ['Tutorials – Seite 2']);
+assert.equal(tutorialPage.meta.robots, 'noindex, max-image-preview:large');
+assert.deepEqual(tutorialPage.canonicals, ['https://oliverjessner.at/tutorials/page/2/']);
 console.log('[seo-meta-test] PASS: real Liquid template, literal quotes/ampersands/markup, metadata precedence, canonical override and existing robots rules.');

@@ -81,6 +81,10 @@
                 "url": "/blog/"
             },
             {
+                "name": "Tutorials",
+                "url": "/tutorials/"
+            },
+            {
                 "name": "ticker",
                 "url": "/ticker/"
             },

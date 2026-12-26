@@ -7,6 +7,24 @@
     { "label": "Gaming", "href": "/category/gaming/", "categories": ["gaming", "gta6", "emulation", "nintendo", "pokemon"] },
     { "label": "Recherchen", "href": "/category/recherche/", "categories": ["recherche"] }
   ],
+  "tutorials": {
+    "sections": [
+      { "label": "JavaScript", "slug": "javascript" },
+      { "label": "ECMAScript", "slug": "ecmascript" },
+      { "label": "Git", "slug": "git" },
+      { "label": "Bash", "slug": "terminal" },
+      { "label": "SQLite", "slug": "sqlite" },
+      { "label": "Gaming", "slug": "gaming" }
+    ],
+    "starters": [
+      "/blog/2026-01-14-javascript-5-typische-anfaengerfehler-und-die-pragmatischen-loesungen/",
+      "/blog/2025-12-31-git-letzten-commit-rueckgaengig-machen/",
+      "/blog/2026-01-14-bash-mal-anders-einstieg-ins-scripting-ohne-overkill/",
+      "/blog/2026-06-29-sqlite-database-is-locked-datenbank-entsperren-und-ursachen-finden/",
+      "/blog/2026-01-17-homebrew-auf-macos-download-und-install-per-terminal/",
+      "/blog/2026-09-14-pdfs-richtig-schwaerzen-warum-ein-schwarzer-balken-nicht-reicht/"
+    ]
+  },
   "focus": [
     { "label": "KI & Plattformen", "href": "/category/ki/", "description": "Modelle, Macht und die Folgen für den Alltag." },
     { "label": "GPT-Modelle", "href": "/category/gpt-modelle/", "description": "Vergleiche, Reasoning-Modi, API-Preise und Nutzungslimits." },

@@ -4,6 +4,7 @@ import { giftGuideUrl } from './gift-guides.js';
 // occupies one archive slot; removing it from the remaining stream avoids gaps
 // and duplicates even when it originally belonged to a later archive page.
 const fields = item => item?.data || item || {};
+const isTutorial = item => fields(item).editorial_type === 'tutorial';
 const timestamp = item => {
   const value = new Date(item?.date || fields(item).date).valueOf();
   return Number.isFinite(value) ? value : 0;
@@ -21,8 +22,10 @@ export function chronologicalPosts(items) {
   return [...(items || [])].filter(item => fields(item).published !== false && postUrl(item))
     .sort((left, right) => timestamp(right) - timestamp(left) || postUrl(left).localeCompare(postUrl(right)));
 }
-export function archivePosts(items) {
-  const ordered = chronologicalPosts(items);
+export function archivePosts(items, kind = 'blog') {
+  // The news flag controls the news sitemap independently of the archive.
+  const selected = (items || []).filter(item => isTutorial(item) === (kind === 'tutorials'));
+  const ordered = chronologicalPosts(selected);
   const feature = ordered.find(item => fields(item).featured === true);
   return feature ? [feature, ...ordered.filter(item => item !== feature)] : ordered;
 }
@@ -57,13 +60,39 @@ export function presentPost(item, sections = []) {
     image: data.image || data.thumbnail || data.cover || '',
   };
 }
+function tutorialNavigation(archive, visible, settings, categorySettings) {
+  const entries = new Map();
+  const counts = new Map();
+  for (const item of archive.filter(isTutorial)) {
+    const url = postUrl(item);
+    if (!visible.has(url)) entries.set(url, item);
+    for (const slug of new Set(categoriesOf(item).map(categorySlug))) {
+      counts.set(slug, (counts.get(slug) || 0) + 1);
+    }
+  }
+  const names = new Map(Object.entries(categorySettings).map(([name, meta]) => [categorySlug(name), meta.stylised_name || name]));
+  const topics = [...counts].map(([slug, count]) => ({
+    name: names.get(slug) || slug, count, url: `/category/${slug}/`,
+  })).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  const sections = (settings.tutorials?.sections || []).filter(({ slug }) => counts.has(slug))
+    .map(({ slug, label }) => ({ label, href: `/category/${slug}/` }));
+  const starters = (settings.tutorials?.starters || []).map(url => entries.get(url)).filter(Boolean)
+    .slice(0, 5).map(item => presentPost(item, settings.sections));
+  return { topics, sections, starters };
+}
+
 export function buildNewsroom(data) {
   const settings = data.blog?.newsroom || { sections: [], focus: [] };
   const archive = chronologicalPosts(data.collections?.posts);
   const current = (data.eleventyPagePosts || []).map(item => presentPost(item, settings.sections));
   const featured = data.pagination?.pageNumber === 0 ? current.slice(0, 4) : [];
   const visible = new Set(current.map(item => item.url));
-  const investigations = archive.filter(item => !visible.has(postUrl(item)) && (fields(item).editorial_type === 'investigation' || categoriesOf(item).some(category => category.toLowerCase() === 'recherche')))
+  const categorySettings = data.blog?.categories?.categories || {};
+  const stories = { featured, feed: current.slice(featured.length) };
+  if (data.archiveKind === 'tutorials') {
+    return { ...stories, tutorials: true, ...tutorialNavigation(archive, visible, settings, categorySettings) };
+  }
+  const investigations = archive.filter(item => !isTutorial(item) && !visible.has(postUrl(item)) && (fields(item).editorial_type === 'investigation' || categoriesOf(item).some(category => category.toLowerCase() === 'recherche')))
     .slice(0, 3).map(item => presentPost(item, settings.sections));
   const publications = data.publications || {};
   const external = externalPublications(publications);
@@ -73,7 +102,6 @@ export function buildNewsroom(data) {
     seenExternal.add(item.url);
     return true;
   }).slice(0, 5).map(item => ({ ...item, date: item.date && Number.isFinite(new Date(item.date).valueOf()) ? item.date : null }));
-  const categorySettings = data.blog?.categories?.categories || {};
   const categoryNames = new Map(Object.keys(categorySettings).map(name => [name.toLowerCase(), name]));
   // Category pages exist for configured topics and published post categories.
   // External-only classification labels do not necessarily have a destination.
@@ -101,7 +129,7 @@ export function buildNewsroom(data) {
     topics.push({ name: 'Geschenke', url: '/geschenke/', count: null });
   }
   topics.sort((left, right) => left.name.localeCompare(right.name, 'de'));
-  return { featured, feed: current.slice(featured.length), investigations, external: uniqueExternal, topics, sections: settings.sections, focus: settings.focus };
+  return { ...stories, investigations, external: uniqueExternal, topics, sections: settings.sections, focus: settings.focus };
 }
 
 export function externalPublications(publications = {}) {

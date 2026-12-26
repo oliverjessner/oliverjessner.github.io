@@ -4,6 +4,8 @@ import { buildPublicationsPage } from "../scripts/plugins/publications-page.js";
 import { giftGuideUrl } from "../scripts/plugins/gift-guides.js";
 import { buildJournalismTopic } from "../scripts/plugins/journalism-topic.js";
 
+const isArticleSource = inputPath => /^\.\/collections\/_(?:posts|tuts)\//.test(inputPath);
+
 function canonicalCategories(data) {
   return Object.keys(data.blog?.categories?.categories || {});
 }
@@ -27,7 +29,7 @@ function outputUrl(item) {
     if (permalink.endsWith("/") || /\.[a-z\d]+$/i.test(permalink)) return permalink;
     return `${permalink}.html`;
   }
-  if (item?.inputPath?.startsWith("./collections/_posts/")) {
+  if (isArticleSource(item?.inputPath)) {
     const stem = path.basename(item.inputPath).replace(/\.md$/, "");
     return `/blog/${stem}/`;
   }
@@ -73,7 +75,7 @@ const STATIC_FILES = staticFiles();
 
 function pageFrontmatterKeys() {
   const keys = new Set();
-  const roots = ["collections", "pages", "blog"];
+  const roots = ["collections", "pages", "blog", "tutorials"];
   const visit = (entryPath) => {
     for (const entry of fs.readdirSync(entryPath, { withFileTypes: true })) {
       if (entry.name.startsWith(".")) continue;
@@ -130,7 +132,7 @@ export default {
       .map((item) => publicItem(item, data))
       .reverse();
     const pages = (data.collections?.all || [])
-      .filter((item) => !item.inputPath?.startsWith("./collections/_posts/") && !postInputPaths.has(item.inputPath))
+      .filter((item) => !isArticleSource(item.inputPath) && !postInputPaths.has(item.inputPath))
       .map((item) => publicItem(item, data));
     const categories = {};
     for (const post of posts) {

@@ -36,7 +36,7 @@ function redirectPath(value) {
 export function giftGuideRedirects(items) {
   const published = (items || []).filter(item => fields(item).published !== false);
   const guides = published.filter(item => isGiftGuide(fields(item)));
-  const destinations = new Set(['/', '/blog', '/geschenke']);
+  const destinations = new Set(['/', '/blog', '/tutorials', '/geschenke']);
   for (const item of published.filter(item => !isGiftGuide(fields(item)))) {
     const data = fields(item);
     const permalink = typeof data.permalink === 'string' ? data.permalink : item.url;

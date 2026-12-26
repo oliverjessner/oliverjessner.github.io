@@ -1,9 +1,15 @@
 <div class="newsroom oj-container" data-pagefind-body>
     <header class="news-masthead" aria-labelledby="blog-hero-title">
         <div>
+            {% if newsroom.tutorials %}
+            <p class="news-eyebrow">Oliver Jessner · Praxis</p>
+            <h1 id="blog-hero-title">Tutorials</h1>
+            <p>Vom ersten Bash-Skript bis zur SQLite-Abfrage. Schritt für Schritt, mit Beispielen zum Ausprobieren.</p>
+            {% else %}
             <p class="news-eyebrow">Oliver Jessner · Unabhängiger Tech-Journalismus</p>
             <h1 id="blog-hero-title">Nachrichten &amp; Hintergründe</h1>
             <p>Technik, KI und digitale Gesellschaft. Recherchiert, erklärt und eingeordnet.</p>
+            {% endif %}
         </div>
         <a class="news-search oj-button oj-button-secondary" href="{{ '/search/' | relative_url }}" data-search-modal-open aria-haspopup="dialog" aria-controls="search-modal" aria-expanded="false">
             {% include blog/icon.html name='search' %} Artikel suchen <kbd aria-hidden="true" data-search-shortcut>⌘ K</kbd>
@@ -12,7 +18,12 @@
 
     <nav class="news-sections" aria-label="Ressorts">
         <ul class="oj-nav" role="list">
-            <li><a class="oj-nav-link" href="#artikel">Aktuell</a></li>
+            <li><a class="oj-nav-link" href="#artikel">{% if newsroom.tutorials %}Archiv{% else %}Aktuell{% endif %}</a></li>
+            {% if newsroom.tutorials %}
+            <li><a class="oj-nav-link" href="{{ '/blog/' | relative_url }}">News</a></li>
+            {% else %}
+            <li><a class="oj-nav-link" href="{{ '/tutorials/' | relative_url }}">Tutorials</a></li>
+            {% endif %}
             {% for section in newsroom.sections %}<li><a class="oj-nav-link" href="{{ section.href | relative_url }}">{{ section.label }}</a></li>{% endfor %}
             <li><a class="oj-nav-link" href="#kategorien">Alle Themen <span aria-hidden="true">↓</span></a></li>
         </ul>
@@ -48,7 +59,13 @@
 
             <section class="news-archive" id="artikel" aria-labelledby="blog-posts-title">
                 <div class="news-feed-heading">
-                    <h2 id="blog-posts-title">{% if newsroom.featured.size > 0 %}Weitere Nachrichten{% else %}Artikelarchiv{% endif %}</h2>
+                    <h2 id="blog-posts-title">
+                        {% if newsroom.featured.size > 0 %}
+                            {% if newsroom.tutorials %}Weitere Tutorials{% else %}Weitere Nachrichten{% endif %}
+                        {% else %}
+                            {% if newsroom.tutorials %}Tutorial-Archiv{% else %}Artikelarchiv{% endif %}
+                        {% endif %}
+                    </h2>
                     <p>Neueste zuerst <span aria-hidden="true">·</span> Seite {{ paginator.page }} von {{ paginator.total_pages }}</p>
                 </div>
                 <ol class="news-feed" role="list">
@@ -57,7 +74,11 @@
                     <li>{% include blog/story-row.html post=story heading_id=row_heading_id %}</li>
                     {% else %}<li class="news-empty">Weitere Artikel findest du auf den nächsten Archivseiten.</li>{% endfor %}
                 </ol>
-                {% include blog/pagination.html %}
+                {% if newsroom.tutorials %}
+                {% include blog/pagination.html base_path=paginator.base item_label='Tutorials' label='Seiten im Tutorial-Archiv' %}
+                {% else %}
+                {% include blog/pagination.html base_path=paginator.base %}
+                {% endif %}
             </section>
         </div>
         {% include blog/sidebar.html %}
@@ -65,7 +86,11 @@
 
     <section class="news-topics" id="kategorien" aria-labelledby="blog-categories-title">
         <h2 id="blog-categories-title">Alle Themen</h2>
+        {% if newsroom.tutorials %}
+        <p>Die Zahl zeigt, wie viele Tutorials es zum Thema gibt. Im Kategoriearchiv findest du auch News und Analysen.</p>
+        {% else %}
         <p>Das vollständige Archiv nach Kategorien und Schlagwörtern – von aktuellen Debatten bis zu technischen Details.</p>
-        <ul class="oj-cluster" role="list">{% for topic in newsroom.topics %}<li><a class="oj-tag" href="{{ topic.url | relative_url }}">{{ topic.name }}{% if topic.count != nil %} <span>({{ topic.count }})</span>{% endif %}</a></li>{% endfor %}</ul>
+        {% endif %}
+        <ul class="oj-cluster" role="list">{% for topic in newsroom.topics %}<li><a class="oj-tag" href="{{ topic.url | relative_url }}">{{ topic.name | escape }}{% if topic.count != nil %} <span>({{ topic.count }})</span>{% endif %}</a></li>{% endfor %}</ul>
     </section>
 </div>

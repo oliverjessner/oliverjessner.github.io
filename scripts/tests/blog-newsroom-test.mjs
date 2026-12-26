@@ -5,6 +5,9 @@ import { Liquid } from 'liquidjs';
 import { parseDocument, DomUtils } from 'htmlparser2';
 import { archivePosts, buildNewsroom, chronologicalPosts, postUrl, presentPost } from '../plugins/blog-newsroom.js';
 import { configureCompatibility } from '../plugins/eleventy-compat.js';
+import blog from '../../blog/blog.11tydata.js';
+import tutorials from '../../tutorials/tutorials.11tydata.js';
+import tutorialDefaults from '../../collections/_tuts/_tuts.11tydata.js';
 
 const settings = JSON.parse(fs.readFileSync('_data/blog/newsroom.json', 'utf8'));
 const posts = Array.from({ length: 57 }, (_, index) => ({
@@ -22,6 +25,39 @@ assert.equal(postUrl(ordered[0]), '/blog/story-35/', 'Newest explicit feature wi
 assert.deepEqual(ordered.slice(1).map(postUrl), posts.filter((_, index) => index !== 35).map(postUrl));
 assert.equal(new Set(ordered.map(postUrl)).size, posts.length);
 assert.deepEqual(archivePosts([]), []);
+const lessons = posts.slice(0, 25).map((post, index) => ({
+  ...post, inputPath: `./collections/_tuts/lesson-${index}.md`,
+  data: { ...post.data, ...tutorialDefaults, news: true, featured: index === 24, categories: ['terminal', 'recherche'] },
+}));
+const mixed = [...posts, ...lessons, draft, { ...lessons[0], data: { ...lessons[0].data, published: false } }];
+assert.ok(tutorialDefaults.tags.includes('posts'), 'Tutorials stay in general feeds and categories');
+assert.equal(tutorialDefaults.permalink({ page: lessons[0] }), '/blog/lesson-0/index.html');
+assert.equal(tutorialDefaults.permalink({ page: lessons[0], published: false }), false);
+assert.deepEqual(blog.pagination.before(mixed), posts, 'All non-tutorials appear, including articles without news');
+const tutorialOrder = tutorials.pagination.before(mixed);
+assert.deepEqual(tutorialOrder, [lessons[24], ...lessons.slice(0, 24)], 'Choose the tutorial feature before pagination, independently of news');
+const tutorialPages = [tutorialOrder.slice(0, 24), tutorialOrder.slice(24)];
+const lessonPage = {
+  archiveKind: tutorials.archiveKind, collections: { posts: mixed }, eleventyPagePosts: tutorialPages[0],
+  pagination: { pageNumber: 0, pages: tutorialPages },
+  blog: { newsroom: { ...settings, tutorials: { ...settings.tutorials, starters: ['/blog/lesson-0/', '/blog/story-0/', '/blog/lesson-23/'] } } },
+};
+assert.equal(tutorials.permalink(lessonPage), '/tutorials/index.html');
+assert.equal(tutorials.eleventyComputed.paginator(lessonPage).next_page_path, '/tutorials/page/2/');
+const lastLessonPage = { ...lessonPage, eleventyPagePosts: tutorialPages[1], pagination: { pageNumber: 1, pages: tutorialPages } };
+assert.equal(tutorials.permalink(lastLessonPage), '/tutorials/page/2/index.html');
+const lastPaginator = tutorials.eleventyComputed.paginator(lastLessonPage);
+assert.equal(lastPaginator.previous_page_path, '/tutorials/');
+assert.equal(lastPaginator.next_page_path, null);
+assert.equal(lastPaginator.total_posts, 25);
+const lessonModel = tutorials.eleventyComputed.newsroom(lessonPage);
+assert.equal(lessonModel.featured.length, 4);
+assert.equal(lessonModel.feed.length, 20);
+assert.deepEqual(lessonModel.starters.map(item => item.url), ['/blog/lesson-23/'], 'Skip visible tutorials and unrelated news');
+assert.deepEqual(lessonModel.sections.map(item => item.href), ['/category/terminal/']);
+assert.equal(lessonModel.topics.find(topic => topic.url === '/category/terminal/').count, 25);
+const newsModel = blog.eleventyComputed.newsroom({ ...lessonPage, archiveKind: blog.archiveKind, eleventyPagePosts: posts.slice(0, 24) });
+assert.ok(newsModel.investigations.every(item => item.editorial_type !== 'tutorial'), 'Research category cannot leak tutorials into news');
 assert.equal(postUrl({ data: { permalink: '/custom/index.html' } }), '/custom/');
 assert.equal(presentPost({ title: 'No metadata', url: '/no-metadata/' }).thumbnail, '');
 assert.equal(presentPost({ date: 'invalid', url: '/bad-date/' }).date, null);

@@ -6,7 +6,7 @@ const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 // A known reference-renderer defect, never a general whitespace exception.
 const legacyCopyCaptures = new Map([
   ["blog/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los/index.html", {
-    source: "collections/_posts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md",
+    source: "collections/_tuts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md",
     capture: "pr_cleanup_request_template",
   }],
 ]);

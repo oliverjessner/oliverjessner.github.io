@@ -1,7 +1,7 @@
 [
   {
     "url": "/blog/2025-12-31-git-letzten-commit-rueckgaengig-machen/",
-    "source": "collections/_posts/2025-12-31-git-letzten-commit-rueckgaengig-machen.md",
+    "source": "collections/_tuts/2025-12-31-git-letzten-commit-rueckgaengig-machen.md",
     "anchors": [
       "menu-main-mobile",
       "close-overlay",
@@ -38,7 +38,7 @@
   },
   {
     "url": "/blog/2026-05-17-wie-funktioniert-gitignore/",
-    "source": "collections/_posts/2026-05-17-wie-funktioniert-gitignore.md.md",
+    "source": "collections/_tuts/2026-05-17-wie-funktioniert-gitignore.md.md",
     "anchors": [
       "menu-main-mobile",
       "close-overlay",
@@ -214,7 +214,7 @@
   },
   {
     "url": "/blog/2026-08-03-gen1recomp-auf-deutsch-spielen-so-funktioniert-die-mod/",
-    "source": "collections/_posts/2026-08-03-gen1recomp-auf-deutsch-spielen-so-funktioniert-die-mod.md",
+    "source": "collections/_tuts/2026-08-03-gen1recomp-auf-deutsch-spielen-so-funktioniert-die-mod.md",
     "anchors": [
       "menu-main-mobile",
       "close-overlay",
@@ -245,7 +245,7 @@
   },
   {
     "url": "/blog/2025-12-28-caffeine-mac-deutsch-tutorial/",
-    "source": "collections/_posts/2025-12-28-caffeine-mac-deutsch-tutorial.md",
+    "source": "collections/_tuts/2025-12-28-caffeine-mac-deutsch-tutorial.md",
     "anchors": [
       "menu-main-mobile",
       "close-overlay",

@@ -52,7 +52,7 @@ assert.ok(rendered.includes('&quot;quoted&quot;'), 'Keep the quote serialization
 assert.ok(!rendered.includes('task-list-item-checkbox'));
 assert.equal(render(include, { sample: '\n  \n' }).trim(), '');
 
-const article = fs.readFileSync(path.join(root, 'collections/_posts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md'), 'utf8');
+const article = fs.readFileSync(path.join(root, 'collections/_tuts/2026-04-02-wie-werde-ich-pr-mails-und-pr-scam-los.md'), 'utf8');
 const body = article.replace(/^---[\s\S]*?\n---\s*\n/, '');
 const captured = body.match(/{% capture pr_cleanup_request_template %}([\s\S]*?){% endcapture %}/)?.[1];
 assert.ok(captured, 'The real PR cleanup article must retain its captured template');

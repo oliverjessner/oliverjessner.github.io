@@ -205,7 +205,7 @@ export function prepareArticle(source, timestamp, siteUrl, dimensions) {
         slug,
         stem,
         url,
-        post: `collections/_posts/${stem}.md`,
+        post: `collections/${data.editorial_type === 'tutorial' ? '_tuts' : '_posts'}/${stem}.md`,
         assets: `assets/images/gen/blog/${slug}`,
     };
 }

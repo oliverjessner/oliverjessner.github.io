@@ -30,7 +30,7 @@ This project-owned sitemap excludes noindex pages and paginated blog archives.
   {% for page in pages %}
     {% assign sitemap_robots = page.meta_robots | downcase | normalize_whitespace | remove: ' ' | split: ',' %}
     {% unless sitemap_robots contains 'noindex' or sitemap_robots contains 'none' %}
-    {% unless page.url contains '/blog/page/' %}
+    {% unless page.url contains '/blog/page/' or page.url contains '/tutorials/page/' %}
     {% unless page.url contains '/category/' %}
     <url>
       <loc>{{ page.canonical_url | default: page.url | replace:'/index.html','/' | absolute_url | xml_escape }}</loc>

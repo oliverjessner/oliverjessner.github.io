@@ -62,6 +62,29 @@ for (const colorScheme of ['light', 'dark']) {
   }
 }
 
+test('switch archives, paginate and follow an existing tutorial URL on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/blog/');
+  await page.locator('.news-sections a[href="/tutorials/"]').click();
+  await expect(page).toHaveURL(/\/tutorials\/$/);
+  await expect(page.locator('main h1')).toHaveText('Tutorials');
+  await expect(page.locator('.news-main .news-meta')).toHaveCount(24);
+  await expect(page.locator('.news-main .news-meta').filter({ hasText: 'Anleitung' })).toHaveCount(24);
+  await noOverflow(page);
+  await scan(page);
+  await page.locator('.news-pagination [rel="next"]').click();
+  await expect(page).toHaveURL(/\/tutorials\/page\/2\/$/);
+  await expect(page.locator('.news-pagination [rel="prev"]')).toHaveAttribute('href', '/tutorials/');
+  await page.locator('.news-pagination [rel="prev"]').click();
+  const starter = '/blog/2026-01-14-javascript-5-typische-anfaengerfehler-und-die-pragmatischen-loesungen/';
+  await page.locator(`.news-sidebar a[href="${starter}"]`).click();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://oliverjessner.at${starter}`);
+  await page.locator('main .oj-breadcrumb a[href="/tutorials/"]').click();
+  await page.locator('.news-sections a[href="/blog/"]').click();
+  await expect(page).toHaveURL(/\/blog\/$/);
+  await expect(page.locator('.news-main .news-meta').filter({ hasText: 'Anleitung' })).toHaveCount(0);
+});
+
 test('skip link, desktop disclosure, headline and pagination keyboard navigation', async ({ page }) => {
   await page.goto('/blog/');
   await page.keyboard.press('Tab');
