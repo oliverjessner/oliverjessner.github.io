@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :scope und @scope – Wo gilt mein Selektor? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        ol { padding-inline-start: 1.8rem; margin-block: .5rem; }
+        li + li { margin-block-start: .5rem; }
+    </style>
+    <style id="regeln">
+@scope (.kapitel) to (.zusatz) {
+    :scope {
+        border: 2px solid #006356;
+        padding: 1rem;
+    }
+
+    li {
+        border-inline-start: .3rem solid #b63e21;
+        padding-inline-start: .5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Zwei Kapitel oder vier?</h1>
+        <p class="anleitung">Die grüne Linie umrahmt das Inhaltsverzeichnis. Achte auf die roten Striche links neben den Listeneinträgen. Die beiden Zahlen darunter kommen aus JavaScript.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Untere Grenze von <code>@scope</code> entfernen</span>
+        </label>
+        <template id="variante"><style>
+@scope (.kapitel) {
+    :scope {
+        border: 2px solid #006356;
+        padding: 1rem;
+    }
+
+    li {
+        border-inline-start: .3rem solid #b63e21;
+        padding-inline-start: .5rem;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <section class="kapitel">
+                <h2>Inhalt</h2>
+                <ol id="inhalt">
+                    <li>Die Anreise</li>
+                    <li>Der Aufenthalt
+                        <ol class="zusatz">
+                            <li>Unterkunft</li>
+                            <li>Verpflegung</li>
+                        </ol>
+                    </li>
+                </ol>
+            </section>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-scope-pseudoklasse-und-at-scope-wo-gilt-mein-selektor/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const liste = document.querySelector("#inhalt");
+        const alle = liste.querySelectorAll("li");
+        const direkt = liste.querySelectorAll(":scope > li");
+        document.querySelector("#ergebnis").textContent =
+            "Alle Einträge: " + alle.length + " · Direkte Einträge: " + direkt.length;
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :has() – Gewählte Optionen im Formular hervorheben | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+        legend { font-size: 1.25rem; font-weight: 700; }
+        .versand label { margin-block-start: 1rem; }
+    </style>
+    <style id="regeln">
+.versand label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem;
+    border: 2px solid #879895;
+    border-radius: .5rem;
+    cursor: pointer;
+}
+
+.versand label:has(> input:checked) {
+    background: #d3eee2;
+    border-color: #006356;
+    font-weight: 700;
+}
+
+.versand label:has(> input:focus-visible) {
+    outline: 3px solid #aa381f;
+    outline-offset: 3px;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Welche Versandart ist ausgewählt?</h1>
+        <p class="anleitung">Tippe auf die freie Fläche einer Option oder wechsle mit Tab in die Gruppe und mit den Pfeiltasten zur anderen Versandart. Vergleiche die Darstellung mit und ohne <code>:has()</code>.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Regeln mit <code>:has()</code> ausblenden</span>
+        </label>
+        <template id="variante"><style>
+.versand label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem;
+    border: 2px solid #879895;
+    border-radius: .5rem;
+    cursor: pointer;
+}
+        </style></template>
+        <div class="szene">
+            <fieldset class="versand">
+                <legend>Wie möchtest du dein Buch erhalten?</legend>
+                <label>
+                    <input type="radio" name="versand" value="abholung" checked>
+                    Abholung im Geschäft
+                </label>
+                <label>
+                    <input type="radio" name="versand" value="post">
+                    Postversand für 4 Euro
+                </label>
+            </fieldset>
+        </div>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-has-gewaehlte-optionen-im-formular-hervorheben/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+</body>
+</html>

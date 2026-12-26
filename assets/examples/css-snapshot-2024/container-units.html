@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS Container Units – cqw, cqh, cqi und cqb richtig einsetzen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .plakat { display: grid; place-items: center; background: #ffce52; position: relative; }
+        .plakat h2 { margin: 0; font-weight: 850; line-height: 1; }
+        .regler { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+        .regler input { width: min(16rem, 100%); margin: 0; }
+        #ergebnis { white-space: pre-line; }
+    </style>
+    <style id="regeln">
+.plakat {
+    container-type: size;
+    width: 400px;
+    max-width: 100%;
+    height: 160px;
+}
+
+.plakat h2 {
+    font-size: 1.25rem;
+    font-size: clamp(1.25rem, 1rem + 4cqi, 2.5rem);
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Wie lang ist 1cqi?</h1>
+        <p class="anleitung">Verändere die Breite und drehe die Schreibrichtung des Plakats. Die Höhe bleibt bei 160 Pixeln. Auf schmalen Bildschirmen begrenzt der verfügbare Platz die Breite.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Vertikale Schreibrichtung verwenden</span>
+        </label>
+        <template id="variante"><style>
+.plakat {
+    container-type: size;
+    writing-mode: vertical-rl;
+    width: 400px;
+    max-width: 100%;
+    height: 160px;
+}
+
+.plakat h2 {
+    font-size: 1.25rem;
+    font-size: clamp(1.25rem, 1rem + 4cqi, 2.5rem);
+}
+        </style></template>
+        <label class="regler" for="breite">Gewünschte Breite
+            <input type="range" min="160" max="400" value="400" step="10" id="breite">
+        </label>
+        <div class="szene">
+            <div class="plakat">
+                <h2>Kino</h2>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-container-units-cqw-cqh-cqi-und-cqb-richtig-einsetzen/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const plakat = document.querySelector(".plakat");
+        const regler = document.querySelector("#breite");
+        const einheiten = ["cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax"];
+        const format = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 2 });
+        const messung = document.createElement("span");
+        messung.style.cssText = "position:absolute;visibility:hidden;height:0";
+        plakat.append(messung);
+        function werte() {
+            const box = plakat.getBoundingClientRect();
+            const titel = getComputedStyle(plakat.querySelector("h2")).fontSize;
+            const werte = einheiten.map(einheit => {
+                if (!CSS.supports("width", "1" + einheit)) return einheit + " nicht unterstützt";
+                messung.style.width = "100" + einheit;
+                const pixel = messung.getBoundingClientRect().width / 100;
+                return "1" + einheit + " = " + format.format(pixel) + " px";
+            });
+            document.querySelector("#ergebnis").textContent =
+                format.format(box.width) + " × " + format.format(box.height) + " px · Schrift " + titel +
+                "\n" + werte.join("  ·  ");
+        }
+        function skalieren() {
+            plakat.style.width = regler.value + "px";
+            werte();
+        }
+        regler.addEventListener("input", skalieren);
+        document.querySelector("#wechsel").addEventListener("change", werte);
+        new ResizeObserver(werte).observe(plakat);
+        skalieren();
+    </script>
+</body>
+</html>

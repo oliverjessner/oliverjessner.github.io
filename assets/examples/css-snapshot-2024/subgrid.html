@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS Subgrid – Preise und Buttons in Karten ausrichten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .tarif { padding: .875rem; border: 2px solid #006356; border-radius: .6rem; }
+        .tarif h2 { font-size: 1.4rem; line-height: 1.2; }
+        .tarif p { font-size: 1.5rem; font-weight: 700; color: #953719; }
+    </style>
+    <style id="regeln">
+.tarife {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.tarif {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 1rem;
+}
+
+.tarif > * {
+    margin: 0;
+    align-self: start;
+}
+
+@supports (grid-template-rows: subgrid) {
+    .tarif {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Stehen beide Preise auf derselben Höhe?</h1>
+        <p class="anleitung">Die zweite Überschrift braucht mehr Platz. Vergleiche die Karten mit und ohne gemeinsame Zeilen. Du kannst im Beispiel einen Tarif vormerken. Deine Auswahl bleibt nur bis zum Neuladen erhalten.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Jede Karte berechnet ihre eigenen Zeilen</span>
+        </label>
+        <template id="variante"><style>
+.tarife {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.tarif {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 1rem;
+}
+
+.tarif > * {
+    margin: 0;
+    align-self: start;
+}
+        </style></template>
+        <div class="szene">
+            <div class="tarife">
+                <article class="tarif">
+                    <h2>Tageskarte</h2>
+                    <p>12 Euro</p>
+                    <button type="button" aria-pressed="false">Tag vormerken</button>
+                </article>
+                <article class="tarif">
+                    <h2>Wochenendkarte mit Führung durch das Filmarchiv</h2>
+                    <p>28 Euro</p>
+                    <button type="button" aria-pressed="false">Wochenende vormerken</button>
+                </article>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-subgrid-preise-und-buttons-in-karten-ausrichten/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const karten = document.querySelectorAll(".tarif");
+        const auswahl = document.querySelector("#ergebnis");
+        for (const karte of karten) {
+            const taste = karte.querySelector("button");
+            taste.addEventListener("click", () => {
+                const neu = taste.getAttribute("aria-pressed") !== "true";
+                for (const knopf of document.querySelectorAll(".tarif button")) {
+                    knopf.setAttribute("aria-pressed", String(neu && knopf === taste));
+                }
+                auswahl.textContent = neu
+                    ? "Vorgemerkt: " + karte.querySelector("h2").textContent
+                    : "Kein Tarif vorgemerkt.";
+            });
+        }
+    </script>
+</body>
+</html>

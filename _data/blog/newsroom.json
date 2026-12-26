@@ -1,7 +1,7 @@
 {
   "sections": [
     { "label": "KI", "href": "/category/ki/", "categories": ["KI", "openai", "GPT-Modelle", "anthropic", "llm"] },
-    { "label": "Technologie", "href": "/category/computer-stuff/", "categories": ["computer-stuff", "software-development", "software-engineering", "cloud", "javascript", "ecmascript", "terminal", "web-development", "linux", "macos", "browser", "open-source", "security"] },
+    { "label": "Technologie", "href": "/category/computer-stuff/", "categories": ["computer-stuff", "software-development", "software-engineering", "cloud", "javascript", "ecmascript", "css-snapshot", "terminal", "web-development", "linux", "macos", "browser", "open-source", "security"] },
     { "label": "E-Mobility", "href": "/category/e-mobility/", "categories": ["e-mobility"] },
     { "label": "Wirtschaft", "href": "/category/wirtschaft/", "categories": ["Wirtschaft", "startups", "aktien", "vc", "Arbeitswelt"] },
     { "label": "Gaming", "href": "/category/gaming/", "categories": ["gaming", "gta6", "emulation", "nintendo", "pokemon"] },
@@ -11,6 +11,7 @@
     "sections": [
       { "label": "JavaScript", "slug": "javascript" },
       { "label": "ECMAScript", "slug": "ecmascript" },
+      { "label": "CSS Snapshot", "slug": "css-snapshot" },
       { "label": "Git", "slug": "git" },
       { "label": "Bash", "slug": "terminal" },
       { "label": "SQLite", "slug": "sqlite" },

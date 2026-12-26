@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS Container Queries – Warum greift @container nicht? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .ausgabe { outline: 2px dashed #aa381f; outline-offset: 4px; background: #fff3d3; }
+        .spalte { background: #cef2e5; }
+        .spalte > * { margin: 0; padding: .5rem; }
+    </style>
+    <style id="regeln">
+.ausgabe {
+    container: ausgabe / inline-size;
+    inline-size: min(100%, 36rem);
+}
+
+.spalte {
+    container-type: inline-size;
+    inline-size: min(100%, 16rem);
+}
+
+.hinweis {
+    display: none;
+}
+
+@container ausgabe (inline-size >= 30rem) {
+    .hinweis {
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Welche Box misst @container?</h1>
+        <p class="anleitung">Die gestrichelte Linie zeigt die Ausgabe, die grüne Fläche die Spalte. Schalte den Namen aus und beobachte den Hinweis. Auf kleinen Displays kannst du das Fenster verbreitern oder ins Querformat wechseln.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Namen <code>ausgabe</code> weglassen</span>
+        </label>
+        <template id="variante"><style>
+.ausgabe {
+    container: ausgabe / inline-size;
+    inline-size: min(100%, 36rem);
+}
+
+.spalte {
+    container-type: inline-size;
+    inline-size: min(100%, 16rem);
+}
+
+.hinweis {
+    display: none;
+}
+
+@container (inline-size >= 30rem) {
+    .hinweis {
+        display: block;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <div class="ausgabe">
+                <div class="spalte">
+                    <strong>Morgenausgabe</strong>
+                    <p class="hinweis">Mit dem Fahrplan fürs Wochenende</p>
+                </div>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-container-queries-warum-greift-at-container-nicht/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const ausgabe = document.querySelector(".ausgabe");
+        const spalte = document.querySelector(".spalte");
+        const hinweis = document.querySelector(".hinweis");
+        function messen() {
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            const breite = el => (el.getBoundingClientRect().width / rem).toFixed(1);
+            const status = getComputedStyle(hinweis).display === "none" ? "ausgeblendet" : "sichtbar";
+            document.querySelector("#ergebnis").textContent =
+                "Ausgabe " + breite(ausgabe) + " rem · Spalte " + breite(spalte) + " rem · Hinweis " + status;
+        }
+        const beobachter = new ResizeObserver(messen);
+        beobachter.observe(ausgabe);
+        beobachter.observe(spalte);
+        document.querySelector("#wechsel").addEventListener("change", messen);
+        messen();
+    </script>
+</body>
+</html>

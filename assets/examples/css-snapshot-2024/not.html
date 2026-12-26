@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :not() – Mehrere Ausnahmen im Selektor festlegen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .beitraege { padding: 0; margin: 0; list-style: none; }
+        .beitraege li { padding: .8rem; }
+        .beitraege li + li { margin-top: .5rem; }
+    </style>
+    <style id="regeln">
+.beitraege li:not(.entwurf, .archiviert) {
+    background: #d3eee2;
+    border-inline-start: .4rem solid #006356;
+    font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Welche Einträge bleiben übrig?</h1>
+        <p class="anleitung">Nur der erste Beitrag soll markiert sein. Beachte den zweiten und dritten Eintrag, wenn du aus den beiden Ausnahmen eine gemeinsame Bedingung machst.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Komma zwischen den Klassen entfernen</span>
+        </label>
+        <template id="variante"><style>
+.beitraege li:not(.entwurf.archiviert) {
+    background: #d3eee2;
+    border-inline-start: .4rem solid #006356;
+    font-weight: 700;
+}
+        </style></template>
+        <div class="szene">
+            <ul class="beitraege">
+                <li>Fahrplan</li>
+                <li class="entwurf">Interview (Entwurf)</li>
+                <li class="archiviert">Rückblick (Archiv)</li>
+                <li class="entwurf archiviert">Notizen (Entwurf im Archiv)</li>
+            </ul>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-not-mehrere-ausnahmen-im-selektor-festlegen/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const wechsel = document.querySelector("#wechsel");
+        function anzahl() {
+            const ausnahmen = wechsel.checked ? ".entwurf.archiviert" : ".entwurf, .archiviert";
+            const treffer = document.querySelectorAll(".beitraege li:not(" + ausnahmen + ")");
+            document.querySelector("#ergebnis").textContent =
+                treffer.length + (treffer.length === 1 ? " markierter Beitrag" : " markierte Beiträge");
+        }
+        wechsel.addEventListener("change", anzahl);
+        anzahl();
+    </script>
+</body>
+</html>

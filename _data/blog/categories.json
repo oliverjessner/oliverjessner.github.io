@@ -419,6 +419,32 @@
             "meta_description": "Wie verändert sich JavaScript mit ECMAScript 2024, 2025, 2026 und künftigen Versionen? Probiere die neuen Funktionen mit unseren Codebeispielen aus.",
             "related_categories": ["javascript", "web-development", "software-development"]
         },
+        "css-snapshot": {
+            "stylised_name": "CSS Snapshot",
+            "description": "Hier sammeln wir Tutorials zu den CSS Snapshots des W3C. Den Anfang macht der Jahrgang 2024 mit Container Queries, Subgrid, Nesting und Selektoren wie :has(). Zu jeder Technik gibt es ein Beispiel zum Ausprobieren. Weitere Jahrgänge findest du künftig in derselben Übersicht.",
+            "meta_title": "CSS Snapshot – Tutorials mit Beispielen | Oliver Jessner",
+            "meta_description": "CSS Snapshots im Überblick. Entdecke die CSS-Funktionen der einzelnen Jahrgänge und probiere Container Queries, Subgrid und Selektoren im Browser aus.",
+            "related_categories": [
+                "css",
+                "web-development",
+                "javascript"
+            ],
+            "newsroom": {
+                "eyebrow": "Webentwicklung · CSS",
+                "featured_urls": [
+                    "/blog/2026-12-26-css-subgrid-preise-und-buttons-in-karten-ausrichten/",
+                    "/blog/2026-12-26-css-container-queries-warum-greift-at-container-nicht/",
+                    "/blog/2026-12-26-css-has-gewaehlte-optionen-im-formular-hervorheben/",
+                    "/blog/2026-12-26-css-where-standardstile-mit-spezifitaet-null-schreiben/"
+                ],
+                "navigation": [
+                    {
+                        "category": "css",
+                        "label": "Alle CSS-Artikel"
+                    }
+                ]
+            }
+        },
         "css": {
             "stylised_name": "Cascading Style Sheets",
             "custom_icon": "/assets/images/logo/others/css_48.webp",

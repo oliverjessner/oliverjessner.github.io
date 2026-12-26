@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :is() – Selektoren bündeln und Spezifität berechnen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.15; }
+    </style>
+    <style id="regeln">
+:is(.kasten, #archiv) h2 {
+    color: #a03520;
+}
+
+.kasten h2 {
+    color: #005e58;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Warum gewinnt die rote Regel?</h1>
+        <p class="anleitung">Die Überschrift steht in einem Abschnitt mit der Klasse <code>kasten</code>. Auf der Seite gibt es kein Element mit der ID <code>archiv</code>. Vergleiche die Farbe und das Gewicht beider Selektoren.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Normale Selektorliste verwenden</span>
+        </label>
+        <template id="variante"><style>
+.kasten h2,
+#archiv h2 {
+    color: #a03520;
+}
+
+.kasten h2 {
+    color: #005e58;
+}
+        </style></template>
+        <div class="szene">
+            <section class="kasten">
+                <h2>Letzter Zug nach Wien</h2>
+            </section>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-is-selektoren-buendeln-und-spezifitaet-berechnen/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const wechsel = document.querySelector("#wechsel");
+        function gewicht() {
+            document.querySelector("#ergebnis").textContent = wechsel.checked
+                ? "Rot 0-1-1 · Grün 0-1-1. Bei Gleichstand gewinnt die spätere Regel."
+                : "Rot 1-0-1 · Grün 0-1-1. Die ID in :is() gibt den Ausschlag.";
+        }
+        wechsel.addEventListener("change", gewicht);
+        gewicht();
+    </script>
+</body>
+</html>

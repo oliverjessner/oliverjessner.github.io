@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS Nesting mit &amp; – Hover und Fokus richtig verschachteln | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .merken { max-width: 100%; font-weight: 700; }
+        .merken[aria-pressed="true"] { border-color: #122e36; }
+    </style>
+    <style id="regeln">
+.merken {
+    padding: 1rem 2rem;
+    color: #122e36;
+    background: #d3eee2;
+
+    &:hover {
+        background: #ffce52;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #aa381f;
+        outline-offset: 4px;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Wo beginnt der gelbe Bereich?</h1>
+        <p class="anleitung">Bewege die Maus erst über den Innenabstand und dann über die Schrift. Nutze anschließend die Tabulatortaste. Per Klick, Leertaste oder Fingertipp kannst du das Lesezeichen umschalten.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span>Leerzeichen vor <code>:hover</code> einsetzen</span>
+        </label>
+        <template id="variante"><style>
+.merken {
+    padding: 1rem 2rem;
+    color: #122e36;
+    background: #d3eee2;
+
+    & :hover {
+        background: #ffce52;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #aa381f;
+        outline-offset: 4px;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <button type="button" class="merken" aria-pressed="false">
+                <span>Artikel merken</span>
+            </button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-nesting-mit-hover-und-fokus-richtig-verschachteln/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const taste = document.querySelector(".merken");
+        taste.addEventListener("click", () => {
+            const aktiv = taste.getAttribute("aria-pressed") !== "true";
+            taste.setAttribute("aria-pressed", String(aktiv));
+            document.querySelector("#ergebnis").textContent =
+                aktiv ? "Lesezeichen gesetzt." : "Lesezeichen entfernt.";
+        });
+    </script>
+</body>
+</html>

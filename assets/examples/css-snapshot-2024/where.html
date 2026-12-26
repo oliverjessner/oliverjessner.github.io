@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :where() – Standardstile mit Spezifität null schreiben | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .quelle { color: #005e58; font-weight: 700; }
+        .text p { background: #e7f6ef; padding: .5rem; }
+    </style>
+    <style id="regeln">
+.text {
+    display: grid;
+}
+
+:where(.text > *) {
+    margin: 0;
+}
+
+.quelle {
+    margin-block-start: .25rem;
+}
+
+:where(.text p, .text ul) {
+    margin-block-start: 1.5rem;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a>
+        <h1>Wie nah bleibt die Quelle am Text?</h1>
+        <p class="anleitung">Beobachte den Abstand oberhalb der Quellenangabe. Die Klasse für die Quelle steht in beiden Varianten vor der allgemeinen Regel für Absätze.</p>
+        <label class="schalter" hidden>
+            <input type="checkbox" id="wechsel">
+            <span><code>.text</code> vor die Klammer setzen</span>
+        </label>
+        <template id="variante"><style>
+.text {
+    display: grid;
+}
+
+:where(.text > *) {
+    margin: 0;
+}
+
+.quelle {
+    margin-block-start: .25rem;
+}
+
+.text :where(p, ul) {
+    margin-block-start: 1.5rem;
+}
+        </style></template>
+        <div class="szene">
+            <article class="text">
+                <h2>Am Bahnhof</h2>
+                <p>Der letzte Zug fährt heute von Gleis drei.</p>
+                <p class="quelle">Quelle ist die Durchsage am Bahnsteig.</p>
+            </article>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-26-css-where-standardstile-mit-spezifitaet-null-schreiben/">Zum Tutorial</a>
+    </main>
+    <script src="beispiele.js"></script>
+    <script>
+        const quelle = document.querySelector(".quelle");
+        function abstand() {
+            document.querySelector("#ergebnis").textContent =
+                "Abstand vor der Quelle: " + getComputedStyle(quelle).marginBlockStart;
+        }
+        document.querySelector("#wechsel").addEventListener("change", abstand);
+        abstand();
+    </script>
+</body>
+</html>
