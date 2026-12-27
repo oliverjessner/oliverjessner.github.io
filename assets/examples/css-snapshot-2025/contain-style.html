@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS contain: style – Zähler auf eine Komponente begrenzen | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        .notiz { padding: .5rem 1rem; background: #fff1b6; }
+        .buch h2 { font-size: 1.4rem; }
+    </style>
+    <style id="regeln">
+.buch {
+    counter-reset: kapitel;
+    color: #005b50;
+}
+
+.titel {
+    counter-increment: kapitel;
+}
+
+.titel::before {
+    content: counter(kapitel) ". ";
+}
+
+.notiz {
+    contain: style;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Kommt nach eins die Zwei oder die Drei?</h1>
+        <p class="anleitung">Der Text im gelben Kasten verwendet dieselbe Klasse wie die Kapitel. Achte beim Umschalten besonders auf die letzte Zahl.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Zähler über die Grenze laufen lassen</span></label>
+        <template id="variante"><style>
+.buch {
+    counter-reset: kapitel;
+    color: #005b50;
+}
+
+.titel {
+    counter-increment: kapitel;
+}
+
+.titel::before {
+    content: counter(kapitel) ". ";
+}
+
+.notiz {
+    contain: none;
+}
+        </style></template>
+        <div class="szene">
+            <div class="buch">
+                <h2 class="titel">Anreise</h2>
+                <aside class="notiz">
+                    <p class="titel">Den Schlüssel abholen</p>
+                </aside>
+                <h2 class="titel">Aufenthalt</h2>
+            </div>
+        </div>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-contain-style-listenzaehler-begrenzen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+</body>
+</html>

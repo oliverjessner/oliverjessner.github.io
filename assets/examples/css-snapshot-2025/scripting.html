@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS scripting – Was sieht man ohne JavaScript? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.hinweis {
+    display: none;
+}
+
+@media (scripting: none) {
+    .hinweis {
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Was bleibt bei einem Skriptfehler?</h1>
+        <p class="anleitung">Öffne erst beide Kapitel mit dem Button. Schalte danach die Erweiterung ab. Die einzelnen Überschriften bleiben bedienbar.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Fehlende Erweiterung nachstellen</span></label>
+        <template id="variante"><style>
+.hinweis {
+    display: none;
+}
+
+@media (scripting: none) {
+    .hinweis {
+        display: block;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <section class="inhalt">
+                <h2>Inhalt</h2>
+                <p class="hinweis">Öffne die Kapitel einzeln.</p>
+                <details>
+                    <summary>Anreise</summary>
+                    <p>Der Bus fährt am Bahnhof ab.</p>
+                </details>
+                <details>
+                    <summary>Rückfahrt</summary>
+                    <p>Der letzte Bus fährt um 22 Uhr.</p>
+                </details>
+            </section>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(scripting: enabled)</code> <strong></strong></li>
+                <li><code>(scripting: none)</code> <strong></strong></li>
+                <li><code>(scripting: initial-only)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-scripting-media-query-ohne-javascript/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+    <script>
+        const inhalt = document.querySelector(".inhalt");
+        const taste = document.createElement("button");
+        taste.type = "button";
+        taste.textContent = "Alle öffnen";
+        taste.addEventListener("click", () => {
+            inhalt.querySelectorAll("details").forEach(teil => {
+                teil.open = true;
+            });
+        });
+        inhalt.prepend(taste);
+        function erweiterung() {
+            taste.hidden = document.querySelector("#wechsel").checked;
+            inhalt.querySelectorAll("details").forEach(teil => { teil.open = false; });
+            document.querySelector("#ergebnis").textContent = taste.hidden
+                ? "Die Erweiterung fehlt. Die Medienabfrage hat sich nicht geändert."
+                : "Der zusätzliche Button ist verfügbar.";
+        }
+        document.querySelector("#wechsel").addEventListener("change", erweiterung);
+        erweiterung();
+    </script>
+</body>
+</html>

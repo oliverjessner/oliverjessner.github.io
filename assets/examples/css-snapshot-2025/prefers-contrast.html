@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS prefers-contrast – Mehr Kontrast im Formular | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.buchung input {
+    display: block;
+    width: 100%;
+    height: auto;
+    font: inherit;
+    border: 2px solid #53676b;
+    padding: .6rem;
+}
+
+.buchung small {
+    color: #43565b;
+}
+
+@media (prefers-contrast: more) {
+    .buchung input {
+        border: 3px solid currentColor;
+    }
+
+    .buchung small {
+        color: inherit;
+        font-weight: 700;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie deutlich ist die Eingabehilfe?</h1>
+        <p class="anleitung">Vergleiche den Feldrand und den Hinweis unter der Eingabe. Mit dem Schalter kannst du die stärkere Variante unabhängig von der Browsermeldung ansehen.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Stärkere Variante als Vorschau zeigen</span></label>
+        <template id="variante"><style>
+.buchung input {
+    display: block;
+    width: 100%;
+    height: auto;
+    font: inherit;
+    border: 2px solid #53676b;
+    padding: .6rem;
+}
+
+.buchung small {
+    color: #43565b;
+}
+
+@media all {
+    .buchung input {
+        border: 3px solid currentColor;
+    }
+
+    .buchung small {
+        color: inherit;
+        font-weight: 700;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <div class="buchung">
+                <label for="code">Buchungscode</label>
+                <input id="code" aria-describedby="format">
+                <small id="format">Sechs Zeichen, ohne Leerzeichen</small>
+            </div>
+        </div>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(prefers-contrast: no-preference)</code> <strong></strong></li>
+                <li><code>(prefers-contrast: more)</code> <strong></strong></li>
+                <li><code>(prefers-contrast: less)</code> <strong></strong></li>
+                <li><code>(prefers-contrast: custom)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-prefers-contrast-mehr-kontrast-im-formular/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+</body>
+</html>

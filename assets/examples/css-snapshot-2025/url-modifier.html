@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS url() – Was bewirken Request-Modifier bei Bildern? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        .karte { max-width: 500px; }
+    </style>
+    <style id="regeln">
+.karte {
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-color: #e4eee6;
+    background-image: url("../../images/gen/blog/css-url-modifier-bildanfragen-im-browser-pruefen/header_thumbnail.webp");
+    background-image: url("../../images/gen/blog/css-url-modifier-bildanfragen-im-browser-pruefen/header_thumbnail.webp" referrerpolicy(no-referrer));
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Versteht der Browser den Zusatz in url()?</h1>
+        <p class="anleitung">Das Bild kommt von dieser Website. Wechsle zwischen einer einfachen URL und einer zweiten Deklaration mit Zusatz. Die Rückmeldung prüft die Syntax. Für die tatsächliche Anfrage brauchst du die Netzwerkansicht.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Nur die einfache Adresse verwenden</span></label>
+        <template id="variante"><style>
+.karte {
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-color: #e4eee6;
+    background-image: url("../../images/gen/blog/css-url-modifier-bildanfragen-im-browser-pruefen/header_thumbnail.webp");
+}
+        </style></template>
+        <div class="szene">
+            <div class="karte" role="img" aria-label="Bild auf Reisen, eine Karte im Luftpostumschlag"></div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-url-modifier-bildanfragen-im-browser-pruefen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const bild = "../../images/gen/blog/css-url-modifier-bildanfragen-im-browser-pruefen/header_thumbnail.webp";
+        const werte = [
+            ["Einfache Adresse", 'url("' + bild + '")'],
+            ["Mit Zusatz", 'url("' + bild + '" referrerpolicy(no-referrer))']
+        ];
+        const status = document.querySelector("#ergebnis");
+        function pruefen() {
+            const ergebnisse = werte.map(([name, wert]) =>
+                name + ": " + (CSS.supports("background-image", wert) ? "Syntax akzeptiert" : "Syntax verworfen")
+            );
+            const zusatz = !document.querySelector("#wechsel").checked;
+            status.textContent = ergebnisse.join(" · ") +
+                (zusatz ? " · Beide Deklarationen im Stylesheet" : " · Nur die einfache Deklaration im Stylesheet");
+        }
+        document.querySelector("#wechsel").addEventListener("change", pruefen);
+        pruefen();
+    </script>
+</body>
+</html>

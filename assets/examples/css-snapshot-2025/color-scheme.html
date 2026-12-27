@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS color-scheme – Formulare im Dark Mode lesbar halten | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style id="regeln">
+.suche {
+    color-scheme: dark;
+    background: #122e36;
+    color: #fff8e8;
+    padding: 1rem;
+}
+
+.suche input,
+.suche select {
+    display: block;
+    font: inherit;
+    width: 100%;
+    height: auto;
+    margin: .4rem 0 1rem;
+    padding: .5rem;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Warum leuchtet das Eingabefeld?</h1>
+        <p class="anleitung">Vergleiche das Suchfeld, die Liste und das geöffnete Auswahlmenü. Die Hintergrundfarbe des Abschnitts bleibt gleich.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Helle Bedienelemente anfordern</span></label>
+        <template id="variante"><style>
+.suche {
+    color-scheme: light;
+    background: #122e36;
+    color: #fff8e8;
+    padding: 1rem;
+}
+
+.suche input,
+.suche select {
+    display: block;
+    font: inherit;
+    width: 100%;
+    height: auto;
+    margin: .4rem 0 1rem;
+    padding: .5rem;
+}
+        </style></template>
+        <div class="szene">
+            <section class="suche">
+                <label for="ort">Haltestelle</label>
+                <input id="ort" type="search" value="Westbahnhof">
+                <label for="zeit">Abfahrt</label>
+                <select id="zeit">
+                    <option>Jetzt</option>
+                    <option>In 30 Minuten</option>
+                </select>
+            </section>
+        </div>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-color-scheme-formulare-und-scrollbalken/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+</body>
+</html>

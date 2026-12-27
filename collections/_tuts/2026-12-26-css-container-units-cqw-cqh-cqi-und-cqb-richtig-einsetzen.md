@@ -7,6 +7,10 @@ authors:
     - oliver_jessner
 meta_og_type: article
 editorial_type: tutorial
+cluster:
+    css-snapshot:
+        section: jahr-2024
+        order: 6
 categories:
     - css-snapshot
     - css

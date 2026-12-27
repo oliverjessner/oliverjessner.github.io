@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS @supports selector() – Einen Selektor vorab prüfen | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style id="regeln">
+.abo {
+    display: block;
+    padding: 1rem;
+    border: 2px solid #53676b;
+}
+
+@supports selector(label:has(> input:checked)) {
+    .abo:has(> input:checked) {
+        border-color: #006356;
+        background: #d3eee2;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Versteht der Browser den Selektor?</h1>
+        <p class="anleitung">Setze das Häkchen. Ersetze anschließend die Bedingung durch eine erfundene Pseudoklasse und probiere es erneut.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Unbekannte Pseudoklasse abfragen</span></label>
+        <template id="variante"><style>
+.abo {
+    display: block;
+    padding: 1rem;
+    border: 2px solid #53676b;
+}
+
+@supports selector(label:unbekannt) {
+    .abo:has(> input:checked) {
+        border-color: #006356;
+        background: #d3eee2;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <label class="abo">
+                <input type="checkbox">
+                Fahrplanänderungen per E-Mail erhalten
+            </label>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-supports-selector-browserunterstuetzung-pruefen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const schalter = document.querySelector("#wechsel");
+        function pruefen() {
+            const ausdruck = schalter.checked ? "label:unbekannt" : "label:has(> input:checked)";
+            const ok = CSS.supports("selector(" + ausdruck + ")");
+            document.querySelector("#ergebnis").textContent = "CSS.supports liefert " + ok + ".";
+        }
+        schalter.addEventListener("change", pruefen);
+        pruefen();
+    </script>
+</body>
+</html>

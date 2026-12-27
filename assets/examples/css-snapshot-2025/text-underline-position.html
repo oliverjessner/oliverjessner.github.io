@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-underline-position – Wo sitzt die Linie? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        #wert { padding: .3rem; font: inherit; max-width: 100%; }
+        label code { overflow-wrap: anywhere; }
+        .szene { line-height: 1.65; }
+        .szene p { margin-block: .4rem; }
+        .szene a { color: #005b50; }
+        .szene .gross { font-size: 2rem; }
+    </style>
+    <style id="regeln">
+.probe a {
+    font-size: 1.6rem;
+    text-decoration: underline 2px;
+    text-underline-position: auto;
+}
+
+.serifen {
+    font-family: Georgia, serif;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wo verläuft die Linie beim g und p?</h1>
+        <p class="anleitung">Vergleiche die Ansicht in zwei Schriften. Die Rückmeldung zeigt, ob der Browser den gewählten Wert versteht. Manche Schriften sehen bei auto und from-font gleich aus.</p>
+        <label for="wert"><code>text-underline-position</code> </label>
+        <select id="wert">
+            <option>auto</option>
+            <option>under</option>
+            <option>from-font</option>
+        </select>
+        <div class="szene">
+            <div class="probe">
+                <p><a href="#ort">Yoga im Stadtpark</a></p>
+                <p class="serifen"><a href="#ort">Yoga im Stadtpark</a></p>
+                <p id="ort">Bei der großen Wiese</p>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-text-underline-position-from-font-und-under/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const auswahl = document.querySelector("#wert");
+        const regel = document.querySelector("#regeln");
+        const original = regel.textContent.trim();
+        function einstellen() {
+            const wert = auswahl.value;
+            const css = original.replace("text-underline-position: auto;", "text-underline-position: " + wert + ";");
+            regel.textContent = css;
+            document.querySelector("#quelltext").textContent = css;
+            const erkannt = CSS.supports("text-underline-position", wert);
+            document.querySelector("#ergebnis").textContent = erkannt
+                ? "Der Browser akzeptiert " + wert + "."
+                : "Der Browser verwirft " + wert + ". Es bleibt die Grunddarstellung.";
+        }
+        auswahl.addEventListener("change", einstellen);
+        einstellen();
+    </script>
+</body>
+</html>

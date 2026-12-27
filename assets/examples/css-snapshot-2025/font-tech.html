@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS font-tech() – Unterstützt der Browser variable Schriften? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        .schrift { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: .25em 0; }
+        #gewicht { display: block; width: min(100%, 28rem); }
+    </style>
+    <style id="regeln">
+@font-face {
+    font-family: "Probe";
+    src: url("../../vendor/oli-designsystem/assets/fonts/comfortaa-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+.schrift {
+    font-family: "Probe", sans-serif;
+    font-weight: 700;
+}
+
+@supports font-tech(variations) {
+    .schrift {
+        font-weight: var(--gewicht, 550);
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie viel Unterschied machen 50 Stufen?</h1>
+        <p class="anleitung">Zieh den Regler von 400 bis 700. Vergleiche die Stämme im Wort Sommer. Das Beispiel lädt die variable Schrift Comfortaa von dieser Website.</p>
+        <label for="gewicht">Schriftgewicht</label>
+        <input id="gewicht" type="range" min="400" max="700" step="10" value="550">
+        <div class="szene">
+            <p class="schrift">Sommer im Park</p>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-font-tech-variable-schriften-pruefen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const regler = document.querySelector("#gewicht");
+        const text = document.querySelector(".schrift");
+        const variabel = CSS.supports("font-tech(variations)");
+        let status = "Schrift wird geladen";
+        function anzeigen() {
+            text.style.setProperty("--gewicht", regler.value);
+            document.querySelector("#ergebnis").textContent =
+                "Gewählt: " + regler.value + " · CSS-Wert: " + getComputedStyle(text).fontWeight +
+                " · font-tech(variations): " + variabel + " · " + status;
+        }
+        regler.addEventListener("input", anzeigen);
+        anzeigen();
+        document.fonts.load('550 32px "Probe"', "Sommer").then(schriften => {
+            status = schriften.length ? "Comfortaa geladen" : "Nur Ersatzschrift verfügbar";
+            anzeigen();
+        }).catch(() => {
+            status = "Schrift nicht geladen";
+            anzeigen();
+        });
+    </script>
+</body>
+</html>

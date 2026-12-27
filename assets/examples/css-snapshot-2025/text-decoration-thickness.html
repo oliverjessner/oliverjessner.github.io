@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-decoration-thickness – Wie dick ist die Linie? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        #wert { padding: .3rem; font: inherit; max-width: 100%; }
+        label code { overflow-wrap: anywhere; }
+        .szene { line-height: 1.65; }
+        .szene p { margin-block: .4rem; }
+        .szene a { color: #005b50; }
+        .szene .gross { font-size: 2rem; }
+    </style>
+    <style id="regeln">
+.programm { font-size: 16px; }
+.programm .gross { font-size: 32px; }
+
+.programm a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie dick wirkt derselbe Strich?</h1>
+        <p class="anleitung">Vergleiche den Link in 16 und 32 Pixeln. Wechsle zwischen fester Stärke, relativer Stärke und der Empfehlung der Schrift.</p>
+        <label for="wert"><code>text-decoration-thickness</code> </label>
+        <select id="wert">
+            <option>2px</option>
+            <option>0.1em</option>
+            <option>10%</option>
+            <option>from-font</option>
+            <option>auto</option>
+        </select>
+        <div class="szene">
+            <div class="programm">
+                <p><a href="#zeit">Programm am Freitag</a></p>
+                <p class="gross"><a href="#zeit">Programm am Freitag</a></p>
+                <p id="zeit">Beginn um 19 Uhr</p>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-text-decoration-thickness-strichstaerke-von-links/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const auswahl = document.querySelector("#wert");
+        const regel = document.querySelector("#regeln");
+        const original = regel.textContent.trim();
+        function einstellen() {
+            const wert = auswahl.value;
+            const css = original.replace("text-decoration-thickness: 2px;", "text-decoration-thickness: " + wert + ";");
+            regel.textContent = css;
+            document.querySelector("#quelltext").textContent = css;
+            const erkannt = CSS.supports("text-decoration-thickness", wert);
+            document.querySelector("#ergebnis").textContent = erkannt
+                ? "Der Browser akzeptiert " + wert + "."
+                : "Der Browser verwirft " + wert + ". Es bleibt die Grunddarstellung.";
+        }
+        auswahl.addEventListener("change", einstellen);
+        einstellen();
+    </script>
+</body>
+</html>

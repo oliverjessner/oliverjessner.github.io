@@ -1,0 +1,13 @@
+.werte h2 { font-size: 1.125rem; }
+.werte ul { padding: 0; list-style: none; }
+.werte li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    padding-block: .4rem;
+    border-block-start: 1px solid #879895;
+}
+.werte code { font-size: .9375rem; overflow-wrap: anywhere; }
+.werte strong { font-size: .9375rem; }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS prefers-reduced-motion – Animationen gezielt reduzieren | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.meldung {
+    background: #d3eee2;
+    padding: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    details[open] .meldung {
+        animation: aufklappen 240ms ease-out;
+    }
+}
+
+@keyframes aufklappen {
+    from { transform: translateY(-.5rem); }
+    to { transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie öffnet sich die Wegbeschreibung?</h1>
+        <p class="anleitung">Öffne und schließe die Wegbeschreibung. Du kannst die kurze Bewegung zusätzlich abschalten. Ein Wunsch nach weniger Bewegung bleibt in beiden Varianten wirksam.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Bewegung ganz weglassen</span></label>
+        <template id="variante"><style>
+.meldung {
+    background: #d3eee2;
+    padding: 1rem;
+}
+        </style></template>
+        <div class="szene">
+            <details>
+                <summary>Wie komme ich zum Kino?</summary>
+                <p class="meldung">Der Eingang liegt im Innenhof.</p>
+            </details>
+        </div>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(prefers-reduced-motion: reduce)</code> <strong></strong></li>
+                <li><code>(prefers-reduced-motion: no-preference)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-prefers-reduced-motion-bewegung-gezielt-reduzieren/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+</body>
+</html>

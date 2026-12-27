@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-underline-offset – Abstand zur Linie einstellen | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        #wert { padding: .3rem; font: inherit; max-width: 100%; }
+        label code { overflow-wrap: anywhere; }
+        .szene { line-height: 1.65; }
+        .szene p { margin-block: .4rem; }
+        .szene a { color: #005b50; }
+        .szene .gross { font-size: 2rem; }
+    </style>
+    <style id="regeln">
+.plan { font-size: 16px; }
+.plan .gross { font-size: 32px; }
+
+.plan a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.15em;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie viel Luft braucht das g?</h1>
+        <p class="anleitung">Achte auf die unteren Bögen von Zugang und Steg. Der Strich bleibt zwei Pixel dick. Nur der Abstand ändert sich.</p>
+        <label for="wert"><code>text-underline-offset</code> </label>
+        <select id="wert">
+            <option>0.15em</option>
+            <option>2px</option>
+            <option>15%</option>
+            <option>0.35em</option>
+            <option>auto</option>
+        </select>
+        <div class="szene">
+            <div class="plan">
+                <p><a href="#treffpunkt">Zugang zum Steg</a></p>
+                <p class="gross"><a href="#treffpunkt">Zugang zum Steg</a></p>
+                <p id="treffpunkt">Treffpunkt am Südufer</p>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-text-underline-offset-abstand-zur-unterstreichung/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const auswahl = document.querySelector("#wert");
+        const regel = document.querySelector("#regeln");
+        const original = regel.textContent.trim();
+        function einstellen() {
+            const wert = auswahl.value;
+            const css = original.replace("text-underline-offset: 0.15em;", "text-underline-offset: " + wert + ";");
+            regel.textContent = css;
+            document.querySelector("#quelltext").textContent = css;
+            const erkannt = CSS.supports("text-underline-offset", wert);
+            document.querySelector("#ergebnis").textContent = erkannt
+                ? "Der Browser akzeptiert " + wert + "."
+                : "Der Browser verwirft " + wert + ". Es bleibt die Grunddarstellung.";
+        }
+        auswahl.addEventListener("change", einstellen);
+        einstellen();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS forced-colors – Buttons im Kontrastmodus sichtbar halten | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.merken {
+    color: #122e36;
+    background: white;
+    border: 2px solid transparent;
+    box-shadow: 0 0 0 2px #005b50;
+}
+
+.merken[aria-pressed="true"] {
+    text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+    .merken {
+        border-color: ButtonText;
+        box-shadow: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wo endet der Button?</h1>
+        <p class="anleitung">Schalte die Schatten ab und drücke den Button. Die Vorschau zeigt nur den Effekt der Rahmenregel. Deine tatsächliche Systempalette ändert sie nicht.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Rahmen ohne Schatten zeigen</span></label>
+        <template id="variante"><style>
+.merken {
+    color: #122e36;
+    background: white;
+    border: 2px solid transparent;
+    box-shadow: 0 0 0 2px #005b50;
+}
+
+.merken[aria-pressed="true"] {
+    text-decoration: underline;
+}
+
+@media all {
+    .merken {
+        border-color: ButtonText;
+        box-shadow: none;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <button type="button" class="merken" aria-pressed="false">
+                Film merken
+            </button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(forced-colors: active)</code> <strong></strong></li>
+                <li><code>(forced-colors: none)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-forced-colors-buttons-im-kontrastmodus/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+    <script>
+        const taste = document.querySelector(".merken");
+        taste.addEventListener("click", () => {
+            const aktiv = taste.getAttribute("aria-pressed") !== "true";
+            taste.setAttribute("aria-pressed", String(aktiv));
+            document.querySelector("#ergebnis").textContent =
+                aktiv ? "Film vorgemerkt" : "Vormerkung entfernt";
+        });
+    </script>
+</body>
+</html>

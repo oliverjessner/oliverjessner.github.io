@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS @layer – Welche Regel gewinnt in der Kaskade? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style id="regeln">
+@layer bibliothek, seite;
+
+@layer seite {
+    .termin { color: #006356; }
+}
+
+@layer bibliothek {
+    #programm .termin { color: #a03520; }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Hat die ID immer Vorrang?</h1>
+        <p class="anleitung">Vertausche die Namen in der ersten Zeile. Die beiden Regeln darunter und die Überschrift bleiben unverändert.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Bibliothek an die letzte Stelle setzen</span></label>
+        <template id="variante"><style>
+@layer seite, bibliothek;
+
+@layer seite {
+    .termin { color: #006356; }
+}
+
+@layer bibliothek {
+    #programm .termin { color: #a03520; }
+}
+        </style></template>
+        <div class="szene">
+            <section id="programm">
+                <h2 class="termin">Freitag im Filmarchiv</h2>
+            </section>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-layer-reihenfolge-der-kaskade-festlegen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        function farbe() {
+            const titel = document.querySelector(".termin");
+            document.querySelector("#ergebnis").textContent =
+                "Berechnete Textfarbe: " + getComputedStyle(titel).color;
+        }
+        document.querySelector("#wechsel").addEventListener("change", farbe);
+        farbe();
+    </script>
+</body>
+</html>

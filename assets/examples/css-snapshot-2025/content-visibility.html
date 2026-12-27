@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS content-visibility – Lange Seiten abschnittsweise rendern | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        .archiv { max-block-size: 19rem; overflow: auto; }
+        .eintrag { padding: .5rem 1rem; border-inline-start: .35rem solid #006356; margin-block-end: 1rem; background: #e8f4ec; }
+        .eintrag:nth-child(even) { border-color: #aa381f; background: #fff3da; }
+    </style>
+    <style id="regeln">
+.eintrag {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 12rem;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Was zeichnet der Browser schon?</h1>
+        <p class="anleitung">Scrolle durch die Liste und beobachte den Zähler. Nutze anschließend die Seitensuche mit dem Suchwort aus dem Tutorial.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Alle Abschnitte sofort rendern</span></label>
+        <template id="variante"><style>
+.eintrag {
+    content-visibility: visible;
+}
+        </style></template>
+        <div class="szene">
+            <div class="archiv" role="region" aria-label="Filmarchiv" tabindex="0">
+                <article class="eintrag">
+                    <h2>Filmrolle 1</h2>
+                    <p>Ein Zug erreicht den Bahnhof.</p>
+                </article>
+            </div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-content-visibility-auto-lange-seiten/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const archiv = document.querySelector(".archiv");
+        const anzeige = document.querySelector("#ergebnis");
+        const ausgesetzt = new Set();
+        const szenen = [
+            "Ein Boot verlässt den Hafen.", "Am Kai werden die Leinen eingerollt.",
+            "Ein Radfahrer überquert die Brücke.", "Die Markthalle öffnet ihre Tore.",
+            "Eine Straßenbahn fährt um die Ecke.", "Zwei Kinder winken aus dem Fenster.",
+            "Ein Hund läuft am Ufer entlang."
+        ];
+        function bericht() {
+            anzeige.textContent = "Zuletzt als übersprungen gemeldet: " + ausgesetzt.size + " von 80 Abschnitten.";
+        }
+        if ("oncontentvisibilityautostatechange" in archiv) {
+            archiv.addEventListener("contentvisibilityautostatechange", event => {
+                if (event.skipped) ausgesetzt.add(event.target);
+                else ausgesetzt.delete(event.target);
+                bericht();
+            }, true);
+            document.querySelector("#wechsel").addEventListener("change", () => {
+                ausgesetzt.clear();
+                bericht();
+            });
+            bericht();
+        } else {
+            anzeige.textContent = "Dieser Browser meldet keine Zustandswechsel. Die Liste bleibt benutzbar.";
+        }
+        for (let i = 2; i <= 80; i++) {
+            const rolle = archiv.firstElementChild.cloneNode(true);
+            rolle.querySelector("h2").textContent = "Filmrolle " + i;
+            const ausschnitt = Array.from({ length: 1 + i % 4 }, (_, j) => szenen[(i + j) % szenen.length]);
+            rolle.querySelector("p").textContent = i === 77 ? "Abendvorstellung" : ausschnitt.join(" ");
+            archiv.append(rolle);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>Visual Viewport – Was bleibt über der Tastatur sichtbar? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style id="regeln">
+#nachricht {
+    display: block;
+    font: inherit;
+    width: 100%;
+    height: auto;
+    padding: .75rem;
+}
+
+#masse {
+    white-space: pre-wrap;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Wie viel Platz bleibt zum Tippen?</h1>
+        <p class="anleitung">Tippe auf dem Handy in das Feld, schließe die Tastatur und zoome anschließend mit zwei Fingern. Die Messwerte ändern sich direkt im Beispiel. Es wird nichts gesendet.</p>
+        <div class="szene">
+            <label for="nachricht">Deine Nachricht</label>
+            <input id="nachricht" type="text" placeholder="Hier tippen">
+            <pre id="masse"></pre>
+        </div>
+        <noscript>Die Messung setzt JavaScript voraus.</noscript>
+        <details id="messung" hidden>
+            <summary>JavaScript für die Messung</summary>
+            <pre tabindex="0"><code></code></pre>
+        </details>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-visual-viewport-bildschirmtastatur-und-zoom/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script id="messcode">
+        const ausschnitt = window.visualViewport;
+        const feld = document.querySelector("#masse");
+
+        function messen() {
+            const zeilen = ["Layout: " + window.innerHeight + " px"];
+            if (ausschnitt) {
+                zeilen.push("Sichtbar: " + Math.round(ausschnitt.height) + " px");
+                zeilen.push("Versatz: " + Math.round(ausschnitt.offsetTop) + " px");
+                zeilen.push("Zoom: " + ausschnitt.scale.toFixed(2));
+            } else {
+                zeilen.push("Visual Viewport nicht verfügbar");
+            }
+            feld.textContent = zeilen.join("\n");
+        }
+
+        window.addEventListener("resize", messen);
+        ausschnitt?.addEventListener("resize", messen);
+        ausschnitt?.addEventListener("scroll", messen);
+        messen();
+    </script>
+    <script>
+        const messung = document.querySelector("#messung");
+        messung.querySelector("code").textContent = document.querySelector("#messcode")
+            .textContent.replace(/^ {8}/gm, "").trim();
+        messung.hidden = false;
+    </script>
+</body>
+</html>

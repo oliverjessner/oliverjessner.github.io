@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS display-mode – Wann läuft die Web-App im eigenen Fenster? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.fensterhilfe {
+    display: none;
+}
+
+@media (display-mode: standalone) {
+    .fensterhilfe {
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>In welchem Fenster liest du gerade?</h1>
+        <p class="anleitung">Die Vorschau blendet den zusätzlichen Weg zur Übersicht ein. Darunter liest du, welchen Modus der Browser für das aktuelle Fenster meldet.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Ansicht für ein eigenes Fenster zeigen</span></label>
+        <template id="variante"><style>
+.fensterhilfe {
+    display: none;
+}
+
+@media all {
+    .fensterhilfe {
+        display: block;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <article>
+                <a class="fensterhilfe" href="#ausgaben">Alle Ausgaben</a>
+                <h2>Samstagsausgabe</h2>
+                <p>Der Markt öffnet heute früher.</p>
+            </article>
+            <details id="ausgaben">
+                <summary>Ausgabenarchiv</summary>
+                <p>Freitag · Samstag · Sonntag</p>
+            </details>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(display-mode: browser)</code> <strong></strong></li>
+                <li><code>(display-mode: standalone)</code> <strong></strong></li>
+                <li><code>(display-mode: minimal-ui)</code> <strong></strong></li>
+                <li><code>(display-mode: fullscreen)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-display-mode-web-app-im-eigenen-fenster/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+    <script>
+        const archiv = document.querySelector("#ausgaben");
+        document.querySelector(".fensterhilfe").addEventListener("click", () => {
+            archiv.open = true;
+            document.querySelector("#ergebnis").textContent = "Archiv geöffnet.";
+        });
+    </script>
+</body>
+</html>

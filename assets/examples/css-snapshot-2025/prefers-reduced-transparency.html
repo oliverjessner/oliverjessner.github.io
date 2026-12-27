@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS prefers-reduced-transparency – Lesbare Bildunterschriften | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style id="regeln">
+.motiv {
+    background: repeating-linear-gradient(
+        45deg, #006356 0 2rem, #ffce52 2rem 4rem
+    );
+    padding: 5rem 1rem 1rem;
+    margin: 0;
+}
+
+.motiv figcaption {
+    background: #122e36;
+    color: white;
+    padding: 1rem;
+}
+
+@media (prefers-reduced-transparency: no-preference) {
+    .motiv figcaption {
+        background: rgb(18 46 54 / 85%);
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Scheint das Muster durch die Schrift?</h1>
+        <p class="anleitung">Achte auf die hellen Streifen unter der Bildunterschrift. Die zweite Variante bleibt immer deckend. Ein Wunsch nach weniger Transparenz gilt in beiden Ansichten.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Deckende Fläche verwenden</span></label>
+        <template id="variante"><style>
+.motiv {
+    background: repeating-linear-gradient(
+        45deg, #006356 0 2rem, #ffce52 2rem 4rem
+    );
+    padding: 5rem 1rem 1rem;
+    margin: 0;
+}
+
+.motiv figcaption {
+    background: #122e36;
+    color: white;
+    padding: 1rem;
+}
+        </style></template>
+        <div class="szene">
+            <figure class="motiv">
+                <figcaption>Markise am Naschmarkt</figcaption>
+            </figure>
+        </div>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(prefers-reduced-transparency: reduce)</code> <strong></strong></li>
+                <li><code>(prefers-reduced-transparency: no-preference)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-prefers-reduced-transparency-durchsichtige-flaechen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+</body>
+</html>

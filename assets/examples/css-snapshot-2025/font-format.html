@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS font-format() – WOFF2 und die richtige Ersatzschrift | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <style>
+        .probe { font-size: clamp(1.75rem, 5vw, 3rem); margin-block: .5em; }
+    </style>
+    <style id="regeln">
+@font-face {
+    font-family: "Probe";
+    src: url("../../vendor/oli-designsystem/assets/fonts/comfortaa-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+.probe {
+    font-family: sans-serif;
+    font-weight: 600;
+}
+
+.probe.aktiv {
+    font-family: "Probe", sans-serif;
+}
+
+@supports font-format(woff2) {
+    .format {
+        border-inline-start: .4rem solid #006356;
+        padding-inline-start: .75rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Ist die Schrift schon geladen?</h1>
+        <p class="anleitung">Vergleiche den Wert der Abfrage mit der Zahl der geladenen Schriftschnitte. Der Button fordert die lokale WOFF2-Datei an.</p>
+        <div class="szene">
+            <p class="format">Schriftprobe</p>
+            <p class="probe">Fahrplan</p>
+            <button type="button" id="laden">Schrift laden</button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-font-format-woff2-und-fallbacks/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const treffer = CSS.supports("font-format(woff2)");
+        const status = document.querySelector("#ergebnis");
+        const knopf = document.querySelector("#laden");
+        status.textContent = "Abfrage für WOFF2: " + treffer + " · Noch kein Ladeversuch";
+        knopf.addEventListener("click", async () => {
+            status.textContent = "Schrift wird geladen";
+            try {
+                const geladen = await document.fonts.load('600 32px "Probe"', "Fahrplan");
+                if (geladen.length) document.querySelector(".probe").classList.add("aktiv");
+                status.textContent = "Abfrage für WOFF2: " + treffer +
+                    " · Geladene Schriftschnitte: " + geladen.length;
+            } catch {
+                status.textContent = "Schrift konnte nicht geladen werden. Die Ersatzschrift bleibt.";
+            }
+        });
+    </script>
+</body>
+</html>

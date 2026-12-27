@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS prefers-color-scheme – Hell und Dunkel automatisch wechseln | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style>
+        .szene { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+        .meldung h2 { margin: 0; }
+    </style>
+    <style id="regeln">
+.meldung {
+    --papier: #fff8e8;
+    --tinte: #122e36;
+    --link: #005b50;
+
+    background: var(--papier);
+    color: var(--tinte);
+    padding: 1rem;
+}
+
+.meldung a {
+    color: var(--link);
+}
+
+@media (prefers-color-scheme: dark) {
+    .meldung {
+        --papier: #122e36;
+        --tinte: #fff8e8;
+        --link: #8debd0;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Welche Farbe hat die Nachtausgabe?</h1>
+        <p class="anleitung">Die erste Ansicht folgt deiner Einstellung. Blende zum Vergleich beide Varianten nebeneinander ein. Die Browsermeldung unten bleibt davon unabhängig.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Beide Farbvarianten anzeigen</span></label>
+        <template id="variante"><style>
+.meldung {
+    --papier: #fff8e8;
+    --tinte: #122e36;
+    --link: #005b50;
+
+    background: var(--papier);
+    color: var(--tinte);
+    padding: 1rem;
+}
+
+.meldung a {
+    color: var(--link);
+}
+
+.meldung + .meldung {
+    --papier: #122e36;
+    --tinte: #fff8e8;
+    --link: #8debd0;
+}
+        </style></template>
+        <div class="szene">
+            <article class="meldung">
+                <h2>Nachtausgabe</h2>
+                <p>Die U-Bahn fährt heute länger.</p>
+                <a href="#fahrplan">Zum Fahrplan</a>
+            </article>
+        </div>
+        <p id="fahrplan" tabindex="-1">Beispielfahrplan · Letzte Abfahrt um 01:15 Uhr.</p>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(prefers-color-scheme: light)</code> <strong></strong></li>
+                <li><code>(prefers-color-scheme: dark)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-prefers-color-scheme-helles-und-dunkles-design/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+    <script>
+        const wechsel = document.querySelector("#wechsel");
+        const kopie = document.querySelector(".meldung").cloneNode(true);
+        function vergleich() {
+            if (wechsel.checked) document.querySelector(".szene").append(kopie);
+            else kopie.remove();
+        }
+        wechsel.addEventListener("change", vergleich);
+        vergleich();
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS dynamic-range – Was sagt die Abfrage über HDR aus? | Beispiel</title>
+    <link rel="stylesheet" href="../css-snapshot-2024/beispiele.css">
+    <link rel="stylesheet" href="messwerte.css">
+    <style>
+        .hdr-hinweis { border-inline-start: .4rem solid #006356; padding: 1rem; background: #d3eee2; }
+    </style>
+    <style id="regeln">
+.hdr-hinweis {
+    display: none;
+}
+
+@media (dynamic-range: high) {
+    .hdr-hinweis {
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2025
+        <h1>Meldet dein Bildschirm beide Werte?</h1>
+        <p class="anleitung">Vergleiche die beiden Antworten für dynamic-range. Wenn du das Fenster auf einen anderen Monitor verschiebst, kann sich die Rückmeldung ändern.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Hinweis als Layoutvorschau einblenden</span></label>
+        <template id="variante"><style>
+.hdr-hinweis {
+    display: none;
+}
+
+@media all {
+    .hdr-hinweis {
+        display: block;
+    }
+}
+        </style></template>
+        <div class="szene">
+            <article>
+                <h2>Abendlicht im Gebirge</h2>
+                <p>Fotoausstellung im Juni</p>
+                <p class="hdr-hinweis">Eine HDR-Fassung ist vorgesehen.</p>
+            </article>
+        </div>
+        <section class="werte" hidden aria-label="Browserabfragen">
+            <h2>Aktuelle Browsermeldung</h2>
+            <ul aria-live="polite">
+                <li><code>(dynamic-range: standard)</code> <strong></strong></li>
+                <li><code>(dynamic-range: high)</code> <strong></strong></li>
+                <li><code>(color-gamut: p3)</code> <strong></strong></li>
+            </ul>
+        </section>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-27-css-dynamic-range-high-hdr-display-erkennen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="messwerte.js"></script>
+</body>
+</html>
