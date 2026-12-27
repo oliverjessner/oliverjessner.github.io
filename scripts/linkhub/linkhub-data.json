@@ -11,9 +11,9 @@
             },
             {
                 "rubberband": true,
-                "title": "KI-Kennzeichnung im Praxistest: Warum wir uns auf KI-Labels nicht verlassen können",
+                "title": "WebGPU und Datenschutz: Wie die Grafikkarte zum Fingerabdruck wird",
                 "imgSrc": "golem.webp",
-                "url": "https://www.golem.de/news/ki-kennzeichnung-im-praxistest-warum-wir-uns-auf-ki-labels-nicht-verlassen-koennen-2612-216118.html",
+                "url": "https://www.golem.de/news/webgpu-und-datenschutz-wie-die-grafikkarte-zum-fingerabdruck-wird-2612-216688.html",
                 "description": "Golem.de"
             },
             {
@@ -24,10 +24,10 @@
                 "description": "IGN"
             },
             {
-                "title": "ASML plant mehr DUV-Belichter trotz US-Beschränkungen für China",
+                "title": "CSS Container Queries – Warum greift @container nicht?",
                 "imgSrc": "oj.webp",
-                "url": "https://oliverjessner.at/blog/2026-12-25-asml-plant-mehr-duv-belichter-trotz-us-beschraenkungen-fuer-china/",
-                "description": "Blog"
+                "url": "https://oliverjessner.at/blog/2026-12-26-css-container-queries-warum-greift-at-container-nicht/",
+                "description": "Tutorial"
             }
         ]
     },
