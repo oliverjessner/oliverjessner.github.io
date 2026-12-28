@@ -35,110 +35,42 @@ body_classes: contact-page
     }
 </script>
 
-<section class="oj-hero contact-hero" aria-labelledby="contact-title">
+<section class="oj-hero contact-hero" data-oj-theme="dark" aria-labelledby="contact-title">
     <div class="oj-container">
-        <div>
-            <div class="oj-hero-copy">
-                <p class="oj-kicker">Kontakt</p>
-                <h1 class="oj-display" id="contact-title">Der richtige Kontakt für dein Anliegen.</h1>
-                <p class="oj-lead">
-                    Du möchtest mit mir arbeiten, mich für ein journalistisches Projekt kontaktieren oder mit dynamiq.
-                    ein Datenprojekt umsetzen? Wähle einfach den passenden Kontaktweg.
-                </p>
-            </div>
+        {% include framework/blocks/components/contact-airmail.html %}
+        <div class="oj-hero-actions contact-actions">
+            <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i> E-Mail schreiben
+            </a>
+            <button type="button" class="oj-button oj-button-secondary" data-contact-copy hidden>
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="contact-copy-label"><span>Adresse </span>kopieren</span>
+                <span class="contact-copy-success">Kopiert</span>
+            </button>
         </div>
+        <p class="oj-text contact-status oj-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
 </section>
+<script type="module" src="{{ '/assets/js/contact-airmail.js' | relative_url }}"></script>
 
-<section class="oj-section contact-routes" aria-labelledby="contact-routes-title">
-    <div class="oj-container">
-        <div class="oj-stack">
-            <article class="contact-route oj-panel" aria-labelledby="contact-journalism-title">
-                <div class="contact-route__meta">
-                    <span class="contact-route__index" aria-hidden="true">01</span>
-                    <p class="oj-text">Oliver Jessner</p>
-                </div>
-                <div class="contact-route__content oj-stack">
-                    <h3 class="oj-heading-3" id="contact-journalism-title">Journalismus &amp; Medien</h3>
-                    <p class="oj-lead">
-                        Für redaktionelle Anfragen, Interviews, Podcasts, Speaker-Anfragen und Kooperationen rund um
-                        meine journalistische Arbeit.
-                    </p>
-                    <ul class="oj-bullet-list" aria-label="Geeignete Anfragen für Oliver Jessner">
-                        <li>Redaktionen &amp; Presse</li>
-                        <li>Interviews &amp; Gesprächspartner</li>
-                        <li>Podcasts und Vorträge</li>
-                        <li>Journalistische Kooperationen</li>
-                        <li>Allgemeine persönliche Anfragen</li>
-                    </ul>
-                    {% include framework/blocks/components/confidential-tip.html %}
-                    <div class="oj-split-section-actions">
-                        <a class="oj-button oj-button-primary" href="mailto:team@oliverjessner.at"
-                            >E-Mail an Oliver Jessner</a
-                        >
-                        <a class="contact-route__email" href="mailto:team@oliverjessner.at">team@oliverjessner.at</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="contact-route contact-route--dynamiq oj-panel" aria-labelledby="contact-dynamiq-title">
-                <div class="contact-route__meta">
-                    <span class="contact-route__index" aria-hidden="true">02</span>
-                    <a
-                        class="contact-route__brand"
-                        href="https://dynamiq.agency/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >dynamiq <span aria-hidden="true">↗</span></a
-                    >
-                </div>
-                <div class="contact-route__content oj-stack">
-                    <h3 class="oj-heading-3" id="contact-dynamiq-title">Datenanalyse für Unternehmen</h3>
-                    <p class="oj-lead">
-                        Für Unternehmen, Organisationen und Teams, die Daten erheben, analysieren oder kontinuierlich
-                        beobachten möchten.
-                    </p>
-                    <p class="oj-text">
-                        Kommerzielle Data-Analysis-, Platform-Intelligence-, Research- und Monitoring-Projekte laufen
-                        über dynamiq.
-                    </p>
-                    <ul class="oj-bullet-list" aria-label="Leistungen von dynamiq">
-                        <li>Market &amp; Competitive Intelligence</li>
-                        <li>Social-Media- &amp; Community-Analysen</li>
-                        <li>Research &amp; Monitoring</li>
-                        <li>Scraping &amp; Datenerhebung</li>
-                        <li>Individuelle Analyseplattformen</li>
-                    </ul>
-                    <div class="oj-split-section-actions">
-                        <a class="oj-button oj-button-primary" href="mailto:oliver@dynamiq.agency"
-                            >Projekt mit dynamiq besprechen</a
-                        >
-                        <a
-                            class="contact-route__external"
-                            href="https://dynamiq.agency/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            >dynamiq.agency <span aria-hidden="true">↗</span></a
-                        >
-                    </div>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section class="oj-split-section contact-briefing" aria-labelledby="contact-briefing-title">
-    <div class="oj-container">
-        <div class="oj-split-section-grid">
-            <header class="oj-section-intro">
-                <p class="oj-kicker">Für eine schnelle Antwort</p>
-                <h2 class="oj-section-title" id="contact-briefing-title">Drei kurze Infos reichen.</h2>
-            </header>
-            <ol class="oj-steps oj-steps-vertical" role="list">
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">01</span><p class="oj-step-description">Um welches Thema oder Projekt geht es?</p></li>
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">02</span><p class="oj-step-description">Welches Format oder welche Auswertung brauchst du?</p></li>
-                <li class="oj-step"><span class="oj-step-number" aria-hidden="true">03</span><p class="oj-step-description">Bis wann brauchst du das Ergebnis?</p></li>
-            </ol>
-        </div>
-    </div>
-</section>
+<div class="oj-section oj-container contact-routes">
+    <section class="oj-stack" aria-labelledby="contact-tip-title">
+        <h2 class="oj-heading-2" id="contact-tip-title">Vertraulicher Hinweis</h2>
+        <p class="oj-text">
+            Beschreib mir zuerst nur grob, worum es geht. Bitte schick noch keine sensiblen Details oder Dokumente.
+        </p>
+        <a class="oj-link" href="{{ '/journalismus/hinweise/' | relative_url }}">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i> Zum Erstkontakt
+        </a>
+    </section>
+    <section class="oj-stack" aria-labelledby="contact-dynamiq-title">
+        <h2 class="oj-heading-2" id="contact-dynamiq-title">Datenanalyse für Unternehmen</h2>
+        <p class="oj-text">
+            Ich analysiere Märkte und öffentliche Diskussionen in sozialen Netzwerken.
+            Solche Aufträge übernehme ich über <a class="oj-link" href="https://dynamiq.agency/">dynamiq.</a>
+        </p>
+        <a class="oj-link" href="mailto:oliver@dynamiq.agency">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> oliver@dynamiq.agency
+        </a>
+    </section>
+</div>

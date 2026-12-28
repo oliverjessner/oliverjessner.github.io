@@ -39,7 +39,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]));
 
-for (const path of ['/journalismus/uebersicht/', '/journalismus/interviews-stimmen/', '/kontakt/']) {
+for (const path of ['/journalismus/uebersicht/', '/journalismus/interviews-stimmen/']) {
   test(`${path} explains confidential first contact before the first email link`, async ({ page }) => {
     await page.goto(path);
     const main = page.locator('main');
