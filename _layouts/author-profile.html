@@ -140,8 +140,10 @@ body_classes: page-author-profile
     <section class="oj-section" id="forschung-datensaetze" aria-labelledby="author-profile-research-title">
         <div class="oj-container">
             <header class="oj-section-intro">
-                <h2 class="oj-section-title" id="author-profile-research-title">Forschung &amp; Datensätze</h2>
-                <p class="oj-lead">Forschungsprofil und offene Daten zu meinen Recherchen.</p>
+                <h2 class="oj-section-title" id="author-profile-research-title">{{ page.research_title | default: 'Forschung & Datensätze' | escape }}</h2>
+                {% if page.research_intro %}
+                <div class="oj-prose">{{ page.research_intro | markdownify }}</div>
+                {% endif %}
             </header>
             <div class="oj-grid">
                 {% for profile in page.research_links %}

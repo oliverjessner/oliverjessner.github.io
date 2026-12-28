@@ -61,6 +61,15 @@ channel_links:
       url: 'https://www.instagram.com/oliverjessner/'
     - label: 'GitHub'
       url: 'https://github.com/oliverjessner'
+research_title: 'Datenjournalismus und eigene Forschungsdaten'
+research_intro: |
+    Oliver Jessner ist österreichischer Tech- und Wirtschaftsjournalist aus Salzburg. Für seine journalistischen Recherchen erhebt und analysiert er eigene Datensätze zu künstlicher Intelligenz, digitalen Plattformen und deren wirtschaftlichen Auswirkungen.
+
+    Für eine Recherche auf Golem.de untersuchte er 2.803 Steam-Spiele auf öffentliche KI-Offenlegungen. Die aggregierten Forschungsdaten und die Methodik veröffentlichte er auf Zenodo.
+
+    - [Originalartikel auf Golem.de](https://www.golem.de/news/ki-spiele-auf-steam-wie-viel-ai-slop-steckt-in-2-803-neuerscheinungen-2610-214633.html)
+    - [Auswertung und Methodik zu 2.803 Steam-Spielen](/blog/2026-11-09-ki-auf-steam-datensatz-und-methodik-zur-golem-recherche/)
+    - [Datensatz auf Zenodo (DOI 10.5281/zenodo.25493602)](https://doi.org/10.5281/zenodo.25493602)
 research_links:
     - label: 'ORCID'
       url: 'https://orcid.org/0009-0001-8209-4703'

@@ -148,7 +148,12 @@ test('Steam companion, author profile and Linkhub link to the same Zenodo releas
     '@type': 'Dataset', '@id': steamDoi, version: '1.0.0', license: 'https://creativecommons.org/licenses/by/4.0/',
   });
   await page.goto('/authors/oliverjessner/');
-  await expect(page.locator('#forschung-datensaetze').getByRole('link', { name: /KI auf Steam/ })).toHaveAttribute('href', steamRecord);
+  const research = page.locator('#forschung-datensaetze');
+  await expect(research.getByRole('heading', { name: 'Datenjournalismus und eigene Forschungsdaten' })).toBeVisible();
+  await expect(research.getByRole('link', { name: 'Originalartikel auf Golem.de' })).toHaveAttribute('href', source.find(article => article.id === 54).link);
+  await expect(research.getByRole('link', { name: /Auswertung und Methodik/ })).toHaveAttribute('href', steamPost);
+  await expect(research.getByRole('link', { name: /Datensatz auf Zenodo/ })).toHaveAttribute('href', steamDoi);
+  await expect(research.getByRole('link', { name: /KI auf Steam/ })).toHaveAttribute('href', steamRecord);
   await page.goto('/linkhub.html');
   await expect(page.locator('#section-research').getByRole('link', { name: /KI auf Steam/ })).toHaveAttribute('href', steamRecord);
 });
