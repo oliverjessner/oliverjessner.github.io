@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-box – Die Beschriftung eines Buttons zentrieren | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .szene { text-align: center; }
+        .korb > span {
+            background: #ffdf91;
+            color: #122e36;
+            box-shadow: 0 -1px #fff, 0 1px #fff;
+        }
+        .korb { background: #6fce9f; border-color: #005b50; }
+    </style>
+    <style id="regeln">
+.korb {
+    padding: .9em 1.25em;
+    font: bold 1.5rem/1.5 system-ui;
+}
+
+.korb > span {
+    display: block;
+    text-box: trim-both cap alphabetic;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Sitzt der Text in der Mitte?</h1>
+        <p class="anleitung">Schalte die Kürzung der Textbox aus und wieder ein. Klicke auf den grünen Button, um zwischen OK und Äpfel zu wechseln. Die helle Fläche zeigt die Textbox.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Text mit text-box: normal setzen</span></label>
+        <template id="variante"><style>
+.korb {
+    padding: .9em 1.25em;
+    font: bold 1.5rem/1.5 system-ui;
+}
+
+.korb > span {
+    display: block;
+    text-box: normal;
+}
+        </style></template>
+        <div class="szene">
+            <button type="button" class="korb">
+                <span>OK</span>
+            </button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="(text-box: trim-both cap alphabetic)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-text-box-button-beschriftung-zentrieren/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const taste = document.querySelector(".korb");
+        const text = taste.querySelector("span");
+        taste.addEventListener("click", () => {
+            text.textContent = text.textContent === "OK" ? "Äpfel" : "OK";
+            document.querySelector("#ergebnis").textContent = "Beschriftung geändert in " + text.textContent + ".";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :required – Pflichtfelder im Formular sichtbar machen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.feld input:required {
+    border-inline-start: .35rem solid #006356;
+}
+
+.feld:has(input:required) label {
+    font-weight: 800;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wann ist die Eingabe Pflicht?</h1>
+        <p class="anleitung">Prüfe das leere Feld, trage einen beliebigen Testwert ein und prüfe erneut. Die Markierung für das Pflichtfeld bleibt bestehen. Es wird nichts abgeschickt.</p>
+        <div class="szene">
+            <div class="feld">
+                <label for="name">Name für die Reservierung (Pflichtfeld)</label>
+                <input id="name" type="text" required autocomplete="off">
+            </div>
+            <button type="button" id="pruefen">Eingabe prüfen</button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(.feld:has(input:required))"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-required-pflichtfelder-kennzeichnen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const nameFeld = document.querySelector("#name");
+        const statusFeld = document.querySelector("#ergebnis");
+        document.querySelector("#pruefen").addEventListener("click", () => {
+            statusFeld.textContent = nameFeld.reportValidity()
+                ? "Der Name ist eingetragen. Das Feld bleibt ein Pflichtfeld."
+                : "Der Name fehlt.";
+        });
+        nameFeld.addEventListener("input", () => { statusFeld.textContent = ""; });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :invalid – Fehler erst nach der Eingabe anzeigen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.code input:user-invalid {
+    border: 2px solid #a43519;
+}
+
+.code input:user-invalid + .fehler {
+    display: block;
+}
+
+.fehler {
+    display: none;
+    color: #8d2915;
+    font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wann erscheint die Fehlermeldung?</h1>
+        <p class="anleitung">Gib zwei Ziffern ein, verlasse das Feld und wähle dann &quot;Code prüfen&quot;. Vergleiche die Ansicht mit dem sofortigen Hinweis. Mit Zurücksetzen beginnst du von vorn.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Fehler sofort mit :invalid anzeigen</span></label>
+        <template id="variante"><style>
+.code input:invalid {
+    border: 2px solid #a43519;
+}
+
+.code input:invalid + .fehler {
+    display: block;
+}
+
+.fehler {
+    display: none;
+    color: #8d2915;
+    font-weight: 700;
+}
+        </style></template>
+        <div class="szene">
+            <form class="code" autocomplete="off">
+                <label for="pin">Abholcode (vier Ziffern, Pflichtfeld)</label>
+                <input id="pin" inputmode="numeric" pattern="[0-9]{4}"
+                       required aria-describedby="fehler">
+                <p class="fehler" id="fehler">Gib genau vier Ziffern ein.</p>
+                <button type="submit">Code prüfen</button>
+                <button type="reset">Zurücksetzen</button>
+            </form>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(input:user-invalid)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-invalid-fehler-erst-nach-der-eingabe-zeigen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const formular = document.querySelector(".code");
+        const anzeige = document.querySelector("#ergebnis");
+        formular.addEventListener("submit", event => {
+            event.preventDefault();
+            anzeige.textContent = "Vier Ziffern eingegeben. Es wurde nichts versendet.";
+        });
+        for (const typ of ["reset", "input"]) {
+            formular.addEventListener(typ, () => { anzeige.textContent = ""; });
+        }
+    </script>
+</body>
+</html>

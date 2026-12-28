@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :nth-child() mit of – Nur sichtbare Zeilen zählen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        caption { font-weight: 700; }
+        td, th { text-align: start; padding: .5rem; }
+    </style>
+    <style id="regeln">
+.abfahrten tbody > tr:nth-child(even of :not([hidden])) {
+    background: #d3eee2;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Welche Zeilen werden grün?</h1>
+        <p class="anleitung">Die zweite Abfahrt fällt aus. Blende sie ein oder aus und wechsle zwischen den beiden Zählweisen. Achte auf die Zeile für Linz.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Alle Zeilen mitzählen</span></label>
+        <template id="variante"><style>
+.abfahrten tbody > tr:nth-child(even) {
+    background: #d3eee2;
+}
+        </style></template>
+        <p><label><input type="checkbox" id="zeigen"> Entfallene Abfahrt einblenden</label></p>
+        <div class="szene">
+            <table class="abfahrten">
+                <caption>Abfahrten ab Wien</caption>
+                <thead><tr><th>Zeit</th><th>Ziel</th></tr></thead>
+                <tbody>
+                    <tr><td>08:10</td><td>Graz</td></tr>
+                    <tr hidden><td>08:20</td><td>Wels (entfällt)</td></tr>
+                    <tr><td>08:30</td><td>Linz</td></tr>
+                    <tr><td>08:40</td><td>Salzburg</td></tr>
+                    <tr><td>08:50</td><td>Innsbruck</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(tr:nth-child(even of :not([hidden])))"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-nth-child-of-sichtbare-zeilen-zaehlen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const zeigen = document.querySelector("#zeigen");
+        const zeilen = document.querySelector("tbody").rows;
+        function filtern() {
+            zeilen[1].hidden = !zeigen.checked;
+            document.querySelector("#ergebnis").textContent =
+                "Linz ist die " + (zeigen.checked ? "dritte" : "zweite") + " sichtbare Abfahrt.";
+        }
+        zeigen.addEventListener("change", filtern);
+        filtern();
+    </script>
+</body>
+</html>

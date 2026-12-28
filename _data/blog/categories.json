@@ -421,9 +421,9 @@
         },
         "css-snapshot": {
             "stylised_name": "CSS Snapshot",
-            "description": "Wie lässt sich eine ID mit einer Klasse überstimmen? Was bleibt auf dem Handy sichtbar, wenn die Tastatur aufgeht? In den CSS-Tutorials für 2024 und 2025 kannst du jede Technik direkt im Browser ausprobieren.",
-            "meta_title": "CSS Snapshot 2025 und 2024 – Tutorials | Oliver Jessner",
-            "meta_description": "CSS Snapshot 2025 und 2024 mit interaktiven Beispielen. Probiere @layer, Dark Mode, Container Queries, Subgrid und CSS-Selektoren direkt im Browser aus.",
+            "description": "Wie bleiben Tabellen nach dem Filtern lesbar? Wann gilt ein Formular als gültig? Die CSS-Tutorials für 2024, 2025 und 2026 zeigen dir an interaktiven Beispielen, welche Regeln dein Browser anwendet.",
+            "meta_title": "CSS Snapshot 2024 bis 2026 – Tutorials | Oliver Jessner",
+            "meta_description": "CSS Snapshot 2026, 2025 und 2024 mit interaktiven Beispielen zu Formularen, Selektoren, Textboxen, Bildschirmrändern und responsiven Layouts.",
             "related_categories": [
                 "css",
                 "web-development",
@@ -432,10 +432,10 @@
             "newsroom": {
                 "eyebrow": "Webentwicklung · CSS",
                 "featured_urls": [
-                    "/blog/2026-12-27-css-layer-reihenfolge-der-kaskade-festlegen/",
-                    "/blog/2026-12-27-css-visual-viewport-bildschirmtastatur-und-zoom/",
-                    "/blog/2026-12-27-css-prefers-reduced-motion-bewegung-gezielt-reduzieren/",
-                    "/blog/2026-12-26-css-subgrid-preise-und-buttons-in-karten-ausrichten/"
+                    "/blog/2026-12-28-css-nth-child-of-sichtbare-zeilen-zaehlen/",
+                    "/blog/2026-12-28-css-safe-area-inset-navigation-am-bildschirmrand/",
+                    "/blog/2026-12-28-css-modal-dialog-show-und-showmodal/",
+                    "/blog/2026-12-28-css-text-box-button-beschriftung-zentrieren/"
                 ],
                 "navigation": [
                     {
@@ -450,6 +450,11 @@
                 "intro": "Ein CSS Snapshot hält fest, wie weit die einzelnen Spezifikationen sind. Manche Funktionen lassen sich schon länger nutzen. Die Beispiele zeigen dir, was dein Browser damit macht.",
                 "navigation": [
                     {
+                        "label": "2026",
+                        "href": "#jahr-2026",
+                        "section": "jahr-2026"
+                    },
+                    {
                         "label": "2025",
                         "href": "#jahr-2025",
                         "section": "jahr-2025"
@@ -461,6 +466,11 @@
                     }
                 ],
                 "sections": [
+                    {
+                        "id": "jahr-2026",
+                        "title": "CSS Snapshot 2026",
+                        "description": "Listen und Tabellen filtern, Formularzustände anzeigen, Dialoge gestalten und Schrift ausrichten. Dazu Beispiele zu sicheren Bildschirmrändern, Geometrie und dem MIME-Typ text/css."
+                    },
                     {
                         "id": "jahr-2025",
                         "title": "CSS Snapshot 2025",

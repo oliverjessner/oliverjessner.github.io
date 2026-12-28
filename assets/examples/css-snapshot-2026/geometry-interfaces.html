@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS und JavaScript – Eine gedrehte Karte mit DOMRect messen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .szene { display: grid; place-items: center; min-height: 15rem; overflow: auto; }
+        .szene > * { grid-area: 1 / 1; }
+        .rahmen { outline: 2px dashed #a43519; }
+        .karte { display: grid; place-items: center; background: #005b50; color: white; font: bold 1.25rem system-ui; }
+        #ergebnis { white-space: pre-line; }
+    </style>
+    <style id="regeln">
+.karte {
+    box-sizing: border-box;
+    width: 160px;
+    height: 80px;
+    transform: rotate(var(--winkel, 45deg));
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wird die Karte beim Drehen größer?</h1>
+        <p class="anleitung">Drehe die grüne Karte von 0 bis 90 Grad. Der gestrichelte Rahmen zeigt das gemessene Rechteck. Vergleiche die Werte bei 0, 45 und 90 Grad.</p>
+        <label class="auswahl" for="winkel">Drehung
+            <input id="winkel" type="range" min="0" max="90" value="45">
+            <strong id="grad">45°</strong>
+        </label>
+        <div class="szene">
+            <div class="karte">Wien</div>
+            <div class="rahmen" aria-hidden="true"></div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-geometry-interfaces-domrect-dompoint-dommatrix/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        function rahmen(breite, hoehe, grad) {
+            const x = breite / 2;
+            const y = hoehe / 2;
+            const drehung = new DOMMatrix().rotate(grad);
+            const ecken = [
+                new DOMPoint(-x, -y), new DOMPoint(x, -y),
+                new DOMPoint(x, y), new DOMPoint(-x, y)
+            ].map(punkt => punkt.matrixTransform(drehung));
+
+            return new DOMQuad(...ecken).getBounds();
+        }
+
+        const regler = document.querySelector("#winkel");
+        const karte = document.querySelector(".karte");
+        const rand = document.querySelector(".rahmen");
+        const ausgabe = document.querySelector("#ergebnis");
+        const zahl = new Intl.NumberFormat("de-AT", {maximumFractionDigits: 1});
+        const format = r => zahl.format(r.width) + " × " + zahl.format(r.height) + " px";
+
+        function messen() {
+            const grad = Number(regler.value);
+            karte.style.setProperty("--winkel", grad + "deg");
+            document.querySelector("#grad").textContent = grad + "°";
+            const rect = karte.getBoundingClientRect();
+            rand.style.width = rect.width + "px";
+            rand.style.height = rect.height + "px";
+            const b = karte.offsetWidth;
+            const h = karte.offsetHeight;
+            const rechnung = window.DOMQuad && window.DOMPoint && window.DOMMatrix
+                ? format(rahmen(b, h, grad))
+                : "Keine Berechnung möglich. Eine Geometrieschnittstelle fehlt.";
+            ausgabe.textContent = "Layout: " + b + " × " + h + " px\nGemessen: " + format(rect)
+                + "\nAus den vier Ecken berechnet: " + rechnung;
+        }
+
+        regler.addEventListener("input", messen);
+        messen();
+    </script>
+</body>
+</html>

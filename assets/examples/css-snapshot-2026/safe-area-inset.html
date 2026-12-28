@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS safe-area-inset – Navigation am Bildschirmrand schützen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+        .ausflug { max-height: 21rem; overflow: auto; }
+        .ausflug section { min-height: 15rem; padding: 1.25rem; background: #e6f6ed; }
+        .ausflug section:nth-child(2) { background: #ffe198; }
+        .ausflug h2 { margin: 0; }
+        .menue { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .menue a { flex: auto; text-align: center; padding: .5rem; border-radius: .4rem; background: #fff; font-weight: bold; }
+        .messung { position: absolute; visibility: hidden; pointer-events: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    </style>
+    <style id="regeln">
+.menue {
+    --luft: 12px;
+    position: sticky;
+    bottom: 0;
+    background: #005b50;
+    padding: var(--luft);
+    padding-left: max(var(--luft), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--luft), env(safe-area-inset-right, 0px));
+    padding-bottom: calc(var(--luft) + env(safe-area-inset-bottom, 0px));
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wie viel Platz braucht die Leiste?</h1>
+        <p class="anleitung">Scrolle im Reiseführer und drehe das Gerät. Der Schalter simuliert einen unteren Rand von 32 Pixeln. Die Messung des echten Bildschirmrands läuft dabei weiter.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>32 Pixel am unteren Rand simulieren</span></label>
+        <template id="variante"><style>
+.menue {
+    --luft: 12px;
+    position: sticky;
+    bottom: 0;
+    background: #005b50;
+    padding: var(--luft);
+    padding-left: max(var(--luft), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--luft), env(safe-area-inset-right, 0px));
+    padding-bottom: calc(var(--luft) + 32px);
+}
+        </style></template>
+        <div class="szene">
+            <div tabindex="0" role="region" aria-label="Reiseführer" class="ausflug">
+                <section id="start" tabindex="-1">
+                    <h2>Start</h2>
+                    <p>Beim Bahnhof beginnt der Spaziergang.</p>
+                </section>
+                <section id="weg" tabindex="-1">
+                    <h2>Weg</h2>
+                    <p>Folge dem Bach bis zur Brücke.</p>
+                </section>
+                <section id="ziel" tabindex="-1">
+                    <h2>Ziel</h2>
+                    <p>Hinter den Bäumen siehst du den See.</p>
+                </section>
+                <nav class="menue" aria-label="Reiseführer">
+                    <a href="#start">Start</a>
+                    <a href="#weg">Weg</a>
+                    <a href="#ziel">Ziel</a>
+                </nav>
+            </div>
+            <div class="messung" aria-hidden="true"></div>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="(padding-bottom: env(safe-area-inset-bottom))"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-safe-area-inset-navigation-am-bildschirmrand/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const rand = document.querySelector(".messung");
+        const menue = document.querySelector(".menue");
+        const wechsel = document.querySelector("#wechsel");
+
+        function messen() {
+            const echt = getComputedStyle(rand).paddingBottom;
+            const abstand = getComputedStyle(menue).paddingBottom;
+            const quelle = wechsel.checked ? "Mit Simulation" : "Ohne Simulation";
+            document.querySelector("#ergebnis").textContent =
+                "Gerät unten: " + echt + ". " + quelle + " beträgt der Innenabstand der Leiste " + abstand + ".";
+        }
+
+        wechsel.addEventListener("change", messen);
+        window.addEventListener("resize", messen);
+        if ("ResizeObserver" in window) new ResizeObserver(messen).observe(menue);
+        messen();
+    </script>
+</body>
+</html>

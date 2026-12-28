@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :focus-within – Die aktive Formulargruppe hervorheben | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .adresse { margin-bottom: 1.5rem; }
+    </style>
+    <style id="regeln">
+.adresse {
+    border: 2px solid #53676b;
+}
+
+.adresse:focus-within {
+    border-color: #005b50;
+    background: #e6f6ed;
+}
+
+.adresse input:focus-visible {
+    outline: 3px solid #9a3218;
+    outline-offset: 3px;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wo bleibt der Fokusrahmen?</h1>
+        <p class="anleitung">Geh mit Tab von der Straße zur Hausnummer und weiter zum Ort. Beobachte den Rahmen der Gruppe und den Umriss am Eingabefeld.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Am Rahmen nur :focus abfragen</span></label>
+        <template id="variante"><style>
+.adresse {
+    border: 2px solid #53676b;
+}
+
+.adresse:focus {
+    border-color: #005b50;
+    background: #e6f6ed;
+}
+
+.adresse input:focus-visible {
+    outline: 3px solid #9a3218;
+    outline-offset: 3px;
+}
+        </style></template>
+        <div class="szene">
+            <fieldset class="adresse">
+                <legend>Lieferadresse</legend>
+                <label for="weg">Straße</label>
+                <input id="weg" autocomplete="off">
+                <label for="haus">Hausnummer</label>
+                <input id="haus" autocomplete="off">
+            </fieldset>
+            <label for="ort">Ort</label>
+            <input id="ort" autocomplete="off">
+        </div>
+        <p class="pruefung" data-css="selector(:focus-within)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-focus-within-formulargruppen-hervorheben/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

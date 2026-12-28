@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :dir() – Schreibrichtung unabhängig vom Attribut erkennen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .weiter { font-size: 1.5rem; }
+    </style>
+    <style id="regeln">
+.weiter {
+    border-inline-start: .3rem solid #006356;
+    padding-inline-start: .75rem;
+}
+
+.weiter span {
+    display: inline-block;
+    margin-inline-start: .5rem;
+}
+
+.weiter:dir(rtl) span {
+    transform: scaleX(-1);
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Welcher Pfeil dreht sich?</h1>
+        <p class="anleitung">Beide Absätze übernehmen ihre Richtung vom umgebenden Abschnitt. Ersetze die Pseudoklasse durch die Suche nach einem Attribut am Absatz selbst.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Nur das Attribut des Absatzes prüfen</span></label>
+        <template id="variante"><style>
+.weiter {
+    border-inline-start: .3rem solid #006356;
+    padding-inline-start: .75rem;
+}
+
+.weiter span {
+    display: inline-block;
+    margin-inline-start: .5rem;
+}
+
+.weiter[dir="rtl"] span {
+    transform: scaleX(-1);
+}
+        </style></template>
+        <div class="szene">
+            <section dir="ltr">
+                <p class="weiter">Weiter <span aria-hidden="true">→</span></p>
+            </section>
+            <section lang="ar" dir="rtl">
+                <p class="weiter">التالي <span aria-hidden="true">→</span></p>
+            </section>
+        </div>
+        <p class="pruefung" data-css="selector(:dir(rtl))"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-dir-schreibrichtung-rtl-und-ltr/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :optional – Freiwillige Eingaben richtig markieren | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+#plz:optional {
+    border: 2px dashed #53676b;
+}
+
+#plz:required {
+    border: 2px solid #005b50;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wann darf die Postleitzahl leer bleiben?</h1>
+        <p class="anleitung">Schalte zwischen Abholung und Postversand um. Vergleiche dann eine leere Eingabe mit dem Wert 123. Die Demo erwartet im Beispiel vier Ziffern.</p>
+        <div class="szene">
+            <label><input id="versand" type="checkbox"> Postversand statt Abholung</label>
+            <p>
+                <label for="plz">Postleitzahl (<span id="art">freiwillig</span>)</label>
+                <input id="plz" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off">
+            </p>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-optional-freiwillige-formularfelder/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const versand = document.querySelector("#versand");
+        const plz = document.querySelector("#plz");
+        const art = document.querySelector("#art");
+
+        function aendern() {
+            plz.required = versand.checked;
+            art.textContent = plz.required ? "Pflichtfeld" : "freiwillig";
+        }
+
+        versand.addEventListener("change", aendern);
+        aendern();
+        function melden() {
+            const meldung = plz.validity.valueMissing ? "Bitte ausfüllen" :
+                plz.validity.patternMismatch ? "Bitte vier Ziffern eingeben" : "Eingabe zulässig";
+            document.querySelector("#ergebnis").textContent = meldung;
+        }
+        plz.addEventListener("input", melden);
+        versand.addEventListener("change", melden);
+        melden();
+    </script>
+</body>
+</html>

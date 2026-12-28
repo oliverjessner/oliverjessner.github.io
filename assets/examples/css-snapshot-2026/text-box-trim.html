@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-box-trim – Platz über und unter Überschriften kürzen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .szene { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.8rem; }
+        .titel {
+            background: #ffe198;
+            color: #122e36;
+            font: bold clamp(1.7rem, 6vw, 2.5rem) / 1.65 system-ui, sans-serif;
+        }
+        .szene code { display: block; margin-block-end: 1rem; }
+    </style>
+    <style id="regeln">
+.titel {
+    margin: 0;
+    line-height: 1.65;
+    text-box-edge: cap alphabetic;
+    text-box-trim: none;
+}
+
+.titel.oben { text-box-trim: trim-start; }
+.titel.unten { text-box-trim: trim-end; }
+.titel.beide { text-box-trim: trim-both; }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Woher kommt der Rand am Titel?</h1>
+        <p class="anleitung">Vergleiche den gelben Hintergrund über der ersten und unter der letzten Zeile. Schalte dann die Zeilenhöhe um. Achte auf den Raum zwischen den Zeilen.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Zeilenhöhe von 1,65 auf 1,2 reduzieren</span></label>
+        <template id="variante"><style>
+.titel {
+    margin: 0;
+    line-height: 1.2;
+    text-box-edge: cap alphabetic;
+    text-box-trim: none;
+}
+
+.titel.oben { text-box-trim: trim-start; }
+.titel.unten { text-box-trim: trim-end; }
+.titel.beide { text-box-trim: trim-both; }
+        </style></template>
+        <div class="szene">
+            <section>
+                <code>none</code>
+                <h2 class="titel">WIEN<br>BEI NACHT</h2>
+            </section>
+            <section>
+                <code>trim-start</code>
+                <h2 class="titel oben">WIEN<br>BEI NACHT</h2>
+            </section>
+            <section>
+                <code>trim-end</code>
+                <h2 class="titel unten">WIEN<br>BEI NACHT</h2>
+            </section>
+            <section>
+                <code>trim-both</code>
+                <h2 class="titel beide">WIEN<br>BEI NACHT</h2>
+            </section>
+        </div>
+        <p class="pruefung" data-css="(text-box-trim: trim-both) and (text-box-edge: cap alphabetic)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-text-box-trim-abstand-ueberschriften/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

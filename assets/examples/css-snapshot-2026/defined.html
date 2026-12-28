@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :defined – Web Components vor dem Laden gestalten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+zug-zeit {
+    display: block;
+    padding: 1rem;
+    border-inline-start: .4rem solid #52646b;
+}
+
+zug-zeit:not(:defined) {
+    border-inline-start-style: dashed;
+}
+
+zug-zeit:defined {
+    border-inline-start-color: #006356;
+    background: #e6f6ed;
+
+    & > strong {
+        display: block;
+    }
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wann ist der Fahrplan bereit?</h1>
+        <p class="anleitung">Vergleiche die Angaben vor und nach dem Registrieren der Komponente. Lade die Seite für einen zweiten Durchgang neu. Die Uhrzeiten sind Beispieldaten.</p>
+        <button id="laden">Komponente registrieren</button>
+        <div class="szene">
+            <zug-zeit>
+                Wien Hbf · Plan <time datetime="09:42">09:42</time>
+            </zug-zeit>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(:defined)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-defined-web-components-vor-dem-laden/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const laden = document.querySelector("#laden");
+        laden.addEventListener("click", () => {
+            class ZugZeit extends HTMLElement {
+                connectedCallback() {
+                    if (this.querySelector(":scope > strong")) return;
+
+                    const plan = this.querySelector(":scope > time");
+                    if (!plan) return;
+
+                    const ist = document.createElement("strong");
+                    ist.textContent = "Prognose 09:47";
+                    plan.after(" ", ist);
+                }
+            }
+
+            customElements.define("zug-zeit", ZugZeit);
+            laden.disabled = true;
+            document.querySelector("#ergebnis").textContent = "zug-zeit wurde registriert.";
+        });
+    </script>
+</body>
+</html>

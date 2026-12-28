@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS-Datei wird nicht geladen – Den MIME-Typ text/css prüfen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .antwort { margin-block: 1rem; white-space: pre-line; font-family: ui-monospace, monospace; }
+    </style>
+    <style id="regeln">
+.antwort {
+    display: block;
+    padding: 1rem;
+    background: #ffe198;
+    border-inline-start: .4rem solid #9c351a;
+}
+
+.antwort[data-css-datei="ja"] {
+    background: #e6f6ed;
+    border-color: #005b50;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Was liefert dein Stylesheet?</h1>
+        <p class="anleitung">Vergleiche die drei erfundenen Serverantworten. Über den Button kannst du zusätzlich das Stylesheet dieser Seite abrufen, wenn die Seite über HTTP oder HTTPS geöffnet ist.</p>
+        <div class="szene">
+            <label for="auswahl">Beispielantwort auswählen</label>
+            <select id="auswahl">
+                <option value="seite">Eine HTML-Seite mit Status 200</option>
+                <option value="fehler">Eine Fehlerseite mit Status 404</option>
+                <option value="datei">Ein Stylesheet mit Status 200</option>
+            </select>
+            <output class="antwort" aria-live="polite"></output>
+            <button id="abruf">Echte CSS-Datei abrufen</button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>CSS für die Ergebnisanzeige</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-mime-type-text-css-stylesheet-wird-nicht-geladen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        async function stylesheetPruefen() {
+            const link = document.querySelector('link[rel="stylesheet"]');
+            const antwort = await fetch(link.href, { cache: "no-store" });
+            return {
+                url: antwort.url,
+                status: antwort.status,
+                typ: antwort.headers.get("content-type") ?? ""
+            };
+        }
+
+        const beispiele = {
+            seite: { status: 200, typ: "text/html" },
+            fehler: { status: 404, typ: "text/html" },
+            datei: { status: 200, typ: "text/css; charset=utf-8" }
+        };
+        const auswahl = document.querySelector("#auswahl");
+        const button = document.querySelector("#abruf");
+        const ausgabe = document.querySelector(".antwort");
+        const hinweis = document.querySelector("#ergebnis");
+
+        function anzeigen({ url, status, typ }) {
+            const css = typ.split(";")[0].trim().toLowerCase() === "text/css";
+            const passt = status === 200 && css;
+            const tipp = status !== 200 ? "Prüfe zuerst Status und Pfad."
+                : css ? "Status und Medientyp passen zu einer CSS-Datei. Prüfe nun ihren Inhalt."
+                : "Öffne die Antwort. Kam HTML statt CSS oder fehlt der richtige Medientyp?";
+            ausgabe.dataset.cssDatei = passt ? "ja" : "nein";
+            ausgabe.textContent = (url ? "Eigener Abruf: " + url : "Simulation") +
+                "\nStatus: " + status + "\nContent-Type: " + (typ || "fehlt") + "\n" + tipp;
+        }
+
+        auswahl.addEventListener("change", () => anzeigen(beispiele[auswahl.value]));
+        anzeigen(beispiele[auswahl.value]);
+
+        if (!["http:", "https:"].includes(location.protocol)) {
+            button.disabled = true;
+            hinweis.textContent = "Die lokale Dateivorschau hat keine HTTP-Header. Die drei Simulationen funktionieren hier.";
+        }
+
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            auswahl.disabled = true;
+            hinweis.textContent = "Rufe Stylesheet ab …";
+            try {
+                anzeigen(await stylesheetPruefen());
+                hinweis.textContent = "";
+                auswahl.value = "";
+            } catch {
+                hinweis.textContent = "Der Abruf ist fehlgeschlagen. Prüfe die Adresse im Netzwerk-Tab.";
+            } finally {
+                auswahl.disabled = false;
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

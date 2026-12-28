@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :fullscreen – Den Vollbildmodus einer Galerie gestalten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        figure {
+            display: grid;
+            gap: .75rem;
+            margin: 0;
+            justify-items: center;
+        }
+        figure img { width: 100%; height: auto; }
+        figure output:empty { display: none; }
+        figure:fullscreen button { background: #ffe198; color: #122e36; }
+    </style>
+    <style id="regeln">
+figure:fullscreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: 1rem;
+    background: #122e36;
+    color: white;
+}
+
+figure:fullscreen img {
+    min-height: 0;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Was kommt mit ins Vollbild?</h1>
+        <p class="anleitung">Öffne das Bild mit dem Button. Achte auf die Beschriftung unter dem Motiv und verlasse das Vollbild mit Escape oder über denselben Button.</p>
+        <div class="szene">
+            <figure id="motiv">
+                <img src="../../images/gen/blog/css-fullscreen-vollbildmodus-im-browser/header.webp"
+                     alt="Ganz groß. Eine Berglandschaft in vier Sucherecken."
+                     width="1280" height="720">
+                <figcaption>Motiv 1 von 6</figcaption>
+                <button disabled>Vollbild öffnen</button>
+                <output aria-live="polite"></output>
+            </figure>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(:fullscreen)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-fullscreen-vollbildmodus-im-browser/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const motiv = document.querySelector("#motiv");
+        const knopf = motiv.querySelector("button");
+        const hinweis = motiv.querySelector("output");
+
+        function beschriften() {
+            knopf.textContent = document.fullscreenElement === motiv
+                ? "Vollbild verlassen" : "Vollbild öffnen";
+        }
+
+        knopf.disabled = !document.fullscreenEnabled;
+        if (knopf.disabled) hinweis.textContent = "Vollbild ist hier nicht verfügbar.";
+
+        knopf.addEventListener("click", async () => {
+            hinweis.textContent = "";
+            try {
+                if (document.fullscreenElement === motiv) {
+                    await document.exitFullscreen();
+                } else {
+                    await motiv.requestFullscreen();
+                }
+            } catch {
+                hinweis.textContent = "Der Browser lässt den Wechsel gerade nicht zu.";
+            }
+        });
+
+        document.addEventListener("fullscreenchange", beschriften);
+        beschriften();
+    </script>
+</body>
+</html>

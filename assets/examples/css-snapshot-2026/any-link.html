@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :any-link – Welche Elemente sind tatsächlich Links? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .inhalt { display: grid; gap: .75rem; }
+        .inhalt a { width: fit-content; }
+        #anfang:target { background: #ffce52; }
+        #ergebnis { overflow-wrap: anywhere; }
+    </style>
+    <style id="regeln">
+.inhalt :any-link {
+    color: #005b50;
+    font-weight: 700;
+    text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Welcher Eintrag ist ein Link?</h1>
+        <p class="anleitung">Wechsle mit Tab zwischen den Verweisen. Beim leeren href hält die Demo die Navigation an und zeigt das aufgelöste Ziel an.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Alle a-Elemente gleich gestalten</span></label>
+        <template id="variante"><style>
+.inhalt a {
+    color: #005b50;
+    font-weight: 700;
+    text-decoration: underline;
+}
+        </style></template>
+        <div class="szene">
+            <nav class="inhalt" aria-label="Kapitel">
+                <a href="#anfang">Anreise</a>
+                <a>Unterkunft</a>
+                <a href="">Aktuelle Seite</a>
+            </nav>
+            <p id="anfang">Anreise mit der Bahn</p>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(:any-link)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-any-link-links-mit-href-auswaehlen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const leer = document.querySelector('.inhalt a[href=""]');
+        leer.addEventListener("click", event => {
+            event.preventDefault();
+            document.querySelector("#ergebnis").textContent =
+                "Das leere href verweist hier auf " + leer.href;
+        });
+    </script>
+</body>
+</html>

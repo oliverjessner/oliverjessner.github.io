@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS outline-color: auto – Woher kommt die Fokusfarbe? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.probe {
+    color: #005b50;
+    background: white;
+    border: 2px solid currentColor;
+}
+
+.probe:focus-visible {
+    outline: 3px solid #a43519;
+    outline-color: auto;
+    outline-offset: 4px;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Welche Farbe bekommt der Fokus?</h1>
+        <p class="anleitung">Wähle eine Farbe und gehe mit Tab über den Schalter für den Stil bis zum Probebutton. Bei auto entscheidet auch der Stil des Umrisses mit.</p>
+        <div class="auswahl">
+            <label for="farbe">Umrissfarbe</label>
+            <select id="farbe"><option>auto</option><option>currentColor</option><option>#a43519</option></select>
+            <label><input id="stil" type="checkbox"> Automatischer Stil</label>
+        </div>
+        <div class="szene">
+            <button class="probe" type="button">Fokus prüfen</button>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="(outline-color: auto)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-outline-color-auto-tastaturfokus/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const taste = document.querySelector(".probe");
+        const farbe = document.querySelector("#farbe");
+        const stil = document.querySelector("#stil");
+        const regeln = document.querySelector("#regeln");
+        const original = regeln.textContent.trim();
+        function anwenden() {
+            regeln.textContent = original.replace("outline-color: auto;", "outline-color: " + farbe.value + ";")
+                .replace("3px solid", stil.checked ? "3px auto" : "3px solid");
+            document.querySelector("#quelltext").textContent = regeln.textContent;
+        }
+        function ablesen() {
+            const css = getComputedStyle(taste);
+            document.querySelector("#ergebnis").textContent =
+                "Berechneter Stil: " + css.outlineStyle + " · Farbe: " + css.outlineColor;
+        }
+        farbe.addEventListener("change", anwenden);
+        stil.addEventListener("change", anwenden);
+        taste.addEventListener("focus", ablesen);
+        taste.addEventListener("click", ablesen);
+        anwenden();
+    </script>
+</body>
+</html>

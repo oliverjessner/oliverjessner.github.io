@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS text-box-edge – Schrift an Versalhöhe und Grundlinie ausrichten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .szene { padding-block: 2.75rem; }
+        .schriftprobe {
+            font-family: Georgia, serif;
+            text-align: center;
+            box-shadow: 0 -2px #9c351a, 0 2px #9c351a;
+        }
+    </style>
+    <style id="regeln">
+.schriftprobe {
+    margin: 0;
+    font-size: clamp(2rem, 10vw, 5rem);
+    line-height: 1.5;
+    background: #ffe198;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wie hoch ist ein Buchstabe?</h1>
+        <p class="anleitung">Die Linien zeigen die Ränder der Textbox. Wechsle von der Höhe der Großbuchstaben zur Höhe des kleinen x. Verfolge dabei das Ä und das g.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Obere Kante an der x-Höhe ausrichten</span></label>
+        <template id="variante"><style>
+.schriftprobe {
+    margin: 0;
+    font-size: clamp(2rem, 10vw, 5rem);
+    line-height: 1.5;
+    background: #ffe198;
+    text-box-trim: trim-both;
+    text-box-edge: ex alphabetic;
+}
+        </style></template>
+        <div class="szene">
+            <p class="schriftprobe">H x Ä g</p>
+        </div>
+        <p class="pruefung" data-css="(text-box-edge: ex alphabetic) and (text-box-trim: trim-both)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-text-box-edge-versalien-und-grundlinie/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

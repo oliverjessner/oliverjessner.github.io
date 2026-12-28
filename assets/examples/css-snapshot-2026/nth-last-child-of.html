@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :nth-last-child() mit of – Die letzten Treffer auswählen | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .reihe {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+            gap: .5rem;
+            list-style-position: inside;
+            padding: 0;
+        }
+        .reihe > li { padding: .4rem; border-radius: .2rem; border: 1px solid; }
+    </style>
+    <style id="regeln">
+.reihe > li:nth-last-child(-n + 2 of .frei) {
+    background: #ffce52;
+    font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wo sind die letzten zwei freien Plätze?</h1>
+        <p class="anleitung">Ändere die Belegung von Platz fünf. Wechsle dann zur Zählung ohne Vorauswahl und beachte den bereits belegten Platz sechs.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Die letzten zwei Plätze unabhängig von der Belegung zählen</span></label>
+        <template id="variante"><style>
+.reihe > li:nth-last-child(-n + 2) {
+    background: #ffce52;
+    font-weight: 700;
+}
+        </style></template>
+        <p><label><input type="checkbox" id="platz"> Platz fünf belegen</label></p>
+        <div class="szene">
+            <ol class="reihe">
+                <li class="frei">frei</li>
+                <li>belegt</li>
+                <li class="frei">frei</li>
+                <li>belegt</li>
+                <li class="frei">frei</li>
+                <li>belegt</li>
+            </ol>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(li:nth-last-child(2 of .frei))"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-nth-last-child-of-letzte-eintraege-auswaehlen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const platz = document.querySelector("#platz");
+        const fuenf = document.querySelector(".reihe").children[4];
+        function aktualisieren() {
+            fuenf.classList.toggle("frei", !platz.checked);
+            fuenf.textContent = platz.checked ? "belegt" : "frei";
+            document.querySelector("#ergebnis").textContent =
+                "Freie Plätze: " + (platz.checked ? "1 und 3" : "1, 3 und 5");
+        }
+        platz.addEventListener("change", aktualisieren);
+        aktualisieren();
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS ::marker – Listenzeichen und Nummern gestalten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .route { max-width: 24rem; }
+        .route li + li { margin-block-start: .6rem; }
+    </style>
+    <style id="regeln">
+.route {
+    padding-inline-start: 2.5rem;
+}
+
+.route > li::marker {
+    color: #983214;
+    font-weight: 800;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wie bleiben die Zahlen rot und die Wörter dunkel?</h1>
+        <p class="anleitung">Vergleiche die Farbe am Listeneintrag mit der Farbe an seinem Marker. Die Liste beginnt bei neun, damit du auch den Wechsel zu zwei Ziffern siehst.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Den ganzen Eintrag färben</span></label>
+        <template id="variante"><style>
+.route {
+    padding-inline-start: 2.5rem;
+}
+
+.route > li {
+    color: #983214;
+    font-weight: 800;
+}
+        </style></template>
+        <div class="szene">
+            <ol class="route" start="9">
+                <li>Über die Brücke gehen</li>
+                <li>Nach der zweiten Ampel in den schmalen Weg zum Fluss abbiegen</li>
+                <li>Am Bootshaus warten</li>
+            </ol>
+        </div>
+        <p class="pruefung" data-css="selector(li::marker)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-marker-listenzeichen-und-nummern-gestalten/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

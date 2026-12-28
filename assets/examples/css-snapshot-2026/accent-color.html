@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS accent-color – Checkboxen und Radio-Buttons einfärben | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.auswahlfeld {
+    accent-color: #a43519;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wo taucht die Akzentfarbe auf?</h1>
+        <p class="anleitung">Setze das Häkchen, wechsle zwischen den Optionen und bewege den Regler. Der Fortschrittsbalken übernimmt deinen Wert.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Akzent des Browsers verwenden</span></label>
+        <template id="variante"><style>
+.auswahlfeld {
+    accent-color: auto;
+}
+        </style></template>
+        <div class="szene">
+            <fieldset class="auswahlfeld">
+                <legend>Hörprobe</legend>
+                <label><input type="checkbox" checked> Untertitel</label>
+                <p>
+                    <label><input name="spur" type="radio" checked> Original</label>
+                    <label><input name="spur" type="radio"> Deutsch</label>
+                </p>
+                <label for="pegel">Pegel</label>
+                <input id="pegel" type="range" min="0" max="100" value="60">
+                <label for="stand">Anzeige</label>
+                <progress id="stand" max="100" value="60">60 %</progress>
+            </fieldset>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="(accent-color: #a43519)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-accent-color-checkboxen-und-radiobuttons/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const pegel = document.querySelector("#pegel");
+        function anzeigen() {
+            document.querySelector("#stand").value = pegel.value;
+            document.querySelector("#ergebnis").textContent = "Pegel: " + pegel.value + " %";
+        }
+        pegel.addEventListener("input", anzeigen);
+        anzeigen();
+    </script>
+</body>
+</html>

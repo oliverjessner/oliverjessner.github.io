@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :popover-open – Hinweise ohne JavaScript gestalten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .info { max-width: 90vw; }
+        .info p { margin-block-start: 0; }
+    </style>
+    <style id="regeln">
+.info:popover-open {
+    border: 2px solid #005b50;
+    border-radius: .75rem;
+    padding: 1.25rem;
+    width: min(22rem, 90vw);
+}
+
+.preis:has(.info:popover-open) .frage {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Was steckt im Preis?</h1>
+        <p class="anleitung">Öffne den Hinweis, achte auf den auslösenden Button und schließe ihn über die Schaltfläche, per Escape oder mit einem Klick daneben.</p>
+        <div class="szene">
+            <section class="preis">
+                <p>Tageskarte für 12 Euro</p>
+                <button class="frage" type="button" popovertarget="umfang">
+                    Was ist enthalten?
+                </button>
+                <div id="umfang" class="info" popover>
+                    <p>Eintritt und Führung sind im Preis enthalten.</p>
+                    <button type="button" popovertarget="umfang"
+                            popovertargetaction="hide">Schließen</button>
+                </div>
+            </section>
+        </div>
+        <p class="pruefung" data-css="selector(:popover-open)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-popover-open-hinweis-ohne-javascript/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

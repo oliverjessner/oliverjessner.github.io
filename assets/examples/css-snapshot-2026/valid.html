@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :valid – Wann ist das ganze Formular gültig? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.anmeldung {
+    padding: 1rem;
+    border: 2px solid #879895;
+}
+
+.anmeldung input:valid {
+    border-inline-start: .4rem solid #006356;
+}
+
+.anmeldung:valid {
+    background: #e4f6e8;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Wann wird das ganze Formular grün?</h1>
+        <p class="anleitung">Trage als Gast Sam ein und lass die E-Mail-Adresse leer. Gib dann testweise sam und schließlich sam@example.org ein. Alle Eingaben bleiben im Beispiel.</p>
+        <div class="szene">
+            <form class="anmeldung" autocomplete="off">
+                <label for="gast">Gast (Pflichtfeld)</label>
+                <input id="gast" required>
+                <label for="mail">E-Mail für die Bestätigung (freiwillig)</label>
+                <input id="mail" type="email">
+            </form>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-valid-formular-und-einzelfeld-pruefen/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const formular = document.querySelector(".anmeldung");
+        function lesen() {
+            const teile = ["#gast", "#mail", ".anmeldung"].map((selektor, i) => {
+                const feld = document.querySelector(selektor);
+                return ["Name", "E-Mail", "Formular"][i] + (feld.matches(":valid") ? " gültig" : " ungültig");
+            });
+            document.querySelector("#ergebnis").textContent = teile.join(" · ");
+        }
+        formular.addEventListener("submit", event => event.preventDefault());
+        formular.addEventListener("input", lesen);
+        lesen();
+    </script>
+</body>
+</html>

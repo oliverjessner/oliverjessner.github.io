@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :open – Aufgeklappte Elemente gestalten | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .karte { padding: .8rem; }
+        .szene select { max-inline-size: 15rem; }
+    </style>
+    <style id="regeln">
+.karte:open {
+    border-inline-start: .4rem solid #006356;
+    background: #e6f6ed;
+}
+
+#monat:open {
+    outline: 3px solid #a43519;
+    outline-offset: 3px;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Was ist gerade geöffnet?</h1>
+        <p class="anleitung">Klappe die Anreise auf und öffne danach die Monatsauswahl. Wechsle zur Regel mit dem HTML-Attribut und wiederhole den Vergleich.</p>
+        <label class="schalter" hidden><input type="checkbox" id="wechsel">
+            <span>Nur das open-Attribut prüfen</span></label>
+        <template id="variante"><style>
+.karte[open] {
+    border-inline-start: .4rem solid #006356;
+    background: #e6f6ed;
+}
+
+#monat[open] {
+    outline: 3px solid #a43519;
+    outline-offset: 3px;
+}
+        </style></template>
+        <div class="szene">
+            <details class="karte">
+                <summary>Anreise</summary>
+                <p>Der Bus hält direkt vor dem Eingang.</p>
+            </details>
+            <label for="monat">Reisemonat</label>
+            <select id="monat">
+                <option>Mai</option>
+                <option>Juni</option>
+            </select>
+        </div>
+        <p class="pruefung" data-css="selector(details:open)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-open-details-aufgeklappte-elemente/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

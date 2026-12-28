@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :placeholder-shown – Wann ist das Feld leer? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style id="regeln">
+.hilfe {
+    display: none;
+}
+
+#suche:placeholder-shown + .hilfe {
+    display: block;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Ist das Suchfeld wirklich leer?</h1>
+        <p class="anleitung">Gib ein Leerzeichen ein, lösche es wieder und entferne den Platzhalter. Unter dem Feld siehst du die Länge des Werts und das Ergebnis der Abfrage.</p>
+        <p><label><input id="entfernen" type="checkbox"> Platzhalter entfernen</label></p>
+        <div class="szene">
+            <label for="suche">Buchtitel</label>
+            <input id="suche" type="text" placeholder="Zum Beispiel Solaris">
+            <p class="hilfe">Du kannst auch nach einem Wort suchen.</p>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-placeholder-shown-eingabefeld-leer/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script>
+        const suche = document.querySelector("#suche");
+        const original = suche.placeholder;
+        const entfernen = document.querySelector("#entfernen");
+        function anzeigen() {
+            document.querySelector("#ergebnis").textContent =
+                "Zeichen: " + suche.value.length + " · :placeholder-shown trifft " +
+                (suche.matches(":placeholder-shown") ? "zu" : "nicht zu");
+        }
+        function wechseln() {
+            if (entfernen.checked) suche.removeAttribute("placeholder");
+            else suche.placeholder = original;
+            anzeigen();
+        }
+        entfernen.addEventListener("change", wechseln);
+        for (const typ of ["input", "focus", "blur"]) suche.addEventListener(typ, anzeigen);
+        wechseln();
+    </script>
+</body>
+</html>

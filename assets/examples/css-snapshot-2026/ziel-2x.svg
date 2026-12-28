@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+    <title>Zielkreuz</title>
+    <g fill="none" stroke="#fff" stroke-width="3">
+        <circle cx="12" cy="12" r="7"/>
+        <path d="M12 1v6m0 10v6M1 12h6m10 0h6"/>
+    </g>
+    <g fill="none" stroke="#122e36" stroke-width="1.25">
+        <circle cx="12" cy="12" r="7"/>
+        <path d="M12 1v6m0 10v6M1 12h6m10 0h6"/>
+    </g>
+    <circle cx="12" cy="12" r="1.5" fill="#c03918" stroke="#fff" stroke-width=".75"/>
+</svg>

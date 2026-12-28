@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :default und :checked – Welche Option war voreingestellt? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        .porto label { display: block; padding-block: .4rem; font-weight: 400; }
+        .porto button { margin-top: 1rem; }
+        .porto span { padding: .2rem; }
+    </style>
+    <style id="regeln">
+.porto input:default + span {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.porto input:checked + span {
+    background: #ffce52;
+    font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Was war am Anfang ausgewählt?</h1>
+        <p class="anleitung">Wähle Express und drücke danach auf Zurücksetzen. Die Linie markiert die Voreinstellung, Gelb zeigt die aktuelle Auswahl.</p>
+        <div class="szene">
+            <form class="porto">
+                <fieldset>
+                    <legend>Versandart</legend>
+                    <label>
+                        <input type="radio" name="porto" value="standard" checked>
+                        <span>Standard</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="porto" value="express">
+                        <span>Express</span>
+                    </label>
+                </fieldset>
+                <button type="reset">Zurücksetzen</button>
+            </form>
+        </div>
+        <p class="pruefung" data-css="selector(input:default)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-default-checked-vorauswahl-und-aktuelle-auswahl/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+</body>
+</html>

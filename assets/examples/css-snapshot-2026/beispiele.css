@@ -1,0 +1,33 @@
+@import "../css-snapshot-2024/beispiele.css";
+
+.anleitung, .pruefung, .szene, #ergebnis {
+    overflow-wrap: anywhere;
+}
+.pruefung {
+    display: block;
+    margin-block: 1.5rem;
+    font-size: .95rem;
+    border-inline-start: .3rem solid #006356;
+    padding-inline-start: .7rem;
+}
+.pruefung[data-erkannt="false"] { border-color: #9c351a; }
+.pruefung:empty, #ergebnis:empty { display: none; }
+.szene :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: .35rem .85rem;
+    padding: .55rem;
+    font: inherit;
+}
+.szene :where(fieldset) { min-inline-size: 0; margin: 0; padding: 1rem; }
+.szene :where(label, legend) { font-weight: 600; }
+.szene :where(button, select, input, img, progress) { max-inline-size: 100%; }
+.szene :where([type="checkbox"], [type="radio"]) { vertical-align: middle; }
+.auswahl { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.auswahl :where(input, select) { max-width: 100%; font: inherit; }
+.auswahl input[type="range"] { width: min(18rem, 100%); }
+.szene :where(button:disabled) { background: #56696e; cursor: default; }
+.szene button, .szene select { white-space: normal; }
+.szene > :where(:first-child:not(dialog, [popover])) { margin-block-start: 0; }
+.szene > :where(:last-child:not(dialog, [popover])) { margin-block-end: 0; }

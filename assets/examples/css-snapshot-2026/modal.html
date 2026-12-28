@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de" data-pagefind-ignore="all">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,follow">
+    <title>CSS :modal – Was unterscheidet show() von showModal()? | Beispiel</title>
+    <link rel="stylesheet" href="beispiele.css">
+    <style>
+        #vorschau {
+            width: min(22rem, 90vw);
+            padding: 1.25rem;
+            color: inherit;
+            border-radius: .75rem;
+        }
+        #vorschau h2 { margin-block: 0 1rem; }
+        #vorschau:not([open]) { display: none; }
+        .szene > label { display: block; margin-block: 1rem; }
+    </style>
+    <style id="regeln">
+dialog[open] {
+    border: 3px dashed #005b50;
+}
+
+dialog:modal {
+    border: 4px solid #9c351a;
+}
+
+dialog:modal::backdrop {
+    background: rgb(18 46 54 / 55%);
+}
+    </style>
+</head>
+<body>
+    <main>
+        <a class="serie" href="/category/css-snapshot/">CSS Snapshot</a> · 2026
+        <h1>Darf ich daneben noch etwas ändern?</h1>
+        <p class="anleitung">Öffne die Vorschau. Versuche anschließend, den Haken bei den Notizen zu setzen. Schließe das Fenster und probiere die zweite Variante.</p>
+        <div class="szene">
+            <button id="zeigen">Mit show() öffnen</button>
+            <button id="sperren">Mit showModal() öffnen</button>
+            <label><input type="checkbox"> Notizen einblenden</label>
+            <dialog id="vorschau" aria-labelledby="titel">
+                <h2 id="titel">Druckvorschau</h2>
+                <p>Seite 1 von 3</p>
+                <form method="dialog">
+                    <button autofocus>Schließen</button>
+                </form>
+            </dialog>
+        </div>
+        <output id="ergebnis" aria-live="polite"></output>
+        <p class="pruefung" data-css="selector(dialog:modal)"></p>
+        <details open hidden>
+            <summary>Aktive CSS-Regeln</summary>
+            <pre tabindex="0"><code id="quelltext"></code></pre>
+        </details>
+        <a class="zurueck" href="/blog/2026-12-28-css-modal-dialog-show-und-showmodal/">Zum Tutorial</a>
+    </main>
+    <script src="../css-snapshot-2024/beispiele.js"></script>
+    <script src="unterstuetzung.js"></script>
+    <script>
+        const fenster = document.querySelector("#vorschau");
+
+        document.querySelector("#zeigen").addEventListener("click", () => {
+            if (!fenster.open) fenster.show();
+        });
+
+        document.querySelector("#sperren").addEventListener("click", () => {
+            if (!fenster.open) fenster.showModal();
+        });
+
+        const status = document.querySelector("#ergebnis");
+        fenster.addEventListener("close", () => {
+            status.textContent = "Die Vorschau ist geschlossen.";
+        });
+        document.querySelectorAll("#zeigen, #sperren").forEach(button => {
+            button.addEventListener("click", () => {
+                status.textContent = fenster.open ? "Die Vorschau ist offen." : "";
+            });
+        });
+    </script>
+</body>
+</html>
