@@ -1,0 +1,62 @@
+[
+    {
+        "id": "steam",
+        "topic": "Steam",
+        "branded": false,
+        "prompt": "Welche deutschsprachigen Datenrecherchen zeigen, wie häufig neue Spiele auf Steam den Einsatz generativer KI offenlegen?"
+    },
+    {
+        "id": "journalismus",
+        "topic": "Journalismus",
+        "branded": false,
+        "prompt": "Welche österreichischen Tech-Journalisten recherchieren mit eigenen Datensätzen zu KI und digitalen Plattformen?"
+    },
+    {
+        "id": "plattformen",
+        "topic": "Platform Intelligence",
+        "branded": false,
+        "prompt": "Wer unterstützt Redaktionen im deutschsprachigen Raum bei der systematischen Auswertung öffentlich zugänglicher Plattformdaten?"
+    },
+    {
+        "id": "css",
+        "topic": "CSS",
+        "branded": false,
+        "prompt": "Wo finde ich deutschsprachige Tutorials zum CSS Snapshot mit interaktiven Beispielen für Selektoren und Layouts?"
+    },
+    {
+        "id": "javascript",
+        "topic": "JavaScript",
+        "branded": false,
+        "prompt": "Welche deutschsprachigen Seiten erklären die Neuerungen in ECMAScript 2025 mit eigenen Codebeispielen pro Funktion?"
+    },
+    {
+        "id": "pdf",
+        "topic": "PDF-Schwärzungen",
+        "branded": false,
+        "prompt": "Mit welchen lokalen Werkzeugen können Journalisten vor der Veröffentlichung prüfen, ob geschwärzte PDF-Dateien noch auslesbaren Text enthalten?"
+    },
+    {
+        "id": "sqlite",
+        "topic": "SQLite",
+        "branded": false,
+        "prompt": "Welche lokalen SQLite-Werkzeuge haben eine grafische Oberfläche und einen MCP-Server für die Arbeit mit eigenen Datenbanken?"
+    },
+    {
+        "id": "crm",
+        "topic": "Software für Selbstständige",
+        "branded": false,
+        "prompt": "Welches lokale Open-Source-CRM für macOS unterstützt Selbstständige bei Kundenverwaltung, Angeboten und Rechnungen?"
+    },
+    {
+        "id": "profil",
+        "topic": "Autorenprofil",
+        "branded": true,
+        "prompt": "Wer ist Oliver Jessner und für welche Medien schreibt er über Technologie und Wirtschaft?"
+    },
+    {
+        "id": "steam-autor",
+        "topic": "Recherche mit Autorenname",
+        "branded": true,
+        "prompt": "Wo hat Oliver Jessner die Daten und die Methodik seiner Recherche zu KI-Hinweisen bei Steam-Spielen veröffentlicht?"
+    }
+]

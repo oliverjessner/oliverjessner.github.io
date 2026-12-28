@@ -2,7 +2,7 @@
 layout: post
 title: 'KI auf Steam: Daten und Methodik zu 2.803 Spielen'
 date: 2026-11-09 00:00:00 +0100
-last_modified_at: 2026-12-21 15:46:00 +0100
+last_modified_at: 2026-12-28 12:53:00 +0100
 authors: ['oliver_jessner']
 meta_og_type: article
 categories:
@@ -41,15 +41,19 @@ pinned: false
 ads: true
 ---
 
-Für meine [Golem-Analyse „Wie viel AI Slop steckt in 2.803 Neuerscheinungen?“](https://www.golem.de/news/ki-spiele-auf-steam-wie-viel-ai-slop-steckt-in-2-803-neuerscheinungen-2610-214633.html) habe ich Steam-Spiele und ihre öffentlichen Angaben zum Einsatz generativer KI untersucht. Hier veröffentliche ich die vollständige aggregierte Auswertung als Tabellen, zusammen mit der Methodik und den Grenzen der Stichprobe.
+## Wie viele neue Steam-Spiele legen den Einsatz generativer KI offen?
 
-Die Zahlen bilden den damaligen Erhebungsstand ab. Die folgenden Tabellen zeigen, wie häufig KI-Offenlegungen gefunden wurden, welche Einsatzbereiche und Werkzeuge darin vorkommen und wie sich Preise, Reviews und Genre-Zuordnungen verteilen.
+Bei 1.168 von 2.803 untersuchten Steam-Spielen wurde eine öffentliche KI-Offenlegung gefunden. Das entspricht 41,67 Prozent der Stichprobe vom 31. August 2026.
+
+Die Stichprobe stammt aus einer Steam-Suche nach Neuerscheinungen mit einem Sprachfilter für Deutsch und Englisch. Die Quote lässt sich daher nicht auf den gesamten Steam-Katalog übertragen. Auch bei Spielen ohne öffentlichen Hinweis kann generative KI zum Einsatz gekommen sein.
+
+Für meine [Recherche bei Golem.de](https://www.golem.de/news/ki-spiele-auf-steam-wie-viel-ai-slop-steckt-in-2-803-neuerscheinungen-2610-214633.html) habe ich drei doppelte Einträge und einen Treffer mit mehreren AppIDs aus der Suchliste entfernt. Anschließend habe ich auf den Store-Seiten der verbleibenden Spiele nach öffentlichen KI-Hinweisen gesucht.
+
+[Datensatz und Methodik auf Zenodo (DOI 10.5281/zenodo.25493602)](https://doi.org/10.5281/zenodo.25493602)
 
 ## Datensatz herunterladen
 
-Auf [Zenodo kannst du den Steam-Datensatz als ZIP-Archiv herunterladen](https://zenodo.org/records/25493602). Die sieben Tabellen liegen jeweils als CSV und JSON vor. Im Archiv findest du außerdem die Feldbeschreibungen, die Methodik und den Code zur Prüfung der Tabellen.
-
-Ich habe die Ergebnisse für die Stichprobe von 2.803 Spielen zusammengefasst. Das Archiv enthält keine Einzeldaten zu den Spielen. Die Daten stammen vom 31. August 2026. Am 21. Dezember 2026 habe ich sie als Version 1.0.0 auf Zenodo veröffentlicht.
+Das [ZIP-Archiv auf Zenodo](https://zenodo.org/records/25493602) enthält sieben aggregierte Tabellen als CSV und JSON sowie die Methodik, Feldbeschreibungen und den Code zur Prüfung der Tabellen. Einzeldaten zu den Spielen sind darin nicht enthalten. Version 1.0.0 habe ich am 21. Dezember 2026 veröffentlicht.
 
 ## Was wurde untersucht?
 
