@@ -44,8 +44,8 @@ software_application:
     operating_system: 'macOS 26+ on Apple Silicon'
     macos_minimum: '26'
     homebrew_command: 'brew install --cask oliverjessner/tap/bulkpixel'
-    software_version: '3.4.1'
-    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v3.4.1/BulkPixel_3.4.1_aarch64_adhoc.dmg'
+    software_version: '4.0.0'
+    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v4.0.0/BulkPixel_4.0.0_aarch64_adhoc.dmg'
     software_help: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
     code_repository: 'https://github.com/oliverjessner/BulkPixel'
     price: '0'
@@ -63,7 +63,7 @@ software_application:
         - 'Command-line interface for scripted workflows'
         - 'Image Inspector for dimensions, color information, and metadata'
         - 'Prefix and postfix filename controls'
-    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v3.4.1'
+    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v4.0.0'
 sections:
   - type: cards
     id: use-cases
