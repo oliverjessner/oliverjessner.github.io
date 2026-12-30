@@ -3,15 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 
 const url = '/product-lab/';
 const title = 'Von meinem Mac auf deinen.';
-const names = ['SQLite Hub', 'BulkPixel', 'Pitchary', 'NO-BULLSHIT-RSS', 'PineFetch', 'CloutDock', 'LinkYard'];
-const targets = ['/sqlite-hub/', '/bulkpixel/', '/pitchary/', '/no-bullshit-rss/', '/pinefetch/', '/cloutdock/',
-  'https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp'];
-const repos = ['sqlite-hub', 'BulkPixel', 'pitchary', 'NO-BULLSHIT-RSS', 'PineFetch', 'CloutDock', 'LinkYard']
+const names = ['SQLite Hub', 'BulkPixel', 'Pitchary', 'NO-BULLSHIT-RSS', 'PineFetch', 'CloutDock'];
+const targets = ['/sqlite-hub/', '/bulkpixel/', '/pitchary/', '/no-bullshit-rss/', '/pinefetch/', '/cloutdock/'];
+const repos = ['sqlite-hub', 'BulkPixel', 'pitchary', 'NO-BULLSHIT-RSS', 'PineFetch', 'CloutDock']
   .map(repo => 'https://github.com/oliverjessner/' + repo);
 const screenshots = [
   'slqlite_hub/mockups/charts_1_1200.webp', 'bulkpixel/mockups/dark/bulkpixel_1200.webp',
   'pitchary/mockups/dashboard_1200.webp', 'no-bullshit-rss/mockups/feed_cards_1200.webp',
-  'pinefetch/mockups/ocr_1200.webp', 'cloutdock/main.webp', 'linkyard/overview.webp',
+  'pinefetch/mockups/ocr_1200.webp', 'cloutdock/main.webp',
 ].map(path => '/assets/images/side_projects/' + path);
 const frames = ['book', 'imac', 'mini', 'classic', 'word'];
 const tiles = page => page.locator('.product-lab__dock a.product-lab__tile');
@@ -39,13 +38,13 @@ async function open(page, suffix = '') {
 
 test.describe('server-rendered catalogue', () => {
   test.use({ javaScriptEnabled: false });
-  test('seven working links in both lists, canonical, breadcrumbs and matching JSON-LD without JavaScript', async ({ page }) => {
+  test('six working links in both lists, canonical, breadcrumbs and matching JSON-LD without JavaScript', async ({ page }) => {
     await open(page);
     await expect(model(page).getByText('Mac', { exact: true })).toBeVisible();
     await expect(cards(page).locator('.product-lab__name')).toHaveText(names);
     for (const list of [tiles(page), cards(page)]) {
       expect(await hrefs(list)).toEqual(targets);
-      await expect(list.filter({ visible: true })).toHaveCount(7);
+      await expect(list.filter({ visible: true })).toHaveCount(names.length);
     }
     await expect(page.locator('main')).not.toContainText('OpenEmperor');
     const canonical = 'https://oliverjessner.at' + url;
@@ -58,7 +57,7 @@ test.describe('server-rendered catalogue', () => {
     const collection = graph.find(node => node['@type'] === 'CollectionPage');
     expect(collection.url).toBe(canonical);
     expect(collection.mainEntity).toMatchObject({
-      '@type': 'ItemList', numberOfItems: 7,
+      '@type': 'ItemList', numberOfItems: names.length,
       itemListElement: targets.map((target, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: { '@type': 'SoftwareApplication', name: names[i], url: new URL(target, canonical).href },
@@ -71,7 +70,7 @@ test.describe('server-rendered catalogue', () => {
 });
 
 for (const theme of ['dark', 'light']) {
-  test(theme + ' OJ theme, single-row dock, grid breakpoints, LinkYard and awards', async ({ page }, testInfo) => {
+  test(theme + ' OJ theme, single-row dock, uniform card grid at each breakpoint and awards', async ({ page }, testInfo) => {
     await page.emulateMedia({ colorScheme: theme });
     if (theme === 'light') await page.addInitScript(() => localStorage.setItem('oj-theme', 'light'));
     await open(page);
@@ -86,7 +85,7 @@ for (const theme of ['dark', 'light']) {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(audit.violations).toEqual([]);
     const images = cards(page).locator('img.product-lab__shot');
-    await expect(images).toHaveCount(7);
+    await expect(images).toHaveCount(names.length);
     await page.locator('.product-lab__dock img, .product-lab__grid img').evaluateAll(nodes =>
       Promise.all(nodes.map(img => { img.loading = 'eager'; return img.decode(); })));
     expect(await images.evaluateAll(nodes => nodes.map(img => img.getAttribute('src')))).toEqual(screenshots);
@@ -98,7 +97,7 @@ for (const theme of ['dark', 'light']) {
       const percent = ratio => Math.round(ratio * 1000) / 10;
       return [percent((shot.x - screen.x) / screen.width), percent((shot.y - screen.y) / screen.height), percent(shot.width / screen.width)];
     }));
-    expect(crops).toEqual([[7.5, 12, 116], [7.5, 12, 111], [7.5, 12, 100], [7.5, 12, 126], [7.5, 12, 92.5], [16, 8, 68], [-14, 4, 117]]);
+    expect(crops).toEqual([[7.5, 12, 116], [7.5, 12, 111], [7.5, 12, 100], [7.5, 12, 126], [7.5, 12, 92.5], [16, 8, 68]]);
 
     for (const width of [1440, 1024, 768, 681, 680, 516, 515, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -106,13 +105,21 @@ for (const theme of ['dark', 'light']) {
       expect(await rows(tiles(page))).toBe(1);
       if (width <= 390) expect(await rows(page.locator('#recognition a'))).toBe(2);
       if (width >= 1024) expect(await rows(page.locator('#recognition a'))).toBe(1);
-      const boxes = await cards(page).evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
-      expect(boxes.filter(box => box.top === boxes[0].top)).toHaveLength(width > 680 ? 3 : width >= 516 ? 2 : 1);
+      const columns = width > 680 ? 3 : width >= 516 ? 2 : 1;
+      const boxes = await cards(page).evaluateAll(nodes => nodes.map(node => {
+        const { top, left, width } = node.getBoundingClientRect();
+        return { top, left, width, screenWidth: node.querySelector('.product-lab__screen').getBoundingClientRect().width };
+      }));
+      expect(new Set(boxes.map(box => box.top)).size).toBe(names.length / columns);
+      expect(new Set(boxes.map(box => box.left)).size).toBe(columns);
+      for (const [index, box] of boxes.entries()) {
+        expect(box.top).toBe(boxes[index - index % columns].top);
+        expect(box.left).toBe(boxes[index % columns].left);
+        expect(box.width).toBeCloseTo(boxes[0].width, 0);
+        expect(box.screenWidth).toBeCloseTo(box.width, 0);
+      }
       const grid = await page.locator('.product-lab__grid').boundingBox();
       expect(grid.width).toBeLessThanOrEqual(1112);
-      expect(boxes.at(-1).width).toBeCloseTo(grid.width, 0);
-      const lastScreen = await cards(page).last().locator('.product-lab__screen').boundingBox();
-      expect(lastScreen.width < boxes.at(-1).width / 2).toBe(width >= 516);
       if ([1440, 1024, 768, 390, 320].includes(width)) {
         await page.screenshot({ fullPage: true, path: testInfo.outputPath(theme + '-' + width + '.png') });
       }
@@ -216,7 +223,7 @@ test('dock ends, centre, neighbours and keyboard focus magnify only the logos', 
     await expect(caption).toBeInViewport({ ratio: 1 });
     expect(await hitAreas()).toEqual(original);
   };
-  for (const index of [0, 3, 6]) {
+  for (const index of [0, 2, 3, names.length - 1]) {
     await dock.nth(index).hover();
     await check(index);
     if (index === 3) await page.screenshot({ path: testInfo.outputPath('dock-hover.png') });
@@ -241,7 +248,7 @@ test('catalogue hover and keyboard focus lift the image only when motion is enab
   await expect(shot).not.toHaveCSS('transform', 'none');
   await page.mouse.move(0, 0);
   await expect(shot).toHaveCSS('transform', 'none');
-  await filter(page, 'browser-extension').focus();
+  await filter(page, 'cli').focus();
   await page.keyboard.press('Tab');
   await expect(card).toBeFocused();
   await expect(shot).not.toHaveCSS('transform', 'none');
@@ -253,19 +260,19 @@ test('catalogue hover and keyboard focus lift the image only when motion is enab
 
 async function checkFilter(page, category, indices = [...names.keys()]) {
   await expect(page.locator('button[data-category][aria-pressed=true]')).toHaveAttribute('data-category', category);
-  await expect(page.locator('button[data-category][aria-pressed=false]')).toHaveCount(4);
+  await expect(page.locator('button[data-category][aria-pressed=false]')).toHaveCount(3);
   await expect(page.locator('.product-lab__count')).toHaveText(String(indices.length));
   await expect(cards(page).filter({ visible: true }).locator('.product-lab__name')).toHaveText(indices.map(i => names[i]));
-  await expect(page.locator('.product-lab__grid .product-lab__card[hidden]')).toHaveCount(7 - indices.length);
-  await expect(tiles(page).filter({ visible: true })).toHaveCount(7);
+  await expect(page.locator('.product-lab__grid .product-lab__card[hidden]')).toHaveCount(names.length - indices.length);
+  await expect(tiles(page).filter({ visible: true })).toHaveCount(names.length);
 }
 
 test('direct filters, query and fragment preservation, history, unknown category and browse reset', async ({ page }) => {
   await open(page, '?source=tests&category=desktop-app#recognition');
-  await expect(page.locator('button[data-category]')).toHaveText(['Alle', 'Desktop', 'Web', 'CLI', 'Chrome']);
+  await expect(page.locator('button[data-category]')).toHaveText(['Alle', 'Desktop', 'Web', 'CLI']);
   await expect(page.locator('#products [aria-live="polite"]')).toHaveCount(1);
   await checkFilter(page, 'desktop-app', [1, 2, 3, 4, 5]);
-  for (const [category, indices] of [['saas', [0]], ['cli', [0, 1, 3, 4]], ['browser-extension', [6]]]) {
+  for (const [category, indices] of [['saas', [0]], ['cli', [0, 1, 3, 4]]]) {
     await filter(page, category).click();
     await checkFilter(page, category, indices);
     const current = new URL(page.url());
@@ -273,12 +280,10 @@ test('direct filters, query and fragment preservation, history, unknown category
     expect(current.searchParams.get('source')).toBe('tests');
     expect(current.hash).toBe('#recognition');
   }
-  const chrome = await cards(page).last().boundingBox();
-  expect(chrome.width).toBeLessThan((await page.locator('.product-lab__grid').boundingBox()).width / 2);
   await page.goBack();
-  await checkFilter(page, 'cli', [0, 1, 3, 4]);
+  await checkFilter(page, 'saas', [0]);
   await page.goForward();
-  await checkFilter(page, 'browser-extension', [6]);
+  await checkFilter(page, 'cli', [0, 1, 3, 4]);
   await page.getByRole('link', { name: 'Apps entdecken' }).click();
   await expect(page).toHaveURL(url + '?source=tests#products');
   await expect(filter(page, 'all')).toBeFocused();
@@ -309,8 +314,6 @@ async function preview(page, index, position) {
   if (index === 0 || index === 5) {
     const install = index === 0 ? '/sqlite-hub/#install' : repos[index] + '#install';
     await expect(modal.getByRole('link', { name: 'Installation' })).toHaveAttribute('href', install);
-  } else if (index === 6) {
-    await expect(modal.locator('[data-download]')).toBeHidden();
   } else {
     await expect(modal.getByRole('link', { name: 'Download' })).toHaveAttribute('href', /\/releases\/download\//);
   }
@@ -318,7 +321,7 @@ async function preview(page, index, position) {
   return modal;
 }
 
-test('filtered previews wrap within matches, the dock always visits all seven and closing restores context', async ({ page }, testInfo) => {
+test('filtered previews wrap within matches, the dock always visits all six and closing restores context', async ({ page }, testInfo) => {
   await open(page, '?category=cli');
   const trigger = cards(page).nth(1);
   await trigger.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -336,23 +339,23 @@ test('filtered previews wrap within matches, the dock always visits all seven an
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(scroll);
-  await filter(page, 'browser-extension').click();
-  await cards(page).last().click();
-  const single = await preview(page, 6, '1 von 1');
+  await filter(page, 'saas').click();
+  await cards(page).first().click();
+  const single = await preview(page, 0, '1 von 1');
   await expect(single.getByRole('button', { name: /Nächste App|Vorherige App/ })).toHaveCount(0);
   await page.keyboard.press('ArrowRight');
   await single.getByRole('button', { name: 'Schließen' }).click();
-  await expect(cards(page).last()).toBeFocused();
+  await expect(cards(page).first()).toBeFocused();
   await tiles(page).first().click();
-  await preview(page, 0, '1 von 7');
+  await preview(page, 0, '1 von 6');
   await page.keyboard.press('ArrowLeft');
-  const last = await preview(page, 6, '7 von 7');
+  const last = await preview(page, 5, '6 von 6');
   await last.locator('img').evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
   await page.screenshot({ path: testInfo.outputPath('preview.png') });
   await page.mouse.click(3, 3);
   await expect(last).toBeHidden();
   await expect(tiles(page).first()).toBeFocused();
-  await checkFilter(page, 'browser-extension', [6]);
+  await checkFilter(page, 'saas', [0]);
 });
 
 test('GitHub destinations and Pagefind still use separate dialogs', async ({ page }) => {
@@ -380,7 +383,7 @@ test.describe('mobile touch', () => {
     await model(page).tap();
     await expectFrame(page, 'book');
     await tiles(page).last().tap();
-    const mobile = await preview(page, 6, '7 von 7');
+    const mobile = await preview(page, 5, '6 von 6');
     expect(await mobile.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     await mobile.getByRole('button', { name: 'Schließen' }).tap();
     await page.getByRole('button', { name: 'Menü öffnen' }).tap();

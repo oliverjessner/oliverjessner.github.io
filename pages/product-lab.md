@@ -5,14 +5,14 @@ body_classes: side-projects-hub
 lang: de
 permalink: '/product-lab/'
 hide_footer: true
-description: 'Sieben Open-Source-Apps aus meinem Alltag als Journalist und Entwickler.'
-meta_description: 'Entdecke sieben Open-Source-Apps von Oliver Jessner für Datenanalyse, Bildbearbeitung, Recherche und Kundenverwaltung mit Screenshots und Quellcode.'
-meta_title: 'Product Lab – sieben Open-Source-Apps von Oliver Jessner'
+description: 'Sechs Open-Source-Apps aus meinem Alltag als Journalist und Entwickler.'
+meta_description: 'Entdecke sechs Open-Source-Apps von Oliver Jessner für Datenanalyse, Bildbearbeitung, Recherche und Kundenverwaltung mit Screenshots und Quellcode.'
+meta_title: 'Product Lab – sechs Open-Source-Apps von Oliver Jessner'
 image: '/assets/images/og/open-source-portfolio.webp'
 image_alt: 'Drei Tasten bilden das Codesymbol </>. Oliver Jessners Open-Source-Portfolio mit Werkzeugen für Datenanalyse und Recherche.'
 hero:
     eyebrow: 'Product Lab'
-    lead: 'Sieben Open-Source-Apps aus meinem Alltag als Journalist und Entwickler.'
+    lead: 'Sechs Open-Source-Apps aus meinem Alltag als Journalist und Entwickler.'
     primary_cta_label: 'Apps entdecken'
     secondary_cta_label: 'GitHub'
 filters:
@@ -24,8 +24,6 @@ filters:
       value: 'saas'
     - label: 'CLI'
       value: 'cli'
-    - label: 'Chrome'
-      value: 'browser-extension'
 project_urls:
     - '/sqlite-hub/'
     - '/bulkpixel/'
@@ -94,27 +92,6 @@ project_overrides:
         description: 'Followerzahlen direkt in der Menüleiste verfolgen.'
         detail: 'Beobachte mehrere Social-Media-Profile zusammen in der macOS-Menüleiste. CloutDock aktualisiert die Zahlen automatisch und speichert den Verlauf lokal.'
         operating_system: 'macOS 14 oder neuer'
-external_projects:
-    - slug: 'linkyard'
-      title: 'LinkYard'
-      project_types: ['browser-extension']
-      href: 'https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp'
-      cta_label: 'Zum Chrome Web Store'
-      github_url: 'https://github.com/oliverjessner/LinkYard'
-      logo: '/assets/images/side_projects/linkyard/logo.webp'
-      image: '/assets/images/side_projects/linkyard/overview.webp'
-      image_width: 1280
-      image_height: 800
-      image_alt: 'Das Kontextmenü eines Google-Treffers zeigt die LinkYard-Projekte zur Auswahl. Rechts in der Seitenleiste stehen die gespeicherten Links.'
-      description: 'Links per Rechtsklick sammeln und in der Chrome-Seitenleiste nach Projekten ordnen.'
-      detail: 'Speichere eine Quelle direkt beim Recherchieren. In der Seitenleiste kannst du deine Links nach Titel oder URL durchsuchen und die ganze Sammlung als Text oder JSON exportieren.'
-      operating_system: 'Chrome-Erweiterung'
-      application_category: 'productivity'
-      open_source: true
-      feature_list:
-          - 'Links per Rechtsklick speichern'
-          - 'Im Projekt nach Titel oder URL suchen'
-          - 'Linkliste des Projekts kopieren oder exportieren (TXT, JSON)'
 github:
     heading: 'Quellcode auf GitHub'
     href: 'https://github.com/oliverjessner'

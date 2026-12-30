@@ -1,5 +1,5 @@
 <a class="product-lab__card"
-   href="{{ href | escape }}"
+   href="{{ project.url | escape }}"
    aria-labelledby="{{ slug }}-label"
    data-app="{{ slug }}"
    data-categories="{{ app.project_types | join: ' ' }}"
@@ -19,9 +19,6 @@
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </span>
             <span class="product-lab__desc">{{ app.description }}</span>
-            {% if project.href %}
-            <span class="product-lab__extra"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>{{ app.operating_system }}</span>
-            {% endif %}
         </span>
     </span>
 </a>

@@ -27,12 +27,10 @@ lang: de
     {% assign landing = site.pages | where: 'url', url %}
     {% assign projects = projects | concat: landing %}
 {% endfor %}
-{% assign projects = projects | concat: page.external_projects %}
 {% for project in projects %}
-    {% assign slug = project.url | replace: '/', '' | default: project.slug %}
-    {% assign app = page.project_overrides[slug] | default: project %}
-    {% assign href = project.href | default: project.url %}
-    {% assign software = project.software_application | default: project %}
+    {% assign slug = project.url | replace: '/', '' %}
+    {% assign app = page.project_overrides[slug] %}
+    {% assign software = project.software_application %}
     {% assign repository = project.github_url | default: software.code_repository %}
     {% assign download = software.download_url %}
     {% capture icon %}
@@ -41,7 +39,7 @@ lang: de
         </span>
     {% endcapture %}
     {% capture dock %}{{ dock }}
-        <a class="product-lab__tile" data-app="{{ slug }}" href="{{ href | escape }}" aria-label="{{ project.title | escape }}">
+        <a class="product-lab__tile" data-app="{{ slug }}" href="{{ project.url | escape }}" aria-label="{{ project.title | escape }}">
             {{ icon }}<span class="product-lab__caption" aria-hidden="true">{{ project.title }}</span>
         </a>
     {% endcapture %}
@@ -54,7 +52,7 @@ lang: de
         </a>
     {% endcapture %}
     {% capture schema_items %}{{ schema_items }}
-        {% assign app_url = href | absolute_url %}
+        {% assign app_url = project.url | absolute_url %}
         {
             "@type": "ListItem",
             "position": {{ forloop.index }},
@@ -173,7 +171,7 @@ lang: de
                     {% endfor %}
                 </div>
             </div>
-            <div class="oj-grid product-lab__grid" data-category="all">{{ cards }}</div>
+            <div class="oj-grid product-lab__grid">{{ cards }}</div>
         </section>
 
         {% include side_projects/hub-recognition.html recognition=site.data.data.product_lab_recognition %}

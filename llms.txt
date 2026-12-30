@@ -36,7 +36,7 @@ Die verlinkten Seiten sind die maßgeblichen Quellen für aktuelle Angaben. Jour
 
 ## Software und Open Source
 
-- [Open Source Portfolio / Product Lab](https://oliverjessner.at/product-lab/): Übersicht eigener Projekte als native Desktop-Apps, Webapps, CLI-Werkzeuge und Browser-Erweiterungen; Open-Source-Projekte sind gekennzeichnet.
+- [Product Lab](https://oliverjessner.at/product-lab/) – Oliver Jessners Open-Source-Projekte für Desktop, Web und Kommandozeile.
 - [SQLite Hub](https://oliverjessner.at/sqlite-hub/): Lokaler SQLite-Arbeitsbereich mit grafischer Oberfläche, CLI, API und MCP-Anbindung.
 - [OpenEmperor](https://oliverjessner.at/openemperor/): Experimentelle Clean-Room-Neuimplementierung von Emperor: Rise of the Middle Kingdom; benötigt eigene Originalspieldaten.
 - [BulkPixel](https://oliverjessner.at/bulkpixel/): Lokale Stapelverarbeitung von Bildern mit Desktop-Oberfläche und CLI.
@@ -44,7 +44,6 @@ Die verlinkten Seiten sind die maßgeblichen Quellen für aktuelle Angaben. Jour
 - [PineFetch](https://oliverjessner.at/pinefetch/): Desktop-App für unterstützte Video- und Audio-Downloads, Browser-Import und lokale Abläufe.
 - [RedactionResearch](https://oliverjessner.at/redaction-research/): Lokaler Prüfer für verbliebenen Text, unsichere Schwärzungen und weitere sensible Inhalte in PDFs.
 - [Pitchary](https://oliverjessner.at/pitchary/): Lokales CRM für Kunden, Angebote und Rechnungen auf dem Mac. Open Source für Apple Silicon ab macOS 26.4.
-- [LinkYard](https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp): Chrome-Erweiterung zum Sammeln und Durchsuchen von Quellenlinks für Artikel, Interviews und Analysen. LinkYard speichert jedes Rechercheprojekt lokal in Chrome und benötigt kein Konto.
 - [GitHub-Profil](https://github.com/oliverjessner): Öffentliche Repositories mit Installationsanleitungen und Lizenzangaben.
 
 ## Angebote und Zusammenarbeit

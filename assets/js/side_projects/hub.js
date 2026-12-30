@@ -15,7 +15,6 @@
 
     function filter(value) {
         const category = filters.some(button => button.dataset.category === value) ? value : 'all';
-        grid.dataset.category = category;
         for (const button of filters) {
             button.setAttribute('aria-pressed', String(button.dataset.category === category));
         }
