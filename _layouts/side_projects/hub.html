@@ -4,41 +4,79 @@ body_classes: side-projects-hub
 lang: de
 ---
 
-{% assign hub_project_urls = page.project_urls %}
-{% assign sqlite_hub_url = '/sqlite-hub/' %}
-{% unless hub_project_urls contains sqlite_hub_url %}
-    {% assign sqlite_hub_url_array = sqlite_hub_url | split: '|' %}
-    {% assign hub_project_urls = hub_project_urls | concat: sqlite_hub_url_array %}
-{% endunless %}
-{% assign total_projects = 0 %} {% assign featured_project_url = hub_project_urls | first %} {% assign featured_project =
-site.pages | where: 'url', featured_project_url | first %} {% for project_url in hub_project_urls %} {% assign
-current_project = site.pages | where: 'url', project_url | first %} {% if current_project %} {% assign total_projects =
-total_projects | plus: 1 %} {% endif %} {% endfor %} {% assign total_projects = total_projects | plus:
-page.external_projects.size %} {% assign site_url = site.url | default: 'https://oliverjessner.at' %} {% assign
-canonical_url = page.url | absolute_url %} {% assign language_code = page.lang | default: site.lang | default: 'de' %}
-{% assign page_name = page.meta_title | default: page.title | strip_html | strip %} {% assign page_description =
-page.meta_description | default: page.description %} {% assign schema_person_id = page.schema_main_entity | default:
-'oliver_jessner' %} {% assign schema_person_author = site.data.blog.authors[schema_person_id] %} {% assign
-schema_person_profile = site.pages | where: 'author_id', schema_person_id | first %} {% assign person_name =
-schema_person_profile.person_name | default: schema_person_author.name | default: 'Oliver Jessner' %} {% assign
-person_url = schema_person_profile.url | default: schema_person_author.website | default: '/authors/oliverjessner/' %}
-{% unless person_url contains '://' %} {% assign person_url = person_url | absolute_url %} {% endunless %} {% assign
-person_description = schema_person_profile.description | default: schema_person_author.bio | default: page_description
-%} {% assign person_job_title = schema_person_profile.job_title | default: schema_person_author.job %} {% assign
-person_image_source = schema_person_profile.image | default: schema_person_author.image | default:
-site.social_default_image %} {% unless person_image_source contains '://' %} {% assign person_image_first_char =
-person_image_source | slice: 0, 1 %} {% unless person_image_first_char == '/' %} {% assign person_image_source = '/' |
-append: person_image_source %} {% endunless %} {% endunless %} {% assign person_image_url = person_image_source |
-absolute_url %} {% if featured_project %} {% assign schema_featured_slug = featured_project.url | replace: '/', '' %} {%
-assign schema_featured_override = page.project_overrides[schema_featured_slug] %} {% assign page_image_source =
-page.image | default: schema_featured_override.image | default: featured_project.image | default:
-site.social_default_image %} {% else %} {% assign page_image_source = page.image | default: site.social_default_image %}
-{% endif %} {% unless page_image_source contains '://' %} {% assign page_image_first_char = page_image_source | slice:
-0, 1 %} {% unless page_image_first_char == '/' %} {% assign page_image_source = '/' | append: page_image_source %} {%
-endunless %} {% endunless %} {% assign page_image_url = page_image_source | absolute_url %}
-
+{% assign site_url = site.url | default: 'https://oliverjessner.at' %}
+{% assign canonical_url = page.url | absolute_url %}
+{% assign language_code = page.lang | default: site.lang | default: 'de' %}
+{% assign page_name = page.meta_title | default: page.title %}
+{% assign page_description = page.meta_description | default: page.description %}
+{% assign page_image_url = page.image | absolute_url %}
+{% assign schema_person_id = page.schema_main_entity | default: 'oliver_jessner' %}
+{% assign schema_person_author = site.data.blog.authors[schema_person_id] %}
+{% assign schema_person_profile = site.pages | where: 'author_id', schema_person_id | first %}
+{% assign person_name = schema_person_profile.person_name | default: schema_person_author.name | default: 'Oliver Jessner' %}
+{% assign person_url = schema_person_profile.url | default: schema_person_author.website | default: '/authors/oliverjessner/' | absolute_url %}
+{% assign person_description = schema_person_profile.description | default: schema_person_author.bio | default: page_description %}
+{% assign person_job_title = schema_person_profile.job_title | default: schema_person_author.job %}
+{% assign person_image_url = schema_person_profile.image | default: schema_person_author.image | default: site.social_default_image | absolute_url %}
 {% assign default_person_id = person_url | append: '#person' %}
 {% assign person_id = schema_person_author.schema_id | default: default_person_id %}
+
+{% comment %}Resolve landing pages in editorial order. All four views share the same list and app identifiers.{% endcomment %}
+{% assign projects = '' | split: ',' %}
+{% for url in page.project_urls %}
+    {% assign landing = site.pages | where: 'url', url %}
+    {% assign projects = projects | concat: landing %}
+{% endfor %}
+{% for project in projects %}
+    {% assign slug = project.url | replace: '/', '' %}
+    {% assign app = page.project_overrides[slug] %}
+    {% assign software = project.software_application %}
+    {% assign repository = project.github_url | default: software.code_repository %}
+    {% assign download = software.download_url %}
+    {% capture icon %}
+        <span class="product-lab__logo" aria-hidden="true">
+            <img src="{{ app.logo | relative_url }}" alt="" decoding="async">
+        </span>
+    {% endcapture %}
+    {% capture dock %}{{ dock }}
+        <a class="product-lab__tile" data-app="{{ slug }}" href="{{ project.url | escape }}" aria-label="{{ project.title | escape }}">
+            {{ icon }}<span class="product-lab__caption" aria-hidden="true">{{ project.title }}</span>
+        </a>
+    {% endcapture %}
+    {% capture cards %}{{ cards }}
+        {% include side_projects/hub-product-card.html %}
+    {% endcapture %}
+    {% capture repositories %}{{ repositories }}
+        <a class="product-lab__repo" data-app="{{ slug }}" href="{{ repository | escape }}">
+            {{ icon }}<span><small>oliverjessner / </small><b>{{ repository | split: '/' | last }}</b></span>
+        </a>
+    {% endcapture %}
+    {% capture schema_items %}{{ schema_items }}
+        {% assign app_url = project.url | absolute_url %}
+        {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "url": {{ app_url | jsonify }},
+            "item": {
+                "@type": "SoftwareApplication",
+                "@id": {{ app_url | append: "#softwareapplication" | jsonify }},
+                "name": {{ project.title | jsonify }},
+                "url": {{ app_url | jsonify }},
+                "description": {{ app.description | jsonify }},
+                "applicationCategory": {{ software.application_category | default: "SoftwareApplication" | jsonify }},
+                "operatingSystem": {{ software.operating_system | default: app.operating_system | jsonify }},
+                "image": { "@type": "ImageObject", "url": {{ app.image | absolute_url | jsonify }} },
+                "author": { "@id": {{ person_id | jsonify }} },
+                "sameAs": {{ repository | jsonify }}
+                {% if download %}, "downloadUrl": {{ download | absolute_url | jsonify }}{% endif %}
+                {% if software.software_version %}, "softwareVersion": {{ software.software_version | jsonify }}{% endif %}
+                {% if software.feature_list.size > 0 %}, "featureList": {{ software.feature_list | jsonify }}{% endif %}
+                {% if software.is_accessible_for_free != nil %}, "isAccessibleForFree": {{ software.is_accessible_for_free | jsonify }}{% endif %}
+            }
+        }{% unless forloop.last %},{% endunless %}
+    {% endcapture %}
+{% endfor %}
+
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -61,97 +99,8 @@ endunless %} {% endunless %} {% assign page_image_url = page_image_source | abso
                 },
                 "mainEntity": {
                     "@type": "ItemList",
-                    "numberOfItems": {{ total_projects }},
-                    "itemListElement": [
-                        {% assign schema_position = 0 %}
-                        {% assign schema_has_items = false %}
-                        {% for project_url in hub_project_urls %}
-                            {% assign current_project = site.pages | where: 'url', project_url | first %}
-                            {% if current_project %}
-                                {% assign project_slug = current_project.url | replace: '/', '' %}
-                                {% assign project_override = page.project_overrides[project_slug] %}
-                                {% assign schema_position = schema_position | plus: 1 %}
-                                {% assign schema_app_url = current_project.url | absolute_url %}
-                                {% assign schema_app_description = project_override.description | default: current_project.meta_description | default: current_project.description %}
-                                {% assign schema_app_image_source = project_override.image | default: current_project.image | default: current_project.favicon | default: site.social_default_image %}
-                                {% unless schema_app_image_source contains '://' %}
-                                    {% assign schema_app_image_first_char = schema_app_image_source | slice: 0, 1 %}
-                                    {% unless schema_app_image_first_char == '/' %}
-                                        {% assign schema_app_image_source = '/' | append: schema_app_image_source %}
-                                    {% endunless %}
-                                {% endunless %}
-                                {% assign schema_app_image_url = schema_app_image_source | absolute_url %}
-                                {% assign schema_download_url = current_project.software_application.download_url | default: current_project.software_application.release_url | default: current_project.software_application.macOS_url | default: current_project.software_application.windows_url | default: current_project.software_application.linux_url | default: current_project.url %}
-                                {% unless schema_download_url contains '://' %}
-                                    {% assign schema_download_url = schema_download_url | absolute_url %}
-                                {% endunless %}
-                                {% if schema_has_items %},{% endif %}
-                                {
-                                    "@type": "ListItem",
-                                    "position": {{ schema_position }},
-                                    "url": {{ schema_app_url | jsonify }},
-                                    "item": {
-                                        "@type": "SoftwareApplication",
-                                        "@id": {{ schema_app_url | append: "#softwareapplication" | jsonify }},
-                                        "name": {{ current_project.title | jsonify }},
-                                        "url": {{ schema_app_url | jsonify }},
-                                        "description": {{ schema_app_description | jsonify }},
-                                        "applicationCategory": {{ current_project.software_application.application_category | default: "SoftwareApplication" | jsonify }},
-                                        "operatingSystem": {{ current_project.software_application.operating_system | jsonify }},
-                                        "softwareVersion": {{ current_project.software_application.software_version | jsonify }},
-                                        "image": {
-                                            "@type": "ImageObject",
-                                            "url": {{ schema_app_image_url | jsonify }}
-                                        },
-                                        "author": {
-                                            "@id": {{ person_id | jsonify }}
-                                        }{% if schema_download_url %},
-                                        "downloadUrl": {{ schema_download_url | jsonify }}{% endif %}{% if current_project.software_application.feature_list and current_project.software_application.feature_list.size > 0 %},
-                                        "featureList": {{ current_project.software_application.feature_list | jsonify }}{% endif %}{% if current_project.software_application.is_accessible_for_free != nil %},
-                                        "isAccessibleForFree": {{ current_project.software_application.is_accessible_for_free | jsonify }}{% endif %}
-                                    }
-                                }
-                                {% assign schema_has_items = true %}
-                            {% endif %}
-                        {% endfor %}
-                        {% for external_project in page.external_projects %}
-                            {% assign schema_position = schema_position | plus: 1 %}
-                            {% assign schema_external_url = external_project.href %}
-                            {% assign schema_external_image_source = external_project.image | default: external_project.logo | default: site.social_default_image %}
-                            {% unless schema_external_image_source contains '://' %}
-                                {% assign schema_external_image_first_char = schema_external_image_source | slice: 0, 1 %}
-                                {% unless schema_external_image_first_char == '/' %}
-                                    {% assign schema_external_image_source = '/' | append: schema_external_image_source %}
-                                {% endunless %}
-                            {% endunless %}
-                            {% assign schema_external_image_url = schema_external_image_source | absolute_url %}
-                            {% if schema_has_items %},{% endif %}
-                            {
-                                "@type": "ListItem",
-                                "position": {{ schema_position }},
-                                "url": {{ schema_external_url | jsonify }},
-                                "item": {
-                                    "@type": "SoftwareApplication",
-                                    "@id": {{ schema_external_url | append: "#softwareapplication" | jsonify }},
-                                    "name": {{ external_project.title | jsonify }},
-                                    "url": {{ schema_external_url | jsonify }},
-                                    "description": {{ external_project.description | jsonify }},
-                                    "applicationCategory": {{ external_project.application_category | default: "SoftwareApplication" | jsonify }},
-                                    "operatingSystem": {{ external_project.operating_system | jsonify }},
-                                    "image": {
-                                        "@type": "ImageObject",
-                                        "url": {{ schema_external_image_url | jsonify }}
-                                    },
-                                    "author": {
-                                        "@id": {{ person_id | jsonify }}
-                                    }{% if external_project.software_version %},
-                                    "softwareVersion": {{ external_project.software_version | jsonify }}{% endif %}{% if external_project.feature_list and external_project.feature_list.size > 0 %},
-                                    "featureList": {{ external_project.feature_list | jsonify }}{% endif %}
-                                }
-                            }
-                            {% assign schema_has_items = true %}
-                        {% endfor %}
-                    ]
+                    "numberOfItems": {{ projects.size }},
+                    "itemListElement": [{{ schema_items }}]
                 },
                 "primaryImageOfPage": {
                     "@type": "ImageObject",
@@ -194,145 +143,86 @@ endunless %} {% endunless %} {% assign page_image_url = page_image_source | abso
     }
 </script>
 
-<section
-    class="oj-hero side-projects-overview side-projects-overview--hero"
-    id="top"
-    aria-labelledby="product-lab-hero-title"
->
-    <div class="oj-container">
-        <div class="oj-hero-grid">
-            <div class="oj-hero-copy">
-                <p class="side-projects-overview__eyebrow oj-kicker">{{ page.hero.eyebrow }}</p>
-
-                    <h1 id="product-lab-hero-title" class="oj-display">{{ page.hero.heading }}</h1>
-                    <p class="oj-lead">{{ page.hero.lead }}</p>
-
-                <div class="oj-hero-actions">
-                    <a class="get-in-touch-bttn oj-button oj-button-primary" href="#products" data-smooth-scroll
-                        >{{ page.hero.primary_cta_label }}</a
-                    >
-                    {% if page.hero.secondary_cta_label and page.hero.secondary_cta_href %}
-                    <a
-                        class="side-projects-overview__secondary-link oj-link"
-                        href="{{ page.hero.secondary_cta_href }}"
-                        {% if page.hero.secondary_cta_href contains '://' %}target="_blank" rel="noopener noreferrer"{% else %}data-smooth-scroll{% endif %}
-                        >{{ page.hero.secondary_cta_label }}</a
-                    >
-                    {% endif %}
-                </div>
-
-                <p class="oj-caption oj-muted">
-                    {{ total_projects }} Projekte. Open Source steht im Mittelpunkt.
-                </p>
+<script src="{{ '/assets/vendor/oli-designsystem/theme-init.js' | relative_url }}" data-oj-theme-default="dark"></script>
+<div class="product-lab__page">
+    <div class="oj-container product-lab__wrap">
+        <section class="product-lab__hero" aria-labelledby="product-lab-hero-title">
+            <p class="oj-kicker product-lab__kicker">{{ page.hero.eyebrow }}</p>
+            {% include side_projects/hub-mac.html %}
+            <p class="product-lab__lead">{{ page.hero.lead }}</p>
+            <div class="oj-cluster product-lab__actions">
+                <a class="oj-button oj-button-primary product-lab__cta" href="#products">
+                    {{ page.hero.primary_cta_label }}<i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+                <button class="oj-button oj-button-secondary product-lab__cta" type="button" id="github-projects" aria-haspopup="dialog" aria-controls="repos" hidden>
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>{{ page.hero.secondary_cta_label }}
+                </button>
+                <noscript><a class="oj-button oj-button-secondary product-lab__cta" href="{{ page.github.href }}">GitHub</a></noscript>
             </div>
+            <div class="product-lab__dock" role="group" aria-label="App-Dock">{{ dock }}</div>
+        </section>
 
-            <div class="oj-hero-media">
-                {% if featured_project %} {% assign featured_slug = featured_project.url | replace: '/', '' %} {% assign
-                featured_override = page.project_overrides[featured_slug] %} {% assign featured_image =
-                featured_override.image | default: featured_project.image %}
-                <article class="side-projects-overview__featured side-projects-overview__featured--{{ featured_slug }} oj-card oj-project-card">
-                    <a
-                        class="side-projects-overview__featured-media oj-card-media"
-                        href="{{ featured_project.url | relative_url }}"
-                        aria-label="{{ featured_project.title }}"
-                    >
-                        <img src="{{ featured_image | relative_url }}" alt="{{ featured_project.title }} Preview" />
-                    </a>
-                    <div class="side-projects-overview__featured-body oj-card-body">
-                        <div class="side-projects-overview__featured-meta oj-card-meta">
-                            <span class="side-projects-overview__featured-kicker oj-kicker">Im Fokus</span>
-                            <div class="side-projects-overview__featured-tags">
-                                <span class="side-projects-overview__version"
-                                    >v{{ featured_project.software_application.software_version }}</span
-                                >
-                                {% if featured_project.open_source %}
-                                <span class="side-projects-overview__badge side-projects-overview__badge--open-source oj-badge oj-badge-success">
-                                    Open Source
-                                </span>
-                                {% endif %}
-                            </div>
-                        </div>
-                        <h2 class="oj-card-title">{{ featured_project.title }}</h2>
-                        <a class="side-projects-overview__text-link oj-link" href="{{ featured_project.url | relative_url }}">
-                            Produkt ansehen
-                        </a>
-                    </div>
-                </article>
-                {% endif %}
+        <section id="products" aria-labelledby="apps-title">
+            <div class="product-lab__tags">
+                <h2 id="apps-title">Apps <span class="product-lab__count" aria-live="polite" aria-atomic="true">{{ projects.size }}</span></h2>
+                <div class="product-lab__filter" role="group" aria-label="Apps nach Typ filtern" hidden>
+                    {% for filter in page.filters %}
+                    <button class="oj-button oj-button-ghost" type="button" data-category="{{ filter.value }}" aria-pressed="{{ forloop.first }}">{{ filter.label }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="oj-grid product-lab__grid">{{ cards }}</div>
+        </section>
+
+        {% include side_projects/hub-recognition.html recognition=site.data.data.product_lab_recognition %}
+
+        <footer class="product-lab__footer">
+            <span>© Oliver Jessner</span>
+            <nav aria-label="Rechtliches">
+                <a href="/impressum/">Impressum</a>
+                <a href="/privacy-policy/">Datenschutz</a>
+            </nav>
+            <a href="/designsystem/">oliDesignsystem <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </footer>
+    </div>
+
+    {% capture close_button %}
+        <button type="button" class="oj-icon-button" data-close aria-label="Schließen" autofocus>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    {% endcapture %}
+    <dialog id="repos" class="oj-dialog product-lab__dialog" aria-label="GitHub-Projekte">
+        <div class="product-lab__dialog-top">
+            <div class="product-lab__details">
+                <a href="{{ page.github.href }}"><strong>{{ page.github.heading }}</strong><small>github.com/oliverjessner</small></a>
+            </div>
+            {{ close_button }}
+        </div>
+        <div class="product-lab__repos">{{ repositories }}</div>
+    </dialog>
+    <dialog id="app-preview" class="oj-dialog product-lab__dialog" aria-labelledby="preview-title" aria-describedby="preview-story">
+        <div class="product-lab__dialog-top">
+            <div class="product-lab__details">
+                <span class="product-lab__logo" aria-hidden="true"></span>
+                <div><a id="preview-title"><strong></strong></a><small></small></div>
+            </div>
+            {{ close_button }}
+        </div>
+        <a class="product-lab__full"></a>
+        <p id="preview-story"></p>
+        <div class="product-lab__nexts">
+            <div class="product-lab__links">
+                <small aria-live="polite" aria-atomic="true"></small>
+                <a data-download></a>
+                <a data-repository>GitHub</a>
+            </div>
+            <div class="product-lab__arrows">
+                <button type="button" class="oj-icon-button" data-prev aria-label="Vorherige App"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="oj-icon-button" data-next aria-label="Nächste App"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
             </div>
         </div>
-    </div>
-</section>
-{% include side_projects/hub-recognition.html recognition=site.data.data.product_lab_recognition %}
+    </dialog>
+</div>
 
-<section
-    class="oj-section side-projects-overview side-projects-overview--projects"
-    id="products"
-    aria-labelledby="all-products-title"
->
-    <div class="oj-container side-projects-overview__projects-container">
-        <header class="oj-section-intro oj-section-intro-center">
-                <span class="side-projects-overview__eyebrow oj-kicker">{{ page.projects_intro.eyebrow }}</span>
-                <h2 id="all-products-title" class="oj-section-title">{{ page.projects_intro.heading }}</h2>
-                <p class="oj-lead">{{ page.projects_intro.text }}</p>
-        </header>
-
-        <div class="side-projects-overview__filters oj-cluster" role="group" aria-label="Projekte filtern">
-            {% for filter in page.filters %}
-            <button
-                class="side-projects-overview__filter{% if forloop.first %} is-active{% endif %} oj-button oj-button-secondary"
-                type="button"
-                data-filter="{{ filter.value }}"
-                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-            >
-                {{ filter.label }}
-            </button>
-            {% endfor %}
-            <span class="side-projects-overview__results oj-caption oj-muted" data-results-label aria-live="polite"
-                >{{ total_projects }} Projekte</span
-            >
-        </div>
-
-        <div class="side-projects-overview__product-grid">
-            {% for project_url in hub_project_urls %} {% assign current_project = site.pages | where: 'url', project_url
-            | first %} {% if current_project %} {% assign project_slug = current_project.url | replace: '/', '' %} {%
-            assign project_override = page.project_overrides[project_slug] %} {% include
-            side_projects/hub-product-card.html project=current_project override=project_override %} {% endif %} {%
-            endfor %} {% for external_project in page.external_projects %} {% include
-            side_projects/hub-external-product-card.html project=external_project %} {% endfor %}
-        </div>
-
-        <div class="side-projects-overview__empty oj-empty-state" data-empty-state hidden>
-            Für diesen Filter gibt es aktuell kein Projekt.
-        </div>
-    </div>
-</section>
-
-<section
-    class="oj-section side-projects-overview side-projects-overview--github"
-    id="github-projects"
-    aria-labelledby="github-projects-title"
->
-    <div class="oj-container">
-        <header class="oj-section-intro oj-section-intro-center">
-                <p class="side-projects-overview__eyebrow oj-kicker">{{ page.github.eyebrow }}</p>
-                <h2 id="github-projects-title" class="oj-section-title">{{ page.github.heading }}</h2>
-                <p class="oj-lead">{{ page.github.text }}</p>
-                <div class="oj-hero-actions">
-                    <a
-                        class="get-in-touch-bttn side-projects-overview__primary-cta side-projects-overview__primary-cta--external oj-button oj-button-primary"
-                        href="{{ page.github.href }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >{{ page.github.cta_label }}</a
-                    >
-                </div>
-        </header>
-    </div>
-</section>
-
-{% include framework/blocks/sections/designsystem_teaser.html %}
-
-{% include framework/blocks/sections/get_in_touch.html id="kontakt" %} {% include
-framework/blocks/sections/partners.html %}
-<script type="text/javascript" src="{{ '/assets/js/side_projects/hub.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/side_projects/hub-mac.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/side_projects/hub.js' | relative_url }}" defer></script>
