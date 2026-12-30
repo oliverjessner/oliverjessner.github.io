@@ -37,8 +37,8 @@
         },
         {
             "platform": "PeerPush",
-            "rank": "Top 10%",
-            "title": "Among Developer Tools all time",
+            "rank": "Top 10 %",
+            "title": "Developer Tools",
             "href": "https://peerpush.com/p/sqlite-hub"
         }
     ]

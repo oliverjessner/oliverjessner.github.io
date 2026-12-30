@@ -1,101 +1,27 @@
-{% assign project = include.project %}
-{% assign project_override = include.override %}
-{% assign project_slug = project.url | replace: '/', '' %}
-{% assign project_types = project_override.project_types | default: project.project_types %}
-{% assign project_logo = project_override.logo | default: project.favicon %}
-{% assign project_image = project_override.image | default: project.image %}
-{% assign project_image_alt = project_override.image_alt | default: project.image_alt %}
-{% assign project_description = project_override.description | default: project.description %}
-{% assign project_platform = project_override.operating_system | default: project.software_application.operating_system %}
-{% assign project_version = project.software_application.software_version %}
-{% assign project_open_source = project_override.open_source | default: project.open_source %}
-{% assign project_tags = project_override.tags %}
-{% assign project_highlights = project_override.highlights | default: project.software_application.feature_list %}
-{% assign download_url = project.software_application.download_url %}
-
-<article
-    class="side-projects-overview__product-card side-projects-overview__product-card--{{ project_slug }} oj-card oj-project-card"
-    data-project-card
-    data-categories="{{ project_types | join: ' ' }}"
->
-    <figure class="side-projects-overview__product-visual oj-card-media">
-        <img
-            src="{{ project_image | relative_url }}"
-            alt="{{ project_image_alt | default: project.title }}"
-            loading="lazy"
-            decoding="async"
-        />
-    </figure>
-
-    <div class="side-projects-overview__product-content oj-card-body">
-        <div class="side-projects-overview__product-meta oj-card-meta">
-            {% if project_logo %}
-            <span class="side-projects-overview__meta-icon" aria-hidden="true">
-                <img src="{{ project_logo | relative_url }}" alt="" loading="lazy" decoding="async" />
+<a class="product-lab__card"
+   href="{{ href | escape }}"
+   aria-labelledby="{{ slug }}-label"
+   data-app="{{ slug }}"
+   data-categories="{{ app.project_types | join: ' ' }}"
+   data-platform="{{ app.operating_system | escape }}"
+   data-detail="{{ app.detail | escape }}"
+   data-repository="{{ repository | escape }}"
+   {% if download %}data-download="{{ download | escape }}"{% endif %}>
+    <span class="product-lab__screen">
+        <img class="product-lab__shot" src="{{ app.image | relative_url }}" alt="{{ app.image_alt | escape }}"
+             width="{{ app.image_width }}" height="{{ app.image_height }}" loading="lazy" decoding="async">
+    </span>
+    <span class="product-lab__meta" id="{{ slug }}-label">
+        {{ icon }}
+        <span>
+            <span class="product-lab__name-line">
+                <strong class="product-lab__name">{{ project.title }}</strong>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </span>
+            <span class="product-lab__desc">{{ app.description }}</span>
+            {% if project.href %}
+            <span class="product-lab__extra"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>{{ app.operating_system }}</span>
             {% endif %}
-            <span class="oj-kicker">
-                {% for project_type in project_types %}{% assign type_filter = page.filters | where: 'value', project_type | first %}{{ type_filter.label }}{% unless forloop.last %} · {% endunless %}{% endfor %}
-            </span>
-            {% if project_open_source %}
-            <span class="side-projects-overview__badge side-projects-overview__badge--open-source oj-badge oj-badge-success">Open Source</span>
-            {% endif %}
-        </div>
-
-        <h3 class="oj-card-title">{{ project.title }}</h3>
-        <p class="oj-text oj-muted">{{ project_description }}</p>
-
-        {% if project_platform or project_version %}
-        <dl class="side-projects-overview__product-facts">
-            {% if project_platform %}
-            <div>
-                <dt>Plattform</dt>
-                <dd>{{ project_platform }}</dd>
-            </div>
-            {% endif %}
-            {% if project_version %}
-            <div>
-                <dt>Version</dt>
-                <dd>{{ project_version }}</dd>
-            </div>
-            {% endif %}
-        </dl>
-        {% endif %}
-
-        {% if project_highlights and project_highlights.size > 0 %}
-        <ul class="oj-bullet-list" aria-label="Wichtigste Funktionen">
-            {% for highlight in project_highlights limit: 3 %}<li>{{ highlight }}</li>{% endfor %}
-        </ul>
-        {% endif %}
-
-        {% if project_tags and project_tags.size > 0 %}
-        <ul class="side-projects-overview__tag-list oj-cluster" aria-label="Technologien und Eigenschaften">
-            {% for tag in project_tags limit: 3 %}<li class="oj-tag">{{ tag }}</li>{% endfor %}
-        </ul>
-        {% endif %}
-
-        <div class="side-projects-overview__product-actions oj-card-actions">
-            <a class="get-in-touch-bttn side-projects-overview__primary-cta oj-button oj-button-primary" href="{{ project.url | relative_url }}">
-                Produkt ansehen
-            </a>
-            {% if download_url %}
-                {% if download_url contains '/releases/download/' %}
-                    {% assign secondary_label = 'Download' %}
-                {% elsif download_url contains 'github.com' %}
-                    {% assign secondary_label = 'GitHub' %}
-                {% elsif download_url contains '://' %}
-                    {% assign secondary_label = 'Download' %}
-                {% else %}
-                    {% assign secondary_label = 'Installation' %}
-                {% endif %}
-            <a
-                class="side-projects-overview__secondary-cta oj-link"
-                href="{{ download_url }}"
-                {% if download_url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
-            >
-                {{ secondary_label }}{% if download_url contains '://' %}<span aria-hidden="true"> ↗</span>{% endif %}
-            </a>
-            {% endif %}
-        </div>
-    </div>
-</article>
+        </span>
+    </span>
+</a>
