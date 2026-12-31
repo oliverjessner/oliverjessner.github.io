@@ -90,7 +90,7 @@
         syncPlayback();
     }).observe(button);
     document.addEventListener('visibilitychange', syncPlayback);
-    // Both the Product Lab dialogs and the site's search dialog use native open.
+    // Both the GitHub and search dialogs use the native open attribute.
     new MutationObserver(syncPlayback).observe(document.body, { subtree: true, attributeFilter: ['open'] });
 
     button.addEventListener('click', advance);

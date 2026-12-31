@@ -40,7 +40,6 @@ project_overrides:
         image_height: 800
         image_alt: 'SQLite Hub zeigt die Ergebnisse einer SQL-Abfrage als Linien- und Balkendiagramm neben dem Abfrageverlauf.'
         description: 'SQLite-Datenbanken durchsuchen und Abfragen visualisieren.'
-        detail: 'Öffne eine lokale SQLite-Datei, filtere Tabellen und speichere SQL-Abfragen. Aus den Ergebnissen kannst du direkt Diagramme erstellen oder die Daten exportieren.'
         operating_system: 'macOS · Windows · Linux'
     bulkpixel:
         project_types: ['desktop-app', 'cli']
@@ -50,7 +49,6 @@ project_overrides:
         image_height: 675
         image_alt: 'BulkPixel zeigt fünf ausgewählte Bilder und die Einstellungen für JPEG-Export, Größe, Qualität und Dateinamen.'
         description: 'Bilder im Stapel konvertieren, skalieren und umbenennen.'
-        detail: 'Lege Format, Größe und Dateinamen einmal fest und wende sie auf einen ganzen Ordner an. Wiederkehrende Exporte lassen sich als Vorlage speichern und automatisch starten.'
         operating_system: 'macOS · CLI'
     pitchary:
         project_types: ['desktop-app']
@@ -60,7 +58,6 @@ project_overrides:
         image_height: 1052
         image_alt: 'Das Pitchary-Dashboard zeigt Einnahmen, Ausgaben, offene Rechnungen und Angebote anhand von Beispieldaten.'
         description: 'Kunden verwalten, Angebote und Rechnungen schreiben.'
-        detail: 'Behalte den Überblick über deine Aufträge, vom ersten Kontakt bis zur bezahlten Rechnung. Das lokale CRM zeigt dir auch, welche Angebote noch offen sind.'
         operating_system: 'macOS · Apple Silicon'
     no-bullshit-rss:
         project_types: ['desktop-app', 'cli']
@@ -70,7 +67,6 @@ project_overrides:
         image_height: 675
         image_alt: 'NO-BULLSHIT-RSS zeigt Artikel aus verschiedenen Quellen als chronologisch sortierte Karten.'
         description: 'Feeds lesen und Artikel zu einer Story bündeln.'
-        detail: 'Beobachte deine Quellen in einer chronologischen Übersicht. Gruppiere Artikel nach Thema und verfolge, wie sich die Berichterstattung entwickelt.'
         operating_system: 'macOS · Apple Silicon'
     pinefetch:
         project_types: ['desktop-app', 'cli']
@@ -80,7 +76,6 @@ project_overrides:
         image_height: 926
         image_alt: 'PineFetch zeigt den per OCR erkannten Text mit Zeitstempel neben einem Videobild zum Nintendo DSi.'
         description: 'Videos transkribieren und Text im Bild finden.'
-        detail: 'Speichere Video- und Audiodateien auf deinem Mac. Durchsuche Transkripte oder finde per Texterkennung eine bestimmte Stelle im Videobild.'
         operating_system: 'macOS · CLI'
     cloutdock:
         project_types: ['desktop-app']
@@ -90,7 +85,6 @@ project_overrides:
         image_height: 762
         image_alt: 'CloutDock zeigt die Gesamtzahl der Follower und Abonnenten sowie die Werte für Instagram, TikTok, GitHub und YouTube.'
         description: 'Followerzahlen direkt in der Menüleiste verfolgen.'
-        detail: 'Beobachte mehrere Social-Media-Profile zusammen in der macOS-Menüleiste. CloutDock aktualisiert die Zahlen automatisch und speichert den Verlauf lokal.'
         operating_system: 'macOS 14 oder neuer'
 github:
     heading: 'Quellcode auf GitHub'

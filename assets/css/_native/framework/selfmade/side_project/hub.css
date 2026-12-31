@@ -64,7 +64,7 @@
   text-decoration: none;
 }
 
-.side-projects-hub .product-lab__page :is(.product-lab__award, .product-lab__footer a, .product-lab__details a, .product-lab__repo, .product-lab__links a):hover {
+.side-projects-hub .product-lab__page :is(.product-lab__award, .product-lab__footer a, .product-lab__details a, .product-lab__repo):hover {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -76,7 +76,7 @@
   margin-inline: auto;
 }
 
-.side-projects-hub :is(.product-lab__actions, .product-lab__tags, .product-lab__filter, .product-lab__cta, .product-lab__name-line, .product-lab__lower, .product-lab__nexts) {
+.side-projects-hub :is(.product-lab__actions, .product-lab__tags, .product-lab__filter, .product-lab__cta, .product-lab__name-line, .product-lab__lower) {
   display: flex;
   align-items: center;
 }
@@ -573,7 +573,7 @@
   gap: 16px;
 }
 
-/* Preview and repository dialogs */
+/* GitHub repositories */
 .side-projects-hub .product-lab__dialog {
   position: fixed;
   inset-block: var(--lab-dialog-top, 16px) auto;
@@ -608,13 +608,8 @@
 }
 
 .side-projects-hub .product-lab__details {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.side-projects-hub .product-lab__details .product-lab__logo {
-  --lab-size: 40px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .side-projects-hub .product-lab__details strong {
@@ -629,52 +624,6 @@
   color: var(--lab-muted);
 }
 
-.side-projects-hub .product-lab__full {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: clamp(10px, 3.6vw, 26px) clamp(12px, 4.5vw, 33px);
-  place-items: center;
-  background: linear-gradient(135deg, var(--lab-a), var(--lab-c));
-}
-
-.side-projects-hub .product-lab__full img {
-  display: block;
-  max-height: 350px;
-  height: auto;
-  width: auto;
-  max-width: 100%;
-  border-radius: 7px;
-  box-shadow: 0 6px 20px #0003;
-}
-
-.side-projects-hub .product-lab__dialog[data-app="cloutdock"] .product-lab__full img {
-  box-shadow: none;
-}
-
-.side-projects-hub #preview-story {
-  font-size: 14px;
-  line-height: 1.6;
-  padding: 20px 22px 4px;
-  color: var(--lab-soft);
-  text-wrap: pretty;
-}
-
-.side-projects-hub .product-lab__nexts {
-  justify-content: space-between;
-  padding: 15px 22px 20px;
-  gap: 10px;
-}
-
-.side-projects-hub .product-lab__nexts small {
-  font-size: 12px;
-  color: var(--lab-muted);
-}
-
-.side-projects-hub .product-lab__nexts div {
-  display: flex;
-  gap: 7px;
-}
-
 .side-projects-hub .product-lab__repos {
   padding: 2px 16px 14px;
 }
@@ -684,6 +633,7 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
+  line-height: 1.55;
   padding: 10px 4px;
   border-top: 1px solid var(--lab-divider);
   overflow-wrap: anywhere;
@@ -699,37 +649,6 @@
 
 .side-projects-hub .product-lab__repos b {
   font-weight: 700;
-}
-
-.side-projects-hub .product-lab__links {
-  flex-wrap: wrap;
-  font-size: 12px;
-  align-items: center;
-}
-
-.side-projects-hub .product-lab__links small {
-  margin-right: 5px;
-}
-
-.side-projects-hub .product-lab__links a {
-  font-weight: 700;
-}
-
-.side-projects-hub .product-lab__full img {
-  object-fit: contain;
-}
-
-.side-projects-hub .product-lab__arrows {
-  flex: none;
-}
-
-.side-projects-hub .product-lab__details {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.side-projects-hub .product-lab__repo {
-  line-height: 1.55;
 }
 
 @container (max-width: 780px) {
@@ -926,23 +845,6 @@
 
   .side-projects-hub .product-lab__details small {
     font-size: 11px;
-  }
-
-  .side-projects-hub .product-lab__details .product-lab__logo {
-    --lab-size: 28px;
-  }
-
-  .side-projects-hub .product-lab__details {
-    gap: 8px;
-  }
-
-  .side-projects-hub #preview-story {
-    font-size: 13px;
-    padding: 14px 14px 0;
-  }
-
-  .side-projects-hub .product-lab__nexts {
-    padding: 15px;
   }
 
   .side-projects-hub .product-lab__repo {

@@ -21,7 +21,7 @@ lang: de
 {% assign default_person_id = person_url | append: '#person' %}
 {% assign person_id = schema_person_author.schema_id | default: default_person_id %}
 
-{% comment %}Resolve landing pages in editorial order. All four views share the same list and app identifiers.{% endcomment %}
+{% comment %}The dock, cards, repositories and structured data share the same landing pages in editorial order.{% endcomment %}
 {% assign projects = '' | split: ',' %}
 {% for url in page.project_urls %}
     {% assign landing = site.pages | where: 'url', url %}
@@ -186,41 +186,16 @@ lang: de
         </footer>
     </div>
 
-    {% capture close_button %}
-        <button type="button" class="oj-icon-button" data-close aria-label="Schließen" autofocus>
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-    {% endcapture %}
     <dialog id="repos" class="oj-dialog product-lab__dialog" aria-label="GitHub-Projekte">
         <div class="product-lab__dialog-top">
             <div class="product-lab__details">
                 <a href="{{ page.github.href }}"><strong>{{ page.github.heading }}</strong><small>github.com/oliverjessner</small></a>
             </div>
-            {{ close_button }}
+            <button type="button" class="oj-icon-button" data-close aria-label="Schließen" autofocus>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
         <div class="product-lab__repos">{{ repositories }}</div>
-    </dialog>
-    <dialog id="app-preview" class="oj-dialog product-lab__dialog" aria-labelledby="preview-title" aria-describedby="preview-story">
-        <div class="product-lab__dialog-top">
-            <div class="product-lab__details">
-                <span class="product-lab__logo" aria-hidden="true"></span>
-                <div><a id="preview-title"><strong></strong></a><small></small></div>
-            </div>
-            {{ close_button }}
-        </div>
-        <a class="product-lab__full"></a>
-        <p id="preview-story"></p>
-        <div class="product-lab__nexts">
-            <div class="product-lab__links">
-                <small aria-live="polite" aria-atomic="true"></small>
-                <a data-download></a>
-                <a data-repository>GitHub</a>
-            </div>
-            <div class="product-lab__arrows">
-                <button type="button" class="oj-icon-button" data-prev aria-label="Vorherige App"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" class="oj-icon-button" data-next aria-label="Nächste App"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-            </div>
-        </div>
     </dialog>
 </div>
 

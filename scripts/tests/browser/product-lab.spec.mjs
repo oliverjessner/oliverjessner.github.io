@@ -36,6 +36,17 @@ async function open(page, suffix = '') {
   await expect(page.locator('main h1')).toHaveAccessibleName(title);
 }
 
+async function visitAndReturn(page, index, activate) {
+  const previous = page.url();
+  await activate();
+  await expect(page).toHaveURL(targets[index]);
+  await expect(page).toHaveTitle(new RegExp(names[index]));
+  await expect(page.locator('h1').first()).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(previous);
+  await expect(page.locator('main h1')).toHaveAccessibleName(title);
+}
+
 test.describe('server-rendered catalogue', () => {
   test.use({ javaScriptEnabled: false });
   test('six working links in both lists, canonical, breadcrumbs and matching JSON-LD without JavaScript', async ({ page }) => {
@@ -233,10 +244,7 @@ test('dock ends, centre, neighbours and keyboard focus magnify only the logos', 
   await page.keyboard.press('Tab');
   await expect(dock.nth(3)).toBeFocused();
   await check(3);
-  await page.keyboard.press('Enter');
-  await expect(dialog(page, names[3])).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(dock.nth(3)).toBeFocused();
+  await visitAndReturn(page, 3, () => page.keyboard.press('Enter'));
 });
 
 test('catalogue hover and keyboard focus lift the image only when motion is enabled', async ({ page }) => {
@@ -302,59 +310,33 @@ test('modified and middle clicks keep native product navigation', async ({ page 
   }
 });
 
-async function preview(page, index, position) {
-  const modal = dialog(page, names[index]);
-  await expect(modal).toBeVisible();
-  await expect(modal).toContainText('App ' + position);
-  const destination = new URL(targets[index], page.url()).href;
-  await expect(modal.locator('#preview-title')).toHaveJSProperty('href', destination);
-  await expect(modal.locator('a.product-lab__full')).toHaveJSProperty('href', destination);
-  await expect(modal.locator('.product-lab__full img')).toHaveJSProperty('src', new URL(screenshots[index], page.url()).href);
-  await expect(modal.locator('[data-repository]')).toHaveJSProperty('href', repos[index]);
-  if (index === 0 || index === 5) {
-    const install = index === 0 ? '/sqlite-hub/#install' : repos[index] + '#install';
-    await expect(modal.getByRole('link', { name: 'Installation' })).toHaveAttribute('href', install);
-  } else {
-    await expect(modal.getByRole('link', { name: 'Download' })).toHaveAttribute('href', /\/releases\/download\//);
-  }
-  expect(await modal.evaluate(node => node.contains(document.activeElement))).toBe(true);
-  return modal;
+for (const [source, linksFor] of [['dock', tiles], ['catalogue', cards]]) {
+  test(source + ' links navigate directly to all six landing pages in the same tab', async ({ page }) => {
+    await open(page);
+    const links = linksFor(page);
+    expect(await hrefs(links)).toEqual(targets);
+    for (const [index, name] of names.entries()) {
+      const link = links.nth(index);
+      await expect(link).toHaveAccessibleName(name);
+      await expect(link).not.toHaveAttribute('aria-haspopup');
+      await visitAndReturn(page, index, () => link.click());
+    }
+  });
 }
 
-test('filtered previews wrap within matches, the dock always visits all six and closing restores context', async ({ page }, testInfo) => {
-  await open(page, '?category=cli');
-  const trigger = cards(page).nth(1);
-  await trigger.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  const scroll = await page.evaluate(() => scrollY);
-  await trigger.click();
-  const bulk = await preview(page, 1, '2 von 4');
-  await bulk.getByRole('button', { name: 'Nächste App' }).click();
-  await preview(page, 3, '3 von 4');
-  await page.keyboard.press('ArrowRight');
-  await preview(page, 4, '4 von 4');
-  await page.keyboard.press('ArrowRight');
-  const sqlite = await preview(page, 0, '1 von 4');
-  await sqlite.getByRole('button', { name: 'Vorherige App' }).click();
-  await preview(page, 4, '4 von 4');
-  await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
-  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+test('Back restores the filtered catalogue after card, keyboard and independent dock navigation', async ({ page }) => {
+  await open(page, '?source=tests&category=cli#products');
+  const visible = cards(page).filter({ visible: true });
+  await checkFilter(page, 'cli', [0, 1, 3, 4]);
+  await visitAndReturn(page, 3, () => visible.nth(2).click());
+  await checkFilter(page, 'cli', [0, 1, 3, 4]);
   await filter(page, 'saas').click();
-  await cards(page).first().click();
-  const single = await preview(page, 0, '1 von 1');
-  await expect(single.getByRole('button', { name: /Nächste App|Vorherige App/ })).toHaveCount(0);
-  await page.keyboard.press('ArrowRight');
-  await single.getByRole('button', { name: 'Schließen' }).click();
-  await expect(cards(page).first()).toBeFocused();
-  await tiles(page).first().click();
-  await preview(page, 0, '1 von 6');
-  await page.keyboard.press('ArrowLeft');
-  const last = await preview(page, 5, '6 von 6');
-  await last.locator('img').evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
-  await page.screenshot({ path: testInfo.outputPath('preview.png') });
-  await page.mouse.click(3, 3);
-  await expect(last).toBeHidden();
-  await expect(tiles(page).first()).toBeFocused();
+  await filter(page, 'cli').focus();
+  await page.keyboard.press('Tab');
+  await expect(visible).toBeFocused();
+  await visitAndReturn(page, 0, () => page.keyboard.press('Enter'));
+  await checkFilter(page, 'saas', [0]);
+  await visitAndReturn(page, 5, () => tiles(page).last().click());
   await checkFilter(page, 'saas', [0]);
 });
 
@@ -362,6 +344,7 @@ test('GitHub destinations and Pagefind still use separate dialogs', async ({ pag
   await open(page);
   await expect(page.locator('#header')).toHaveCount(1);
   await expect(page.locator('#github-projects')).toHaveCount(1);
+  await expect(page.locator('.product-lab__page dialog')).toHaveAttribute('id', 'repos');
   const github = page.getByRole('button', { name: 'GitHub', exact: true });
   await github.click();
   const list = dialog(page, 'GitHub-Projekte');
@@ -378,14 +361,12 @@ test('GitHub destinations and Pagefind still use separate dialogs', async ({ pag
 
 test.describe('mobile touch', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-  test('one tap changes the Mac or opens a preview, and the mobile menu stays reachable', async ({ page }) => {
+  test('one tap changes the Mac or follows a dock or card link, and the mobile menu stays reachable', async ({ page }) => {
     await open(page);
     await model(page).tap();
     await expectFrame(page, 'book');
-    await tiles(page).last().tap();
-    const mobile = await preview(page, 5, '6 von 6');
-    expect(await mobile.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
-    await mobile.getByRole('button', { name: 'Schließen' }).tap();
+    await visitAndReturn(page, 5, () => tiles(page).last().tap());
+    await visitAndReturn(page, 1, () => cards(page).nth(1).tap());
     await page.getByRole('button', { name: 'Menü öffnen' }).tap();
     const menu = dialog(page, 'Hauptnavigation');
     await expect(menu.getByRole('link', { name: 'Kontakt' })).toHaveAttribute('href', '/kontakt/');

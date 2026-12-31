@@ -1,24 +1,21 @@
 <a class="product-lab__card"
    href="{{ project.url | escape }}"
    aria-labelledby="{{ slug }}-label"
+   aria-describedby="{{ slug }}-description"
    data-app="{{ slug }}"
-   data-categories="{{ app.project_types | join: ' ' }}"
-   data-platform="{{ app.operating_system | escape }}"
-   data-detail="{{ app.detail | escape }}"
-   data-repository="{{ repository | escape }}"
-   {% if download %}data-download="{{ download | escape }}"{% endif %}>
+   data-categories="{{ app.project_types | join: ' ' }}">
     <span class="product-lab__screen">
         <img class="product-lab__shot" src="{{ app.image | relative_url }}" alt="{{ app.image_alt | escape }}"
              width="{{ app.image_width }}" height="{{ app.image_height }}" loading="lazy" decoding="async">
     </span>
-    <span class="product-lab__meta" id="{{ slug }}-label">
+    <span class="product-lab__meta">
         {{ icon }}
         <span>
             <span class="product-lab__name-line">
-                <strong class="product-lab__name">{{ project.title }}</strong>
+                <strong class="product-lab__name" id="{{ slug }}-label">{{ project.title }}</strong>
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </span>
-            <span class="product-lab__desc">{{ app.description }}</span>
+            <span class="product-lab__desc" id="{{ slug }}-description">{{ app.description }}</span>
         </span>
     </span>
 </a>
