@@ -54,7 +54,7 @@ project_overrides:
         operating_system: 'macOS · CLI'
     pitchary:
         project_types: ['desktop-app']
-        logo: '/assets/images/side_projects/pitchary/logo_small.webp'
+        logo: '/assets/images/side_projects/pitchary/logo.svg'
         image: '/assets/images/side_projects/pitchary/mockups/dashboard_1200.webp'
         image_width: 1200
         image_height: 1052
@@ -74,7 +74,7 @@ project_overrides:
         operating_system: 'macOS · Apple Silicon'
     pinefetch:
         project_types: ['desktop-app', 'cli']
-        logo: '/assets/images/side_projects/pinefetch/logo_small.webp'
+        logo: '/assets/images/side_projects/pinefetch/logo.svg'
         image: '/assets/images/side_projects/pinefetch/mockups/ocr_1200.webp'
         image_width: 1200
         image_height: 926

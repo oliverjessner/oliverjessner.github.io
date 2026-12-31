@@ -33,7 +33,7 @@ hero:
     lead: Search your transcripts and find words shown on screen. Get an AI summary or ask questions about a saved transcript.
     video_src: /assets/videos/side_projects/pinefetch/PineFetch.mp4
     video_poster: /assets/videos/side_projects/pinefetch/PineFetch-Cover.png
-    video_poster_alt: 'PineFetch’s pineapple icon beside four video thumbnails. Download videos. Search every word.'
+    video_poster_alt: 'PineFetch’s mint-green clapperboard icon beside four video thumbnails. Download videos. Search every word.'
     nav:
         - [Features, '#features']
         - [Screenshots, '#screenshots']

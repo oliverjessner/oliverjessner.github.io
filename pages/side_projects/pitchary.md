@@ -24,7 +24,7 @@ hero:
     lead: Manage customers, plan follow-ups and create invoices. Track offers and payments locally on your Mac.
     video_src: /assets/videos/side_projects/pitchary/Pitchary.mp4
     video_poster: /assets/videos/side_projects/pitchary/Pitchary-Cover.png
-    video_poster_alt: 'Pitchary shows an accepted pitch and an invoice marked as paid. From pitch to payment. A local CRM for freelancers.'
+    video_poster_alt: 'Pitchary’s paper plane icon on a blue background beside an accepted pitch and a paid invoice. From pitch to payment. A local CRM for freelancers.'
     nav:
         - [Features, '#kunden']
         - [Invoices, '#rechnungserstellung']

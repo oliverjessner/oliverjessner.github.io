@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Pitchary</title>
+  <rect width="1024" height="1024" rx="224" fill="#4D8DFF"/>
+  <g fill="#111111">
+    <path d="M238 379 849 221c37-10 64 21 45 58L673 716c-14 27-44 29-67 11l-86-72-83 84c-17 17-44 8-42-17l10-129q1-12 11-19l435-314-524 276-109-49c-57-25-37-93 20-108Z"/>
+    <path fill="none" stroke="#111111" stroke-width="48" stroke-linecap="round" d="m209 662 80-41m-121 149 155-76"/>
+  </g>
+</svg>
