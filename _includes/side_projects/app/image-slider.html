@@ -1,0 +1,21 @@
+{% assign preview_size = include.left | image_dimensions %}
+<div class="app-appearance__frame">
+    <div class="app-appearance__images">
+        <img src="{{ include.left | relative_url }}" alt="{{ include.alt | escape }}"
+             width="{{ preview_size.width }}" height="{{ preview_size.height }}"
+             {% if include.sizes %}data-responsive-image="article" sizes="{{ include.sizes }}"{% endif %}
+             loading="lazy" decoding="async" />
+        <div class="app-appearance__overlay">
+            <img src="{{ include.right | relative_url }}" alt=""
+                 width="{{ preview_size.width }}" height="{{ preview_size.height }}"
+                 {% if include.sizes %}data-responsive-image="article" sizes="{{ include.sizes }}"{% endif %}
+                 loading="lazy" decoding="async" />
+        </div>
+    </div>
+    <input type="range" min="0" max="100" value="50" hidden aria-label="{{ include.label | escape }}" />
+    <span class="app-appearance__divider" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5" />
+        </svg>
+    </span>
+</div>

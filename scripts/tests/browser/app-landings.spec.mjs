@@ -8,6 +8,60 @@ test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
+test('bulkpixel compares the PNG and JPEG independently of the appearance slider', async ({ page }) => {
+    await page.goto('/bulkpixel/');
+    const nav = page.locator('.app-nav');
+    await expect(nav.getByRole('link', { name: 'Alternatives' })).toHaveAttribute('href', '#comparison');
+    await nav.getByRole('link', { name: 'Compare', exact: true }).click();
+    await expect(page).toHaveURL(/#compare$/);
+    const section = page.locator('#compare');
+    await expect(section.locator('h2')).toBeInViewport();
+    const screenshot = section.getByRole('link', { name: /full-size BulkPixel Compare/ });
+    await expect(screenshot).toHaveAttribute('href', '/assets/images/side_projects/bulkpixel/mockups/dark/compare.webp');
+    const demo = section.locator('[data-image-slider]');
+    const slider = demo.getByRole('slider', { name: /PNG and JPEG/ });
+    const original = demo.getByRole('button', { name: /PNG/ });
+    const preview = demo.getByRole('button', { name: /JPEG/ });
+    await expect(slider).toHaveAttribute('aria-valuetext', '50% Original PNG, 50% JPEG preview');
+    await expect(demo.locator('img')).toHaveCount(2);
+    await expect(demo.locator('img').first()).toHaveAttribute('src', /\/compare\/ui\.png$/);
+    await expect(demo.locator('img').last()).toHaveAttribute('src', /\/compare\/ui\.15\.jpeg$/);
+    for (const image of await section.locator('img').all()) {
+        await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    await original.click();
+    await expect(slider).toHaveValue('100');
+    await expect(original).toHaveAttribute('aria-pressed', 'true');
+    await preview.click();
+    await expect(slider).toHaveAttribute('aria-valuetext', 'JPEG preview');
+    await slider.press('ArrowRight');
+    await expect(demo.locator('.app-appearance__overlay')).toHaveCSS('clip-path', 'inset(0px 0px 0px 1%)');
+    await expect(page.locator('#preferences input[type="range"]')).toHaveValue('50');
+
+    for (const width of [1440, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await demo.scrollIntoViewIfNeeded();
+        const frame = await demo.locator('.app-appearance__frame').boundingBox();
+        expect(frame.height).toBeGreaterThan(100);
+        await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 2);
+        await expect(slider).toHaveValue('50');
+        await expect(original).toBeInViewport({ ratio: 1 });
+        await expect(preview).toBeInViewport({ ratio: 1 });
+    }
+});
+
+test.describe('bulkpixel without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('keeps both comparison files accessible', async ({ page }) => {
+        await page.goto('/bulkpixel/#compare');
+        const section = page.locator('#compare');
+        await expect(section.getByRole('slider')).toHaveCount(0);
+        await expect(section.getByRole('link', { name: /Left · PNG/ })).toHaveAttribute('href', /\/compare\/ui\.png$/);
+        await expect(section.getByRole('link', { name: /Right · JPEG/ })).toHaveAttribute('href', /\/compare\/ui\.15\.jpeg$/);
+    });
+});
+
 for (const slug of ['pinefetch', 'no-bullshit-rss', 'pitchary', 'bulkpixel']) {
     test(`${slug} compares one app screenshot in Light and Dark Mode`, async ({ page }) => {
         const lightImage = Promise.withResolvers();
@@ -35,11 +89,11 @@ for (const slug of ['pinefetch', 'no-bullshit-rss', 'pitchary', 'bulkpixel']) {
             await expect(images.nth(index)).toHaveAttribute('src', `/assets/images/side_projects/${slug}/appearance/${mode}.png`);
             await expect.poll(() => images.nth(index).evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
         }
-        await expect(preview.locator('.app-appearance__light')).toHaveCSS('clip-path', 'inset(0px 0px 0px 50%)');
+        await expect(preview.locator('.app-appearance__overlay')).toHaveCSS('clip-path', 'inset(0px 0px 0px 50%)');
         await dark.click();
         await expect(slider).toHaveValue('100');
         await expect(dark).toHaveAttribute('aria-pressed', 'true');
-        await expect(preview.locator('.app-appearance__light')).toHaveCSS('clip-path', 'inset(0px 0px 0px 100%)');
+        await expect(preview.locator('.app-appearance__overlay')).toHaveCSS('clip-path', 'inset(0px 0px 0px 100%)');
         await light.click();
         await expect(slider).toHaveValue('0');
         await expect(light).toHaveAttribute('aria-pressed', 'true');
@@ -58,7 +112,7 @@ for (const slug of ['pinefetch', 'no-bullshit-rss', 'pitchary', 'bulkpixel']) {
             await page.mouse.move(frame.x + frame.width / 2, y, { steps: 6 });
             await page.mouse.up();
             await expect(slider).toHaveValue('50');
-            await expect(preview.locator('.app-appearance__light')).toHaveCSS('clip-path', 'inset(0px 0px 0px 50%)');
+            await expect(preview.locator('.app-appearance__overlay')).toHaveCSS('clip-path', 'inset(0px 0px 0px 50%)');
             await dark.click();
             await expect(slider).toHaveValue('100');
         }

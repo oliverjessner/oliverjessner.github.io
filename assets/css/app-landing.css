@@ -834,7 +834,7 @@
   width: 100%;
   height: auto;
 }
-.app-landing .app-appearance__light {
+.app-landing .app-appearance__overlay {
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 0 var(--split));
@@ -926,6 +926,38 @@
 }
 .app-landing .app-appearance:not([data-ready]) :is(.app-appearance__divider, figcaption) {
   visibility: hidden;
+}
+.app-landing .app-compare-demo {
+  --split: 50%;
+  max-width: 32rem;
+  margin: 24px auto 0;
+  padding-inline: 12px;
+}
+.app-landing .app-compare-demo .app-appearance__images {
+  aspect-ratio: 2 / 1;
+}
+.app-landing .app-compare-demo:not([data-ready]) figcaption {
+  display: none;
+}
+/* Show the same 200 × 100 detail of the chart in both 1920 × 1080 files. */
+.app-landing .app-compare-demo img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 960%;
+  max-width: none;
+  transform: translate(-20%, -15%);
+}
+.app-landing .app-compare-demo button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.app-landing .app-compare-demo button span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.app-landing .app-compare-demo + .app-note {
+  margin-top: 10px;
 }
 .app-landing .app-install .app-columns {
   gap: 24px;

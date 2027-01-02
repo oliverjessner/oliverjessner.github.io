@@ -1,0 +1,16 @@
+{% assign demo = section.compare_demo %}
+<figure class="app-appearance app-compare-demo" data-image-slider data-left="Original PNG" data-right="JPEG preview">
+    {% include side_projects/app/image-slider.html left=demo.before right=demo.after alt=demo.alt label="Compare the original PNG and JPEG preview" %}
+    <figcaption>
+        <button type="button" value="100" aria-pressed="false">PNG <span>{{ demo.before_size }}</span></button>
+        <span>Drag to compare</span>
+        <button type="button" value="0" aria-pressed="false">JPEG <span>{{ demo.after_size }}</span></button>
+    </figcaption>
+</figure>
+<p class="app-note">
+    <noscript>
+        <a href="{{ demo.before | relative_url }}">Left · PNG · {{ demo.before_size }}</a> /
+        <a href="{{ demo.after | relative_url }}">Right · JPEG · {{ demo.after_size }}</a><br />
+    </noscript>
+    {{ demo.caption | escape }}
+</p>

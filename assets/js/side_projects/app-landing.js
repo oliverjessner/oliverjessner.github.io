@@ -1,13 +1,14 @@
 (() => {
-    document.querySelectorAll('[data-appearance]').forEach((preview) => {
+    document.querySelectorAll('[data-image-slider]').forEach((preview) => {
         const slider = preview.querySelector('input[type="range"]');
         const buttons = preview.querySelectorAll('button');
+        const { left, right } = preview.dataset;
 
         const update = () => {
-            const dark = slider.valueAsNumber;
-            preview.style.setProperty('--split', dark + '%');
-            slider.setAttribute('aria-valuetext', dark === 100 ? 'Dark Mode' : dark === 0 ? 'Light Mode'
-                : `${dark}% Dark Mode, ${100 - dark}% Light Mode`);
+            const split = slider.valueAsNumber;
+            preview.style.setProperty('--split', split + '%');
+            slider.setAttribute('aria-valuetext', split === 100 ? left : split === 0 ? right
+                : `${split}% ${left}, ${100 - split}% ${right}`);
             buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.value === slider.value)));
         };
 

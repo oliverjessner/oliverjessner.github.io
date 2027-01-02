@@ -18,7 +18,11 @@
     <a href="{{ zoom | relative_url }}" aria-label="{{ photo.label | default: photo.alt | escape }}"{% if page.lightbox %} data-app-screenshot{% else %} target="_blank" rel="noopener noreferrer"{% endif %}>
     {% endif %}
     <img src="{{ src | relative_url }}"
+         {% if photo.full_file and photo.image == nil %}
+         data-responsive-image="article"
+         {% else %}
          srcset="{{ base | append: '_361.webp' | relative_url }} 361w, {{ src | relative_url }} {{ size.width }}w{% if photo.large %}, {{ full | relative_url }} 1920w{% endif %}"
+         {% endif %}
          sizes="{% if include.gallery %}(max-width: 720px) 100vw, (max-width: 940px) 50vw, 33vw{% elsif include.wide %}100vw{% else %}(max-width: 940px) 100vw, 65vw{% endif %}"
          width="{{ size.width }}" height="{{ size.height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" />
     {% if zoom %}</a>{% endif %}

@@ -76,6 +76,10 @@ Verwende für App-Screenshots immer die Dark-Mode-Aufnahme, auch für mobile Bil
 
 Für `image: presets` liest das Layout `mockups/presets_361.webp` und `mockups/presets_1200.webp`. Mit `large: true` oder `open_full: true` benötigt es zusätzlich die Variante `_1920.webp`. `lightbox: true` auf Seitenebene öffnet Bilder in einem Dialog. Für zusätzliche Codebeispiele mit OJ-Kopierbutton wie bei Pitchary setzt die Seite `use_oj_components: true`.
 
+Bei einer einzelnen Aufnahme wie `full_file: dark/compare.webp` lässt du `image` weg. Der Build erzeugt dann die kleineren Varianten automatisch. `open_full` öffnet die Originaldatei.
+
+BulkPixels `#compare` zeigt zusätzlich einen Ausschnitt aus dem [SSIM-Blood-Benchmark](https://github.com/oliverjessner/ssim-blood/blob/main/results/scores.csv). Die Dateien `ui.png` und `ui.15.jpeg` unter `bulkpixel/compare/` bleiben unverändert, damit die angegebenen Dateigrößen und der SSIM-Wert zum vollständigen Bild passen. Das CSS zeigt daraus jeweils dieselben 200 × 100 Pixel. Wenn du das Bildpaar austauschst, passe auch den Ausschnitt und die Messwerte unter `compare_demo` an.
+
 ## Gemeinsamer Seitenabschluss
 
 Nach den individuellen Abschnitten erzeugt das Layout automatisch die folgenden Inhalte.

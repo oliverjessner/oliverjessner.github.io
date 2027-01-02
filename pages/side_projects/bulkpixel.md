@@ -25,13 +25,14 @@ hero:
     caption: One local workflow for image conversion, resizing, naming, and export.
     nav:
         - [Features, '#features']
+        - [Compare, '#compare']
         - [Formats, '#formats']
         - [Integrations, '#integrations']
-        - [Compare, '#comparison']
+        - [Alternatives, '#comparison']
     facts:
         - [WebP + AVIF, Set export quality]
         - [Inspector, Check image metadata]
-        - [File sizes, Compare before and after]
+        - [Compare, Check quality and file size]
         - [CLI, Script batch exports]
     final_heading: One preset.
     final_subheading: A whole batch of images.
@@ -44,9 +45,9 @@ software_application:
     operating_system: 'macOS 26+ on Apple Silicon'
     macos_minimum: '26'
     homebrew_command: 'brew install --cask oliverjessner/tap/bulkpixel'
-    software_version: '4.0.0'
-    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v4.0.0/BulkPixel_4.0.0_aarch64_adhoc.dmg'
-    software_help: 'https://github.com/oliverjessner/BulkPixel/blob/v3.2.0/docs/CLI.md'
+    software_version: '4.1.0'
+    download_url: 'https://github.com/oliverjessner/BulkPixel/releases/download/v4.1.0/BulkPixel_4.1.0_aarch64_adhoc.dmg'
+    software_help: 'https://github.com/oliverjessner/BulkPixel/blob/v4.1.0/README.md'
     code_repository: 'https://github.com/oliverjessner/BulkPixel'
     price: '0'
     price_currency: 'EUR'
@@ -54,6 +55,7 @@ software_application:
     feature_list:
         - 'Batch image conversion and resizing on macOS'
         - 'JPEG, PNG, WebP, and AVIF export'
+        - 'Compare export quality with a slider, synchronized side-by-side zoom, file sizes and structural similarity (SSIM)'
         - 'JPEG, PNG, WebP, AVIF, SVG, HEIC/HEIF, TIFF, GIF, JPEG XL, JPEG 2000, and ICO import'
         - 'Import images from public image and website URLs in the app and CLI'
         - 'Send browser images from Chrome, Chromium, Brave, and Edge'
@@ -63,7 +65,7 @@ software_application:
         - 'Command-line interface for scripted workflows'
         - 'Image Inspector for dimensions, color information, and metadata'
         - 'Prefix and postfix filename controls'
-    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v4.0.0'
+    release_url: 'https://github.com/oliverjessner/BulkPixel/releases/tag/v4.1.0'
 sections:
   - type: cards
     id: use-cases
@@ -87,7 +89,7 @@ sections:
     text: BulkPixel combines a focused desktop interface with reusable automation and terminal access.
     items:
       - title: Batch conversion
-        description: Convert multiple images to one shared output format in a single run.
+        description: Preview a few images in <a href="#compare">Compare</a>, then export the batch with the same settings.
       - title: URL import
         description: Import public image URLs or discover images on a website. Track downloads, cancel or retry failures.
       - title: Batch resizing
@@ -104,6 +106,25 @@ sections:
         description: Add an optional prefix or postfix before exporting a batch.
       - title: Image Inspector
         description: Review dimensions, format, color information, and embedded metadata.
+  - type: feature
+    id: compare
+    soft: true
+    eyebrow: Compare
+    heading: See what compression changes
+    text: Open Compare to see your image before and after compression at the final export dimensions. Drag the divider or zoom in on both images side by side.
+    body: Try one quality setting across several images. Check the file sizes and, when available, the structural similarity (SSIM) score.
+    compare_demo:
+      before: /assets/images/side_projects/bulkpixel/compare/ui.png
+      after: /assets/images/side_projects/bulkpixel/compare/ui.15.jpeg
+      alt: Blue bars from a dashboard chart, shown before and after JPEG compression at quality 15
+      before_size: 21.9 KB
+      after_size: 62.6 KB
+      caption: At JPEG quality 15, the blue bars lose their sharp edges. The full image still has an SSIM score of 0.9903.
+    full_file: dark/compare.webp
+    open_full: true
+    label: Open the full-size BulkPixel Compare screenshot in a new tab
+    alt: BulkPixel’s Compare slider over a red lobster, with a JPEG preview 28.6 KB larger than the input at quality 100
+    caption: Choose <strong>Apply Settings</strong> to copy the format and quality back to Convert without exporting the batch.
   - type: feature
     id: presets
     eyebrow: Presets
@@ -339,7 +360,7 @@ sections:
 install:
     legacy_id: cta
     title_id: bulkpixel-cta-title
-faq_topics: Formats, privacy, installation and file safety.
+faq_topics: Formats, export previews, privacy, installation and file safety.
 faq:
     - question: 'Is BulkPixel free?'
       answer: 'Yes. BulkPixel is free and open source under the MIT license.'
@@ -357,6 +378,8 @@ faq:
       answer: 'Yes. BulkPixel imports ICO files and converts them to JPEG, PNG, WebP, or AVIF in the desktop app, CLI, and Watched Folders. For icons containing multiple images, it selects the highest color depth, then the largest dimensions at that depth, and converts one image per file.'
     - question: 'Can BulkPixel convert multiple images at once?'
       answer: 'Yes. BulkPixel is designed for batch image conversion and applies the selected output settings to every image in the batch.'
+    - question: 'Can I try different export settings without saving files?'
+      answer: 'Yes. Open [Compare](#compare) in the desktop app to preview JPEG, WebP, AVIF or lossless PNG. With Custom or a single preset selected, Apply Settings updates the format and applicable quality in Convert. Your saved presets stay unchanged. BulkPixel only writes files when you export.'
     - question: 'Can BulkPixel resize multiple images?'
       answer: 'Yes. You can define either a target width or height, and BulkPixel automatically preserves the aspect ratio.'
     - question: 'Can BulkPixel automatically convert new images in a folder?'
